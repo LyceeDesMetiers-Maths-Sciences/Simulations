@@ -1,0 +1,6 @@
+tests/
+SPEC_SITE.md
+node_modules/
+__pycache__/
+*.log
+.DS_Store
