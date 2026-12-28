@@ -108,12 +108,12 @@
               {
                 "id": "1CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths",
-                "href": "simulations/1CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/1cap-automatismes-maths-evaluation.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths — Agent de sécurité",
-                "href": "simulations/2CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html"
               }
             ],
             "notes": [
@@ -131,12 +131,12 @@
               {
                 "id": "1CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths",
-                "href": "simulations/1CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/1cap-automatismes-maths-evaluation.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths — Agent de sécurité",
-                "href": "simulations/2CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html"
               }
             ],
             "notes": [
@@ -153,12 +153,12 @@
               {
                 "id": "1CAP_Ma_Fractions_Sim",
                 "titre": "Mission Fractions",
-                "href": "simulations/1CAP_Ma_Fractions_Sim.html"
+                "href": "simulations/1cap-mission-fractions.html"
               },
               {
                 "id": "1CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths",
-                "href": "simulations/1CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/1cap-automatismes-maths-evaluation.html"
               }
             ],
             "notes": [
@@ -177,12 +177,12 @@
               {
                 "id": "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim",
                 "titre": "Simulations de chute",
-                "href": "simulations/2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html"
+                "href": "simulations/2bp-fonctions-chute-libre.html"
               },
               {
                 "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/1cap-equaquest-jeu-et-balance.html"
               }
             ],
             "notes": [
@@ -201,17 +201,17 @@
               {
                 "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/1cap-equaquest-jeu-et-balance.html"
               },
               {
                 "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/2cap-equaquest-jeu-et-balance.html"
               },
               {
                 "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/2bp-equaquest-jeu-et-balance.html"
               }
             ],
             "notes": [
@@ -230,22 +230,22 @@
               {
                 "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/1cap-equaquest-jeu-et-balance.html"
               },
               {
                 "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/2cap-equaquest-jeu-et-balance.html"
               },
               {
                 "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
                 "titre": "ÉquaQuest — Jeu & Balance",
-                "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html"
+                "href": "simulations/2bp-equaquest-jeu-et-balance.html"
               },
               {
                 "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
                 "titre": "Piles et énergie électrique",
-                "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html"
+                "href": "simulations/termbp-piles-energie-electrique.html"
               }
             ],
             "notes": [
@@ -325,17 +325,17 @@
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               },
               {
                 "id": "1CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths",
-                "href": "simulations/1CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/1cap-automatismes-maths-evaluation.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths — Agent de sécurité",
-                "href": "simulations/2CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html"
               }
             ],
             "notes": [
@@ -353,17 +353,17 @@
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               },
               {
                 "id": "1CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths",
-                "href": "simulations/1CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/1cap-automatismes-maths-evaluation.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths — Agent de sécurité",
-                "href": "simulations/2CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html"
               }
             ],
             "notes": [
@@ -381,17 +381,17 @@
               {
                 "id": "1CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths",
-                "href": "simulations/1CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/1cap-automatismes-maths-evaluation.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths — Agent de sécurité",
-                "href": "simulations/2CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html"
               },
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               }
             ],
             "notes": [
@@ -408,17 +408,17 @@
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               },
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Eval",
                 "titre": "Automatismes Maths — Agent de sécurité",
-                "href": "simulations/2CAP_Ma_Automatismes_Eval.html"
+                "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html"
               }
             ],
             "notes": [
@@ -436,27 +436,27 @@
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               },
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "TermBP_Sc_ChimiePH_Sim",
                 "titre": "Dosage pH-métrique",
-                "href": "simulations/TermBP_Sc_ChimiePH_Sim.html"
+                "href": "simulations/termbp-dosage-ph-metrique.html"
               },
               {
                 "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
                 "titre": "Estérification, saponification et analyse",
-                "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html"
+                "href": "simulations/termbp-esterification-saponification-analyse.html"
               },
               {
                 "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
                 "titre": "Piles et énergie électrique",
-                "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html"
+                "href": "simulations/termbp-piles-energie-electrique.html"
               }
             ],
             "notes": [
@@ -535,12 +535,12 @@
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               }
             ],
             "notes": [
@@ -557,22 +557,22 @@
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "TermBP_Sc_ChimiePH_Sim",
                 "titre": "Dosage pH-métrique",
-                "href": "simulations/TermBP_Sc_ChimiePH_Sim.html"
+                "href": "simulations/termbp-dosage-ph-metrique.html"
               },
               {
                 "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
                 "titre": "Estérification, saponification et analyse",
-                "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html"
+                "href": "simulations/termbp-esterification-saponification-analyse.html"
               },
               {
                 "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
                 "titre": "Piles et énergie électrique",
-                "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html"
+                "href": "simulations/termbp-piles-energie-electrique.html"
               }
             ],
             "notes": [
@@ -589,12 +589,12 @@
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               }
             ],
             "notes": [
@@ -612,12 +612,12 @@
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               }
             ],
             "notes": [
@@ -636,17 +636,17 @@
               {
                 "id": "TermBP_Sc_ChimiePH_Sim",
                 "titre": "Dosage pH-métrique",
-                "href": "simulations/TermBP_Sc_ChimiePH_Sim.html"
+                "href": "simulations/termbp-dosage-ph-metrique.html"
               },
               {
                 "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
                 "titre": "Estérification, saponification et analyse",
-                "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html"
+                "href": "simulations/termbp-esterification-saponification-analyse.html"
               },
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               }
             ],
             "notes": [
@@ -664,17 +664,17 @@
               {
                 "id": "1CAP_Sc_Chimie_Sim",
                 "titre": "Chimie CAP — Exploration interactive",
-                "href": "simulations/1CAP_Sc_Chimie_Sim.html"
+                "href": "simulations/1cap-chimie-exploration-interactive.html"
               },
               {
                 "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
                 "titre": "Piles et énergie électrique",
-                "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html"
+                "href": "simulations/termbp-piles-energie-electrique.html"
               },
               {
                 "id": "2CAP_Ma_Automatismes_Sim",
                 "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-                "href": "simulations/2CAP_Ma_Automatismes_Sim.html"
+                "href": "simulations/2cap-automatismes-x10-x100-x1000.html"
               }
             ],
             "notes": [
@@ -727,7 +727,7 @@
             {
               "id": "1CAP_Ma_Automatismes_Eval",
               "titre": "Automatismes Maths",
-              "href": "simulations/1CAP_Ma_Automatismes_Eval.html",
+              "href": "simulations/1cap-automatismes-maths-evaluation.html",
               "vignette": "assets/vignettes/1CAP_Ma_Automatismes_Eval.webp",
               "livrable": "Eval",
               "favori": true
@@ -744,7 +744,7 @@
             {
               "id": "1CAP_Ma_Automatismes_Eval",
               "titre": "Automatismes Maths",
-              "href": "simulations/1CAP_Ma_Automatismes_Eval.html",
+              "href": "simulations/1cap-automatismes-maths-evaluation.html",
               "vignette": "assets/vignettes/1CAP_Ma_Automatismes_Eval.webp",
               "livrable": "Eval",
               "favori": true
@@ -788,7 +788,7 @@
             {
               "id": "1CAP_Ma_Fractions_Sim",
               "titre": "Mission Fractions",
-              "href": "simulations/1CAP_Ma_Fractions_Sim.html",
+              "href": "simulations/1cap-mission-fractions.html",
               "vignette": "assets/vignettes/1CAP_Ma_Fractions_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -805,7 +805,7 @@
             {
               "id": "1CAP_Ma_Fractions_Sim",
               "titre": "Mission Fractions",
-              "href": "simulations/1CAP_Ma_Fractions_Sim.html",
+              "href": "simulations/1cap-mission-fractions.html",
               "vignette": "assets/vignettes/1CAP_Ma_Fractions_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -822,7 +822,7 @@
             {
               "id": "1CAP_Ma_Fractions_Sim",
               "titre": "Mission Fractions",
-              "href": "simulations/1CAP_Ma_Fractions_Sim.html",
+              "href": "simulations/1cap-mission-fractions.html",
               "vignette": "assets/vignettes/1CAP_Ma_Fractions_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -839,7 +839,7 @@
             {
               "id": "1CAP_Ma_Fractions_Sim",
               "titre": "Mission Fractions",
-              "href": "simulations/1CAP_Ma_Fractions_Sim.html",
+              "href": "simulations/1cap-mission-fractions.html",
               "vignette": "assets/vignettes/1CAP_Ma_Fractions_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -856,7 +856,7 @@
             {
               "id": "1CAP_Ma_Fractions_Sim",
               "titre": "Mission Fractions",
-              "href": "simulations/1CAP_Ma_Fractions_Sim.html",
+              "href": "simulations/1cap-mission-fractions.html",
               "vignette": "assets/vignettes/1CAP_Ma_Fractions_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -907,7 +907,7 @@
             {
               "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/1cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/1CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -924,7 +924,7 @@
             {
               "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/1cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/1CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -941,7 +941,7 @@
             {
               "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/1cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/1CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -958,7 +958,7 @@
             {
               "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/1cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/1CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1016,7 +1016,7 @@
             {
               "id": "1CAP_Sc_Chimie_Sim",
               "titre": "Chimie CAP — Exploration interactive",
-              "href": "simulations/1CAP_Sc_Chimie_Sim.html",
+              "href": "simulations/1cap-chimie-exploration-interactive.html",
               "vignette": "assets/vignettes/1CAP_Sc_Chimie_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1033,7 +1033,7 @@
             {
               "id": "1CAP_Sc_Chimie_Sim",
               "titre": "Chimie CAP — Exploration interactive",
-              "href": "simulations/1CAP_Sc_Chimie_Sim.html",
+              "href": "simulations/1cap-chimie-exploration-interactive.html",
               "vignette": "assets/vignettes/1CAP_Sc_Chimie_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1050,7 +1050,7 @@
             {
               "id": "1CAP_Sc_Chimie_Sim",
               "titre": "Chimie CAP — Exploration interactive",
-              "href": "simulations/1CAP_Sc_Chimie_Sim.html",
+              "href": "simulations/1cap-chimie-exploration-interactive.html",
               "vignette": "assets/vignettes/1CAP_Sc_Chimie_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1101,7 +1101,7 @@
             {
               "id": "2CAP_Ma_Automatismes_Sim",
               "titre": "×10, ×100, ×1000 — Multiplier et diviser",
-              "href": "simulations/2CAP_Ma_Automatismes_Sim.html",
+              "href": "simulations/2cap-automatismes-x10-x100-x1000.html",
               "vignette": "assets/vignettes/2CAP_Ma_Automatismes_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1118,7 +1118,7 @@
             {
               "id": "2CAP_Ma_Automatismes_Eval",
               "titre": "Automatismes Maths — Agent de sécurité",
-              "href": "simulations/2CAP_Ma_Automatismes_Eval.html",
+              "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html",
               "vignette": "assets/vignettes/2CAP_Ma_Automatismes_Eval.webp",
               "livrable": "Eval",
               "favori": false
@@ -1169,7 +1169,7 @@
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1186,7 +1186,7 @@
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1203,7 +1203,7 @@
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1220,7 +1220,7 @@
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2cap-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2CAP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1271,7 +1271,7 @@
             {
               "id": "2BP_Ma_FonctionsPartie1LectureGraphique_Sim",
               "titre": "D'une situation à une courbe",
-              "href": "simulations/2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html",
+              "href": "simulations/2bp-fonctions-lecture-graphique.html",
               "vignette": "assets/vignettes/2BP_Ma_FonctionsPartie1LectureGraphique_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1288,7 +1288,7 @@
             {
               "id": "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim",
               "titre": "Simulations de chute",
-              "href": "simulations/2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html",
+              "href": "simulations/2bp-fonctions-chute-libre.html",
               "vignette": "assets/vignettes/2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1339,7 +1339,7 @@
             {
               "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2bp-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2BP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1356,7 +1356,7 @@
             {
               "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2bp-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2BP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1373,7 +1373,7 @@
             {
               "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2bp-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2BP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1390,7 +1390,7 @@
             {
               "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
               "titre": "ÉquaQuest — Jeu & Balance",
-              "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
+              "href": "simulations/2bp-equaquest-jeu-et-balance.html",
               "vignette": "assets/vignettes/2BP_Ma_ResolutionProblemePremierDegre_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1441,7 +1441,7 @@
             {
               "id": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires",
               "titre": "Le paradoxe des anniversaires",
-              "href": "simulations/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
+              "href": "simulations/2bp-paradoxe-des-anniversaires.html",
               "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.webp",
               "livrable": "Sim",
               "favori": false
@@ -1458,7 +1458,7 @@
             {
               "id": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires",
               "titre": "Le paradoxe des anniversaires",
-              "href": "simulations/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
+              "href": "simulations/2bp-paradoxe-des-anniversaires.html",
               "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.webp",
               "livrable": "Sim",
               "favori": false
@@ -1475,7 +1475,7 @@
             {
               "id": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires",
               "titre": "Le paradoxe des anniversaires",
-              "href": "simulations/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
+              "href": "simulations/2bp-paradoxe-des-anniversaires.html",
               "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.webp",
               "livrable": "Sim",
               "favori": false
@@ -1526,7 +1526,7 @@
             {
               "id": "TermBP_Ma_DerivationNbreDerive_Sim",
               "titre": "Dérivation — de la montagne aux formules",
-              "href": "simulations/TermBP_Ma_DerivationNbreDerive_Sim.html",
+              "href": "simulations/termbp-derivation-montagne-aux-formules.html",
               "vignette": "assets/vignettes/TermBP_Ma_DerivationNbreDerive_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1543,7 +1543,7 @@
             {
               "id": "TermBP_Ma_DerivationNbreDerive_Sim",
               "titre": "Dérivation — de la montagne aux formules",
-              "href": "simulations/TermBP_Ma_DerivationNbreDerive_Sim.html",
+              "href": "simulations/termbp-derivation-montagne-aux-formules.html",
               "vignette": "assets/vignettes/TermBP_Ma_DerivationNbreDerive_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1560,7 +1560,7 @@
             {
               "id": "TermBP_Ma_DerivationNbreDerive_Sim",
               "titre": "Dérivation — de la montagne aux formules",
-              "href": "simulations/TermBP_Ma_DerivationNbreDerive_Sim.html",
+              "href": "simulations/termbp-derivation-montagne-aux-formules.html",
               "vignette": "assets/vignettes/TermBP_Ma_DerivationNbreDerive_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1577,7 +1577,7 @@
             {
               "id": "TermBP_Ma_DerivationNbreDerive_Sim",
               "titre": "Dérivation — de la montagne aux formules",
-              "href": "simulations/TermBP_Ma_DerivationNbreDerive_Sim.html",
+              "href": "simulations/termbp-derivation-montagne-aux-formules.html",
               "vignette": "assets/vignettes/TermBP_Ma_DerivationNbreDerive_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1594,7 +1594,7 @@
             {
               "id": "TermBP_Ma_DerivationNbreDerive_Sim",
               "titre": "Dérivation — de la montagne aux formules",
-              "href": "simulations/TermBP_Ma_DerivationNbreDerive_Sim.html",
+              "href": "simulations/termbp-derivation-montagne-aux-formules.html",
               "vignette": "assets/vignettes/TermBP_Ma_DerivationNbreDerive_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1652,7 +1652,7 @@
             {
               "id": "TermBP_Ma_SuitesNumeriques_Sim",
               "titre": "Suites géométriques",
-              "href": "simulations/TermBP_Ma_SuitesNumeriques_Sim.html",
+              "href": "simulations/termbp-suites-geometriques.html",
               "vignette": "assets/vignettes/TermBP_Ma_SuitesNumeriques_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1669,7 +1669,7 @@
             {
               "id": "TermBP_Ma_SuitesNumeriques_Sim",
               "titre": "Suites géométriques",
-              "href": "simulations/TermBP_Ma_SuitesNumeriques_Sim.html",
+              "href": "simulations/termbp-suites-geometriques.html",
               "vignette": "assets/vignettes/TermBP_Ma_SuitesNumeriques_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1686,7 +1686,7 @@
             {
               "id": "TermBP_Ma_SuitesNumeriques_Sim",
               "titre": "Suites géométriques",
-              "href": "simulations/TermBP_Ma_SuitesNumeriques_Sim.html",
+              "href": "simulations/termbp-suites-geometriques.html",
               "vignette": "assets/vignettes/TermBP_Ma_SuitesNumeriques_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1703,7 +1703,7 @@
             {
               "id": "TermBP_Ma_SuitesNumeriques_Sim",
               "titre": "Suites géométriques",
-              "href": "simulations/TermBP_Ma_SuitesNumeriques_Sim.html",
+              "href": "simulations/termbp-suites-geometriques.html",
               "vignette": "assets/vignettes/TermBP_Ma_SuitesNumeriques_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1720,7 +1720,7 @@
             {
               "id": "TermBP_Ma_SuitesNumeriques_Sim",
               "titre": "Suites géométriques",
-              "href": "simulations/TermBP_Ma_SuitesNumeriques_Sim.html",
+              "href": "simulations/termbp-suites-geometriques.html",
               "vignette": "assets/vignettes/TermBP_Ma_SuitesNumeriques_Sim.webp",
               "livrable": "Sim",
               "favori": false
@@ -1771,7 +1771,7 @@
             {
               "id": "TermBP_Ma_Probabilites_Sim",
               "titre": "Probabilités conditionnelles",
-              "href": "simulations/TermBP_Ma_Probabilites_Sim.html",
+              "href": "simulations/termbp-probabilites-conditionnelles.html",
               "vignette": "assets/vignettes/TermBP_Ma_Probabilites_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1788,7 +1788,7 @@
             {
               "id": "TermBP_Ma_Probabilites_Sim",
               "titre": "Probabilités conditionnelles",
-              "href": "simulations/TermBP_Ma_Probabilites_Sim.html",
+              "href": "simulations/termbp-probabilites-conditionnelles.html",
               "vignette": "assets/vignettes/TermBP_Ma_Probabilites_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1805,7 +1805,7 @@
             {
               "id": "TermBP_Ma_Probabilites_Sim",
               "titre": "Probabilités conditionnelles",
-              "href": "simulations/TermBP_Ma_Probabilites_Sim.html",
+              "href": "simulations/termbp-probabilites-conditionnelles.html",
               "vignette": "assets/vignettes/TermBP_Ma_Probabilites_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1822,7 +1822,7 @@
             {
               "id": "TermBP_Ma_Probabilites_Sim",
               "titre": "Probabilités conditionnelles",
-              "href": "simulations/TermBP_Ma_Probabilites_Sim.html",
+              "href": "simulations/termbp-probabilites-conditionnelles.html",
               "vignette": "assets/vignettes/TermBP_Ma_Probabilites_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1839,7 +1839,7 @@
             {
               "id": "TermBP_Ma_Probabilites_Sim",
               "titre": "Probabilités conditionnelles",
-              "href": "simulations/TermBP_Ma_Probabilites_Sim.html",
+              "href": "simulations/termbp-probabilites-conditionnelles.html",
               "vignette": "assets/vignettes/TermBP_Ma_Probabilites_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1897,7 +1897,7 @@
             {
               "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
               "titre": "Piles et énergie électrique",
-              "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
+              "href": "simulations/termbp-piles-energie-electrique.html",
               "vignette": "assets/vignettes/TermBP_Sc_ElectriciteEnergieElectrique_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1914,7 +1914,7 @@
             {
               "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
               "titre": "Piles et énergie électrique",
-              "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
+              "href": "simulations/termbp-piles-energie-electrique.html",
               "vignette": "assets/vignettes/TermBP_Sc_ElectriciteEnergieElectrique_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1931,7 +1931,7 @@
             {
               "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
               "titre": "Piles et énergie électrique",
-              "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
+              "href": "simulations/termbp-piles-energie-electrique.html",
               "vignette": "assets/vignettes/TermBP_Sc_ElectriciteEnergieElectrique_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -1989,7 +1989,7 @@
             {
               "id": "TermBP_Sc_ChimiePH_Sim",
               "titre": "Dosage pH-métrique",
-              "href": "simulations/TermBP_Sc_ChimiePH_Sim.html",
+              "href": "simulations/termbp-dosage-ph-metrique.html",
               "vignette": "assets/vignettes/TermBP_Sc_ChimiePH_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -2006,7 +2006,7 @@
             {
               "id": "TermBP_Sc_ChimiePH_Sim",
               "titre": "Dosage pH-métrique",
-              "href": "simulations/TermBP_Sc_ChimiePH_Sim.html",
+              "href": "simulations/termbp-dosage-ph-metrique.html",
               "vignette": "assets/vignettes/TermBP_Sc_ChimiePH_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -2023,7 +2023,7 @@
             {
               "id": "TermBP_Sc_ChimiePH_Sim",
               "titre": "Dosage pH-métrique",
-              "href": "simulations/TermBP_Sc_ChimiePH_Sim.html",
+              "href": "simulations/termbp-dosage-ph-metrique.html",
               "vignette": "assets/vignettes/TermBP_Sc_ChimiePH_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -2081,7 +2081,7 @@
             {
               "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
               "titre": "Estérification, saponification et analyse",
-              "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
+              "href": "simulations/termbp-esterification-saponification-analyse.html",
               "vignette": "assets/vignettes/TermBP_Sc_ChimieSynthesesOrganiques_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -2098,7 +2098,7 @@
             {
               "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
               "titre": "Estérification, saponification et analyse",
-              "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
+              "href": "simulations/termbp-esterification-saponification-analyse.html",
               "vignette": "assets/vignettes/TermBP_Sc_ChimieSynthesesOrganiques_Sim.webp",
               "livrable": "Sim",
               "favori": true
@@ -2115,7 +2115,7 @@
             {
               "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
               "titre": "Estérification, saponification et analyse",
-              "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
+              "href": "simulations/termbp-esterification-saponification-analyse.html",
               "vignette": "assets/vignettes/TermBP_Sc_ChimieSynthesesOrganiques_Sim.webp",
               "livrable": "Sim",
               "favori": true

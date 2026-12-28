@@ -12,7 +12,7 @@ Python 3, bibliothèque standard uniquement. Construit un site statique
 
 Pages générées : index.html, activites.html, chapitres/<id>.html,
 diagnostics/<slug>.html, data/simulations.json, data/parcours.json,
-simulations/*.html, enseignant/analyse-evaluations.html.
+simulations/<fichier_public> (noms publics propres), enseignant/analyse-evaluations.html.
 
 Le script n'écrase jamais les sources (assets/, outils/, enseignant/index.html,
 README, LICENSE, favicon.ico, vignettes…). Codes de sortie : 0 si tout va bien,
@@ -62,6 +62,7 @@ MOIS_COURTS = [
     "juil.", "août", "sept.", "oct.", "nov.", "déc.",
 ]
 RE_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+RE_FICHIER_PUBLIC = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.html$")
 RE_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -229,6 +230,7 @@ def valider_catalogue(cat) -> tuple[list[str], list[str]]:
         errs.append("outils/catalogue.json : simulations doit être une liste non vide")
         return errs, warns
     vus: set[str] = set()
+    vus_publics: set[str] = set()
     for i, sim in enumerate(sims):
         ou = f"outils/catalogue.json : simulations[{i}]"
         if not isinstance(sim, dict):
@@ -245,6 +247,19 @@ def valider_catalogue(cat) -> tuple[list[str], list[str]]:
             if fichier in vus:
                 errs.append(f"outils/catalogue.json : fichier « {fichier} » en double")
             vus.add(fichier)
+        fichier_public = sim.get("fichier_public")
+        if not isinstance(fichier_public, str) or not fichier_public.strip():
+            errs.append(f"{ou}.fichier_public manquant")
+        elif not RE_FICHIER_PUBLIC.match(fichier_public):
+            errs.append(
+                f"{ou}.fichier_public doit respecter le motif [a-z0-9]+(-[a-z0-9]+)*\\.html (reçu : {fichier_public!r})"
+            )
+        else:
+            if "/" in fichier_public or "\\" in fichier_public or ".." in fichier_public:
+                errs.append(f"{ou}.fichier_public doit être un simple nom de fichier (reçu : {fichier_public!r})")
+            if fichier_public in vus_publics:
+                errs.append(f"outils/catalogue.json : fichier_public « {fichier_public} » en double")
+            vus_publics.add(fichier_public)
         for cle in ("titre", "theme", "description"):
             if not isinstance(sim.get(cle), str) or not sim.get(cle, "").strip():
                 errs.append(f"{ou}.{cle} manquant ou vide")
@@ -264,6 +279,16 @@ def valider_catalogue(cat) -> tuple[list[str], list[str]]:
                 errs.append(f"{ou}.source doit être relatif à la racine LycéePro (reçu : {sim['source']!r})")
         if "version" in sim and sim["version"] is not None and not isinstance(sim["version"], str):
             errs.append(f"{ou}.version doit être une chaîne ou null")
+    # Un nom public ne doit pas masquer le nom source d'une autre entrée (traçabilité, téléchargements).
+    sources = {s.get("fichier") for s in sims if isinstance(s, dict) and isinstance(s.get("fichier"), str)}
+    for sim in sims:
+        if not isinstance(sim, dict):
+            continue
+        fp = sim.get("fichier_public")
+        if isinstance(fp, str) and fp in sources and fp != sim.get("fichier"):
+            errs.append(
+                f"outils/catalogue.json : fichier_public « {fp} » entre en collision avec le nom source d'une autre simulation"
+            )
     return errs, warns
 
 
@@ -657,7 +682,7 @@ def valider_parcours(parcours: dict, ids_sims: set[str], ids_diags: set[str],
 # ---------------------------------------------------------------------------
 
 CHAMPS_SIM_PUBLICS = [
-    "id", "fichier", "href", "titre", "theme", "description", "tags",
+    "id", "fichier", "fichier_public", "href", "titre", "theme", "description", "tags",
     "niveau", "niveau_libelle", "matiere", "matiere_libelle",
     "livrable", "livrable_libelle", "marque", "favori", "octets",
     "sha256", "mtime", "vignette", "source", "version",
@@ -751,10 +776,12 @@ def resoudre_simulations(cat: dict, source_dir: Path, lycee_root: Path) -> list[
                     source_relative = chemin.name
         mtime = dt.datetime.fromtimestamp(stat.st_mtime).date().isoformat()
         marque = sim.get("marque", "")
+        fichier_public = sim["fichier_public"]
         rec = {
             "id": stem,
             "fichier": fichier,
-            "href": f"simulations/{fichier}",
+            "fichier_public": fichier_public,
+            "href": f"simulations/{fichier_public}",
             "titre": sim["titre"],
             "theme": sim["theme"],
             "description": sim["description"],
@@ -1164,7 +1191,7 @@ def html_carte_activite(rec: dict, prefixe: str) -> str:
     <p class="carte__meta"><span>{e(rec["_poids"])}</span><span aria-hidden="true">·</span><span>Mis à jour le <time datetime="{e(rec["mtime"])}">{e(rec["_date_courte"])}</time></span></p>
     <div class="carte__actions">
       <a class="btn btn--principal btn--petit carte__lien" href="{e(prefixe + rec["href"])}" target="_blank" rel="noopener">{libelle_ouvrir}<span class="sr-only"> : {e(rec["titre"])} (nouvel onglet)</span>{icone("externe")}</a>
-      <a class="btn btn--secondaire btn--petit carte__dl" href="{e(prefixe + rec["href"])}" download="{e(rec["fichier"])}">Télécharger<span class="sr-only"> : {e(rec["titre"])} (fichier HTML, {e(rec["_poids"])})</span>{icone("telecharger")}</a>
+      <a class="btn btn--secondaire btn--petit carte__dl" href="{e(prefixe + rec["href"])}" download="{e(rec["fichier_public"])}">Télécharger<span class="sr-only"> : {e(rec["titre"])} (fichier HTML, {e(rec["_poids"])})</span>{icone("telecharger")}</a>
     </div>
   </div>
 </article>'''
@@ -1180,7 +1207,7 @@ def html_activite_compacte(rec: dict, prefixe: str) -> str:
     <p class="activite__description">{e(rec["description"])}</p>
     <div class="activite__actions">
       <a class="btn btn--principal btn--petit activite__lien" href="{e(prefixe + rec["href"])}" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : {e(rec["titre"])} (nouvel onglet)</span>{icone("externe")}</a>
-      <a class="btn btn--secondaire btn--petit activite__dl" href="{e(prefixe + rec["href"])}" download="{e(rec["fichier"])}">Télécharger<span class="sr-only"> : {e(rec["titre"])} (fichier HTML, {e(rec["_poids"])})</span>{icone("telecharger")}</a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="{e(prefixe + rec["href"])}" download="{e(rec["fichier_public"])}">Télécharger<span class="sr-only"> : {e(rec["titre"])} (fichier HTML, {e(rec["_poids"])})</span>{icone("telecharger")}</a>
     </div>
   </div>
 </article>'''
@@ -2904,10 +2931,11 @@ def ecrire_json(chemin: Path, donnees) -> None:
 
 
 def copier_simulations(sims: list[dict]) -> list[str]:
+    """Publie chaque simulation sous son nom public et supprime les fichiers obsolètes."""
     DOSSIER_SIMULATIONS.mkdir(parents=True, exist_ok=True)
-    attendus = {s["fichier"] for s in sims}
+    attendus = {s["fichier_public"] for s in sims}
     for s in sims:
-        shutil.copy2(s["_chemin_source"], DOSSIER_SIMULATIONS / s["fichier"])
+        shutil.copy2(s["_chemin_source"], DOSSIER_SIMULATIONS / s["fichier_public"])
     supprimes = []
     for p in sorted(DOSSIER_SIMULATIONS.glob("*.html")):
         if p.name not in attendus:

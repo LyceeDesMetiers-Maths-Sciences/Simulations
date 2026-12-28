@@ -71,7 +71,8 @@
         "Puissances de 10",
         "Évaluation"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "1cap-automatismes-maths-evaluation.html"
     },
     {
       "fichier": "1CAP_Ma_Fractions_Sim.html",
@@ -86,7 +87,8 @@
         "Progression",
         "Jeu"
       ],
-      "marque": ""
+      "marque": "",
+      "fichier_public": "1cap-mission-fractions.html"
     },
     {
       "fichier": "1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
@@ -100,7 +102,8 @@
         "Initiation",
         "Jeu"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "1cap-equaquest-jeu-et-balance.html"
     },
     {
       "fichier": "1CAP_Sc_Chimie_Sim.html",
@@ -115,7 +118,8 @@
         "Masse",
         "Atomes"
       ],
-      "marque": ""
+      "marque": "",
+      "fichier_public": "1cap-chimie-exploration-interactive.html"
     },
     {
       "fichier": "2CAP_Ma_Automatismes_Sim.html",
@@ -129,7 +133,8 @@
         "Division",
         "Calcul mental"
       ],
-      "marque": "urgent"
+      "marque": "urgent",
+      "fichier_public": "2cap-automatismes-x10-x100-x1000.html"
     },
     {
       "fichier": "2CAP_Ma_Automatismes_Eval.html",
@@ -143,7 +148,8 @@
         "Durées",
         "Évaluation"
       ],
-      "marque": "urgent"
+      "marque": "urgent",
+      "fichier_public": "2cap-automatismes-agent-de-securite-evaluation.html"
     },
     {
       "fichier": "2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
@@ -157,7 +163,8 @@
         "Entraînement",
         "Mise en équation"
       ],
-      "marque": "important"
+      "marque": "important",
+      "fichier_public": "2cap-equaquest-jeu-et-balance.html"
     },
     {
       "fichier": "2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html",
@@ -173,7 +180,8 @@
       ],
       "marque": "favori",
       "source": "_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html",
-      "version": "v11GLM53"
+      "version": "v11GLM53",
+      "fichier_public": "2bp-fonctions-lecture-graphique.html"
     },
     {
       "fichier": "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html",
@@ -187,7 +195,8 @@
         "Courbe",
         "Variations"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "2bp-fonctions-chute-libre.html"
     },
     {
       "fichier": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
@@ -202,7 +211,8 @@
         "Python",
         "Algorithme"
       ],
-      "marque": ""
+      "marque": "",
+      "fichier_public": "2bp-paradoxe-des-anniversaires.html"
     },
     {
       "fichier": "2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
@@ -216,7 +226,8 @@
         "Révision",
         "Défi"
       ],
-      "marque": "urgent"
+      "marque": "urgent",
+      "fichier_public": "2bp-equaquest-jeu-et-balance.html"
     },
     {
       "fichier": "TermBP_Ma_DerivationNbreDerive_Sim.html",
@@ -231,7 +242,8 @@
         "Étude de fonction",
         "Évaluation"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "termbp-derivation-montagne-aux-formules.html"
     },
     {
       "fichier": "TermBP_Ma_Probabilites_Sim.html",
@@ -246,7 +258,8 @@
         "Événement contraire",
         "Évaluation"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "termbp-probabilites-conditionnelles.html"
     },
     {
       "fichier": "TermBP_Ma_SuitesNumeriques_Sim.html",
@@ -261,7 +274,8 @@
         "Pourcentages",
         "Évaluation"
       ],
-      "marque": "important"
+      "marque": "important",
+      "fichier_public": "termbp-suites-geometriques.html"
     },
     {
       "fichier": "TermBP_Sc_ChimiePH_Sim.html",
@@ -276,7 +290,8 @@
         "Modèle particulaire",
         "Dilution"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "termbp-dosage-ph-metrique.html"
     },
     {
       "fichier": "TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
@@ -291,7 +306,8 @@
         "Sécurité CLP",
         "Synthèse"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "termbp-esterification-saponification-analyse.html"
     },
     {
       "fichier": "TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
@@ -306,7 +322,8 @@
         "Électrochimie",
         "Batterie"
       ],
-      "marque": "favori"
+      "marque": "favori",
+      "fichier_public": "termbp-piles-energie-electrique.html"
     }
   ]
 }

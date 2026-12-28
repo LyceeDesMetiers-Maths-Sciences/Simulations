@@ -56,11 +56,11 @@ Le portail et les diagnostics n'utilisent ni cookie de suivi, ni traceur, ni req
     ressources.html                    ressources générales : 6 activités + 3 outils, hors parcours
     chapitres/<id>.html                page d'un chapitre : prérequis, niveaux, activités, compétences
     diagnostics/<slug>.html            page d'un diagnostic : test, résultats, export
-    simulations/*.html                 les 17 simulations (noms canoniques, non modifiées)
+    simulations/*.html                 les 17 simulations publiées sous noms propres (sources non modifiées)
     ressources/*.html                  les 9 ressources générales (copies des sources, remplacements locaux)
     enseignant/index.html              espace enseignant (mode d'emploi)
     enseignant/analyse-evaluations.html  application Analyse des évaluations (copie de WebApp)
-    data/simulations.json              manifeste des simulations (tailles, empreintes, sources, vignettes)
+    data/simulations.json              manifeste des simulations (noms source et public, tailles, empreintes, vignettes)
     data/parcours.json                 manifeste des parcours (sans les réponses des diagnostics)
     data/ressources.json               manifeste des ressources générales
     assets/portail.css, portail.js     styles et interactions du portail
@@ -84,25 +84,51 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
 - La **sélection publiée** = les 17 fichiers HTML à la racine de :
   /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
   Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
-- Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom canonique.
+- Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom public propre <code>2bp-fonctions-lecture-graphique.html</code>.
 - Les autres HTML trouvés dans l'arbre (versions de travail, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation. Les 6 activités de <code>CANDIDATES Novembre 2026</code> et 3 outils de <code>GOOD</code> sont publiés séparément comme **ressources générales** (voir ci-dessous).
+
+### Noms de fichiers publics
+
+Les sources gardent leur nomenclature (niveau, matière, séquence, livrable) ; le site publie chaque simulation sous un nom de fichier propre, en minuscules et tirets, défini par le champ <code>fichier_public</code> de <code>outils/catalogue.json</code>. Le champ <code>fichier</code> reste le nom de la source (résolution, synchronisation des marques) ; les identifiants internes (data-id, vignettes, parcours) ne changent pas. Correspondance actuelle :
+
+| Source (LycéePro) | Nom public |
+|---|---|
+| 1CAP_Ma_Automatismes_Eval.html | 1cap-automatismes-maths-evaluation.html |
+| 1CAP_Ma_Fractions_Sim.html | 1cap-mission-fractions.html |
+| 1CAP_Ma_ResolutionProblemePremierDegre_Sim.html | 1cap-equaquest-jeu-et-balance.html |
+| 1CAP_Sc_Chimie_Sim.html | 1cap-chimie-exploration-interactive.html |
+| 2CAP_Ma_Automatismes_Sim.html | 2cap-automatismes-x10-x100-x1000.html |
+| 2CAP_Ma_Automatismes_Eval.html | 2cap-automatismes-agent-de-securite-evaluation.html |
+| 2CAP_Ma_ResolutionProblemePremierDegre_Sim.html | 2cap-equaquest-jeu-et-balance.html |
+| 2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html | 2bp-fonctions-lecture-graphique.html |
+| 2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html | 2bp-fonctions-chute-libre.html |
+| 2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html | 2bp-paradoxe-des-anniversaires.html |
+| 2BP_Ma_ResolutionProblemePremierDegre_Sim.html | 2bp-equaquest-jeu-et-balance.html |
+| TermBP_Ma_DerivationNbreDerive_Sim.html | termbp-derivation-montagne-aux-formules.html |
+| TermBP_Ma_Probabilites_Sim.html | termbp-probabilites-conditionnelles.html |
+| TermBP_Ma_SuitesNumeriques_Sim.html | termbp-suites-geometriques.html |
+| TermBP_Sc_ChimiePH_Sim.html | termbp-dosage-ph-metrique.html |
+| TermBP_Sc_ChimieSynthesesOrganiques_Sim.html | termbp-esterification-saponification-analyse.html |
+| TermBP_Sc_ElectriciteEnergieElectrique_Sim.html | termbp-piles-energie-electrique.html |
+
+Les anciens noms de fichiers (par exemple <code>2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html</code>) ne sont plus publiés : seuls les noms publics ci-dessus sont servis. Les fichiers sources dans LycéePro ne sont pas renommés.
 
 ### Procédure
 
 Prérequis : Python 3, sans dépendance à installer. Les commandes se lancent depuis la racine du dépôt.
 
 1. Mettre à jour la simulation dans la source (ou ajouter un champ <code>source</code> dans <code>outils/catalogue.json</code> pour une version de travail).
-2. Pour une nouvelle simulation ou un nouveau chapitre : compléter <code>outils/catalogue.json</code> (titre, thème, description, tags, marque, source éventuelle) et <code>outils/parcours.json</code> (chapitre, niveaux, activités, prérequis). Pour un diagnostic : compléter <code>outils/diagnostics/&lt;id&gt;.json</code>.
+2. Pour une nouvelle simulation ou un nouveau chapitre : compléter <code>outils/catalogue.json</code> (titre, thème, description, tags, marque, source éventuelle, et <code>fichier_public</code> : nom propre en minuscules et tirets, unique, terminé par <code>.html</code>) et <code>outils/parcours.json</code> (chapitre, niveaux, activités, prérequis). Pour un diagnostic : compléter <code>outils/diagnostics/&lt;id&gt;.json</code>.
 3. Reconstruire :
 
        python3 outils/build_site.py --source "/home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB" --lycee-root "/home/jeanpat/Documents/LycéePro/2026-2027" --sync-marques
 
-   Options : <code>--source</code> (dossier de publication), <code>--lycee-root</code> (racine pour résoudre les champs source), <code>--date AAAA-MM-JJ</code>, <code>--sync-marques</code> (relit marques.txt et favoris.txt de la source pour mettre à jour le catalogue). Le build valide les contrats, copie les simulations dans <code>simulations/</code>, régénère les pages et les manifestes, et échoue explicitement en cas d'incohérence (fichier sans entrée, chapitre vide, activité inconnue, question mal formée…).
+   Options : <code>--source</code> (dossier de publication), <code>--lycee-root</code> (racine pour résoudre les champs source), <code>--date AAAA-MM-JJ</code>, <code>--sync-marques</code> (relit marques.txt et favoris.txt de la source pour mettre à jour le catalogue). Le build valide les contrats, copie les simulations dans <code>simulations/</code> sous leur nom public (`fichier_public`), régénère les pages et les manifestes, et échoue explicitement en cas d'incohérence (fichier sans entrée, chapitre vide, activité inconnue, question mal formée…).
 4. Vérifier en local :
 
        python3 -m http.server 8000
 
-   puis ouvrir http://localhost:8000/ (accueil, chapitres, diagnostics, activités, espace enseignant).
+   puis ouvrir http://localhost:8000/ (accueil, chapitres, diagnostics, activités, ressources générales, espace enseignant).
 5. Committer et pousser sur <code>main</code> : GitHub Pages redéploie le site automatiquement (quelques dizaines de secondes).
 
 ### Veille des versions
@@ -143,7 +169,7 @@ Le build copie <code>WebApp/Analyse_Evaluations/index.html</code> (LycéePro) ve
 
 - **Phase 2 — login et suivi** : codes classe + code personnel, compte enseignant par lien magique, backend (Supabase UE ou hébergeur français, ou comptes Chamilo/ENT), progression persistante, tableau de bord, exports ; conformité RGPD/AIPD pour mineurs ; pilote dans une classe. Décision d'hébergement et de politique de données requise avant mise en œuvre.
 - **Phase 3 — monitoring IA** : d'abord un socle déterministe (maîtrise par compétence, prérequis, recommandations, alertes) et un assistant enseignant pseudonymisé (fournisseur UE ou modèle local) ; plus tard, aides et parcours adaptatifs côté élève, avec garde-fous (pas de décision automatisée à fort impact, transparence, RGPD, AI Act). L'application Analyse des évaluations et son assistant LLM optionnel sont le point de départ.
-- **Phase 4 — produit commercial** : à envisager seulement après validation de l'usage en classe ; piste la plus crédible : outil B2B pour lycées professionnels (diagnostic + remédiation + suivi) plutôt qu'un clone généraliste de Brilliant. Prérequis : licence commerciale (le contenu actuel est en CC BY-NC 4.0), droits sur les ressources AP Sillac, conformité, paiements et support.
+- **Phase 4 — produit commercial** : à envisager seulement après validation de l'usage en classe ; piste la plus crédible : outil B2B pour lycées professionnels (diagnostic + remédiation + suivi) plutôt qu'un clone généraliste de Brilliant. Prérequis : licence commerciale (le contenu actuel est en CC BY-NC 4.0), droits sur les ressources de remédiation AP, conformité, paiements et support.
 
 ## Données, vie privée, accessibilité
 
@@ -157,6 +183,6 @@ Sauf mention contraire, les contenus de ce dépôt (site, parcours, diagnostics,
 
 Attribution : **SMS — SimMathsSciences** · Lycée des Métiers — Maths & Sciences, 2026-2027.
 
-Les simulations sont l'œuvre de leur auteur ; les diagnostics et parcours ont été rédigés pour ce projet à partir des programmes officiels et des documents pédagogiques de l'enseignant. Les ressources générales (jeux, révisions, outils) proviennent des supports de l'enseignant et sont publiées avec son accord ; les polices Google Fonts et Tailwind restent soumises à leurs licences respectives. Les ressources de remédiation AP (dispositif Sillac) sont citées comme inspiration mais ne sont pas republiées. Les marques et noms tiers appartiennent à leurs propriétaires.
+Les simulations sont l'œuvre de leur auteur ; les diagnostics et parcours ont été rédigés pour ce projet à partir des programmes officiels et des documents pédagogiques de l'enseignant. Les ressources générales (jeux, révisions, outils) proviennent des supports de l'enseignant et sont publiées avec son accord ; les polices Google Fonts et Tailwind restent soumises à leurs licences respectives. Les fiches de remédiation AP issues d'un dossier de formation (2023) ont servi d'inspiration pour les diagnostics ; elles ne sont pas republiées. Les marques et noms tiers appartiennent à leurs propriétaires.
 
 Pour signaler une erreur ou proposer une amélioration : ouvrir une *issue* dans l'onglet Issues du dépôt.

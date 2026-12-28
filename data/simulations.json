@@ -68,7 +68,8 @@
     {
       "id": "1CAP_Ma_Automatismes_Eval",
       "fichier": "1CAP_Ma_Automatismes_Eval.html",
-      "href": "simulations/1CAP_Ma_Automatismes_Eval.html",
+      "fichier_public": "1cap-automatismes-maths-evaluation.html",
+      "href": "simulations/1cap-automatismes-maths-evaluation.html",
       "titre": "Automatismes Maths",
       "theme": "Automatismes",
       "description": "Sept modules d'automatismes numériques, dont ×10/÷10, horloge et puissances de 10, avec suivi des records. L'évaluation de 10 questions, QCM et réponses ouvertes, demande prénom, nom et classe, détecte les sorties d'onglet et exporte la copie en JSON.",
@@ -97,7 +98,8 @@
     {
       "id": "1CAP_Ma_Fractions_Sim",
       "fichier": "1CAP_Ma_Fractions_Sim.html",
-      "href": "simulations/1CAP_Ma_Fractions_Sim.html",
+      "fichier_public": "1cap-mission-fractions.html",
+      "href": "simulations/1cap-mission-fractions.html",
       "titre": "Mission Fractions",
       "theme": "Fractions",
       "description": "Une aventure en 65 étapes pour représenter, comparer et calculer avec les fractions (addition, soustraction, simplification, multiplication, division, nombres décimaux, proportions), avec étoiles, badges et sauvegarde automatique. L'évaluation finale est aléatoire et s'exporte en JSON.",
@@ -127,7 +129,8 @@
     {
       "id": "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
       "fichier": "1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
-      "href": "simulations/1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+      "fichier_public": "1cap-equaquest-jeu-et-balance.html",
+      "href": "simulations/1cap-equaquest-jeu-et-balance.html",
       "titre": "ÉquaQuest — Jeu & Balance",
       "theme": "Résolution d'équations",
       "description": "Un jeu de balance pour découvrir les équations du premier degré : appliquer la même opération des deux côtés pour isoler x, avec quatre niveaux et un mode libre. L'onglet « Mise en équation » permet de traduire une situation par une équation, puis l'évaluation propose 6 questions tirées au hasard.",
@@ -156,7 +159,8 @@
     {
       "id": "1CAP_Sc_Chimie_Sim",
       "fichier": "1CAP_Sc_Chimie_Sim.html",
-      "href": "simulations/1CAP_Sc_Chimie_Sim.html",
+      "fichier_public": "1cap-chimie-exploration-interactive.html",
+      "href": "simulations/1cap-chimie-exploration-interactive.html",
       "titre": "Chimie CAP — Exploration interactive",
       "theme": "Chimie",
       "description": "Sept activités sur la matière : zoom de l'humain au proton et puissances de 10, cycle de l'eau, molécules à construire en 3D, pH et pictogrammes de sécurité, flottabilité granulaire, conservation de la masse et histoire de l'atome.",
@@ -186,7 +190,8 @@
     {
       "id": "2CAP_Ma_Automatismes_Sim",
       "fichier": "2CAP_Ma_Automatismes_Sim.html",
-      "href": "simulations/2CAP_Ma_Automatismes_Sim.html",
+      "fichier_public": "2cap-automatismes-x10-x100-x1000.html",
+      "href": "simulations/2cap-automatismes-x10-x100-x1000.html",
       "titre": "×10, ×100, ×1000 — Multiplier et diviser",
       "theme": "Automatismes",
       "description": "Un simulateur de décalage de virgule : choisir une opération (×10, ×100, ×1000, ÷10, ÷100, ÷1000), calculer, lire le détail des étapes et s'entraîner sur des exercices à vérifier, avec la grille de répartition des automatismes sur les séances.",
@@ -215,7 +220,8 @@
     {
       "id": "2CAP_Ma_Automatismes_Eval",
       "fichier": "2CAP_Ma_Automatismes_Eval.html",
-      "href": "simulations/2CAP_Ma_Automatismes_Eval.html",
+      "fichier_public": "2cap-automatismes-agent-de-securite-evaluation.html",
+      "href": "simulations/2cap-automatismes-agent-de-securite-evaluation.html",
       "titre": "Automatismes Maths — Agent de sécurité",
       "theme": "Automatismes",
       "description": "Six modules d'automatismes adaptés au CAP Agent de sécurité, dont ×10/÷10, multiplications et horloge, avec score global. L'évaluation de 10 questions, QCM et réponses ouvertes, demande prénom, nom et classe, détecte les sorties d'onglet et exporte la copie en JSON.",
@@ -244,7 +250,8 @@
     {
       "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
       "fichier": "2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
-      "href": "simulations/2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+      "fichier_public": "2cap-equaquest-jeu-et-balance.html",
+      "href": "simulations/2cap-equaquest-jeu-et-balance.html",
       "titre": "ÉquaQuest — Jeu & Balance",
       "theme": "Résolution d'équations",
       "description": "Un jeu de balance pour s'entraîner aux équations du premier degré : appliquer la même opération des deux côtés pour isoler x, avec quatre niveaux et un mode libre. L'onglet « Mise en équation » permet de traduire une situation par une équation, puis l'évaluation propose 6 questions tirées au hasard.",
@@ -273,7 +280,8 @@
     {
       "id": "2BP_Ma_FonctionsPartie1LectureGraphique_Sim",
       "fichier": "2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html",
-      "href": "simulations/2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html",
+      "fichier_public": "2bp-fonctions-lecture-graphique.html",
+      "href": "simulations/2bp-fonctions-lecture-graphique.html",
       "titre": "D'une situation à une courbe",
       "theme": "Fonctions",
       "description": "Relier neuf situations concrètes à leur courbe en trois étapes : observer et relever un tableau de valeurs, construire le graphique, puis résumer les variations. Un atelier de lecture graphique (image, antécédent, extremum) et une évaluation aléatoire Bronze, Argent ou Or complètent le parcours.",
@@ -302,7 +310,8 @@
     {
       "id": "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim",
       "fichier": "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html",
-      "href": "simulations/2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html",
+      "fichier_public": "2bp-fonctions-chute-libre.html",
+      "href": "simulations/2bp-fonctions-chute-libre.html",
       "titre": "Simulations de chute",
       "theme": "Fonctions",
       "description": "Simuler la chute libre d'une balle depuis une tour de 45 m ou le tir vertical d'une catapulte depuis un rempart de 20 m, puis construire la courbe h(t), placer les points du tableau de valeurs et remplir le tableau de variations.",
@@ -331,7 +340,8 @@
     {
       "id": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires",
       "fichier": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
-      "href": "simulations/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
+      "fichier_public": "2bp-paradoxe-des-anniversaires.html",
+      "href": "simulations/2bp-paradoxe-des-anniversaires.html",
       "titre": "Le paradoxe des anniversaires",
       "theme": "Probabilités",
       "description": "Expérimenter le paradoxe des anniversaires : simuler des dates de naissance, observer la fréquence des collisions et la fluctuation d'échantillonnage, puis calculer la probabilité exacte par l'événement contraire, avec des scripts Python.",
@@ -361,7 +371,8 @@
     {
       "id": "2BP_Ma_ResolutionProblemePremierDegre_Sim",
       "fichier": "2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
-      "href": "simulations/2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
+      "fichier_public": "2bp-equaquest-jeu-et-balance.html",
+      "href": "simulations/2bp-equaquest-jeu-et-balance.html",
       "titre": "ÉquaQuest — Jeu & Balance",
       "theme": "Résolution d'équations",
       "description": "Un jeu de balance pour réviser les équations du premier degré : appliquer la même opération des deux côtés pour isoler x, avec quatre niveaux et un mode libre. L'onglet « Mise en équation » permet de traduire une situation par une équation, puis l'évaluation propose 6 questions tirées au hasard.",
@@ -390,7 +401,8 @@
     {
       "id": "TermBP_Ma_DerivationNbreDerive_Sim",
       "fichier": "TermBP_Ma_DerivationNbreDerive_Sim.html",
-      "href": "simulations/TermBP_Ma_DerivationNbreDerive_Sim.html",
+      "fichier_public": "termbp-derivation-montagne-aux-formules.html",
+      "href": "simulations/termbp-derivation-montagne-aux-formules.html",
       "titre": "Dérivation — de la montagne aux formules",
       "theme": "Dérivation",
       "description": "Cinq activités autour de la dérivation : lire la pente et la tangente sur une promenade en montagne, calculer une dérivée pas à pas, utiliser la calculatrice (SOLVE, SIGNE, VAR) et construire un tableau de variations. L'évaluation chronométrée de 9 questions détecte les sorties d'onglet et exporte la copie en JSON.",
@@ -420,7 +432,8 @@
     {
       "id": "TermBP_Ma_Probabilites_Sim",
       "fichier": "TermBP_Ma_Probabilites_Sim.html",
-      "href": "simulations/TermBP_Ma_Probabilites_Sim.html",
+      "fichier_public": "termbp-probabilites-conditionnelles.html",
+      "href": "simulations/termbp-probabilites-conditionnelles.html",
       "titre": "Probabilités conditionnelles",
       "theme": "Probabilités",
       "description": "Ranger des objets dans un tableau à double entrée, compléter des arbres pondérés, traduire une phrase en probabilité et inverser un arbre (Bayes), après un rappel des confusions fréquentes et un atelier de calcul. L'évaluation est tirée au hasard et la copie s'exporte en JSON.",
@@ -450,7 +463,8 @@
     {
       "id": "TermBP_Ma_SuitesNumeriques_Sim",
       "fichier": "TermBP_Ma_SuitesNumeriques_Sim.html",
-      "href": "simulations/TermBP_Ma_SuitesNumeriques_Sim.html",
+      "fichier_public": "termbp-suites-geometriques.html",
+      "href": "simulations/termbp-suites-geometriques.html",
       "titre": "Suites géométriques",
       "theme": "Suites numériques",
       "description": "Observer des suites géométriques à partir de situations concrètes (nénufars, échiquier de riz, carbone 14, flocon de von Koch, arbre, poumon), puis nommer les termes, calculer le terme général et la somme et traduire une évolution en pourcentage par un coefficient. L'évaluation finale est tirée au hasard et la copie s'exporte en JSON.",
@@ -480,7 +494,8 @@
     {
       "id": "TermBP_Sc_ChimiePH_Sim",
       "fichier": "TermBP_Sc_ChimiePH_Sim.html",
-      "href": "simulations/TermBP_Sc_ChimiePH_Sim.html",
+      "fichier_public": "termbp-dosage-ph-metrique.html",
+      "href": "simulations/termbp-dosage-ph-metrique.html",
       "titre": "Dosage pH-métrique",
       "theme": "Chimie — pH",
       "description": "Modéliser un titrage pH-métrique avec un modèle particulaire : régler l'acidité titrable, le pH initial et la concentration de soude, verser la soude et observer les ions et le pH avant, proche et après l'équivalence. Des questions sur le modèle et la dilution, ainsi qu'un mode avancé sur l'équilibre de l'acide faible, accompagnent la manipulation.",
@@ -510,7 +525,8 @@
     {
       "id": "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
       "fichier": "TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
-      "href": "simulations/TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
+      "fichier_public": "termbp-esterification-saponification-analyse.html",
+      "href": "simulations/termbp-esterification-saponification-analyse.html",
       "titre": "Estérification, saponification et analyse",
       "theme": "Chimie organique",
       "description": "Comprendre et manipuler l'estérification et la saponification : choisir réactifs et montage, chauffer, suivre la température, séparer le produit, avec les pictogrammes de sécurité. Un volet analyse (CCM, spectre infrarouge, tests physiques) et huit questions de vérification complètent l'activité.",
@@ -540,7 +556,8 @@
     {
       "id": "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
       "fichier": "TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
-      "href": "simulations/TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
+      "fichier_public": "termbp-piles-energie-electrique.html",
+      "href": "simulations/termbp-piles-energie-electrique.html",
       "titre": "Piles et énergie électrique",
       "theme": "Électricité",
       "description": "Comparer une pile Volta, une cellule Daniell et l'échelle rédox : choisir les métaux, le nombre d'éléments, la capacité et l'état de charge, puis suivre la tension U(t) et l'énergie E(t) en décharge ou en charge.",
