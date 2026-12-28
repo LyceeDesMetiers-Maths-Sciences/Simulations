@@ -82,16 +82,17 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
 
 ### Sources des simulations
 
-- La **sélection publiée** = les 17 fichiers HTML à la racine de :
+- La **sélection publiée** est la liste des 17 activités de <code>outils/catalogue.json</code> ; par défaut le build prend leur fichier à la racine de :
   /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
   Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
 - Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom public propre <code>2bp-fonctions-lecture-graphique.html</code>.
+- La simulation **2CAP Automatismes** pointe la version validée <code>_2CAP/Maths/Automatismes/simulation/2CAP_Ma_Automatismes_CalculMental_Sim.html</code> (six modules d'entraînement, ancienne qualité « à refaire » remplacée le 28/12) tout en conservant l'identifiant interne <code>2CAP_Ma_Automatismes_Sim</code> utilisé par les diagnostics et la vignette. L'ancien simulateur « ×10 ×100 ×1000 » n'est plus publié ; son ancienne URL est retirée.
 - Les autres HTML trouvés dans l'arbre (versions de travail, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation. Les 6 activités de <code>CANDIDATES Novembre 2026</code> et 3 outils de <code>GOOD</code> sont publiés séparément comme **ressources générales** (voir ci-dessous).
 - La simulation **Chimie CAP** référence des pictogrammes GHS (<code>pictos/GHS-pictogram-*.svg</code>) ; les 9 SVG sont versionnés dans <code>simulations/pictos/</code>, copiés depuis <code>Simulations/GOOD/CAP_Chimie-A/pictos/</code> (LycéePro). Si le dossier <code>simulations/</code> est recréé de zéro, les recopier depuis cette source.
 
 ### Noms de fichiers publics
 
-Les sources gardent leur nomenclature (niveau, matière, séquence, livrable) ; le site publie chaque simulation sous un nom de fichier propre, en minuscules et tirets, défini par le champ <code>fichier_public</code> de <code>outils/catalogue.json</code>. Le champ <code>fichier</code> reste le nom de la source (résolution, synchronisation des marques) ; les identifiants internes (data-id, vignettes, parcours) ne changent pas. Correspondance actuelle :
+Les sources gardent leur nomenclature (niveau, matière, séquence, livrable) ; le site publie chaque simulation sous un nom de fichier propre, en minuscules et tirets, défini par le champ <code>fichier_public</code> de <code>outils/catalogue.json</code>. Le champ <code>fichier</code> reste l'identifiant de l'activité (nom de la source par défaut ; résolution, synchronisation des marques) ; les identifiants internes (data-id, vignettes, parcours, diagnostics) ne changent pas. Quand une activité pointe une autre source via <code>source</code>, seul le fichier effectivement publié change. Correspondance actuelle :
 
 | Source (LycéePro) | Nom public |
 |---|---|
@@ -99,7 +100,7 @@ Les sources gardent leur nomenclature (niveau, matière, séquence, livrable) ; 
 | 1CAP_Ma_Fractions_Sim.html | 1cap-mission-fractions.html |
 | 1CAP_Ma_ResolutionProblemePremierDegre_Sim.html | 1cap-equaquest-jeu-et-balance.html |
 | 1CAP_Sc_Chimie_Sim.html | 1cap-chimie-exploration-interactive.html |
-| 2CAP_Ma_Automatismes_Sim.html | 2cap-automatismes-x10-x100-x1000.html |
+| 2CAP_Ma_Automatismes_CalculMental_Sim.html (source ; ID interne 2CAP_Ma_Automatismes_Sim) | 2cap-automatismes-calcul-mental.html |
 | 2CAP_Ma_Automatismes_Eval.html | 2cap-automatismes-agent-de-securite-evaluation.html |
 | 2CAP_Ma_ResolutionProblemePremierDegre_Sim.html | 2cap-equaquest-jeu-et-balance.html |
 | 2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html | 2bp-fonctions-lecture-graphique.html |

@@ -62,7 +62,7 @@
   ],
   "total": {
     "simulations": 17,
-    "octets": 3653766
+    "octets": 3702493
   },
   "simulations": [
     {
@@ -190,17 +190,17 @@
     {
       "id": "2CAP_Ma_Automatismes_Sim",
       "fichier": "2CAP_Ma_Automatismes_Sim.html",
-      "fichier_public": "2cap-automatismes-x10-x100-x1000.html",
-      "href": "simulations/2cap-automatismes-x10-x100-x1000.html",
-      "titre": "×10, ×100, ×1000 — Multiplier et diviser",
+      "fichier_public": "2cap-automatismes-calcul-mental.html",
+      "href": "simulations/2cap-automatismes-calcul-mental.html",
+      "titre": "Automatismes Maths — Entraînement",
       "theme": "Automatismes",
-      "description": "Un simulateur de décalage de virgule : choisir une opération (×10, ×100, ×1000, ÷10, ÷100, ÷1000), calculer, lire le détail des étapes et s'entraîner sur des exercices à vérifier, avec la grille de répartition des automatismes sur les séances.",
+      "description": "Six modules d'entraînement en contexte CAP Agent de sécurité : ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées. Chaque réponse est corrigée et les points s'accumulent.",
       "tags": [
-        "Numération",
-        "Virgule",
+        "Calcul mental",
+        "Ordre",
         "Multiplication",
-        "Division",
-        "Calcul mental"
+        "Fractions",
+        "Horloge"
       ],
       "niveau": "2CAP",
       "niveau_libelle": "CAP 2e année",
@@ -208,13 +208,13 @@
       "matiere_libelle": "Maths",
       "livrable": "Sim",
       "livrable_libelle": "Simulation",
-      "marque": "urgent",
+      "marque": "",
       "favori": false,
-      "octets": 11837,
-      "sha256": "95539e76feeab657b06b85fc9df6c737a79f41bef4dc816c119ed3c60075d03b",
-      "mtime": "2026-11-29",
+      "octets": 60564,
+      "sha256": "45734b37d2730b5a209be23953453892a9c17275eb47c4e4577597a73541f470",
+      "mtime": "2026-10-04",
       "vignette": "assets/vignettes/2CAP_Ma_Automatismes_Sim.webp",
-      "source": "Simulations/PUBLICATION_GITHUB/2CAP_Ma_Automatismes_Sim.html",
+      "source": "_2CAP/Maths/Automatismes/simulation/2CAP_Ma_Automatismes_CalculMental_Sim.html",
       "version": null
     },
     {

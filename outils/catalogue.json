@@ -123,18 +123,19 @@
     },
     {
       "fichier": "2CAP_Ma_Automatismes_Sim.html",
-      "titre": "×10, ×100, ×1000 — Multiplier et diviser",
+      "titre": "Automatismes Maths — Entraînement",
       "theme": "Automatismes",
-      "description": "Un simulateur de décalage de virgule : choisir une opération (×10, ×100, ×1000, ÷10, ÷100, ÷1000), calculer, lire le détail des étapes et s'entraîner sur des exercices à vérifier, avec la grille de répartition des automatismes sur les séances.",
+      "description": "Six modules d'entraînement en contexte CAP Agent de sécurité : ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées. Chaque réponse est corrigée et les points s'accumulent.",
       "tags": [
-        "Numération",
-        "Virgule",
+        "Calcul mental",
+        "Ordre",
         "Multiplication",
-        "Division",
-        "Calcul mental"
+        "Fractions",
+        "Horloge"
       ],
-      "marque": "urgent",
-      "fichier_public": "2cap-automatismes-x10-x100-x1000.html"
+      "marque": "",
+      "source": "_2CAP/Maths/Automatismes/simulation/2CAP_Ma_Automatismes_CalculMental_Sim.html",
+      "fichier_public": "2cap-automatismes-calcul-mental.html"
     },
     {
       "fichier": "2CAP_Ma_Automatismes_Eval.html",

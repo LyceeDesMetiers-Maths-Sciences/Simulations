@@ -251,24 +251,25 @@
       "classe": "2CAP",
       "matiere": "Ma",
       "titre": "Automatismes",
-      "resume": "Décaler la virgule pour multiplier et diviser par 10, 100, 1000, puis s'évaluer sur six modules.",
+      "resume": "S'entraîner sur six modules d'automatismes en contexte professionnel : ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées.",
       "ordre": 50,
       "prerequis": [
         "diag-x10"
       ],
       "competences": [
-        "Multiplier et diviser un nombre par 10, 100, 1000",
-        "Décaler la virgule et contrôler l'ordre de grandeur",
+        "Ordonner des nombres et se repérer sur un axe gradué",
+        "Additionner, soustraire, multiplier et diviser",
+        "Décaler la virgule (×10, ×100, ×1000 ; ÷10, ÷100, ÷1000) et contrôler l'ordre de grandeur",
+        "Reconnaître des fractions et les simplifier",
         "Lire l'heure et calculer des durées",
-        "Mobiliser les automatismes en contexte professionnel",
-        "Organiser ses calculs et vérifier ses réponses"
+        "Mobiliser les automatismes en contexte professionnel"
       ],
       "niveaux": [
         {
           "id": "n1",
-          "titre": "Niveau 1 — ×10, ×100, ×1000 et ÷",
-          "objectif": "Calculer et expliquer le décalage de la virgule, pas à pas, puis s'entraîner sur des exercices.",
-          "consigne": "Ouvrir le simulateur : choisir l'opération, calculer avec le clavier, lire les étapes, puis faire l'exercice et vérifier la grille de spiralisation.",
+          "titre": "Niveau 1 — Six modules d'entraînement",
+          "objectif": "S'entraîner sur les six modules d'automatismes : ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées, avec correction immédiate et score.",
+          "consigne": "Ouvrir la simulation d'entraînement, choisir un module, répondre aux questions et lire les corrections et son score.",
           "activites": [
             "2CAP_Ma_Automatismes_Sim"
           ]
