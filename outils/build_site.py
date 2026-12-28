@@ -35,10 +35,12 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 CHEMIN_CATALOGUE = RACINE / "outils" / "catalogue.json"
 CHEMIN_PARCOURS = RACINE / "outils" / "parcours.json"
+CHEMIN_RESSOURCES = RACINE / "outils" / "ressources.json"
 DOSSIER_DIAGNOSTICS = RACINE / "outils" / "diagnostics"
 SOURCE_DEFAUT = Path("/home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB")
 LYCEE_DEFAUT = Path("/home/jeanpat/Documents/LycéePro/2026-2027")
 DOSSIER_SIMULATIONS = RACINE / "simulations"
+DOSSIER_RESSOURCES = RACINE / "ressources"
 DOSSIER_DATA = RACINE / "data"
 DOSSIER_VIGNETTES = RACINE / "assets" / "vignettes"
 APP_ANALYSE_SOURCE = Path("WebApp") / "Analyse_Evaluations" / "index.html"
@@ -1246,11 +1248,13 @@ def entete_html(ctx: dict, page: str, prefixe: str) -> str:
         href_parcours = prefixe + "index.html#parcours"
         href_diags = prefixe + "index.html#diagnostics"
     section = {"accueil": "parcours", "chapitre": "parcours", "activites": "activites",
-               "diagnostic": "diagnostics", "enseignant": "enseignant"}.get(page, "")
+               "diagnostic": "diagnostics", "ressources": "ressources",
+               "enseignant": "enseignant"}.get(page, "")
     items = [
         ("parcours", href_parcours, "Parcours", False),
         ("activites", prefixe + "activites.html", "Activités", False),
         ("diagnostics", href_diags, "Diagnostics", False),
+        ("ressources", prefixe + "ressources.html", ctx.get("nav_ressources") or "Ressources générales", False),
         ("enseignant", prefixe + "enseignant/index.html", "Espace enseignant", False),
         ("github", site["depot"], "GitHub", True),
     ]
@@ -1313,6 +1317,7 @@ def pied_html(ctx: dict, prefixe: str) -> str:
         <li><a href="{e(prefixe + "index.html#parcours")}">Parcours par classe</a></li>
         <li><a href="{e(prefixe + "activites.html")}">Toutes les activités</a></li>
         <li><a href="{e(prefixe + "index.html#diagnostics")}">Diagnostics de prérequis</a></li>
+        <li><a href="{e(prefixe + "ressources.html")}">{e(ctx.get("nav_ressources") or "Ressources générales")}</a></li>
         <li><a href="{e(prefixe + "enseignant/index.html")}">Espace enseignant</a></li>
         <li><a href="{e(prefixe + "index.html#comment")}">Comment ça marche</a></li>
       </ul>
@@ -1696,7 +1701,10 @@ def construire_accueil(ctx: dict, donnees: dict) -> str:
   </div>
 </section>'''
 
-    contenu = hero + "\n" + parcours + "\n" + diagnostics_section + "\n" + guide
+    rs = donnees.get("ressources")
+    teaser = (construire_teaser_ressources(ctx, rs) + "\n") if rs else ""
+
+    contenu = hero + "\n" + parcours + "\n" + diagnostics_section + "\n" + teaser + guide
 
     jsonld = {
         "@context": "https://schema.org",
@@ -1720,6 +1728,12 @@ def construire_accueil(ctx: dict, donnees: dict) -> str:
             ],
         },
     }
+    if rs:
+        jsonld["hasPart"] = [{
+            "@type": "CollectionPage",
+            "name": rs["page"]["titre"],
+            "url": url_absolue(ctx, "ressources.html"),
+        }]
     titre_page = f"{site['nom']} · {site['baseline']}"
     description = (
         f"{site['slogan']} {nb_chapitres} chapitres, {nb_diags} diagnostics de prérequis et "
@@ -2253,6 +2267,495 @@ def construire_diagnostic(ctx: dict, d: dict, donnees: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Ressources générales (hors parcours) — données, page et teaser d'accueil
+# ---------------------------------------------------------------------------
+
+CHAMPS_PAGE_RESSOURCES = ["surtitre", "titre", "navigation", "intro", "meta_description"]
+CHAMPS_RESSOURCE_PUBLICS = [
+    "id", "fichier", "href", "groupe", "groupe_titre", "titre", "theme", "niveaux",
+    "description", "astuce", "tags", "octets", "sha256", "sha256_source", "mtime",
+    "vignette", "source", "remplacements",
+]
+MOTIFS_RESSOURCES = ("de", "cellules", "boulier", "regle")
+
+
+def detecter_vignette_ressource(identifiant: str) -> str | None:
+    for ext in ("webp", "jpg", "jpeg", "png"):
+        p = DOSSIER_VIGNETTES / "ressources" / f"{identifiant}.{ext}"
+        if p.is_file():
+            return f"assets/vignettes/ressources/{p.name}"
+    return None
+
+
+def valider_ressources(rs) -> tuple[list[str], list[str]]:
+    errs: list[str] = []
+    warns: list[str] = []
+    ou = "outils/ressources.json"
+    if not isinstance(rs, dict):
+        return [f"{ou} : objet JSON attendu"], warns
+    for cle in ("page", "groupes", "ressources"):
+        if cle not in rs:
+            errs.append(f"{ou} : clé « {cle} » manquante")
+    if errs:
+        return errs, warns
+    page = rs["page"]
+    if not isinstance(page, dict):
+        errs.append(f"{ou}.page : objet attendu")
+    else:
+        for cle in CHAMPS_PAGE_RESSOURCES:
+            if not isinstance(page.get(cle), str) or not page.get(cle, "").strip():
+                errs.append(f"{ou}.page.{cle} : chaîne non vide attendue")
+    groupes = rs["groupes"]
+    ids_groupes: list[str] = []
+    if not isinstance(groupes, list) or not groupes:
+        errs.append(f"{ou}.groupes : liste non vide attendue")
+    else:
+        for i, g in enumerate(groupes):
+            go = f"{ou}.groupes[{i}]"
+            if not isinstance(g, dict):
+                errs.append(f"{go} : objet attendu")
+                continue
+            gid = g.get("id")
+            if not isinstance(gid, str) or not RE_SLUG.match(gid):
+                errs.append(f"{go}.id : minuscules, chiffres et tirets attendus (reçu : {gid!r})")
+            elif gid in ids_groupes:
+                errs.append(f"{ou} : id de groupe « {gid} » en double")
+            else:
+                ids_groupes.append(gid)
+            for cle in ("titre", "resume"):
+                if not isinstance(g.get(cle), str) or not g.get(cle, "").strip():
+                    errs.append(f"{go}.{cle} : chaîne non vide attendue")
+    ressources = rs["ressources"]
+    ids: set[str] = set()
+    fichiers: set[str] = set()
+    if not isinstance(ressources, list) or not ressources:
+        errs.append(f"{ou}.ressources : liste non vide attendue")
+    else:
+        for i, r in enumerate(ressources):
+            ro = f"{ou}.ressources[{i}]"
+            if not isinstance(r, dict):
+                errs.append(f"{ro} : objet attendu")
+                continue
+            rid = r.get("id")
+            if not isinstance(rid, str) or not RE_SLUG.match(rid):
+                errs.append(f"{ro}.id : minuscules, chiffres et tirets attendus (reçu : {rid!r})")
+            elif rid in ids:
+                errs.append(f"{ou} : id de ressource « {rid} » en double")
+            else:
+                ids.add(rid)
+            fichier = r.get("fichier")
+            if (not isinstance(fichier, str) or not fichier.strip() or "/" in fichier or "\\" in fichier
+                    or ".." in fichier or not fichier.lower().endswith(".html")):
+                errs.append(f"{ro}.fichier : nom de fichier .html simple attendu (reçu : {fichier!r})")
+            elif fichier in fichiers:
+                errs.append(f"{ou} : fichier « {fichier} » en double")
+            else:
+                fichiers.add(fichier)
+            source = r.get("source")
+            if not isinstance(source, str) or not source.strip() or Path(source).is_absolute():
+                errs.append(f"{ro}.source : chemin relatif non vide attendu")
+            if r.get("groupe") not in ids_groupes:
+                errs.append(f"{ro}.groupe inconnu : {r.get('groupe')!r}")
+            for cle in ("titre", "theme", "niveaux", "description"):
+                if not isinstance(r.get(cle), str) or not r.get(cle, "").strip():
+                    errs.append(f"{ro}.{cle} : chaîne non vide attendue")
+            tags = r.get("tags")
+            if not isinstance(tags, list) or not all(isinstance(t, str) and t.strip() for t in tags):
+                errs.append(f"{ro}.tags : liste de chaînes non vides attendue")
+            elif not (3 <= len(tags) <= 6):
+                warns.append(f"{ro}.tags : {len(tags)} mot(s)-clé(s) (3 à 6 attendus)")
+            if "astuce" in r and r["astuce"] is not None:
+                if not isinstance(r["astuce"], str):
+                    errs.append(f"{ro}.astuce : chaîne attendue")
+                elif not r["astuce"].strip():
+                    warns.append(f"{ro}.astuce : vide, ignorée")
+            if "motif" in r and r["motif"] not in MOTIFS_RESSOURCES:
+                warns.append(f"{ro}.motif inconnu ({r['motif']!r}) : motif par défaut utilisé")
+            rem = r.get("remplacements", [])
+            if rem is None:
+                rem = []
+            if not isinstance(rem, list):
+                errs.append(f"{ro}.remplacements : liste attendue")
+            else:
+                for j, rep in enumerate(rem):
+                    if (not isinstance(rep, dict) or not isinstance(rep.get("de"), str) or not rep.get("de")
+                            or not isinstance(rep.get("vers"), str)):
+                        errs.append(f"{ro}.remplacements[{j}] : objet {{de, vers}} avec chaînes non vides attendu")
+    return errs, warns
+
+
+def resoudre_ressources(rs: dict, lycee_root: Path) -> dict:
+    """Valide outils/ressources.json, prépare les fichiers publiés (remplacements) et les métadonnées."""
+    errs, warns = valider_ressources(rs)
+    for w in warns:
+        avertir(w)
+    if errs:
+        raise ErreurBuild("Erreurs dans outils/ressources.json :\n  - " + "\n  - ".join(errs))
+    page = rs["page"]
+    groupes = rs["groupes"]
+    groupe_par_id = {g["id"]: g for g in groupes}
+    rang_groupe = {g["id"]: i for i, g in enumerate(groupes)}
+    records: list[dict] = []
+    erreurs: list[str] = []
+    for rang, r in enumerate(rs["ressources"]):
+        rid = r["id"]
+        chemin = lycee_root / r["source"]
+        if not chemin.is_file():
+            erreurs.append(f"{rid} : source introuvable ({chemin})")
+            continue
+        try:
+            brut = chemin.read_bytes()
+            stat = chemin.stat()
+            texte = brut.decode("utf-8")
+        except OSError as exc:
+            erreurs.append(f"{rid} : lecture impossible ({chemin}) : {exc}")
+            continue
+        except UnicodeDecodeError:
+            erreurs.append(f"{rid} : la source n'est pas en UTF-8 ({chemin})")
+            continue
+        remplacements = r.get("remplacements") or []
+        for rep in remplacements:
+            de, vers = rep["de"], rep["vers"]
+            if texte.count(de) == 0:
+                erreurs.append(f"{rid} : remplacement introuvable dans la source ({de[:70]!r})")
+            else:
+                texte = texte.replace(de, vers)
+            for cible_rel in re.findall(r'(?:src|href)\s*=\s*["\'](\.\./assets/[^"\']+)["\']', vers):
+                cible = (DOSSIER_RESSOURCES / cible_rel).resolve()
+                if not cible.is_file():
+                    erreurs.append(f"{rid} : le remplacement pointe vers un fichier absent : {cible_rel} ({cible})")
+        for url in re.findall(r'(?:src|href)\s*=\s*["\'](https?://[^"\']+)["\']', texte):
+            if not re.match(r"https?://fonts\.(googleapis|gstatic)\.com(?:/|$)", url):
+                avertir(f"ressource {rid} : dépendance externe restante dans le fichier publié : {url}")
+        if "cdn.tailwindcss.com" in texte:
+            avertir(f"ressource {rid} : le CDN Tailwind est encore référencé après remplacements")
+        sortie = texte.encode("utf-8")
+        try:
+            source_rel = chemin.resolve().relative_to(lycee_root.resolve()).as_posix()
+        except ValueError:
+            source_rel = r["source"]
+        mtime = dt.datetime.fromtimestamp(stat.st_mtime).date().isoformat()
+        motif = r.get("motif") if r.get("motif") in MOTIFS_RESSOURCES else None
+        if motif is None:
+            if rid == "jeu-de-la-vie":
+                motif = "cellules"
+            elif r["groupe"] == "outils":
+                motif = "boulier" if rid == "boulier" else "regle"
+            else:
+                motif = "de"
+        rec = {
+            "id": rid,
+            "fichier": r["fichier"],
+            "href": "ressources/" + r["fichier"],
+            "groupe": r["groupe"],
+            "groupe_titre": groupe_par_id[r["groupe"]]["titre"],
+            "titre": r["titre"],
+            "theme": r["theme"],
+            "niveaux": r["niveaux"],
+            "description": r["description"],
+            "astuce": (r.get("astuce").strip() if isinstance(r.get("astuce"), str) and r.get("astuce").strip() else None),
+            "tags": list(r["tags"]),
+            "octets": len(sortie),
+            "sha256": hashlib.sha256(sortie).hexdigest(),
+            "sha256_source": hashlib.sha256(brut).hexdigest(),
+            "mtime": mtime,
+            "vignette": detecter_vignette_ressource(rid),
+            "source": source_rel,
+            "remplacements": [{"de": x["de"], "vers": x["vers"]} for x in remplacements],
+            "_octets_publies": sortie,
+            "_motif": motif,
+            "_rang": rang,
+            "_polices_externes": ("fonts.googleapis.com" in texte or "fonts.gstatic.com" in texte),
+        }
+        rec["_poids"] = poids_ko(rec["octets"])
+        rec["_date_courte"] = date_fr(rec["mtime"], court=True)
+        records.append(rec)
+    if erreurs:
+        raise ErreurBuild("Erreurs dans les ressources générales :\n  - " + "\n  - ".join(erreurs))
+    if not records:
+        raise ErreurBuild("Aucune ressource exploitable : vérifiez outils/ressources.json et les sources.")
+    ordre = {g["id"]: i for i, g in enumerate(groupes)}
+    records.sort(key=lambda x: (ordre[x["groupe"]], x["_rang"]))
+    groupes_publics = []
+    for g in groupes:
+        n = sum(1 for x in records if x["groupe"] == g["id"])
+        groupes_publics.append({"id": g["id"], "titre": g["titre"], "resume": g["resume"], "nb_ressources": n})
+    return {
+        "page": page,
+        "groupes": groupes_publics,
+        "records": records,
+        "total": {"ressources": len(records), "octets": sum(x["octets"] for x in records)},
+        "nb_polices": sum(1 for x in records if x["_polices_externes"]),
+    }
+
+
+def copier_ressources(records: list[dict]) -> list[str]:
+    DOSSIER_RESSOURCES.mkdir(parents=True, exist_ok=True)
+    attendus = {r["fichier"] for r in records}
+    for r in records:
+        (DOSSIER_RESSOURCES / r["fichier"]).write_bytes(r["_octets_publies"])
+    supprimes = []
+    for p in sorted(DOSSIER_RESSOURCES.glob("*.html")):
+        if p.name not in attendus:
+            p.unlink()
+            supprimes.append(p.name)
+    return supprimes
+
+
+def svg_motif_ressource(motif: str) -> str:
+    """Motif décoratif du visuel de repli (aucune vignette disponible)."""
+    if motif == "cellules":
+        vivantes = {(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)}
+        cases = []
+        for ligne in range(5):
+            for colonne in range(5):
+                x = 12 + colonne * 24
+                y = 12 + ligne * 24
+                if (ligne, colonne) in vivantes:
+                    cases.append(f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="#fffdf7" stroke="#17233b" stroke-width="2.5"/>')
+                else:
+                    cases.append(f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="none" stroke="#fffdf7" stroke-opacity=".38" stroke-width="1.5"/>')
+        return ('<svg class="repli__motif repli__motif--cellules" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
+                + "".join(cases) + "</svg>")
+    if motif == "boulier":
+        morceaux = [
+            '<rect x="17" y="16" width="132" height="114" rx="12" fill="#17233b" opacity=".5"/>',
+            '<rect x="10" y="8" width="132" height="114" rx="12" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>',
+        ]
+        for x in (46, 72, 98, 124):
+            morceaux.append(f'<path d="M{x} 22V108" fill="none" stroke="#17233b" stroke-width="3"/>')
+        for i, x in enumerate((46, 72, 98, 124)):
+            for j, y in enumerate((38, 60, 82, 102)):
+                couleur = "#e6b64a" if (i + j) % 2 == 0 else "#17233b"
+                morceaux.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{couleur}" stroke="#17233b" stroke-width="2.5"/>')
+        return ('<svg class="repli__motif repli__motif--boulier" viewBox="0 0 160 140" aria-hidden="true" focusable="false">'
+                + "".join(morceaux) + "</svg>")
+    if motif == "regle":
+        morceaux = [
+            '<rect x="18" y="38" width="276" height="46" rx="8" fill="#17233b" opacity=".5"/>',
+            '<rect x="10" y="28" width="276" height="46" rx="8" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>',
+        ]
+        traits = []
+        for k, x in enumerate(range(26, 280, 14)):
+            longueur = 16 if k % 3 == 0 else 9
+            traits.append(f'<path d="M{x} 30v{longueur}" stroke="#17233b" stroke-width="2.6" stroke-linecap="round"/>')
+        morceaux.append("<g>" + "".join(traits) + "</g>")
+        morceaux.append('<rect x="196" y="20" width="18" height="62" rx="5" fill="#e6b64a" stroke="#17233b" stroke-width="3"/>')
+        return ('<svg class="repli__motif repli__motif--regle" viewBox="0 0 300 100" aria-hidden="true" focusable="false">'
+                + "".join(morceaux) + "</svg>")
+    return ('<svg class="repli__motif repli__motif--de" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
+            '<rect x="34" y="36" width="82" height="82" rx="16" fill="#17233b" opacity=".55"/>'
+            '<rect x="22" y="22" width="82" height="82" rx="16" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>'
+            '<g fill="#17233b"><circle cx="43" cy="43" r="6"/><circle cx="83" cy="43" r="6"/><circle cx="63" cy="63" r="6"/><circle cx="43" cy="83" r="6"/><circle cx="83" cy="83" r="6"/></g>'
+            "</svg>")
+
+
+def html_repli_ressource(rec: dict) -> str:
+    return (
+        f'<div class="repli repli--r-{e(rec["groupe"])} repli--motif-{e(rec["_motif"])}" aria-hidden="true">'
+        f'<span class="repli__matiere">{e(rec["groupe_titre"])}</span>'
+        f'{svg_motif_ressource(rec["_motif"])}'
+        f'<span class="repli__formule">Hors parcours</span></div>'
+    )
+
+
+def html_carte_ressource(rec: dict, prefixe: str) -> str:
+    tags = list(rec["tags"])
+    visibles = tags[:4]
+    chips = "".join(f'<li class="tag">{e(t)}</li>' for t in visibles)
+    if len(tags) > 4:
+        chips += f'<li class="tag tag--plus" title="{e(", ".join(tags[4:]))}">+{len(tags) - 4}</li>'
+    img = ""
+    if rec["vignette"]:
+        img = (
+            f'<img class="carte__vignette" src="{e(prefixe + rec["vignette"])}" alt="" width="720" height="450"'
+            ' loading="lazy" decoding="async">'
+        )
+    astuce = ""
+    if rec.get("astuce"):
+        astuce = f'<p class="carte__astuce"><span class="carte__astuce-label">Astuce</span><span>{e(rec["astuce"])}</span></p>'
+    href = e(prefixe + rec["href"])
+    return f'''<article class="carte carte--ressource carte--r-{e(rec["groupe"])}" id="ressource-{e(rec["id"])}" data-id="{e(rec["id"])}" data-groupe="{e(rec["groupe"])}">
+  <div class="carte__media">{html_repli_ressource(rec)}{img}</div>
+  <div class="carte__corps">
+    <p class="badges"><span class="badge badge--r-{e(rec["groupe"])}">{e(rec["groupe_titre"])}</span><span class="badge badge--niveau-ressource">{e(rec["niveaux"])}</span></p>
+    <p class="carte__theme"><span class="carte__puce" aria-hidden="true"></span>{e(rec["theme"])}</p>
+    <h3 class="carte__titre">{e(rec["titre"])}</h3>
+    <p class="carte__description">{e(rec["description"])}</p>
+    {astuce}
+    <ul class="tags" aria-label="Mots-clés">{chips}</ul>
+    <p class="carte__meta"><span>{e(rec["_poids"])}</span><span aria-hidden="true">·</span><span>Mis à jour le <time datetime="{e(rec["mtime"])}">{e(rec["_date_courte"])}</time></span></p>
+    <div class="carte__actions">
+      <a class="btn btn--principal btn--petit carte__lien" href="{href}" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : {e(rec["titre"])} (nouvel onglet)</span>{icone("externe")}</a>
+      <a class="btn btn--secondaire btn--petit carte__dl" href="{href}" download="{e(rec["fichier"])}">Télécharger<span class="sr-only"> : {e(rec["titre"])} (fichier HTML, {e(rec["_poids"])})</span>{icone("telecharger")}</a>
+    </div>
+  </div>
+</article>'''
+
+
+def svg_mini_ressource(motif: str) -> str:
+    """Petit motif pour les fiches du teaser d'accueil."""
+    if motif == "regle":
+        traits = "".join(
+            f'<path d="M{x} 34v{14 if k % 3 == 0 else 8}" stroke="#17233b" stroke-width="2.6" stroke-linecap="round"/>'
+            for k, x in enumerate(range(26, 280, 16))
+        )
+        return ('<svg class="mini-ressource__motif" viewBox="0 0 300 100" aria-hidden="true" focusable="false">'
+                '<rect x="14" y="34" width="276" height="46" rx="8" fill="#17233b" opacity=".45"/>'
+                '<rect x="6" y="24" width="276" height="46" rx="8" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>'
+                + traits +
+                '<rect x="196" y="16" width="18" height="62" rx="5" fill="#e6b64a" stroke="#17233b" stroke-width="3"/></svg>')
+    return ('<svg class="mini-ressource__motif" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
+            '<rect x="34" y="36" width="82" height="82" rx="16" fill="#17233b" opacity=".45"/>'
+            '<rect x="22" y="22" width="82" height="82" rx="16" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>'
+            '<g fill="#17233b"><circle cx="43" cy="43" r="6"/><circle cx="83" cy="43" r="6"/><circle cx="63" cy="63" r="6"/><circle cx="43" cy="83" r="6"/><circle cx="83" cy="83" r="6"/></g>'
+            "</svg>")
+
+
+def construire_teaser_ressources(ctx: dict, rs: dict) -> str:
+    page = rs["page"]
+    groupes = rs["groupes"]
+    total = rs["total"]["ressources"]
+    chips = "".join(
+        f'<li class="teaser-ressources__chip teaser-ressources__chip--{e(g["id"])}"><strong>{g["nb_ressources"]}</strong> {e(g["titre"].lower())}</li>'
+        for g in groupes
+    )
+    minis = []
+    for g in groupes[:2]:
+        motif = "regle" if g["id"] == "outils" else "de"
+        minis.append(
+            f'<div class="mini-ressource mini-ressource--{e(g["id"])}">'
+            f'<span class="mini-ressource__groupe">{e(g["titre"])}</span>'
+            f'<strong class="mini-ressource__nb">{g["nb_ressources"]}</strong>'
+            f'{svg_mini_ressource(motif)}</div>'
+        )
+    return f'''<section class="teaser-ressources" id="ressources" aria-labelledby="titre-teaser-ressources">
+  <div class="conteneur">
+    <div class="teaser-ressources__carte">
+      <div class="teaser-ressources__texte">
+        <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>{e(page["surtitre"])}</p>
+        <h2 class="section__titre" id="titre-teaser-ressources">{e(page["titre"])}</h2>
+        <p class="section__intro">{e(page["intro"])}</p>
+        <ul class="teaser-ressources__chips">{chips}</ul>
+        <p class="teaser-ressources__actions"><a class="btn btn--principal btn--grand" href="ressources.html">Explorer les ressources générales{icone("fleche")}</a><span class="teaser-ressources__total">{total} ressources hors parcours</span></p>
+      </div>
+      <div class="teaser-ressources__vignettes" aria-hidden="true">{"".join(minis)}</div>
+    </div>
+  </div>
+</section>'''
+
+
+def construire_ressources(ctx: dict, rs: dict) -> str:
+    site = ctx["site"]
+    page = rs["page"]
+    groupes = rs["groupes"]
+    records = rs["records"]
+    total = rs["total"]["ressources"]
+    nb_polices = rs["nb_polices"]
+    meta_groupes = "".join(
+        f'<li><span>{e(g["titre"])}</span> <strong>{g["nb_ressources"]}</strong></li>' for g in groupes
+    )
+    sommaire = "".join(
+        f'<a class="sommaire-ressources__lien sommaire-ressources__lien--{e(g["id"])}" href="#groupe-{e(g["id"])}">'
+        f'<span class="sommaire-ressources__puce" aria-hidden="true"></span>{e(g["titre"])}<strong>{g["nb_ressources"]}</strong></a>'
+        for g in groupes
+    )
+    fiche_lignes = "".join(
+        f'<div><dt>{e(g["titre"])}</dt><dd>{g["nb_ressources"]}</dd></div>' for g in groupes
+    ) + '<div><dt>Installation</dt><dd>0</dd></div><div><dt>Compte</dt><dd>0</dd></div>'
+
+    blocs = []
+    for i, g in enumerate(groupes):
+        cartes = "".join(html_carte_ressource(r, "") for r in records if r["groupe"] == g["id"])
+        n = g["nb_ressources"]
+        blocs.append(f'''<section class="groupe-ressources" id="groupe-{e(g["id"])}" data-groupe="{e(g["id"])}" aria-labelledby="titre-groupe-{e(g["id"])}">
+  <header class="groupe-ressources__entete">
+    <span class="groupe-ressources__index" aria-hidden="true">{i + 1:02d}</span>
+    <h2 class="groupe-ressources__titre" id="titre-groupe-{e(g["id"])}">{e(g["titre"])}</h2>
+    <p class="groupe-ressources__compte">{n} {pluriel(n, "ressource")}</p>
+  </header>
+  <p class="groupe-ressources__resume">{e(g["resume"])}</p>
+  <div class="grille grille--ressources">{cartes}</div>
+</section>''')
+
+    polices = ""
+    if nb_polices:
+        polices = (
+            f" {nb_polices} {pluriel(nb_polices, 'ressource')} "
+            f"{'charge' if nb_polices == 1 else 'chargent'} des polices Google Fonts de façon facultative : "
+            "sans réseau, elles s'affichent avec les polices système."
+        )
+
+    contenu = f'''<section class="hero-ressources" aria-labelledby="titre-ressources">
+  <div class="conteneur hero-ressources__grille">
+    <div class="hero-ressources__texte">
+      <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>{e(page["surtitre"])}</p>
+      <h1 class="hero-ressources__titre" id="titre-ressources">{e(page["titre"])}</h1>
+      <p class="hero-ressources__intro">{e(page["intro"])}</p>
+      <ul class="hero-ressources__meta" aria-label="En chiffres">
+        <li><strong>{total}</strong> {pluriel(total, "ressource")}</li>{meta_groupes}
+      </ul>
+      <nav class="sommaire-ressources" aria-label="Aller aux groupes de ressources">{sommaire}</nav>
+    </div>
+    <aside class="hero-ressources__fiche" aria-label="En bref">
+      <span class="hero-ressources__scotch" aria-hidden="true"></span>
+      <p class="hero-ressources__fiche-titre">Fiche mémo</p>
+      <dl class="hero-ressources__fiche-liste">{fiche_lignes}</dl>
+      <p class="hero-ressources__fiche-note">à explorer librement !</p>
+    </aside>
+  </div>
+</section>
+<div class="catalogue-ressources">
+  <div class="conteneur">
+    {"".join(blocs)}
+  </div>
+</div>
+<div class="guide-ressources">
+  <div class="conteneur">
+    <aside class="guide__note" aria-label="Bon à savoir">
+      <span class="guide__note-icone" aria-hidden="true">{icone("cadenas", "ico ico--grand")}</span>
+      <div>
+        <p class="guide__note-titre">Hors parcours, mais dans le même esprit.</p>
+        <p>Ces ressources ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics. Ouvrez-les dans un nouvel onglet ou téléchargez le fichier HTML pour travailler hors connexion.{e(polices)} Aucune donnée n'est envoyée à un serveur.</p>
+        <p><a class="lien-fleche" href="index.html#parcours">Voir les parcours par classe{icone("fleche")}</a></p>
+      </div>
+    </aside>
+  </div>
+</div>'''
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": page["titre"],
+        "description": page["meta_description"],
+        "url": url_absolue(ctx, "ressources.html"),
+        "inLanguage": "fr",
+        "isPartOf": {"@type": "WebSite", "name": site["nom"], "url": ctx["url_base"]},
+        "mainEntity": {
+            "@type": "ItemList",
+            "name": page["titre"],
+            "numberOfItems": total,
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "name": r["titre"],
+                    "url": url_absolue(ctx, r["href"]),
+                }
+                for i, r in enumerate(records)
+            ],
+        },
+    }
+    titre_page = f"{page['titre']} · {site['nom']}"
+    return coquille(ctx, "ressources.html", page="ressources", titre_page=titre_page,
+                    description=page["meta_description"], contenu=contenu, jsonld=jsonld)
+
+
+def ressource_publique(rec: dict) -> dict:
+    return {cle: rec[cle] for cle in CHAMPS_RESSOURCE_PUBLICS}
+
+
+# ---------------------------------------------------------------------------
 # Manifestes JSON publics
 # ---------------------------------------------------------------------------
 
@@ -2446,6 +2949,7 @@ def executer_build(args) -> int:
     lycee_root = Path(args.lycee_root).expanduser().resolve() if args.lycee_root else LYCEE_DEFAUT
     chemin_catalogue = Path(args.catalogue).expanduser().resolve() if args.catalogue else CHEMIN_CATALOGUE
     chemin_parcours = Path(args.parcours).expanduser().resolve() if args.parcours else CHEMIN_PARCOURS
+    chemin_ressources = Path(args.ressources).expanduser().resolve() if args.ressources else CHEMIN_RESSOURCES
     dossier_diags = Path(args.diagnostics_dir).expanduser().resolve() if args.diagnostics_dir else DOSSIER_DIAGNOSTICS
 
     cat = charger_json(chemin_catalogue, "outils/catalogue.json")
@@ -2475,7 +2979,10 @@ def executer_build(args) -> int:
     parcours_brut = charger_json(chemin_parcours, "outils/parcours.json")
     parcours = charger_parcours(parcours_brut, sims, diags, cat)
     classes, matieres, chapitres = parcours["classes"], parcours["matieres"], parcours["chapitres"]
+    ressources_brutes = charger_json(chemin_ressources, "outils/ressources.json")
+    rs = resoudre_ressources(ressources_brutes, lycee_root)
     ctx = construire_contexte(cat["site"], date_iso)
+    ctx["nav_ressources"] = rs["page"]["navigation"]
     donnees = {
         "classes": classes,
         "matieres": matieres,
@@ -2484,16 +2991,19 @@ def executer_build(args) -> int:
         "sims": sims,
         "cat_niveaux": cat["niveaux"],
         "cat_livrables": cat["livrables"],
+        "ressources": rs,
     }
 
-    # --- Copie des simulations et de l'application
+    # --- Copie des simulations, des ressources et de l'application
     supprimes_sims = copier_simulations(sims)
+    supprimes_ressources = copier_ressources(rs["records"])
     etat_app, msg_app = copier_app_analyse(lycee_root)
 
     # --- Pages
     pages: dict[str, str] = {}
     pages["index.html"] = construire_accueil(ctx, donnees)
     pages["activites.html"] = construire_activites(ctx, donnees)
+    pages["ressources.html"] = construire_ressources(ctx, rs)
     for ch in chapitres:
         pages[ch["href"]] = construire_chapitre(ctx, ch)
     for d in diags:
@@ -2522,8 +3032,17 @@ def executer_build(args) -> int:
         "diagnostics": [diagnostic_public(d) for d in diags],
         "chapitres": [chapitre_public(ch) for ch in chapitres],
     }
+    data_ressources = {
+        "version": 1,
+        "genere_le": date_iso,
+        "page": rs["page"],
+        "groupes": rs["groupes"],
+        "total": rs["total"],
+        "ressources": [ressource_publique(r) for r in rs["records"]],
+    }
     ecrire_json(DOSSIER_DATA / "simulations.json", data_simulations)
     ecrire_json(DOSSIER_DATA / "parcours.json", data_parcours)
+    ecrire_json(DOSSIER_DATA / "ressources.json", data_ressources)
 
     # --- Récapitulatif
     total_octets = sum(s["octets"] for s in sims)
@@ -2532,7 +3051,9 @@ def executer_build(args) -> int:
     print(f"Build terminé — {date_iso}")
     print(f"  {len(sims)} simulations ({total_octets} octets, {nb_vignettes} vignette(s), {nb_favoris} favori(s))")
     print(f"  {len(chapitres)} chapitres, {sum(len(ch['niveaux']) for ch in chapitres)} niveaux, {len(diags)} diagnostics, {len(classes)} classes")
-    print(f"  pages : index.html, activites.html, {len(chapitres)} page(s) chapitre, {len(diags)} page(s) diagnostic")
+    nb_vignettes_rs = sum(1 for r in rs["records"] if r["vignette"])
+    print(f"  {len(rs['records'])} ressources générales ({rs['total']['octets']} octets, {nb_vignettes_rs} vignette(s), {sum(1 for r in rs['records'] if r['remplacements'])} fichier(s) avec remplacement, {rs['nb_polices']} avec polices Google optionnelles)")
+    print(f"  pages : index.html, activites.html, ressources.html, {len(chapitres)} page(s) chapitre, {len(diags)} page(s) diagnostic")
     print(f"  application Analyse_Evaluations : {msg_app}")
     if supprimes_sims:
         print(f"  simulations obsolètes supprimées : {', '.join(supprimes_sims)}")
@@ -2540,7 +3061,9 @@ def executer_build(args) -> int:
         print(f"  pages chapitre obsolètes supprimées : {', '.join(supprimes_chapitres)}")
     if supprimes_diags:
         print(f"  pages diagnostic obsolètes supprimées : {', '.join(supprimes_diags)}")
-    print(f"  données : {afficher_chemin(DOSSIER_DATA / 'simulations.json')}, {afficher_chemin(DOSSIER_DATA / 'parcours.json')}")
+    if supprimes_ressources:
+        print(f"  ressources obsolètes supprimées : {', '.join(supprimes_ressources)}")
+    print(f"  données : {afficher_chemin(DOSSIER_DATA / 'simulations.json')}, {afficher_chemin(DOSSIER_DATA / 'parcours.json')}, {afficher_chemin(DOSSIER_DATA / 'ressources.json')}")
     return 0
 
 
@@ -2566,6 +3089,7 @@ def parser_arguments(argv=None):
     parser.add_argument("--catalogue", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--parcours", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--diagnostics-dir", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--ressources", default=None, help=argparse.SUPPRESS)
     return parser.parse_args(argv)
 
 

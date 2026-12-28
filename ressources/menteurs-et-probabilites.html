@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menteurs &amp; probabilités</title>
+<style>
+:root{--bg:#f4f1ff;--fg:#241f3a;--card:#fff;--muted:#6b6785;--acc:#6d5dfc;--acc2:#ff7ab8;--ok:#12a150;--ko:#e5484d;--line:#e3defa;--skin:#ffe2c2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17142b;--fg:#efeaff;--card:#221d3d;--muted:#a39ec4;--acc:#9b8cff;--acc2:#ff8fc7;--ok:#4ade80;--ko:#ff7b82;--line:#35305a;--skin:#e6bf93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17142b;--fg:#efeaff;--card:#221d3d;--muted:#a39ec4;--acc:#9b8cff;--acc2:#ff8fc7;--ok:#4ade80;--ko:#ff7b82;--line:#35305a;--skin:#e6bf93;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+.top{padding:8px 14px 0}.top b{font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 10px 0}
+nav button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px 12px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:12px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.card p{margin:6px 0}
+.n{font-size:13px;color:var(--muted)}
+.eq{background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px;overflow-x:auto}
+.stage{display:flex;align-items:center;gap:12px;margin:8px 0}
+.face{width:108px;flex:none}
+.face.t{animation:tw .25s linear 3}
+@keyframes tw{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.bub{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px}
+.bub .d{font-size:34px;line-height:1;display:block}
+.br{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.br span{width:128px;flex:none}.br b{width:44px;text-align:right}
+.br div{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.br i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;gap:8px;margin-top:10px}
+button.b{flex:1;font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px;background:var(--acc);color:#fff;cursor:pointer}
+button.b.alt{background:var(--card);color:var(--fg);border:2px solid var(--acc)}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+label{display:block;margin:10px 0 2px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);margin:6px 0}
+.bar i{display:block;height:100%}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+body{background:var(--bg) radial-gradient(900px 420px at 85% -8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent) no-repeat fixed;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif}
+header{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0}
+.top{padding:10px 16px}.top b{font-size:17px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:space-around;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(60,40,140,.10);overflow:visible}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:14px;padding:6px 4px;font-size:12px;color:var(--muted)}
+nav button .ic{font-size:20px;line-height:1}
+nav button.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:0;font-weight:700}
+main{padding-bottom:96px}
+.card{border:0;border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(60,40,140,.10)}
+.card h3{font-size:17px}
+.eq{border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+button.b{border-radius:16px;padding:15px;font-size:17px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent);transition:transform .1s}
+button.b:active{transform:scale(.97)}
+button.b.alt{background:var(--card);box-shadow:none;border:2px solid var(--acc);color:var(--acc)}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--acc)}.dots i.c{background:var(--acc2);transform:scale(1.35)}
+.chip{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700}
+.face{width:116px}
+.bub{border:0;background:var(--bg);border-radius:20px;padding:12px 16px;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.bub::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:var(--bg)}
+.bub .d{font-size:44px;margin-top:2px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bl{transform-box:fill-box;transform-origin:center;animation:bk 4s infinite}
+@keyframes bk{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.tg{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,transparent);font-size:14px;cursor:pointer}
+.tg input{accent-color:var(--acc)}
+.br div{height:12px}.br i{background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px;transition:width .5s}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pay div{background:color-mix(in srgb,var(--acc) 8%,var(--bg));border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.rd{display:inline-block;font-size:40px;line-height:1;vertical-align:middle;animation:rl .6s ease-out}
+@keyframes rl{from{transform:rotate(-360deg) scale(.3)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><b>🎭 Menteurs &amp; probabilités</b></div><nav id="nav"></nav></header>
+<main id="m"></main>
+<script>
+const $=id=>document.getElementById(id),rnd=Math.random;
+const f=x=>Math.round(x*100)+" %",d1=x=>x.toFixed(2).replace(".",",");
+const DIE="⚀⚁⚂⚃⚄⚅",NR=12,PL=.7,PT=.25;
+const dots=()=>Array.from({length:NR},(_,i)=>`<i class="${i<G.r?"d":i===G.r?"c":""}"></i>`).join("");
+const T=[{n:"Honnête",b:.1},{n:"Rusé",b:.5},{n:"Menteur",b:.9}];
+let G=null,coachOn=true;
+
+/* ---------- Duel ---------- */
+const face=t=>`<svg class="face${t?" t":""}" viewBox="0 0 120 120" role="img" aria-label="${t?"Signe de nervosité":"Visage calme"}">
+<defs><radialGradient id="fg" cx="38%" cy="32%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="64" r="46" fill="var(--skin)"/><circle cx="60" cy="64" r="46" fill="url(#fg)"/><path d="M16 58q-2-44 44-44t44 44q-14-24-44-24t-44 24z" fill="#5b3a29"/><circle cx="34" cy="76" r="7" fill="#ff7a9a" opacity=".3"/><circle cx="86" cy="76" r="7" fill="#ff7a9a" opacity=".3"/>
+${t?`<path d="M36 52l15-5M84 48l-15 5" stroke="#3b2a22" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="64" r="4" fill="#2b2233"/><circle cx="76" cy="64" r="4" fill="#2b2233"/><path d="M45 86q4-5 8 0t8 0t8 0" fill="none" stroke="#3b2a22" stroke-width="3.5" stroke-linecap="round"/><path d="M99 34q8 12 0 17q-8-5 0-17z" fill="#5ab4ff"/>`
+:`<path d="M37 50h16M67 50h16" stroke="#3b2a22" stroke-width="3.5" stroke-linecap="round"/><g class="bl"><ellipse cx="45" cy="64" rx="5.5" ry="7" fill="#2b2233"/><ellipse cx="75" cy="64" rx="5.5" ry="7" fill="#2b2233"/><circle cx="47" cy="61.5" r="2" fill="#fff"/><circle cx="77" cy="61.5" r="2" fill="#fff"/></g><path d="M48 84q12 9 24 0" fill="none" stroke="#3b2a22" stroke-width="3.5" stroke-linecap="round"/>`}</svg>`;
+
+const pLie=()=>G.post.reduce((a,p,i)=>a+p*T[i].b,0);
+function pLieTell(tell){const q=pLie(),a=tell?PL:1-PL,b=tell?PT:1-PT;return q*a/(q*a+(1-q)*b)}
+
+function newGame(){
+  G={k:Math.floor(rnd()*3),post:[1/3,1/3,1/3],r:0,known:0,hid:0,good:0,tot:0};
+  roundStart();
+}
+function roundStart(){
+  const b=T[G.k].b,roll=1+Math.floor(rnd()*6),lie=rnd()<b;
+  let claim=roll;if(lie){do{claim=1+Math.floor(rnd()*6)}while(claim===roll)}
+  const tell=rnd()<(lie?PL:PT);
+  G.c={roll,lie,claim,tell,pl:pLieTell(tell)};G.ph="ask";
+  renderRound();
+}
+function coachHtml(){
+  const c=G.c,p=1-c.pl;
+  return `<div class="eq"><div class="n">Croyance sur l’adversaire, d’après les manches passées</div>
+  ${T.map((t,i)=>`<div class="br"><span>${t.n} (ment ${f(t.b)})</span><div><i style="width:${G.post[i]*100}%"></i></div><b>${f(G.post[i])}</b></div>`).join("")}
+  <div class="n" style="margin-top:6px">P(mensonge) = ${f(pLie())} avant l’indice. Avec ${c.tell?"le signe de nervosité":"l’absence de signe"} : <b>${f(c.pl)}</b>.</div>
+  <div class="n">Espérance de gain : croire <b>${d1(3*p-2)}</b> · défier <b>${d1(3-6*p)}</b> (défier si P(vrai) &lt; 5/9)</div></div>`;
+}
+function renderRound(){
+  const c=G.c;
+  $("m").innerHTML=`<div class="card"><div class="hud"><div class="dots" role="img" aria-label="Manche ${G.r+1} sur ${NR}">${dots()}</div><span class="chip" title="Points révélés">⭐ ${G.known}</span></div>
+  <div class="stage">${face(c.tell)}<div class="bub">« J’ai fait <span class="d">${DIE[c.claim-1]}</span> »</div></div>
+  <label class="tg"><input type="checkbox" id="co" ${coachOn?"checked":""}><span>🧠 Coach</span></label>
+  <div id="cc">${coachOn?coachHtml():""}</div>
+  <div class="row"><button class="b" id="bc">🤝 Croire</button><button class="b alt" id="bd">⚔️ Défier</button></div></div>`;
+  $("co").onchange=e=>{coachOn=e.target.checked;$("cc").innerHTML=coachOn?coachHtml():""};
+  $("bc").onclick=()=>decide("C");$("bd").onclick=()=>decide("D");
+}
+function decide(a){
+  const c=G.c,p=1-c.pl,best=(3-6*p>3*p-2)?"D":"C",ok=a===best;
+  G.tot++;if(ok)G.good++;
+  const gain=a==="C"?(c.lie?-2:1):(c.lie?3:-3);
+  if(a==="D")G.known+=gain;else G.hid+=gain;
+  const tl=c.tell?PL:1-PL,tt=c.tell?PT:1-PT;
+  let s=0;
+  G.post=G.post.map((q,i)=>{const b=T[i].b,l=a==="D"?(c.lie?b*tl:(1-b)*tt):b*tl+(1-b)*tt;q*=l;s+=q;return q});
+  G.post=G.post.map(q=>q/s);
+  G.r++;
+  const rev=a==="D"?`Dé caché : <span class="rd">${DIE[c.roll-1]}</span> — ${c.lie?"<b class='ok'>il mentait</b>":"<b class='ko'>il disait vrai</b>"}. <b>${gain>0?"+":""}${gain} pts</b>.`
+    :`Tu as cru. Rien n’est révélé : le résultat de cette manche est compté à la fin.`;
+  $("m").innerHTML=`<div class="card"><p>${rev}</p>
+  ${coachOn?`<p class="${ok?"ok":"ko"}"><b>${ok?"✓ Décision conforme à la règle bayésienne.":"✗ Décision à contre-sens du seuil."}</b> <span class="n">(P(vrai) = ${f(p)})</span></p>`:""}
+  <p class="n">${a==="D"?"Défier révèle une information : tes croyances ont été mises à jour avec la vérité et l’indice.":"Sans vérification, seul l’indice (nervosité ou calme) a pu faire bouger tes croyances."}</p>
+  <button class="b" id="nx">${G.r>=NR?"Voir le bilan":"Manche suivante"}</button></div>`;
+  G.ph="fb";G.fb=$("m").innerHTML;
+  $("nx").onclick=()=>G.r>=NR?endGame():roundStart();
+}
+function endGame(){
+  const tot=G.known+G.hid,k=G.k;G.ph="end";
+  $("m").innerHTML=`<div class="card"><h3>${G.tot&&G.good/G.tot>=.8?"🏆":G.tot&&G.good/G.tot>=.6?"👍":"🤔"} Bilan</h3>
+  <p>Adversaire : <b>${T[k].n}</b> (ment ${f(T[k].b)} du temps). Ta croyance finale lui donnait <b>${f(G.post[k])}</b>.</p>
+  <p>Score : <b>${tot} pts</b> (dont ${G.hid} gagnés ou perdus sans vérification).</p>
+  <p>Décisions conformes à la règle bayésienne : <b>${G.good}/${G.tot}</b>.</p>
+  <p class="n">Le score dépend du hasard ; la conformité mesure ton raisonnement, avec les croyances que le coach calcule. Elle suppose que les probabilités du jeu (nervosité : 70 % si mensonge, 25 % sinon) sont connues. Ce n’est pas le cas dans la vraie vie.</p>
+  <button class="b" id="rp">Nouvel adversaire</button></div>`;
+  $("rp").onclick=newGame;
+}
+function duel(){
+  if(!G){$("m").innerHTML=`<div class="card"><h3>Duel du menteur</h3>
+  <p>Ton adversaire lance un dé en cachette puis annonce un résultat. Il peut mentir. Son profil (honnête, rusé ou menteur) est caché et fixe pendant ${NR} manches.</p>
+  <p>À chaque manche : <b>Croire</b> ou <b>Défier</b>.</p>
+  <div class="pay"><div><b>🤝 Croire</b><span class="ok">vrai +1</span><span class="ko">mensonge −2</span></div><div><b>⚔️ Défier</b><span class="ok">mensonge +3</span><span class="ko">vrai −3</span></div></div>
+  <p>Un signe de nervosité accompagne plus souvent un mensonge (70 %) qu’une vérité (25 %). Défier révèle le dé ; croire ne révèle rien avant la fin.</p>
+  <button class="b" id="st">Jouer</button></div>`;$("st").onclick=newGame}
+  else if(G.ph==="fb"){$("m").innerHTML=G.fb;$("nx").onclick=()=>G.r>=NR?endGame():roundStart()}
+  else if(G.ph==="end")endGame();
+  else renderRound();
+}
+
+/* ---------- Polygraphe ---------- */
+const sl=(id,l,a,b,v)=>`<label>${l} : <b id="v${id}">${v} %</b><input type="range" id="${id}" min="${a}" max="${b}" value="${v}"></label>`;
+function poly(){
+  $("m").innerHTML=`<div class="card"><h3>Polygraphe : que vaut une alarme ?</h3>
+  <p class="n">Chiffres d’exemple, modifiables.</p>
+  ${sl("pr","Part de menteurs dans la population",1,50,5)}
+  ${sl("se","Sensibilité : P(alarme | menteur)",50,99,90)}
+  ${sl("fp","Faux positifs : P(alarme | honnête)",1,50,15)}
+  <div id="out"></div></div>`;
+  const calc=()=>{
+    const pr=+$("pr").value,se=+$("se").value,fp=+$("fp").value;
+    ["pr","se","fp"].forEach(k=>$("v"+k).textContent=$(k).value+" %");
+    const M=10*pr,H=1000-M,TP=M*se/100,FP=H*fp/100,FN=M-TP,TN=H-FP,pa=TP/(TP+FP),ps=FN/(FN+TN);
+    $("out").innerHTML=`<div class="eq"><b>Sur 1000 personnes</b> : ${nf(M)} menteurs, ${nf(H)} honnêtes.<br>Alarmes : ${nf(TP)} menteurs + ${nf(FP)} honnêtes.</div>
+    <div class="bar" role="img" aria-label="Répartition des alarmes"><i style="width:${TP/(TP+FP)*100}%;background:var(--ko)"></i><i style="width:${FP/(TP+FP)*100}%;background:var(--acc)"></i></div>
+    <div class="n"><span class="sw" style="background:var(--ko)"></span>menteurs alarmés <span class="sw" style="background:var(--acc);margin-left:10px"></span>honnêtes alarmés</div>
+    <p style="margin-top:10px">P(menteur | alarme) = ${nf(TP)} / ${nf(TP+FP)} = <b>${f(pa)}</b></p>
+    <p>P(menteur | pas d’alarme) = ${nf(FN)} / ${nf(FN+TN)} = <b>${f(ps)}</b></p>
+    <p class="n">Quand les menteurs sont rares, la plupart des alarmes visent des honnêtes, même avec un bon appareil.</p>`;
+  };
+  ["pr","se","fp"].forEach(k=>$(k).oninput=calc);calc();
+}
+const nf=x=>(x<10&&x>0?x.toFixed(1):String(Math.round(x))).replace(".",",");
+
+/* ---------- Notions ---------- */
+function notions(){
+  $("m").innerHTML=`
+  <div class="card"><h3>Un indice se lit comme un rapport de vraisemblances</h3>
+  <div class="eq">cote(mensonge | indice) = cote(mensonge) × P(indice | mensonge) / P(indice | vérité)</div>
+  <p>Dans le duel : signe de nervosité → 0,70 / 0,25 = <b>2,8</b> ; absence de signe → 0,30 / 0,75 = <b>0,4</b>. Une cote a priori de 1 contre 1 devient 2,8 contre 1 avec le signe, ou 0,4 contre 1 sans signe.</p></div>
+  <div class="card"><h3>Le taux de base domine</h3>
+  <p>Même avec un indice net, si le mensonge est rare, la majorité des cas « suspects » sont honnêtes. C’est le résultat de l’onglet Polygraphe : on confond souvent P(alarme | menteur) avec P(menteur | alarme).</p></div>
+  <div class="card"><h3>Croire ou vérifier : l’information a un coût</h3>
+  <p>Défier révèle la vérité et améliore tes croyances sur l’adversaire, mais peut coûter cher. Croire ne révèle rien. Choisir une action pour apprendre, et pas seulement pour gagner tout de suite, s’appelle le compromis exploration/exploitation.</p></div>
+  <div class="card"><h3>Dans la vraie vie</h3>
+  <p>Les méta-analyses de détection du mensonge rapportent une exactitude humaine proche de 54 % (Bond et DePaulo, 2006), à peine au-dessus du hasard, et des indices non verbaux généralement faibles. Un rapport de vraisemblances de 2,8 comme dans le jeu est donc beaucoup plus fort que ce qu’on observe en pratique. Les chiffres du duel sont pédagogiques, pas empiriques.</p></div>
+  <div class="card"><h3>Pour aller plus loin</h3>
+  <p class="n">Pistes d’exercices : calculer P(vrai | « J’ai fait 6 ») si le menteur ne ment que pour annoncer un 6 ; ou comparer une stratégie « toujours croire » à « toujours défier » selon le profil.</p></div>`;
+}
+
+const TABS=[["Duel",duel,"🎲"],["Polygraphe",poly,"📟"],["Notions",notions,"💡"]];
+TABS.forEach(([n,fn,ic],i)=>{const b=document.createElement("button");b.innerHTML=`<span class="ic">${ic}</span>${n}`;b.onclick=()=>{[...$("nav").children].forEach((x,j)=>x.classList.toggle("on",j===i));fn();scrollTo(0,0)};$("nav").appendChild(b)});
+$("nav").children[0].click();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "genere_le": "2026-12-28",
+  "page": {
+    "surtitre": "Hors parcours",
+    "titre": "Ressources générales",
+    "navigation": "Ressources générales",
+    "intro": "Des jeux, des révisions et des outils transversaux, utilisables sans compte et sans installation. Ils ne sont rattachés à aucun chapitre : à explorer en autonomie, en remédiation ou pour ouvrir une séance.",
+    "meta_description": "Ressources générales de maths et de sciences : jeux, révisions et outils interactifs (NOVA, TRIAGE, douane bayésienne, jeu de la vie, boulier, règle à calcul)."
+  },
+  "groupes": [
+    {
+      "id": "activites",
+      "titre": "Activités générales",
+      "resume": "Des jeux et des activités transversales pour explorer, réviser ou s'entraîner hors parcours.",
+      "nb_ressources": 6
+    },
+    {
+      "id": "outils",
+      "titre": "Outils",
+      "resume": "Des instruments interactifs pour manipuler, calculer et comprendre.",
+      "nb_ressources": 3
+    }
+  ],
+  "total": {
+    "ressources": 9,
+    "octets": 309399
+  },
+  "ressources": [
+    {
+      "id": "nova",
+      "fichier": "nova.html",
+      "href": "ressources/nova.html",
+      "groupe": "activites",
+      "groupe_titre": "Activités générales",
+      "titre": "NOVA",
+      "theme": "Jeu d'arcade",
+      "niveaux": "Tous niveaux",
+      "description": "Jeu d'arcade spatial : le vaisseau suit le doigt ou la souris et tire automatiquement. Esquivez les vagues d'ennemis, les ennemis qui foncent et les tirs du boss, ramassez les cristaux pour gagner en puissance et enchaînez les combos ; trois vies, score et meilleur score enregistré dans le navigateur.",
+      "astuce": "Pointeur : déplacez le vaisseau ; les tirs sont automatiques (touchez ou cliquez pour commencer).",
+      "tags": [
+        "Jeu",
+        "Arcade",
+        "Réflexes",
+        "Espace"
+      ],
+      "octets": 11346,
+      "sha256": "2ce8a4efa68ac2ee3c5bb6c2c981cf06449638598c8cfb31e876ac82dc8a809f",
+      "sha256_source": "2ce8a4efa68ac2ee3c5bb6c2c981cf06449638598c8cfb31e876ac82dc8a809f",
+      "mtime": "2026-11-29",
+      "vignette": "assets/vignettes/ressources/nova.webp",
+      "source": "Simulations/CANDIDATES Novembre 2026/NOVA.html",
+      "remplacements": []
+    },
+    {
+      "id": "triage",
+      "fichier": "triage.html",
+      "href": "ressources/triage.html",
+      "groupe": "activites",
+      "groupe_titre": "Activités générales",
+      "titre": "TRIAGE",
+      "theme": "Jeu — Probabilités",
+      "niveaux": "Tous niveaux",
+      "description": "Jeu de tri probabiliste : des contacts signalés par un voyant rouge ou bleu imparfait tombent vers votre vaisseau ; à vous de les détruire ou de les récupérer en vous aidant des probabilités affichées en haut de l'écran. Le taux de base et la fiabilité du signal changent par zones ; cinq vies, score, taux de bonnes décisions et meilleur score.",
+      "astuce": "Pointeur : déplacez le vaisseau ; les tirs sont automatiques (touchez ou cliquez pour commencer). Détruisez les hostiles et récupérez les cargaisons en vous aidant des probabilités affichées en haut : le voyant rouge ou bleu est un indice bruité, et le taux de base comme la fiabilité du signal changent à chaque zone.",
+      "tags": [
+        "Jeu",
+        "Probabilités",
+        "Bayes",
+        "Décision"
+      ],
+      "octets": 11005,
+      "sha256": "93e1956be3e2435750a2206ad3758e07cedba9df46552ab14f6bbc16c81336ec",
+      "sha256_source": "93e1956be3e2435750a2206ad3758e07cedba9df46552ab14f6bbc16c81336ec",
+      "mtime": "2026-11-29",
+      "vignette": "assets/vignettes/ressources/triage.webp",
+      "source": "Simulations/CANDIDATES Novembre 2026/TRIAGE.html",
+      "remplacements": []
+    },
+    {
+      "id": "menteurs-et-probabilites",
+      "fichier": "menteurs-et-probabilites.html",
+      "href": "ressources/menteurs-et-probabilites.html",
+      "groupe": "activites",
+      "groupe_titre": "Activités générales",
+      "titre": "Menteurs & probabilités",
+      "theme": "Jeu — Logique et probabilités",
+      "niveaux": "Tous niveaux",
+      "description": "Duel du menteur en 12 manches : votre adversaire annonce le résultat d'un dé et vous choisissez de le croire ou de le défier, en tenant compte d'un signe de nervosité plus fréquent quand il ment et de son profil caché (honnête, rusé ou menteur). Un polygraphe chiffré et des rappels sur les rapports de vraisemblances complètent le jeu.",
+      "astuce": null,
+      "tags": [
+        "Jeu",
+        "Logique",
+        "Probabilités",
+        "Bayes",
+        "Décision"
+      ],
+      "octets": 18049,
+      "sha256": "a932fe08af03ae7a0a73e0351c91d63114ace3f6987e82eacb336bcc3cfa4ed1",
+      "sha256_source": "a932fe08af03ae7a0a73e0351c91d63114ace3f6987e82eacb336bcc3cfa4ed1",
+      "mtime": "2026-11-29",
+      "vignette": "assets/vignettes/ressources/menteurs-et-probabilites.webp",
+      "source": "Simulations/CANDIDATES Novembre 2026/Menteurs & probabilités.html",
+      "remplacements": []
+    },
+    {
+      "id": "douane-bayesienne",
+      "fichier": "douane-bayesienne.html",
+      "href": "ressources/douane-bayesienne.html",
+      "groupe": "activites",
+      "groupe_titre": "Activités générales",
+      "titre": "Douane bayésienne — contrôle aux frontières",
+      "theme": "Jeu — Probabilités et Bayes",
+      "niveaux": "Tous niveaux",
+      "description": "Jeu de contrôle aux frontières inspiré du théorème de Bayes : estimez la probabilité qu'un passager soit contrebandier à partir du taux de base et d'indices imparfaits, puis décidez de le laisser passer ou de fouiller ses bagages. Trois quartiers (5 à 7 passagers), visualiseur sur 1 000 passagers, calculateur bayésien, XP, réputation et six badges.",
+      "astuce": null,
+      "tags": [
+        "Jeu",
+        "Probabilités",
+        "Bayes",
+        "Décision",
+        "Taux de base"
+      ],
+      "octets": 94041,
+      "sha256": "0336d6dfa38d583de98d0d382037d7cb4a06d7e1879f6a593538e8b542852540",
+      "sha256_source": "d9512a04b9e6760f638e8c8fb3c7c5663a22242cb4de6eb69bebfe6e89d43db1",
+      "mtime": "2026-11-29",
+      "vignette": "assets/vignettes/ressources/douane-bayesienne.webp",
+      "source": "Simulations/CANDIDATES Novembre 2026/douane_bay_sienne_contr_le_aux_fronti_res.html",
+      "remplacements": [
+        {
+          "de": "<script src=\"https://cdn.tailwindcss.com\"></script>",
+          "vers": "<script src=\"../assets/vendor/tailwind-play.js\"></script>"
+        }
+      ]
+    },
+    {
+      "id": "jeu-de-la-vie",
+      "fichier": "jeu-de-la-vie.html",
+      "href": "ressources/jeu-de-la-vie.html",
+      "groupe": "activites",
+      "groupe_titre": "Activités générales",
+      "titre": "Jeu de la vie",
+      "theme": "Automate cellulaire",
+      "niveaux": "Tous niveaux",
+      "description": "L'automate cellulaire de Conway : dessinez des cellules vivantes, lancez une configuration parmi dix (planeur, clignotant, canon de Gosper, etc.) et observez les générations qui se succèdent. Un tutoriel en six étapes, le réglage de la vitesse et du zoom et un bouton pas à pas accompagnent l'exploration.",
+      "astuce": null,
+      "tags": [
+        "Simulation",
+        "Algorithmique",
+        "Automate cellulaire",
+        "Conway",
+        "Observation"
+      ],
+      "octets": 12778,
+      "sha256": "3e33b6cf3ee8e1e9d4a17c0ec89368a9076fb479f662a396a57f891a8881a5ea",
+      "sha256_source": "3e33b6cf3ee8e1e9d4a17c0ec89368a9076fb479f662a396a57f891a8881a5ea",
+      "mtime": "2026-11-29",
+      "vignette": "assets/vignettes/ressources/jeu-de-la-vie.webp",
+      "source": "Simulations/CANDIDATES Novembre 2026/jeu-de-la-vie.html",
+      "remplacements": []
+    },
+    {
+      "id": "probas-conditionnelles-revisions",
+      "fichier": "probas-conditionnelles-revisions.html",
+      "href": "ressources/probas-conditionnelles-revisions.html",
+      "groupe": "activites",
+      "groupe_titre": "Activités générales",
+      "titre": "Probabilités conditionnelles — révisions",
+      "theme": "Révisions — Probabilités",
+      "niveaux": "Terminale Bac Pro",
+      "description": "Rappels (interpréter « sachant que », lire un arbre pondéré, probabilités totales et Bayes), 16 exercices corrigés en trois niveaux et quatre problèmes classiques (test médical, Monty Hall, urne sans remise, deux enfants), et 16 flashcards pour s'autoévaluer.",
+      "astuce": null,
+      "tags": [
+        "Révisions",
+        "Probabilités",
+        "Arbres pondérés",
+        "Bayes",
+        "Flashcards"
+      ],
+      "octets": 17390,
+      "sha256": "294833133a01ebb6bccd6fedfb38eb2457f9f074fe2b891eba2728938beb0435",
+      "sha256_source": "294833133a01ebb6bccd6fedfb38eb2457f9f074fe2b891eba2728938beb0435",
+      "mtime": "2026-11-29",
+      "vignette": "assets/vignettes/ressources/probas-conditionnelles-revisions.webp",
+      "source": "Simulations/CANDIDATES Novembre 2026/Probas conditionnelles — révisions.html",
+      "remplacements": []
+    },
+    {
+      "id": "boulier",
+      "fichier": "boulier.html",
+      "href": "ressources/boulier.html",
+      "groupe": "outils",
+      "groupe_titre": "Outils",
+      "titre": "Soroban — l'école du boulier",
+      "theme": "Outil — Numération",
+      "niveaux": "Tous niveaux",
+      "description": "Apprendre le soroban (boulier japonais) en dix niveaux progressifs : lire et écrire les nombres, additionner et soustraire avec la perle de 5 et les retenues, puis relever le défi chronométré (12 épreuves de 15 secondes). Un boulier libre, des étoiles et neuf emblèmes à conquérir, avec progression enregistrée dans le navigateur.",
+      "astuce": null,
+      "tags": [
+        "Outil",
+        "Numération",
+        "Boulier",
+        "Calcul",
+        "Manipulation"
+      ],
+      "octets": 45004,
+      "sha256": "80216b0800ca06b9a346c0873a0e1fd29409a150c3af01e662e7640e7bfbda2c",
+      "sha256_source": "80216b0800ca06b9a346c0873a0e1fd29409a150c3af01e662e7640e7bfbda2c",
+      "mtime": "2026-08-06",
+      "vignette": "assets/vignettes/ressources/boulier.webp",
+      "source": "Simulations/GOOD/GOOD_Boulier_Qwen_html_20260806_6233pw4k3.html",
+      "remplacements": []
+    },
+    {
+      "id": "regle-a-calcul-1",
+      "fichier": "regle-a-calcul-1.html",
+      "href": "ressources/regle-a-calcul-1.html",
+      "groupe": "outils",
+      "groupe_titre": "Outils",
+      "titre": "La règle à calcul — manuel interactif",
+      "theme": "Outil — Calcul",
+      "niveaux": "Tous niveaux",
+      "description": "Manuel interactif en neuf leçons pour apprendre à lire et à manœuvrer une règle à calcul Mannheim : un émulateur 25 cm à manipuler (coulisse, curseur, recto-verso), des exercices avec vérification et démonstration, et des repères historiques. Multiplications, divisions, carrés, racines, cubes, logarithmes, sinus et tangentes sont au programme.",
+      "astuce": "Prévu pour un écran large ; sur mobile, faites défiler horizontalement.",
+      "tags": [
+        "Outil",
+        "Calcul",
+        "Règle à calcul",
+        "Logarithmes",
+        "Histoire"
+      ],
+      "octets": 62533,
+      "sha256": "e584c05d33fb88416f8ddf417b6c9baf20c6c008097ea690f66b141e0426b60d",
+      "sha256_source": "e584c05d33fb88416f8ddf417b6c9baf20c6c008097ea690f66b141e0426b60d",
+      "mtime": "2026-08-10",
+      "vignette": "assets/vignettes/ressources/regle-a-calcul-1.webp",
+      "source": "Simulations/GOOD/GOOD_Règle-à-Calcul-01_Qwen_html_20260810_rvwjycrfd.html",
+      "remplacements": []
+    },
+    {
+      "id": "regle-a-calcul-2",
+      "fichier": "regle-a-calcul-2.html",
+      "href": "ressources/regle-a-calcul-2.html",
+      "groupe": "outils",
+      "groupe_titre": "Outils",
+      "titre": "Opération règle à calcul — missions express",
+      "theme": "Outil — Calcul",
+      "niveaux": "CAP · Bac Pro",
+      "description": "Six missions express pensées pour le lycée professionnel pour apprendre à multiplier et à diviser sur une règle à calcul, de la prise en main de l'instrument aux trois calculs de caisse (boulangerie, pompe, marché). Guidage pas à pas, indices, démonstrations et validation à 2 % près ; étoiles et progression sont enregistrées dans le navigateur.",
+      "astuce": null,
+      "tags": [
+        "Outil",
+        "Calcul",
+        "Missions",
+        "Proportionnalité",
+        "Lycée pro"
+      ],
+      "octets": 37253,
+      "sha256": "1281828933840fe4b22597e593ea9d23b3da5d70cea63a065c15cc62410958e1",
+      "sha256_source": "1281828933840fe4b22597e593ea9d23b3da5d70cea63a065c15cc62410958e1",
+      "mtime": "2026-08-10",
+      "vignette": "assets/vignettes/ressources/regle-a-calcul-2.webp",
+      "source": "Simulations/GOOD/Règle-à-Calcul-02_Qwen_html_20260810_sk2f4gf9b.html",
+      "remplacements": []
+    }
+  ]
+}

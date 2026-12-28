@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOUANE BAYÉSIENNE : Contrôle aux Frontières</title>
+    <!-- Tailwind CSS pour un design réactif, moderne et soigné -->
+    <script src="../assets/vendor/tailwind-play.js"></script>
+    <!-- Police Google Fonts : Inter & JetBrains Mono pour le look terminal douanier -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        customs: {
+                            950: '#0a0f1c',
+                            900: '#111827',
+                            800: '#1e293b',
+                            700: '#334155',
+                            gold: '#f59e0b',
+                            emerald: '#10b981',
+                            crimson: '#ef4444',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles personnalisés pour l'ambiance terminal douanier chaleureux & gamifié */
+        body {
+            background-color: #0b1120;
+            background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b1120 75%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Curseur personnalisé (Range Slider) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Animations fluides */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes stampBounce {
+            0% { transform: scale(2.5) rotate(-15deg); opacity: 0; }
+            60% { transform: scale(0.9) rotate(-8deg); opacity: 1; }
+            80% { transform: scale(1.05) rotate(-10deg); }
+            100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+        }
+        .animate-stamp {
+            animation: stampBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Grille fréquentiste 100 icônes */
+        .freq-grid {
+            display: grid;
+            grid-template-columns: repeat(20, minmax(0, 1fr));
+            gap: 3px;
+        }
+        @media (max-width: 640px) {
+            .freq-grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 4px;
+            }
+        }
+        .freq-dot {
+            aspect-ratio: 1;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- ==================== EN-TÊTE / HUD DE L'INSPECTEUR ==================== -->
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Logo & Titre -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-md shadow-amber-500/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+                        DOUANE <span class="text-amber-400">BAYÉSIENNE</span>
+                    </h1>
+                    <p class="text-[11px] font-mono text-slate-400 mt-0.5">CONTRÔLE PROBABILISTE DES FRONTIÈRES</p>
+                </div>
+            </div>
+
+            <!-- Indicateurs de Progression (Rang, XP, Réputation, Score) -->
+            <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+                <!-- Rang & XP -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex flex-col min-w-[130px]">
+                    <div class="flex justify-between items-center text-[11px] font-bold">
+                        <span id="hud-rank" class="text-amber-400">Stagiaire</span>
+                        <span id="hud-xp-text" class="text-slate-400 font-mono">0 XP</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-950 rounded-full mt-1 overflow-hidden">
+                        <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Réputation (Cœurs / Boucliers) -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2" title="Réputation de votre poste douanier">
+                    <span class="text-xs text-slate-400 hidden sm:inline">Réputation</span>
+                    <div class="flex items-center gap-1" id="hud-reputation">
+                        <!-- Rempli dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Score & Combo -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Score</div>
+                        <div id="hud-score" class="font-mono font-bold text-sm sm:text-base text-emerald-400 leading-none">0</div>
+                    </div>
+                    <span id="hud-combo" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                        x1
+                    </span>
+                </div>
+
+                <!-- Boutons Utilitaires : Son & Règles (?) -->
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-sound" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition" title="Activer / Couper le son">
+                        <svg id="icon-sound-on" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+                        </svg>
+                        <svg id="icon-sound-off" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+                        </svg>
+                    </button>
+                    <button onclick="openModal('modal-rules')" class="p-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold transition flex items-center gap-1" title="Règles du jeu & Guide Bayésien">
+                        <span class="w-5 h-5 flex items-center justify-center font-mono text-base">?</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ZONE PRINCIPALE DU JEU ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-5">
+
+        <!-- ÉCRAN 1 : SÉLECTION DU QUART DE TRAVAIL (NIVEAUX) -->
+        <section id="screen-menu" class="animate-slide-up space-y-6">
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-3">
+                        🎯 Simulation Cognitive & Théorème de Bayes
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        Bienvenue au poste de contrôle, Inspecteur.
+                    </h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base leading-relaxed">
+                        Les scanners sonnent, les chiens aboient, mais attention aux apparences ! Un test fiable à <strong class="text-amber-300">95 %</strong> ne signifie pas qu'un passager positif a 95 % de chances d'être coupable. Saurez-vous déjouer le piège de la <strong class="text-cyan-300">négligence du taux de base</strong> ?
+                    </p>
+                </div>
+
+                <!-- Cartes des Niveaux (Quarts de travail) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                    <!-- Niveau 1 -->
+                    <div class="bg-slate-900/90 border border-slate-700 hover:border-emerald-500/60 rounded-2xl p-5 flex flex-col justify-between transition group">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300">QUART 1 • DÉBUTANT</span>
+                                <span class="text-2xl">🛫</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mt-3 group-hover:text-emerald-300 transition">Aéroport Régional</h3>
+                            <p class="text-xs text-slate-400 mt-1">Trafic calme (5 passagers)</p>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">●</span> Taux de base faible : <strong>1% à 4%</strong></li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">●</span> <strong>1 indice</strong> par passager (Scanner X-Ray)</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">●</span> Idéal pour maîtriser les faux positifs</li>
+                            </ul>
+                        </div>
+                        <button onclick="startShift(1)" class="mt-6 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition active:scale-95">
+                            Prendre le service →
+                        </button>
+                    </div>
+
+                    <!-- Niveau 2 -->
+                    <div class="bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 rounded-2xl p-5 flex flex-col justify-between transition group">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300">QUART 2 • INTERMÉDIAIRE</span>
+                                <span class="text-2xl">🚢</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mt-3 group-hover:text-amber-300 transition">Port International</h3>
+                            <p class="text-xs text-slate-400 mt-1">Trafic modéré (6 passagers)</p>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><span class="text-amber-400">●</span> Taux de base variable : <strong>3% à 10%</strong></li>
+                                <li class="flex items-center gap-2"><span class="text-amber-400">●</span> <strong>2 indices séquentiels</strong> cumulables</li>
+                                <li class="flex items-center gap-2"><span class="text-amber-400">●</span> Mise à jour bayésienne en chaîne</li>
+                            </ul>
+                        </div>
+                        <button onclick="startShift(2)" class="mt-6 w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-900/40 transition active:scale-95">
+                            Prendre le service →
+                        </button>
+                    </div>
+
+                    <!-- Niveau 3 -->
+                    <div class="bg-slate-900/90 border border-slate-700 hover:border-rose-500/60 rounded-2xl p-5 flex flex-col justify-between transition group">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300">QUART 3 • ALERTE ROUGE</span>
+                                <span class="text-2xl">🌐</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mt-3 group-hover:text-rose-300 transition">Hub Mondial</h3>
+                            <p class="text-xs text-slate-400 mt-1">Haute tension (7 passagers)</p>
+                            <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                                <li class="flex items-center gap-2"><span class="text-rose-400">●</span> Extrêmes : <strong>0.5%</strong> (paradoxe) à <strong>20%</strong></li>
+                                <li class="flex items-center gap-2"><span class="text-rose-400">●</span> Jusqu'à <strong>3 indices</strong> (positifs & négatifs)</li>
+                                <li class="flex items-center gap-2"><span class="text-rose-400">●</span> Enjeux de réputation élevés</li>
+                            </ul>
+                        </div>
+                        <button onclick="startShift(3)" class="mt-6 w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-900/40 transition active:scale-95">
+                            Prendre le service →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vitrine des Badges / Trophées -->
+            <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                        🏆 Tableau d'Honneur & Badges
+                    </h3>
+                    <span id="badge-counter" class="text-xs font-mono text-amber-400">0 / 6 débloqués</span>
+                </div>
+                <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ÉCRAN 2 : POSTE DE CONTRÔLE (BOUCLE DE JEU ACTIVE) -->
+        <section id="screen-game" class="hidden animate-slide-up space-y-4">
+            
+            <!-- Barre de statut du Quart en cours -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmQuitShift()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium transition">
+                        ← Quitter le quart
+                    </button>
+                    <div>
+                        <span id="shift-title" class="font-bold text-sm text-white">Aéroport Régional</span>
+                        <span id="shift-progress-text" class="ml-2 text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">Passager 1 / 5</span>
+                    </div>
+                </div>
+
+                <!-- Rappel des enjeux économiques / réputation -->
+                <div class="flex items-center gap-4 text-xs text-slate-300">
+                    <div class="flex items-center gap-1.5" title="Fouiller un citoyen honnête fait perdre 1 point de réputation">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span>Fouille inutile : <strong class="text-amber-300">-1 Rép.</strong></span>
+                    </div>
+                    <div class="flex items-center gap-1.5" title="Laisser passer un contrebandier fait perdre 2 points de réputation">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        <span>Contrebandier raté : <strong class="text-rose-400">-2 Rép.</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille Principale 2 Colonnes : Dossier Passager (Gauche) & Terminal Bayésien (Droite) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                
+                <!-- COLONNE GAUCHE : PASSEPORT, TAUX DE BASE & INDICES (7 cols) -->
+                <div class="lg:col-span-7 space-y-4">
+                    
+                    <!-- Carte Passeport & Taux de Base P(C) -->
+                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <!-- Avatar SVG généré -->
+                                <div id="passenger-avatar" class="w-20 h-20 rounded-2xl bg-slate-900 border-2 border-slate-600 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+                                    <!-- SVG injecté -->
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-slate-700 text-slate-300">PASSEPORT N°<span id="pax-id">8492</span></span>
+                                        <span id="pax-tag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">VOL DIRECT</span>
+                                    </div>
+                                    <h3 id="pax-name" class="text-xl font-extrabold text-white mt-1">Elena Rostova</h3>
+                                    <p class="text-xs text-slate-300 mt-0.5">
+                                        Provenance : <strong id="pax-origin" class="text-white">Valdoria</strong> • Motif : <span id="pax-purpose" class="text-slate-200">Tourisme</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Encadré Taux de Base : Probabilité A Priori P(C) -->
+                            <div class="w-full sm:w-auto bg-slate-950/90 border-2 border-cyan-500/50 rounded-xl p-3 text-center sm:text-right shrink-0">
+                                <div class="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">
+                                    TAUX DE BASE • PRIOR P(C)
+                                </div>
+                                <div id="pax-prior" class="text-2xl sm:text-3xl font-mono font-black text-white mt-0.5">
+                                    2.0%
+                                </div>
+                                <div id="pax-prior-desc" class="text-[11px] text-slate-400">
+                                    Soit 20 sur 1 000 passagers
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contexte du renseignement -->
+                        <div id="pax-briefing" class="mt-4 pt-3 border-t border-slate-700/80 text-xs text-slate-300 flex items-start gap-2">
+                            <span class="text-cyan-400 text-base leading-none">ℹ️</span>
+                            <span id="pax-briefing-text">Les statistiques douanières sur cette ligne indiquent un faible taux de fraude habituel.</span>
+                        </div>
+                    </div>
+
+                    <!-- Section des Indices Révélés (Rapports de contrôle) -->
+                    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                                🔍 Rapports de Contrôle & Indices
+                            </h4>
+                            <span id="clues-count-badge" class="text-xs font-mono text-slate-400">1 indice relevé</span>
+                        </div>
+
+                        <div id="clues-container" class="space-y-3">
+                            <!-- Les cartes d'indices sont injectées dynamiquement ici -->
+                        </div>
+                    </div>
+
+                    <!-- Outils d'aide à la décision (Visualiseur Fréquentiste & Calculateur) -->
+                    <div class="bg-slate-900/90 border border-slate-700/90 rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                🛠️ Outils Cognitifs d'Assistance
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                <button id="btn-toggle-freq" onclick="toggleTool('freq')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 transition flex items-center gap-1.5">
+                                    <span>📊</span> Visualiseur 1 000 Passagers
+                                </button>
+                                <button id="btn-toggle-calc" onclick="toggleTool('calc')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 transition flex items-center gap-1.5">
+                                    <span>🧮</span> Calculateur Bayésien (-20% XP)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panneau Outil 1 : Visualiseur Fréquentiste -->
+                        <div id="tool-freq-panel" class="hidden mt-4 pt-4 border-t border-slate-800 animate-slide-up">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h5 class="text-xs font-bold text-cyan-300">Simulation sur une foule de 1 000 passagers similaires :</h5>
+                                <div class="flex items-center gap-3 text-[11px]">
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Vrais Positifs (<span id="freq-tp-count">0</span>)</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Faux Positifs (<span id="freq-fp-count">0</span>)</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700 inline-block"></span> Non signalés (<span id="freq-neg-count">0</span>)</span>
+                                </div>
+                            </div>
+                            <!-- Grille de 200 points (chaque point = 5 passagers pour une lisibilité parfaite sur mobile et desktop) -->
+                            <div id="freq-grid-visual" class="freq-grid bg-slate-950 p-2.5 rounded-xl border border-slate-800"></div>
+                            <p id="freq-explanation" class="text-xs text-slate-300 mt-2.5 bg-slate-800/80 p-2.5 rounded-lg border border-slate-700">
+                                <!-- Explication fréquentiste générée -->
+                            </p>
+                        </div>
+
+                        <!-- Panneau Outil 2 : Calculateur Bayésien -->
+                        <div id="tool-calc-panel" class="hidden mt-4 pt-4 border-t border-slate-800 animate-slide-up">
+                            <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-3 text-xs space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-amber-300">🧮 Assistant Mathématique (Règle de Bayes)</span>
+                                    <span class="text-[10px] text-amber-400/80">Malus d'assistance actif (-20% score)</span>
+                                </div>
+                                <div id="calc-steps-content" class="font-mono text-[11px] text-slate-200 space-y-1">
+                                    <!-- Détail calcul -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLONNE DROITE : CONSOLE DE DÉCISION DU JOUEUR (5 cols) -->
+                <div class="lg:col-span-5">
+                    <div id="decision-panel" class="bg-slate-800/95 border-2 border-slate-700 rounded-2xl p-5 shadow-xl sticky top-20 space-y-5">
+                        
+                        <div>
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold">ÉTAPE 1 • ÉVALUATION DU RISQUE</span>
+                            <h4 class="text-base font-bold text-white mt-0.5">Quelle est la probabilité réelle de contrebande ?</h4>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Estimez <span class="font-mono text-slate-200">P(Contrebande | Indices)</span> après avoir pondéré le taux de base.
+                            </p>
+                        </div>
+
+                        <!-- Affichage Géant du Curseur -->
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 text-center">
+                            <div class="text-xs text-slate-400 font-medium">Votre estimation bayésienne</div>
+                            <div class="text-4xl sm:text-5xl font-mono font-black text-amber-400 my-1" id="slider-value-display">
+                                50%
+                            </div>
+                            <div id="slider-risk-label" class="text-xs font-bold uppercase tracking-wider text-amber-300">
+                                Risque Modéré / Incertain
+                            </div>
+
+                            <!-- Slider -->
+                            <div class="mt-4 px-1">
+                                <input type="range" id="prob-slider" min="0" max="100" step="1" value="50" class="w-full" oninput="updateSliderUI(this.value)">
+                                <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1.5">
+                                    <span>0% (Innocent)</span>
+                                    <span>25%</span>
+                                    <span>50%</span>
+                                    <span>75%</span>
+                                    <span>100% (Coupable)</span>
+                                </div>
+                            </div>
+
+                            <!-- Boutons d'ajustement fin (-1% / +1%) -->
+                            <div class="flex justify-center gap-2 mt-3">
+                                <button onclick="nudgeSlider(-5)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-700">-5%</button>
+                                <button onclick="nudgeSlider(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-700">-1%</button>
+                                <button onclick="nudgeSlider(1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-700">+1%</button>
+                                <button onclick="nudgeSlider(5)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-700">+5%</button>
+                            </div>
+                        </div>
+
+                        <!-- Étape 2 : Décision Opérationnelle -->
+                        <div class="pt-2 border-t border-slate-700/80">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-bold">ÉTAPE 2 • DÉCISION OPÉRATIONNELLE</span>
+                            <p class="text-xs text-slate-400 mt-0.5 mb-3">
+                                Au-delà d'environ <strong class="text-slate-200">33 %</strong> de risque réel, la fouille devient rationnelle.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="submitDecision('PASS')" class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-950/50 border border-emerald-400/30 transition transform active:scale-95 flex flex-col items-center justify-center gap-1">
+                                    <span class="text-lg">🟢 LAISSER PASSER</span>
+                                    <span class="text-[10px] font-normal text-emerald-100">Tamponner le passeport</span>
+                                </button>
+
+                                <button onclick="submitDecision('SEARCH')" class="py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm shadow-lg shadow-rose-950/50 border border-rose-400/30 transition transform active:scale-95 flex flex-col items-center justify-center gap-1">
+                                    <span class="text-lg">🚨 FOUILLE POUSSÉE</span>
+                                    <span class="text-[10px] font-normal text-rose-100">Inspection des bagages</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANNEAU DE FEEDBACK PÉDAGOGIQUE (Remplace le panneau de décision après validation) -->
+                    <div id="feedback-panel" class="hidden bg-slate-800 border-2 border-amber-500/60 rounded-2xl p-5 shadow-2xl space-y-4 animate-slide-up">
+                        
+                        <!-- Résultat Réel du Passager (Tampon) -->
+                        <div id="feedback-outcome-banner" class="p-4 rounded-xl border flex items-center justify-between gap-3">
+                            <div>
+                                <div id="feedback-outcome-tag" class="text-[11px] font-mono font-bold uppercase tracking-wider">RÉSULTAT DE L'INSPECTION</div>
+                                <h4 id="feedback-outcome-title" class="text-lg font-extrabold text-white mt-0.5">Contrebandier Intercepté !</h4>
+                                <p id="feedback-outcome-desc" class="text-xs text-slate-200 mt-1">Des marchandises illicites ont été découvertes dans le double fond.</p>
+                            </div>
+                            <div id="feedback-stamp" class="px-3 py-1.5 border-2 rounded-lg font-mono font-black text-xs uppercase tracking-widest animate-stamp shrink-0">
+                                SAISI
+                            </div>
+                        </div>
+
+                        <!-- Comparaison Estimation Joueur vs Probabilité Bayésienne Exacte -->
+                        <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-3">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <div class="text-[11px] text-slate-400">Votre estimation</div>
+                                    <div id="fb-player-est" class="text-2xl font-mono font-bold text-amber-400">75%</div>
+                                </div>
+                                <div class="text-center">
+                                    <span id="fb-accuracy-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">
+                                        Écart : 4.2%
+                                    </span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[11px] text-cyan-400 font-semibold">Vraie Proba Bayes</div>
+                                    <div id="fb-true-prob" class="text-2xl font-mono font-black text-cyan-300">16.4%</div>
+                                </div>
+                            </div>
+
+                            <!-- Barre visuelle comparative -->
+                            <div class="relative h-4 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                                <!-- Marqueur Vraie Proba -->
+                                <div id="fb-bar-true" class="absolute top-0 bottom-0 bg-cyan-500/40 border-r-2 border-cyan-300 transition-all duration-700" style="width: 20%"></div>
+                                <!-- Curseur Joueur -->
+                                <div id="fb-marker-player" class="absolute top-0 bottom-0 w-1.5 bg-amber-400 shadow-[0_0_8px_#fbbf24] transition-all duration-700" style="left: 50%"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                                <span>0%</span>
+                                <span class="text-cyan-300">■ Cible Bayésienne</span>
+                                <span class="text-amber-400">▮ Votre curseur</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Détail pédagogique étape par étape -->
+                        <div class="bg-slate-900/90 rounded-xl p-3.5 border border-slate-700/80 text-xs space-y-2">
+                            <div class="font-bold text-slate-200 flex items-center gap-1.5">
+                                <span>📐</span> Décomposition Bayésienne :
+                            </div>
+                            <div id="fb-math-breakdown" class="font-mono text-[11px] text-slate-300 space-y-1.5 leading-relaxed">
+                                <!-- Injecté dynamiquement -->
+                            </div>
+                        </div>
+
+                        <!-- Points gagnés -->
+                        <div class="flex items-center justify-between bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-700">
+                            <span class="text-xs text-slate-300 font-medium">Points & XP gagnés :</span>
+                            <span id="fb-points-earned" class="font-mono font-extrabold text-base text-emerald-400">+145 pts</span>
+                        </div>
+
+                        <!-- Bouton Passager Suivant -->
+                        <button id="btn-next-passenger" onclick="nextPassenger()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg transition transform active:scale-95">
+                            Passager suivant →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÉCRAN 3 : BILAN DE FIN DE QUART (RAPPORT STATISTIQUE) -->
+        <section id="screen-summary" class="hidden animate-slide-up max-w-3xl mx-auto">
+            <div class="bg-slate-800/95 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="text-center">
+                    <span id="summary-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                        FIN DU QUART DE TRAVAIL
+                    </span>
+                    <h2 id="summary-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                        Rapport de Service Douanier
+                    </h2>
+                    <p id="summary-subtitle" class="text-sm text-slate-300 mt-1">
+                        Analyse de votre calibration probabiliste et de vos décisions.
+                    </p>
+                </div>
+
+                <!-- Statistiques Clés -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center">
+                        <div class="text-[11px] text-slate-400">Score du Quart</div>
+                        <div id="sum-score" class="text-2xl font-mono font-black text-emerald-400 mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center">
+                        <div class="text-[11px] text-slate-400">Erreur Moyenne</div>
+                        <div id="sum-mae" class="text-2xl font-mono font-black text-cyan-300 mt-1">0.0%</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center">
+                        <div class="text-[11px] text-slate-400">Décisions Optimales</div>
+                        <div id="sum-decisions" class="text-2xl font-mono font-black text-amber-400 mt-1">0/0</div>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center">
+                        <div class="text-[11px] text-slate-400">Score de Brier</div>
+                        <div id="sum-brier" class="text-2xl font-mono font-black text-purple-300 mt-1">0.00</div>
+                    </div>
+                </div>
+
+                <!-- Diagnostic Cognitif personnalisé -->
+                <div id="sum-diagnostic" class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-4 text-sm text-slate-200 leading-relaxed">
+                    <!-- Texte diagnostique -->
+                </div>
+
+                <!-- Historique des cas du quart -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Journal des contrôles du quart :</h4>
+                    <div id="sum-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Lignes d'historique -->
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="returnToMenu()" class="flex-1 py-3 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">
+                        ← Retour au Quartier Général
+                    </button>
+                    <button id="btn-next-shift" onclick="startNextShift()" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                        Quart suivant →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer class="border-t border-slate-800/80 py-3 px-4 text-center text-xs text-slate-500">
+        Douane Bayésienne • Simulation éducative sur le théorème de Bayes et les biais cognitifs
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION (BADGES DÉBLOQUÉS) ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== MODALE RÈGLES DU JEU (?) ==================== -->
+    <div id="modal-rules" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-extrabold text-amber-400 flex items-center gap-2">
+                    📘 Manuel de l'Inspecteur Bayésien
+                </h3>
+                <button onclick="closeModal('modal-rules')" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-white mb-1">1. Le Piège du Taux de Base (Base-Rate Fallacy)</h4>
+                    <p>
+                        Imaginez que seulement <strong class="text-cyan-300">1 %</strong> des voyageurs sont des contrebandiers (le <em>Prior</em>). Un scanner ultra-moderne détecte <strong class="text-emerald-400">99 %</strong> des vrais contrebandiers, mais génère <strong class="text-amber-400">5 % de faux positifs</strong> sur les innocents.
+                    </p>
+                    <p class="mt-2 text-slate-200">
+                        Sur 1 000 passagers : il y a <strong>10 contrebandiers</strong> (≈ 10 détectés) et <strong>990 innocents</strong> (dont 5 % = <strong>50 fausses alertes</strong> !). Parmi les 60 alertes, seuls <strong>10 / 60 = 16,7 %</strong> sont coupables !
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-white mb-1">2. La Formule de Bayes en Douane</h4>
+                    <p class="font-mono text-xs bg-slate-950 p-2.5 rounded-lg text-cyan-300 border border-slate-800">
+                        P(C | Indice) = [ P(C) × P(Indice | C) ] / [ P(C) × P(Indice | C) + P(non-C) × P(Indice | non-C) ]
+                    </p>
+                    <p class="mt-1.5 text-xs text-slate-400">
+                        Lorsqu'il y a plusieurs indices (Niveaux 2 et 3), la probabilité calculée après le 1er indice devient automatiquement le nouveau taux de base (Prior) pour le 2ème indice !
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-white mb-1">3. Notation & Réputation</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Précision probabiliste :</strong> Plus votre curseur est proche de la vraie probabilité bayésienne, plus vous gagnez de points (jusqu'à +150 pts pour une <em>Précision Chirurgicale</em> à moins de 3 % d'écart).</li>
+                        <li><strong>Décision opérationnelle :</strong> Fouiller coûte du temps et agace les citoyens honnêtes (-1 Réputation). Laisser passer un contrebandier est grave (-2 Réputation). En règle générale, fouillez si le risque bayésien dépasse <strong>30-35 %</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-2 text-right">
+                <button onclick="closeModal('modal-rules')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+                    J'ai compris, au travail !
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE CONFIRMATION QUITTER ==================== -->
+    <div id="modal-quit" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-white">Abandonner le quart en cours ?</h3>
+            <p class="text-sm text-slate-300">Votre progression sur ce quart de travail sera perdue, mais votre rang et vos badges débloqués sont conservés.</p>
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeModal('modal-quit')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">Continuer le quart</button>
+                <button onclick="returnToMenu(); closeModal('modal-quit');" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">Quitter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT DU JEU (MOTEUR BAYÉSIEN, AUDIO & UI) ==================== -->
+    <script>
+        /* =========================================================================
+           1. MOTEUR AUDIO SYNTHÉTISÉ (WEB AUDIO API - AUCUN FICHIER EXTERNE)
+           ========================================================================= */
+        const AudioEngine = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+            playTone(freq, type = 'sine', duration = 0.15, vol = 0.12, delay = 0) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) { /* Ignorer si bloqué par navigateur */ }
+            },
+            click() { this.playTone(520, 'triangle', 0.06, 0.08); },
+            stampPass() {
+                this.playTone(320, 'sine', 0.12, 0.15, 0);
+                this.playTone(480, 'sine', 0.18, 0.15, 0.08);
+            },
+            stampSearch() {
+                this.playTone(220, 'sawtooth', 0.14, 0.12, 0);
+                this.playTone(180, 'sawtooth', 0.22, 0.12, 0.1);
+            },
+            success() {
+                this.playTone(523.25, 'sine', 0.15, 0.12, 0);
+                this.playTone(659.25, 'sine', 0.15, 0.12, 0.1);
+                this.playTone(783.99, 'sine', 0.28, 0.14, 0.2);
+            },
+            warning() {
+                this.playTone(240, 'triangle', 0.2, 0.14, 0);
+                this.playTone(190, 'triangle', 0.3, 0.14, 0.16);
+            },
+            badge() {
+                [523, 659, 784, 1046].forEach((f, i) => this.playTone(f, 'sine', 0.2, 0.12, i * 0.09));
+            }
+        };
+
+        function toggleSound() {
+            AudioEngine.enabled = !AudioEngine.enabled;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !AudioEngine.enabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', AudioEngine.enabled);
+            if (AudioEngine.enabled) AudioEngine.click();
+        }
+
+        /* =========================================================================
+           2. DONNÉES DU JEU, RANGS, BADGES & SCÉNARIOS
+           ========================================================================= */
+        const RANKS = [
+            { name: "Stagiaire Douanier", minXP: 0 },
+            { name: "Inspecteur Certifié", minXP: 500 },
+            { name: "Capitaine des Frontières", minXP: 1300 },
+            { name: "Commissaire Bayésien", minXP: 2500 },
+            { name: "Oracle de Laplace", minXP: 4200 }
+        ];
+
+        const BADGES_DEF = [
+            { id: 'first_catch', icon: '🕵️', title: 'Œil de Lynx', desc: 'Intercepter votre premier contrebandier.' },
+            { id: 'base_rate_master', icon: '🧠', title: 'Dompteur de Faux Positifs', desc: 'Laisser passer un innocent malgré un test positif (Prior < 5%, erreur < 8%).' },
+            { id: 'surgical', icon: '🎯', title: 'Précision Chirurgicale', desc: 'Estimer la probabilité à moins de 2% d’écart.' },
+            { id: 'streak_5', icon: '🔥', title: 'Série de 5', desc: 'Enchaîner 5 estimations précises (< 10% d’écart).' },
+            { id: 'paradox_winner', icon: '⚖️', title: 'Vainqueur du Paradoxe', desc: 'Résoudre un cas piège à 0.5% de taux de base avec précision.' },
+            { id: 'no_calc', icon: '🧮', title: 'Calcul Mental Pur', desc: 'Terminer un quart complet sans utiliser le calculateur.' }
+        ];
+
+        // Base de données des passagers et indices réalistes
+        const FIRST_NAMES = ["Elena", "Marcus", "Tariq", "Chloé", "Viktor", "Sora", "Mateo", "Nadia", "Liam", "Yuki", "Dante", "Amira", "Sven", "Inès", "Kofi"];
+        const LAST_NAMES = ["Rostova", "Vance", "Al-Mansoor", "Mercier", "Kovacs", "Takahashi", "Silva", "Benali", "O'Connor", "Sato", "Moretti", "Haddad", "Lindqvist", "Diallo", "Dubois"];
+        const ORIGINS = [
+            { city: "Valdoria", tag: "VOL RÉGIONAL" },
+            { city: "Port-Kestrel", tag: "CARGO EXPRESS" },
+            { city: "Néo-Genève", tag: "TRANSIT VIP" },
+            { city: "Costa Brava", tag: "VOL CHARTER" },
+            { city: "Kharoum-Sud", tag: "CORRESPONDANCE" },
+            { city: "Oslo-Nord", tag: "LIGNE DIRECTE" }
+        ];
+        const PURPOSES = ["Tourisme", "Congrès médical", "Import-Export", "Visite familiale", "Journalisme", "Commerce d'art", "Transit"];
+
+        // Bibliothèque d'indices avec sensibilité P(I|C) et taux de faux positifs P(I|non-C)
+        const CLUE_TEMPLATES = [
+            {
+                name: "Scanner Bagages X-Ray",
+                icon: "📡",
+                positiveText: "ALERTE POSITIF : Densité organique suspecte détectée dans la valise.",
+                negativeText: "RÉSULTAT NÉGATIF : Aucune anomalie de densité détectée aux rayons X.",
+                sensRange: [0.85, 0.96],
+                fprRange: [0.04, 0.12]
+            },
+            {
+                name: "Brigade Cynophile (Chien renifleur)",
+                icon: "🐕",
+                positiveText: "ALERTE POSITIF : Le chien s'est assis avec insistance près du sac.",
+                negativeText: "RÉSULTAT NÉGATIF : Le chien a ignoré les bagages du voyageur.",
+                sensRange: [0.80, 0.92],
+                fprRange: [0.03, 0.09]
+            },
+            {
+                name: "Analyse Comportementale & Micro-expressions",
+                icon: "👁️",
+                positiveText: "SIGNAL POSITIF : Sudation excessive et évitement du regard lors des questions.",
+                negativeText: "SIGNAL NÉGATIF : Attitude calme, cohérente et détendue au guichet.",
+                sensRange: [0.65, 0.80],
+                fprRange: [0.15, 0.28]
+            },
+            {
+                name: "Algorithme Renseignement & Billetterie",
+                icon: "💻",
+                positiveText: "ALERTE POSITIF : Billet payé en espèces à la dernière minute, aller simple.",
+                negativeText: "RÉSULTAT NÉGATIF : Réservation ancienne, historique de voyage standard.",
+                sensRange: [0.70, 0.85],
+                fprRange: [0.05, 0.14]
+            },
+            {
+                name: "Test Spectromètre de Traces",
+                icon: "🧪",
+                positiveText: "ALERTE POSITIF : Particules chimiques détectées sur la poignée du bagage.",
+                negativeText: "RÉSULTAT NÉGATIF : Aucune trace chimique relevée par le spectromètre.",
+                sensRange: [0.92, 0.99],
+                fprRange: [0.01, 0.05]
+            }
+        ];
+
+        // État global persistant & session
+        let playerState = {
+            xp: 0,
+            totalScore: 0,
+            unlockedBadges: [],
+            streak: 0
+        };
+
+        let shiftState = {
+            level: 1,
+            passengers: [],
+            currentIndex: 0,
+            reputation: 5,
+            maxReputation: 5,
+            shiftScore: 0,
+            history: [],
+            usedCalcCurrent: false,
+            usedCalcInShift: false
+        };
+
+        /* =========================================================================
+           3. CALCUL BAYÉSIEN & GÉNÉRATION PROCÉDURALE DE PASSAGERS
+           ========================================================================= */
+
+        /**
+         * Calcule la probabilité a posteriori P(C | Indices) étape par étape
+         * @param {number} prior - Probabilité a priori entre 0 et 1
+         * @param {Array} clues - Liste des indices { isPositive, sensitivity, fpr }
+         * @returns {Object} { posterior, steps }
+         */
+        function computeBayes(prior, clues) {
+            let currentP = prior;
+            const steps = [];
+
+            clues.forEach((clue, idx) => {
+                // Si l'indice est positif : P(I|C) = sensitivity, P(I|non-C) = fpr
+                // Si l'indice est négatif : P(non-I|C) = 1 - sensitivity, P(non-I|non-C) = 1 - fpr
+                const likelihoodSmuggler = clue.isPositive ? clue.sensitivity : (1 - clue.sensitivity);
+                const likelihoodInnocent = clue.isPositive ? clue.fpr : (1 - clue.fpr);
+
+                const num = currentP * likelihoodSmuggler;
+                const den = num + (1 - currentP) * likelihoodInnocent;
+                const nextP = den > 0 ? (num / den) : 0;
+
+                steps.push({
+                    index: idx + 1,
+                    clueName: clue.name,
+                    isPositive: clue.isPositive,
+                    priorBefore: currentP,
+                    likelihoodSmuggler,
+                    likelihoodInnocent,
+                    posteriorAfter: nextP
+                });
+
+                currentP = nextP;
+            });
+
+            return { posterior: currentP, steps };
+        }
+
+        function randFloat(min, max, decimals = 2) {
+            const val = Math.random() * (max - min) + min;
+            return Number(val.toFixed(decimals));
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+         * Génère une cohorte de passagers adaptée au niveau du quart
+         */
+        function generateShiftPassengers(level) {
+            const count = level === 1 ? 5 : (level === 2 ? 6 : 7);
+            const list = [];
+
+            for (let i = 0; i < count; i++) {
+                let prior = 0.02;
+                let numClues = 1;
+                let isParadoxTrap = false;
+
+                if (level === 1) {
+                    // Quart 1 : Taux de base faible (1% à 4%), 1 indice positif pour exposer le base-rate fallacy
+                    const priors = [0.01, 0.02, 0.03, 0.04, 0.02];
+                    prior = priors[i % priors.length];
+                    numClues = 1;
+                } else if (level === 2) {
+                    // Quart 2 : Taux de base modéré (3% à 10%), 2 indices séquentiels
+                    const priors = [0.03, 0.05, 0.08, 0.04, 0.10, 0.06];
+                    prior = priors[i % priors.length];
+                    numClues = 2;
+                } else {
+                    // Quart 3 : Extrêmes (0.5% piège ou 12%-20% haute alerte), 2 à 3 indices
+                    if (i === 1 || i === 4) {
+                        prior = 0.005; // 0.5% ! Piège classique du paradoxe
+                        isParadoxTrap = true;
+                        numClues = 2;
+                    } else {
+                        const priors = [0.02, 0.12, 0.18, 0.05, 0.15];
+                        prior = priors[i % priors.length];
+                        numClues = i % 2 === 0 ? 3 : 2;
+                    }
+                }
+
+                // Sélectionner des indices distincts
+                const shuffledTemplates = [...CLUE_TEMPLATES].sort(() => Math.random() - 0.5);
+                const selectedTemplates = shuffledTemplates.slice(0, numClues);
+
+                const clues = selectedTemplates.map((tpl, idx) => {
+                    const sensitivity = randFloat(tpl.sensRange[0], tpl.sensRange[1], 2);
+                    const fpr = randFloat(tpl.fprRange[0], tpl.fprRange[1], 2);
+                    // Au moins le premier indice est positif pour déclencher le contrôle ; les suivants peuvent être positifs ou négatifs
+                    const isPositive = idx === 0 ? true : (Math.random() < 0.65);
+                    return {
+                        name: tpl.name,
+                        icon: tpl.icon,
+                        text: isPositive ? tpl.positiveText : tpl.negativeText,
+                        isPositive,
+                        sensitivity,
+                        fpr
+                    };
+                });
+
+                const bayesResult = computeBayes(prior, clues);
+                // Tirer la culpabilité réelle selon la VRAIE probabilité a posteriori bayésienne !
+                // Ainsi, le jeu est mathématiquement honnête et calibré.
+                const isSmuggler = Math.random() < bayesResult.posterior;
+
+                const originObj = ORIGINS[randInt(0, ORIGINS.length - 1)];
+                const name = `${FIRST_NAMES[randInt(0, FIRST_NAMES.length - 1)]} ${LAST_NAMES[randInt(0, LAST_NAMES.length - 1)]}`;
+
+                list.push({
+                    id: randInt(1000, 9999),
+                    name,
+                    origin: originObj.city,
+                    tag: originObj.tag,
+                    purpose: PURPOSES[randInt(0, PURPOSES.length - 1)],
+                    avatarSeed: randInt(1, 99999),
+                    prior,
+                    isParadoxTrap,
+                    clues,
+                    posterior: bayesResult.posterior,
+                    bayesSteps: bayesResult.steps,
+                    isSmuggler
+                });
+            }
+            return list;
+        }
+
+        /* =========================================================================
+           4. GÉNÉRATEUR D'AVATAR SVG VECTORIEL STYLISÉ
+           ========================================================================= */
+        function generatePassengerSVG(seed) {
+            const skinTones = ['#f8d5c2', '#eab89b', '#c68863', '#8d5524', '#f3c6a5', '#a56b46'];
+            const hairColors = ['#1e293b', '#451a03', '#78350f', '#d97706', '#94a3b8', '#0f172a'];
+            const shirtColors = ['#0284c7', '#059669', '#d97706', '#7c3aed', '#e11d48', '#475569'];
+
+            const skin = skinTones[seed % skinTones.length];
+            const hair = hairColors[(seed * 3) % hairColors.length];
+            const shirt = shirtColors[(seed * 7) % shirtColors.length];
+            const hasGlasses = (seed % 3 === 0);
+            const hasHat = (seed % 4 === 0);
+
+            return `
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <rect width="100" height="100" fill="#0f172a"/>
+                <!-- Buste -->
+                <path d="M20 100 C20 75, 80 75, 80 100 Z" fill="${shirt}"/>
+                <!-- Cou -->
+                <rect x="42" y="62" width="16" height="16" rx="4" fill="${skin}"/>
+                <!-- Visage -->
+                <rect x="30" y="25" width="40" height="44" rx="18" fill="${skin}"/>
+                <!-- Cheveux ou Chapeau -->
+                ${hasHat
+                    ? `<path d="M22 32 Q50 10 78 32 Z" fill="${hair}"/><rect x="18" y="30" width="64" height="5" rx="2" fill="${hair}"/>`
+                    : `<path d="M28 38 C28 18, 72 18, 72 38 C72 28, 28 28, 28 38 Z" fill="${hair}"/>`
+                }
+                <!-- Yeux -->
+                <circle cx="41" cy="45" r="2.8" fill="#0f172a"/>
+                <circle cx="59" cy="45" r="2.8" fill="#0f172a"/>
+                <!-- Lunettes optionnelles -->
+                ${hasGlasses
+                    ? `<rect x="34" y="40" width="14" height="10" rx="2" fill="none" stroke="#f8fafc" stroke-width="1.8"/>
+                       <rect x="52" y="40" width="14" height="10" rx="2" fill="none" stroke="#f8fafc" stroke-width="1.8"/>
+                       <line x1="48" y1="45" x2="52" y2="45" stroke="#f8fafc" stroke-width="1.8"/>`
+                    : ''
+                }
+                <!-- Bouche neutre -->
+                <line x1="44" y1="57" x2="56" y2="57" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        /* =========================================================================
+           5. GESTION DES ÉCRANS & AFFICHAGE DU PASSAGER
+           ========================================================================= */
+        function showScreen(screenId) {
+            ['screen-menu', 'screen-game', 'screen-summary'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function updateHUD() {
+            // Calcul du rang
+            let currentRank = RANKS[0];
+            let nextRank = RANKS[1];
+            for (let i = 0; i < RANKS.length; i++) {
+                if (playerState.xp >= RANKS[i].minXP) {
+                    currentRank = RANKS[i];
+                    nextRank = RANKS[i + 1] || null;
+                }
+            }
+
+            document.getElementById('hud-rank').textContent = currentRank.name;
+            document.getElementById('hud-xp-text').textContent = `${playerState.xp} XP`;
+
+            let xpPercent = 100;
+            if (nextRank) {
+                const span = nextRank.minXP - currentRank.minXP;
+                const progress = playerState.xp - currentRank.minXP;
+                xpPercent = Math.min(100, Math.max(0, (progress / span) * 100));
+            }
+            document.getElementById('hud-xp-bar').style.width = `${xpPercent}%`;
+
+            // Réputation (boucliers)
+            const repContainer = document.getElementById('hud-reputation');
+            repContainer.innerHTML = '';
+            for (let i = 0; i < shiftState.maxReputation; i++) {
+                const active = i < shiftState.reputation;
+                repContainer.innerHTML += `<span class="text-sm ${active ? 'text-cyan-400' : 'text-slate-700'}">🛡️</span>`;
+            }
+
+            // Score & Combo
+            document.getElementById('hud-score').textContent = playerState.totalScore;
+            const comboEl = document.getElementById('hud-combo');
+            if (playerState.streak >= 2) {
+                comboEl.classList.remove('hidden');
+                comboEl.textContent = `🔥 Série ${playerState.streak}`;
+            } else {
+                comboEl.classList.add('hidden');
+            }
+
+            renderBadgesGrid();
+        }
+
+        function renderBadgesGrid() {
+            const grid = document.getElementById('badges-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            BADGES_DEF.forEach(b => {
+                const unlocked = playerState.unlockedBadges.includes(b.id);
+                grid.innerHTML += `
+                <div class="p-3 rounded-xl border ${unlocked ? 'bg-slate-800/90 border-amber-500/50' : 'bg-slate-900/50 border-slate-800 opacity-50'} flex flex-col items-center text-center transition">
+                    <div class="text-2xl mb-1">${unlocked ? b.icon : '🔒'}</div>
+                    <div class="text-xs font-bold ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${b.title}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">${b.desc}</div>
+                </div>`;
+            });
+            document.getElementById('badge-counter').textContent = `${playerState.unlockedBadges.length} / ${BADGES_DEF.length} débloqués`;
+        }
+
+        function unlockBadge(badgeId) {
+            if (playerState.unlockedBadges.includes(badgeId)) return;
+            playerState.unlockedBadges.push(badgeId);
+            const badge = BADGES_DEF.find(b => b.id === badgeId);
+            if (!badge) return;
+
+            AudioEngine.badge();
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 border-2 border-amber-400 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-slide-up pointer-events-auto';
+            toast.innerHTML = `
+                <span class="text-2xl">${badge.icon}</span>
+                <div>
+                    <div class="text-[10px] font-mono uppercase text-amber-400 font-bold">Nouveau Badge Débloqué !</div>
+                    <div class="text-sm font-extrabold">${badge.title}</div>
+                </div>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 4500);
+            updateHUD();
+        }
+
+        /* =========================================================================
+           6. DÉMARRAGE D'UN QUART ET AFFICHAGE DU CAS COURANT
+           ========================================================================= */
+        function startShift(level) {
+            AudioEngine.click();
+            const titles = {
+                1: "Quart 1 • Aéroport Régional",
+                2: "Quart 2 • Port International",
+                3: "Quart 3 • Hub Mondial (Alerte Rouge)"
+            };
+
+            shiftState = {
+                level,
+                passengers: generateShiftPassengers(level),
+                currentIndex: 0,
+                reputation: 5,
+                maxReputation: 5,
+                shiftScore: 0,
+                history: [],
+                usedCalcCurrent: false,
+                usedCalcInShift: false
+            };
+
+            document.getElementById('shift-title').textContent = titles[level];
+            updateHUD();
+            showScreen('screen-game');
+            loadCurrentPassenger();
+        }
+
+        function loadCurrentPassenger() {
+            const pax = shiftState.passengers[shiftState.currentIndex];
+            shiftState.usedCalcCurrent = false;
+
+            // Réinitialiser les panneaux
+            document.getElementById('decision-panel').classList.remove('hidden');
+            document.getElementById('feedback-panel').classList.add('hidden');
+            document.getElementById('tool-freq-panel').classList.add('hidden');
+            document.getElementById('tool-calc-panel').classList.add('hidden');
+
+            // Progression du quart
+            document.getElementById('shift-progress-text').textContent = `Passager ${shiftState.currentIndex + 1} / ${shiftState.passengers.length}`;
+
+            // Identité passager
+            document.getElementById('pax-id').textContent = pax.id;
+            document.getElementById('pax-tag').textContent = pax.tag;
+            document.getElementById('pax-name').textContent = pax.name;
+            document.getElementById('pax-origin').textContent = pax.origin;
+            document.getElementById('pax-purpose').textContent = pax.purpose;
+            document.getElementById('passenger-avatar').innerHTML = generatePassengerSVG(pax.avatarSeed);
+
+            // Prior (Taux de base)
+            const priorPct = (pax.prior * 100);
+            const priorFormatted = priorPct < 1 ? `${priorPct.toFixed(1)}%` : `${priorPct.toFixed(1).replace(/\.0$/, '')}%`;
+            document.getElementById('pax-prior').textContent = priorFormatted;
+            const perThousand = Math.round(pax.prior * 1000);
+            document.getElementById('pax-prior-desc').textContent = `Soit ${perThousand} sur 1 000 passagers`;
+
+            document.getElementById('pax-briefing-text').textContent = pax.isParadoxTrap
+                ? "⚠️ Trafic exceptionnellement sûr aujourd'hui : très peu de contrebandiers (0.5%), méfiez-vous des fausses alertes !"
+                : `Sur cette liaison (${pax.origin}), la fréquence historique de contrebande est de ${priorFormatted}.`;
+
+            // Rendu des indices
+            const cluesContainer = document.getElementById('clues-container');
+            cluesContainer.innerHTML = '';
+            document.getElementById('clues-count-badge').textContent = `${pax.clues.length} indice${pax.clues.length > 1 ? 's' : ''} relevé${pax.clues.length > 1 ? 's' : ''}`;
+
+            pax.clues.forEach((clue, i) => {
+                const sensPct = Math.round(clue.sensitivity * 100);
+                const fprPct = Math.round(clue.fpr * 100);
+                const badgeColor = clue.isPositive
+                    ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                    : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+
+                cluesContainer.innerHTML += `
+                <div class="bg-slate-900/95 border border-slate-700 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">${clue.icon}</span>
+                            <div>
+                                <div class="text-xs font-bold text-slate-200">Indice #${i + 1} : ${clue.name}</div>
+                                <div class="text-xs font-semibold ${clue.isPositive ? 'text-rose-300' : 'text-emerald-300'} mt-0.5">
+                                    ${clue.text}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${badgeColor} shrink-0">
+                            ${clue.isPositive ? 'POSITIF (+)' : 'NÉGATIF (-)'}
+                        </span>
+                    </div>
+
+                    <!-- Paramètres statistiques de l'indice -->
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-[11px]">
+                        <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg flex justify-between items-center">
+                            <span class="text-slate-400">Sensibilité <span class="font-mono text-[10px]">P(+|C)</span> :</span>
+                            <strong class="font-mono text-emerald-400">${sensPct}%</strong>
+                        </div>
+                        <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg flex justify-between items-center">
+                            <span class="text-slate-400">Faux Positifs <span class="font-mono text-[10px]">P(+|non-C)</span> :</span>
+                            <strong class="font-mono text-amber-400">${fprPct}%</strong>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            // Réinitialiser le curseur à une valeur neutre (ou proche du prior pour inciter à réfléchir)
+            const initialSlider = Math.min(95, Math.max(5, Math.round(pax.prior * 100)));
+            document.getElementById('prob-slider').value = initialSlider;
+            updateSliderUI(initialSlider);
+
+            // Préparer les outils cognitifs (Fréquentiste & Calculateur)
+            prepareCognitiveTools(pax);
+        }
+
+        function updateSliderUI(val) {
+            const num = Number(val);
+            document.getElementById('slider-value-display').textContent = `${num}%`;
+            const label = document.getElementById('slider-risk-label');
+
+            if (num < 15) {
+                label.textContent = "Risque Très Faible (Probablement Innocent)";
+                label.className = "text-xs font-bold uppercase tracking-wider text-emerald-400";
+            } else if (num < 35) {
+                label.textContent = "Risque Modéré (Prudence Requise)";
+                label.className = "text-xs font-bold uppercase tracking-wider text-cyan-400";
+            } else if (num < 65) {
+                label.textContent = "Risque Élevé (Fouille Recommandée)";
+                label.className = "text-xs font-bold uppercase tracking-wider text-amber-400";
+            } else {
+                label.textContent = "Risque Critique (Forte Présomption)";
+                label.className = "text-xs font-bold uppercase tracking-wider text-rose-400";
+            }
+        }
+
+        function nudgeSlider(delta) {
+            AudioEngine.click();
+            const slider = document.getElementById('prob-slider');
+            const next = Math.min(100, Math.max(0, Number(slider.value) + delta));
+            slider.value = next;
+            updateSliderUI(next);
+        }
+
+        /* =========================================================================
+           7. OUTILS COGNITIFS : VISUALISEUR FRÉQUENTISTE & CALCULATEUR BAYÉSIEN
+           ========================================================================= */
+        function toggleTool(toolName) {
+            AudioEngine.click();
+            if (toolName === 'freq') {
+                document.getElementById('tool-freq-panel').classList.toggle('hidden');
+            } else if (toolName === 'calc') {
+                const panel = document.getElementById('tool-calc-panel');
+                panel.classList.toggle('hidden');
+                if (!panel.classList.contains('hidden')) {
+                    shiftState.usedCalcCurrent = true;
+                    shiftState.usedCalcInShift = true;
+                }
+            }
+        }
+
+        function prepareCognitiveTools(pax) {
+            // 1. Visualiseur Fréquentiste sur 1 000 passagers (représentés par 200 cases de 5 passagers)
+            const total = 1000;
+            const smugglers = pax.prior * total;
+            const innocents = total - smugglers;
+
+            // Probabilité conjointe d'observer l'ensemble des indices sachant C vs non-C
+            let pEvidenceGivenC = 1;
+            let pEvidenceGivenNotC = 1;
+            pax.clues.forEach(c => {
+                pEvidenceGivenC *= c.isPositive ? c.sensitivity : (1 - c.sensitivity);
+                pEvidenceGivenNotC *= c.isPositive ? c.fpr : (1 - c.fpr);
+            });
+
+            const truePositives = smugglers * pEvidenceGivenC;
+            const falsePositives = innocents * pEvidenceGivenNotC;
+            const totalAlerted = truePositives + falsePositives;
+
+            document.getElementById('freq-tp-count').textContent = truePositives.toFixed(1);
+            document.getElementById('freq-fp-count').textContent = falsePositives.toFixed(1);
+            document.getElementById('freq-neg-count').textContent = Math.max(0, Math.round(total - totalAlerted));
+
+            // Construire la grille visuelle de 200 blocs (1 bloc = 5 personnes)
+            const grid = document.getElementById('freq-grid-visual');
+            grid.innerHTML = '';
+            const tpBlocks = Math.max(truePositives > 0.2 ? 1 : 0, Math.round(truePositives / 5));
+            const fpBlocks = Math.max(falsePositives > 1 ? 1 : 0, Math.round(falsePositives / 5));
+
+            for (let i = 0; i < 200; i++) {
+                let colorClass = 'bg-slate-800';
+                if (i < tpBlocks) colorClass = 'bg-rose-500 shadow-[0_0_4px_#f43f5e]';
+                else if (i < tpBlocks + fpBlocks) colorClass = 'bg-amber-400';
+                grid.innerHTML += `<div class="freq-dot ${colorClass}"></div>`;
+            }
+
+            document.getElementById('freq-explanation').innerHTML = `
+                Sur <strong>1 000 passagers</strong>, il y a en moyenne <strong>${smugglers.toFixed(1)}</strong> contrebandiers et <strong>${innocents.toFixed(1)}</strong> innocents.<br>
+                Avec ces indices, on obtient <strong class="text-rose-400">${truePositives.toFixed(1)} vrais coupables</strong> contre <strong class="text-amber-300">${falsePositives.toFixed(1)} fausses alertes</strong>.
+                Proportion réelle : <strong>${truePositives.toFixed(1)} / ${(totalAlerted).toFixed(1)}</strong>.
+            `;
+
+            // 2. Calculateur Bayésien détaillé
+            const calcDiv = document.getElementById('calc-steps-content');
+            calcDiv.innerHTML = pax.bayesSteps.map(s => `
+                <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+                    <div class="text-amber-300 font-bold">Étape ${s.index} (${s.clueName} - ${s.isPositive ? 'Positif' : 'Négatif'}) :</div>
+                    <div>Prior = ${(s.priorBefore * 100).toFixed(2)}% | P(I|C) = ${(s.likelihoodSmuggler * 100).toFixed(0)}% | P(I|non-C) = ${(s.likelihoodInnocent * 100).toFixed(0)}%</div>
+                    <div class="text-cyan-300 font-bold">→ Nouveau Posterior P(C|I) = ${(s.posteriorAfter * 100).toFixed(1)}%</div>
+                </div>
+            `).join('');
+        }
+
+        /* =========================================================================
+           8. SOUMISSION DE LA DÉCISION & FEEDBACK PÉDAGOGIQUE
+           ========================================================================= */
+        function submitDecision(action) {
+            const pax = shiftState.passengers[shiftState.currentIndex];
+            const playerEstPct = Number(document.getElementById('prob-slider').value);
+            const playerEst = playerEstPct / 100;
+            const trueProb = pax.posterior;
+            const trueProbPct = trueProb * 100;
+
+            const absErrorPct = Math.abs(playerEstPct - trueProbPct);
+            const brierScore = Math.pow(playerEst - (pax.isSmuggler ? 1 : 0), 2);
+
+            // Évaluation de la décision opérationnelle (seuil rationnel ~33%)
+            const isOptimalDecision = (trueProb >= 0.33 && action === 'SEARCH') || (trueProb < 0.33 && action === 'PASS');
+
+            // Mise à jour de la réputation selon la réalité terrain
+            let repDelta = 0;
+            let outcomeTitle = "";
+            let outcomeDesc = "";
+            let stampText = "";
+            let bannerStyle = "";
+            let stampStyle = "";
+
+            if (action === 'SEARCH' && pax.isSmuggler) {
+                AudioEngine.stampSearch();
+                setTimeout(() => AudioEngine.success(), 200);
+                outcomeTitle = "Contrebandier Intercepté !";
+                outcomeDesc = "La fouille a révélé des marchandises de contrebande dissimulées. Excellent travail !";
+                stampText = "SAISI";
+                bannerStyle = "bg-emerald-950/60 border-emerald-500/60";
+                stampStyle = "border-emerald-400 text-emerald-300";
+            } else if (action === 'SEARCH' && !pax.isSmuggler) {
+                AudioEngine.stampSearch();
+                setTimeout(() => AudioEngine.warning(), 200);
+                repDelta = -1;
+                outcomeTitle = "Citoyen Honnête (Fouille Abusive)";
+                outcomeDesc = "Rien d'illicite trouvé. Le passager dépose une réclamation (-1 Réputation).";
+                stampText = "INNOCENT";
+                bannerStyle = "bg-amber-950/60 border-amber-500/60";
+                stampStyle = "border-amber-400 text-amber-300";
+            } else if (action === 'PASS' && !pax.isSmuggler) {
+                AudioEngine.stampPass();
+                outcomeTitle = "Passage Fluide & Justifié";
+                outcomeDesc = "Le voyageur était parfaitement en règle. Vous avez évité le piège des faux positifs !";
+                stampText = "AUTORISÉ";
+                bannerStyle = "bg-cyan-950/50 border-cyan-500/50";
+                stampStyle = "border-cyan-400 text-cyan-300";
+            } else {
+                // PASS && isSmuggler
+                AudioEngine.warning();
+                repDelta = -2;
+                outcomeTitle = "Alerte : Contrebandier Échappé !";
+                outcomeDesc = "Un trafiquant a franchi la frontière sans être fouillé (-2 Réputation).";
+                stampText = "ÉCHAPPÉ";
+                bannerStyle = "bg-rose-950/70 border-rose-500/70";
+                stampStyle = "border-rose-400 text-rose-300";
+            }
+
+            shiftState.reputation = Math.max(0, Math.min(shiftState.maxReputation, shiftState.reputation + repDelta));
+
+            // Calcul du Score (Précision Bayésienne + Bonus Décision Rationnelle)
+            let precisionPoints = Math.max(0, Math.round(120 - absErrorPct * 2.5));
+            if (absErrorPct <= 3) precisionPoints += 30; // Bonus Précision Chirurgicale
+            const decisionPoints = isOptimalDecision ? 50 : 0;
+            let totalEarned = precisionPoints + decisionPoints;
+
+            if (shiftState.usedCalcCurrent) {
+                totalEarned = Math.round(totalEarned * 0.8);
+            }
+
+            // Gestion des séries (Combo)
+            if (absErrorPct <= 10) {
+                playerState.streak++;
+                totalEarned += Math.min(50, playerState.streak * 10);
+            } else {
+                playerState.streak = 0;
+            }
+
+            playerState.totalScore += totalEarned;
+            playerState.xp += totalEarned;
+            shiftState.shiftScore += totalEarned;
+
+            // Vérification des Badges débloquables
+            if (action === 'SEARCH' && pax.isSmuggler) unlockBadge('first_catch');
+            if (action === 'PASS' && !pax.isSmuggler && pax.prior <= 0.05 && absErrorPct <= 8) unlockBadge('base_rate_master');
+            if (absErrorPct <= 2) unlockBadge('surgical');
+            if (playerState.streak >= 5) unlockBadge('streak_5');
+            if (pax.isParadoxTrap && absErrorPct <= 6) unlockBadge('paradox_winner');
+
+            // Enregistrer dans l'historique du quart
+            shiftState.history.push({
+                name: pax.name,
+                priorPct: (pax.prior * 100).toFixed(1),
+                playerEstPct,
+                trueProbPct: trueProbPct.toFixed(1),
+                absErrorPct,
+                brierScore,
+                isOptimalDecision,
+                action,
+                isSmuggler: pax.isSmuggler
+            });
+
+            // Mise à jour de l'interface Feedback
+            document.getElementById('decision-panel').classList.add('hidden');
+            const fbPanel = document.getElementById('feedback-panel');
+            fbPanel.classList.remove('hidden');
+
+            const banner = document.getElementById('feedback-outcome-banner');
+            banner.className = `p-4 rounded-xl border flex items-center justify-between gap-3 ${bannerStyle}`;
+            document.getElementById('feedback-outcome-title').textContent = outcomeTitle;
+            document.getElementById('feedback-outcome-desc').textContent = outcomeDesc;
+
+            const stamp = document.getElementById('feedback-stamp');
+            stamp.textContent = stampText;
+            stamp.className = `px-3 py-1.5 border-2 rounded-lg font-mono font-black text-xs uppercase tracking-widest animate-stamp shrink-0 ${stampStyle}`;
+
+            document.getElementById('fb-player-est').textContent = `${playerEstPct}%`;
+            document.getElementById('fb-true-prob').textContent = `${trueProbPct.toFixed(1)}%`;
+
+            const accBadge = document.getElementById('fb-accuracy-badge');
+            if (absErrorPct <= 3) {
+                accBadge.textContent = `🎯 Précision Chirurgicale ! (Écart ${absErrorPct.toFixed(1)}%)`;
+                accBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+            } else if (absErrorPct <= 10) {
+                accBadge.textContent = `✅ Très bonne estimation (Écart ${absErrorPct.toFixed(1)}%)`;
+                accBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300";
+            } else {
+                accBadge.textContent = `⚠️ Écart de ${absErrorPct.toFixed(1)}%`;
+                accBadge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300";
+            }
+
+            document.getElementById('fb-bar-true').style.width = `${Math.min(100, trueProbPct)}%`;
+            document.getElementById('fb-marker-player').style.left = `calc(${Math.min(99, playerEstPct)}% - 3px)`;
+
+            // Décomposition mathématique claire
+            const breakdown = document.getElementById('fb-math-breakdown');
+            breakdown.innerHTML = pax.bayesSteps.map(s => `
+                <div>
+                    • <strong>${s.clueName}</strong> (${s.isPositive ? '+' : '-'}) :
+                    Prior <span class="text-slate-200">${(s.priorBefore * 100).toFixed(1)}%</span> →
+                    Posterior <span class="text-cyan-300 font-bold">${(s.posteriorAfter * 100).toFixed(1)}%</span>
+                </div>
+            `).join('');
+
+            document.getElementById('fb-points-earned').textContent = `+${totalEarned} pts / XP`;
+
+            // Texte du bouton suivant
+            const btnNext = document.getElementById('btn-next-passenger');
+            if (shiftState.reputation <= 0) {
+                btnNext.textContent = "Voir le bilan (Réputation épuisée) →";
+            } else if (shiftState.currentIndex + 1 >= shiftState.passengers.length) {
+                btnNext.textContent = "Terminer le quart & Voir le bilan →";
+            } else {
+                btnNext.textContent = "Passager suivant →";
+            }
+
+            updateHUD();
+        }
+
+        function nextPassenger() {
+            AudioEngine.click();
+            if (shiftState.reputation <= 0 || shiftState.currentIndex + 1 >= shiftState.passengers.length) {
+                finishShift();
+            } else {
+                shiftState.currentIndex++;
+                loadCurrentPassenger();
+            }
+        }
+
+        /* =========================================================================
+           9. BILAN DE FIN DE QUART & NAVIGATION
+           ========================================================================= */
+        function finishShift() {
+            if (!shiftState.usedCalcInShift && shiftState.history.length >= 5) {
+                unlockBadge('no_calc');
+            }
+
+            const h = shiftState.history;
+            const avgError = h.reduce((acc, item) => acc + item.absErrorPct, 0) / (h.length || 1);
+            const avgBrier = h.reduce((acc, item) => acc + item.brierScore, 0) / (h.length || 1);
+            const optimalCount = h.filter(item => item.isOptimalDecision).length;
+
+            document.getElementById('sum-score').textContent = shiftState.shiftScore;
+            document.getElementById('sum-mae').textContent = `${avgError.toFixed(1)}%`;
+            document.getElementById('sum-decisions').textContent = `${optimalCount}/${h.length}`;
+            document.getElementById('sum-brier').textContent = avgBrier.toFixed(2);
+
+            // Diagnostic pédagogique
+            const diag = document.getElementById('sum-diagnostic');
+            if (shiftState.reputation <= 0) {
+                diag.innerHTML = `<strong class="text-rose-400">⚠️ Poste suspendu :</strong> Votre réputation est tombée à zéro. N'oubliez pas que lorsqu'un événement est rare (ex: 2%), la majorité des alertes positives sont des <em>faux positifs</em>. Utilisez le Visualiseur 1 000 Passagers pour garder le cap !`;
+            } else if (avgError < 8) {
+                diag.innerHTML = `<strong class="text-emerald-400">🌟 Calibration Exceptionnelle :</strong> Avec une erreur moyenne de seulement <strong>${avgError.toFixed(1)}%</strong>, vous maîtrisez parfaitement la mise à jour bayésienne et résistez à l'illusion des faux positifs.`;
+            } else if (avgError < 18) {
+                diag.innerHTML = `<strong class="text-cyan-300">👍 Bon Instinct Probabiliste :</strong> Vous avez bien intégré l'influence du taux de base. Pour gagner encore en précision, pondérez davantage le rapport entre Sensibilité et Faux Positifs.`;
+            } else {
+                diag.innerHTML = `<strong class="text-amber-300">💡 Attention au Biais de Représentativité :</strong> Vous avez tendance à surestimer le risque dès qu'un test est positif. Rappelez-vous : si un test fait 10% de faux positifs sur 980 innocents, cela génère 98 fausses alertes !`;
+            }
+
+            // Remplir le journal
+            const list = document.getElementById('sum-history-list');
+            list.innerHTML = h.map((item, idx) => `
+                <div class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                        <span class="font-mono text-slate-500">#${idx + 1}</span>
+                        <strong class="text-white ml-1">${item.name}</strong>
+                        <span class="text-slate-400 ml-2">(Prior ${item.priorPct}%)</span>
+                    </div>
+                    <div class="flex items-center gap-3 font-mono">
+                        <span class="text-amber-400">Vous: ${item.playerEstPct}%</span>
+                        <span class="text-cyan-300">Bayes: ${item.trueProbPct}%</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.isOptimalDecision ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                            ${item.action === 'SEARCH' ? 'FOUILLE' : 'PASSÉ'}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            const nextBtn = document.getElementById('btn-next-shift');
+            if (shiftState.level < 3) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = `Passer au Quart ${shiftState.level + 1} →`;
+            } else {
+                nextBtn.textContent = "Rejouer le Quart 3 (Alerte Rouge) ↻";
+            }
+
+            showScreen('screen-summary');
+        }
+
+        function startNextShift() {
+            const nextLvl = shiftState.level < 3 ? shiftState.level + 1 : 3;
+            startShift(nextLvl);
+        }
+
+        function returnToMenu() {
+            AudioEngine.click();
+            shiftState.reputation = 5;
+            updateHUD();
+            showScreen('screen-menu');
+        }
+
+        function confirmQuitShift() {
+            AudioEngine.click();
+            openModal('modal-quit');
+        }
+
+        function openModal(id) {
+            AudioEngine.click();
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            AudioEngine.click();
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Initialisation au chargement de la page
+        window.onload = function () {
+            updateHUD();
+        };
+    </script>
+</body>
+</html>

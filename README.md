@@ -2,7 +2,7 @@
 
 **Site en ligne : [lyceedesmetiers-maths-sciences.github.io/Simulations](https://lyceedesmetiers-maths-sciences.github.io/Simulations/)**
 
-Un site pour organiser les simulations et les parcours de mathématiques et de sciences du CAP au Bac Pro : choisir sa classe et sa matière, entrer dans un chapitre, **tester ses prérequis**, suivre les **niveaux**, ouvrir les simulations et télécharger ses bilans.
+Un site pour organiser les simulations et les parcours de mathématiques et de sciences du CAP au Bac Pro : choisir sa classe et sa matière, entrer dans un chapitre, **tester ses prérequis**, suivre les **niveaux**, ouvrir les simulations, explorer des ressources générales et télécharger ses bilans.
 
 Ce dépôt est la **Phase 1** du projet (site statique, sans compte ni serveur). Les phases suivantes — suivi personnalisé avec login, monitoring IA, produit commercial — sont cadrées dans la feuille de route ci-dessous et ne sont pas encore implémentées.
 
@@ -18,6 +18,7 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
   - D2 « Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000 » : décalage de virgule, ordres de grandeur, puissances de 10, applications aux unités et à la chimie ;
   - D3 « Grandeurs, unités et conversions » : distinguer grandeur, unité et valeur ; symboles et unités usuelles ; préfixes ; conversions simples et composées ; cohérence et ordre de grandeur.
 - **17 activités interactives** (15 simulations et 2 évaluations) de la sélection, dont Fonctions Partie 1 dans sa version la plus récente (v11GLM53). Chaque simulation s'ouvre dans un nouvel onglet et fonctionne en ligne ; elle peut aussi être téléchargée pour travailler hors connexion.
+- **9 ressources générales** (hors parcours) : 6 activités — NOVA, TRIAGE, Menteurs & probabilités, Douane bayésienne, Jeu de la vie, Probabilités conditionnelles — révisions — et 3 outils — boulier soroban, règle à calcul (manuel interactif et missions). Page dédiée, sans classe ni chapitre ; 4 d'entre elles chargent des polices Google Fonts de façon facultative (sans réseau, polices système).
 - **Espace enseignant sans login** : l'application locale [Analyse des évaluations](enseignant/analyse-evaluations.html) est déployée sur le site ; les diagnostics exportent le format de copie qu'elle sait analyser (profil, positionnement, évolution, assistant LLM optionnel).
 
 ### Limites assumées de la Phase 1
@@ -27,6 +28,7 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
 - **Diagnostics en version « pilote »** : les banques d'items sont originales, fondées sur les programmes et les documents de remédiation de l'enseignant ; elles doivent être validées par l'enseignant avant un usage officiel.
 - Les simulations ne sont pas modifiées : leurs niveaux internes sont affichés et consignés dans les parcours, mais l'élève choisit le niveau dans la simulation.
 - **Limite cosmétique connue** : les simulations et l'application Analyse des évaluations ne déclarent pas d'icône ; le navigateur demande alors <code>/favicon.ico</code> à la racine du domaine, hors de ce dépôt (404 sans conséquence dans la console). Le portail, lui, déclare ses icônes et n'a pas ce 404.
+- **Ressources générales hors parcours** : elles ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics. La Règle à calcul — manuel interactif est conçue pour un grand écran (défilement horizontal sur mobile) ; NOVA et TRIAGE se jouent au pointeur (astuce sur la carte).
 
 ## Utiliser le site
 
@@ -36,8 +38,9 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
 2. Entrer dans un chapitre : lire les prérequis, faire le diagnostic conseillé (renseigner son nom **ou** son code élève et sa classe), consulter son profil par compétence.
 3. Télécharger son bilan (.json et clé .txt) et/ou l'imprimer.
 4. Suivre les niveaux du chapitre : ouvrir la simulation, choisir le niveau indiqué, revenir au parcours pour le niveau suivant.
+5. Explorer les **ressources générales** (jeux, révisions, outils) depuis la page dédiée : elles se jouent ou se manipulent sans compte.
 
-Aucune donnée n'est envoyée à un serveur : le site n'utilise ni cookie de suivi, ni traceur, ni requête externe. Un diagnostic fonctionne hors ligne (données et corrigé sont dans la page, version formative, pas un examen sécurisé).
+Le portail et les diagnostics n'utilisent ni cookie de suivi, ni traceur, ni requête externe ; aucune donnée n'est envoyée à un serveur. Quatre ressources générales chargent des polices Google Fonts de façon facultative (elles restent utilisables sans réseau, avec les polices système). Un diagnostic fonctionne hors ligne (données et corrigé sont dans la page, version formative, pas un examen sécurisé).
 
 ### Enseignant
 
@@ -49,21 +52,26 @@ Aucune donnée n'est envoyée à un serveur : le site n'utilise ni cookie de sui
 ## Structure du dépôt
 
     index.html                         accueil : classes, matières, chapitres, diagnostics
-    activites.html                     toutes les simulations (recherche, filtres, favoris)
+    activites.html                     toutes les activités du parcours (recherche, filtres, favoris)
+    ressources.html                    ressources générales : 6 activités + 3 outils, hors parcours
     chapitres/<id>.html                page d'un chapitre : prérequis, niveaux, activités, compétences
     diagnostics/<slug>.html            page d'un diagnostic : test, résultats, export
     simulations/*.html                 les 17 simulations (noms canoniques, non modifiées)
+    ressources/*.html                  les 9 ressources générales (copies des sources, remplacements locaux)
     enseignant/index.html              espace enseignant (mode d'emploi)
     enseignant/analyse-evaluations.html  application Analyse des évaluations (copie de WebApp)
     data/simulations.json              manifeste des simulations (tailles, empreintes, sources, vignettes)
     data/parcours.json                 manifeste des parcours (sans les réponses des diagnostics)
+    data/ressources.json               manifeste des ressources générales
     assets/portail.css, portail.js     styles et interactions du portail
     assets/diagnostic.css, diagnostic.js  styles et moteur des diagnostics
-    assets/favicon.svg, marque.svg, vignettes/*.webp, og-image.png
+    assets/favicon.svg, marque.svg, vignettes/*.webp, vignettes/ressources/*.webp, og-image.png
+    assets/vendor/tailwind-play.js     Tailwind local pour la ressource Douane bayésienne
     outils/build_site.py               générateur du site (Python 3, bibliothèque standard)
     outils/veille.py                   veille : versions plus récentes et autres HTML
     outils/catalogue.json              activités : titres, descriptions, tags, marques, sources
     outils/parcours.json               classes, matières, chapitres, niveaux, prérequis
+    outils/ressources.json             ressources générales : groupes, textes, sources, remplacements
     outils/diagnostics/*.json          banques d'items des diagnostics
     README.md, LICENSE, .nojekyll, .gitignore, favicon.ico (racine)
 
@@ -77,7 +85,7 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
   /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
   Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
 - Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom canonique.
-- Les autres HTML trouvés dans l'arbre (versions de travail, CANDIDATES, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation.
+- Les autres HTML trouvés dans l'arbre (versions de travail, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation. Les 6 activités de <code>CANDIDATES Novembre 2026</code> et 3 outils de <code>GOOD</code> sont publiés séparément comme **ressources générales** (voir ci-dessous).
 
 ### Procédure
 
@@ -101,7 +109,7 @@ Prérequis : Python 3, sans dépendance à installer. Les commandes se lancent d
 
     python3 outils/veille.py
 
-Compare les sources retenues aux autres HTML de l'arbre LycéePro (dossiers simulation, simulation reviewer, Tmp ; Archives, DEBUG, bak et superseded exclus), signale tout fichier plus récent que la source retenue et recense les HTML hors sélection (CANDIDATES, BAD récents, brouillons). Rapport : <code>tests/veille.md</code> et <code>tests/veille.json</code>. La veille ne publie rien automatiquement.
+Compare les sources retenues aux autres HTML de l'arbre LycéePro (dossiers simulation, simulation reviewer, Tmp ; Archives, DEBUG, bak et superseded exclus), signale tout fichier plus récent que la source retenue et recense les HTML hors sélection (BAD récents, brouillons, versions de travail ; les CANDIDATES publiés comme ressources générales y figurent pour traçabilité). Rapport : <code>tests/veille.md</code> et <code>tests/veille.json</code>. La veille ne publie rien automatiquement.
 
 ### Marques de l'enseignant
 
@@ -110,6 +118,13 @@ Compare les sources retenues aux autres HTML de l'arbre LycéePro (dossiers simu
 ### Vignettes
 
 Les vignettes sont facultatives : si <code>assets/vignettes/&lt;id&gt;.webp</code> existe, la carte l'affiche ; sinon un visuel de repli prend le relais. Format conseillé : 16:10, 720×450, WebP, moins de 60 Ko. Après un changement de version d'une simulation, refaire sa vignette.
+
+### Ressources générales
+
+- Catalogue : <code>outils/ressources.json</code> (groupes Activités générales / Outils, titres, descriptions, tags, niveaux, sources, remplacements, astuces).
+- Sources : <code>Simulations/CANDIDATES Novembre 2026/</code> (NOVA, TRIAGE, Menteurs & probabilités, Douane bayésienne, Jeu de la vie, Probas conditionnelles — révisions) et <code>Simulations/GOOD/</code> (Boulier, Règle à calcul 01 et 02), relatives à la racine LycéePro.
+- Le build copie chaque source dans <code>ressources/&lt;fichier&gt;</code> en appliquant les remplacements éventuels (Douane : CDN Tailwind → <code>assets/vendor/tailwind-play.js</code>), génère <code>data/ressources.json</code> et <code>ressources.html</code>. Les vignettes sont <code>assets/vignettes/ressources/&lt;id&gt;.webp</code> (720×450), sinon le visuel de repli s'affiche.
+- À ne pas confondre avec les 17 activités du parcours : les ressources générales ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics.
 
 ### Application Analyse des évaluations
 
@@ -132,7 +147,7 @@ Le build copie <code>WebApp/Analyse_Evaluations/index.html</code> (LycéePro) ve
 
 ## Données, vie privée, accessibilité
 
-- Aucun cookie de suivi, aucun traceur, aucune requête réseau tierce sur le site ; pas de données d'élèves stockées sur un serveur en Phase 1.
+- Aucun cookie de suivi, aucun traceur, aucune requête réseau tierce sur le portail et les diagnostics ; seules 4 ressources générales chargent des polices Google Fonts de façon facultative. Pas de données d'élèves stockées sur un serveur en Phase 1.
 - Les exports de diagnostic sont des fichiers locaux ; l'application Analyse des évaluations stocke ses données dans le navigateur du poste enseignant. Ne pas versionner de copies d'élèves dans ce dépôt.
 - Accessibilité : structure sémantique, navigation clavier, focus visibles, contrastes AA, filtres aria-pressed, compteurs aria-live, respect de prefers-reduced-motion, feuille de style d'impression. Signaler tout problème d'accessibilité via une issue.
 
@@ -142,6 +157,6 @@ Sauf mention contraire, les contenus de ce dépôt (site, parcours, diagnostics,
 
 Attribution : **SMS — SimMathsSciences** · Lycée des Métiers — Maths & Sciences, 2026-2027.
 
-Les simulations sont l'œuvre de leur auteur ; les diagnostics et parcours ont été rédigés pour ce projet à partir des programmes officiels et des documents pédagogiques de l'enseignant. Les ressources de remédiation AP (dispositif Sillac) sont citées comme inspiration mais ne sont pas republiées. Les marques et noms tiers appartiennent à leurs propriétaires.
+Les simulations sont l'œuvre de leur auteur ; les diagnostics et parcours ont été rédigés pour ce projet à partir des programmes officiels et des documents pédagogiques de l'enseignant. Les ressources générales (jeux, révisions, outils) proviennent des supports de l'enseignant et sont publiées avec son accord ; les polices Google Fonts et Tailwind restent soumises à leurs licences respectives. Les ressources de remédiation AP (dispositif Sillac) sont citées comme inspiration mais ne sont pas republiées. Les marques et noms tiers appartiennent à leurs propriétaires.
 
 Pour signaler une erreur ou proposer une amélioration : ouvrir une *issue* dans l'onglet Issues du dépôt.

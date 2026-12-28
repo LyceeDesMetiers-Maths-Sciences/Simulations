@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probas conditionnelles — révisions</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1b1f24;--card:#fff;--muted:#5d6672;--acc:#2457d6;--ok:#15803d;--ko:#b42318;--line:#d7dce3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--fg:#e8ebef;--card:#1e232a;--muted:#9aa4b0;--acc:#7aa2ff;--ok:#4ade80;--ko:#f87171;--line:#323a45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--fg:#e8ebef;--card:#1e232a;--muted:#9aa4b0;--acc:#7aa2ff;--ok:#4ade80;--ko:#f87171;--line:#323a45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 0}
+.top b{font-size:15px}.score{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 10px 0}
+nav button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px 12px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:12px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.card p{margin:6px 0}
+.eq{background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+svg{width:100%;height:auto;max-width:360px;display:block;margin:8px auto}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif}
+svg .e{stroke:var(--muted);stroke-width:1.3;fill:none}
+svg .l{fill:var(--acc);paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:12px}
+.row{display:flex;gap:8px;margin-top:8px}
+input{flex:1;min-width:0;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+button.go,button.q{font:inherit;border:0;border-radius:8px;background:var(--acc);color:#fff;padding:10px 14px;cursor:pointer}
+button.q{display:block;width:100%;text-align:left;margin-top:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+button.ghost{font:inherit;font-size:14px;background:none;border:0;color:var(--muted);padding:8px 0 0;cursor:pointer;text-decoration:underline}
+.fb{min-height:1.4em;margin-top:6px;font-weight:600}.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.sol{margin-top:6px;padding:10px;border-left:3px solid var(--acc);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+.sol[hidden]{display:none}
+.n{font-size:12px;color:var(--muted)}
+.fc{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font-size:17px}
+.fc.back{border-color:var(--acc)}
+.fcl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ev{display:flex;gap:8px;margin-top:10px}
+.ev button{flex:1;font:inherit;font-weight:600;background:var(--card);border:2px solid;border-radius:8px;padding:12px;cursor:pointer}
+.ev .no{color:var(--ko)}.ev .yes{color:var(--ok)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><b>Probabilités conditionnelles</b><span class="score" id="sc"></span></div>
+  <nav id="nav"></nav>
+</header>
+<main id="m"></main>
+<script>
+const bar=s=>s+"\u0304";
+const A="A",nA=bar("A"),B="B",nB=bar("B");
+const P=(x,y)=>`P<sub>${x}</sub>(${y})`;
+
+function tree(t){
+  const [a,na]=t.a,[b,nb]=t.b,y1=[48,142],y2=[24,72,118,166];
+  let s='<svg viewBox="0 0 320 190" role="img" aria-label="Arbre pondéré"><circle cx="10" cy="95" r="3" fill="currentColor"/>';
+  const lab=(x1,y1_,x2,y2_,v)=>`<text class="l" x="${(x1+x2)/2}" y="${(y1_+y2_)/2-4}" text-anchor="middle">${v}</text>`;
+  [a,na].forEach((n,i)=>{
+    s+=`<path class="e" d="M10 95L110 ${y1[i]}"/>`+lab(10,95,110,y1[i],t.p[i])+`<text x="116" y="${y1[i]+4}" font-weight="700">${n}</text>`;
+    [b,nb].forEach((m,j)=>{
+      const k=i*2+j;
+      s+=`<path class="e" d="M140 ${y1[i]}L246 ${y2[k]}"/>`+lab(140,y1[i],246,y2[k],t.q[i][j])+`<text x="252" y="${y2[k]+4}" font-weight="700">${m}</text>`;
+    });
+  });
+  return s+'</svg>';
+}
+const T1={a:[A,nA],p:["0,4","0,6"],b:[B,nB],q:[["0,7","0,3"],["0,2","0,8"]]};
+const TU={a:["U₁","U₂"],p:["0,6","0,4"],b:["D",bar("D")],q:[["0,02","0,98"],["0,05","0,95"]]};
+const TE={a:["F","G"],p:["0,55","0,45"],b:["M",bar("M")],q:[["0,30","0,70"],["0,20","0,80"]]};
+const T3={a:[A,nA],p:["0,5","?"],b:[B,nB],q:[["0,35","?"],["0,6","?"]]};
+
+const EX={
+1:[
+ {t:`${P("A","B")} = 0,3. Cela signifie :`,qcm:["30 % des éléments de A sont dans B","30 % des éléments de B sont dans A","30 % de la population est à la fois dans A et dans B"],ok:0,
+  sol:`« Sachant A » restreint la population à A. ${P("A","B")} est la proportion de B <i>dans A</i>. Ne pas confondre avec ${P("B","A")}.`},
+ {t:`Sur un arbre, le nombre écrit sur la branche allant de A à B est :`,qcm:["P(A∩B)",P("A","B"),P("B","A")],ok:1,
+  sol:`Une branche du 2ᵉ niveau porte une probabilité <b>conditionnelle</b> : ${P("A","B")}. Le chemin complet A→B a pour probabilité le <b>produit</b> des branches.`},
+ {t:`Avec l’arbre ci-dessous, calculer P(A∩B).`,tree:T1,num:0.28,tol:.002,
+  sol:`P(A∩B) = P(A) × ${P("A","B")} = 0,4 × 0,7 = <b>0,28</b>.`},
+ {t:`Même arbre : calculer P(${nA}∩B).`,tree:T1,num:0.12,tol:.002,
+  sol:`P(${nA}∩B) = P(${nA}) × ${P(nA,"B")} = 0,6 × 0,2 = <b>0,12</b>.`}
+],
+2:[
+ {t:`Même arbre : calculer P(B).`,tree:T1,num:0.4,tol:.002,
+  sol:`A et ${nA} forment une partition : P(B) = P(A∩B) + P(${nA}∩B) = 0,28 + 0,12 = <b>0,40</b>.`},
+ {t:`Deux usines : U₁ fournit 60 % des pièces (2 % défectueuses), U₂ le reste (5 % défectueuses). On prend une pièce au hasard : calculer P(D).`,tree:TU,num:0.032,tol:.0005,
+  sol:`P(D) = 0,6×0,02 + 0,4×0,05 = 0,012 + 0,020 = <b>0,032</b>.`},
+ {t:`Un arbre incomplet. Compléter les « ? » puis calculer P(${nB}).`,tree:T3,num:0.525,tol:.002,
+  sol:`P(${nA}) = 0,5 ; ${P("A",nB)} = 0,65 ; ${P(nA,nB)} = 0,4.<br>P(B) = 0,5×0,35 + 0,5×0,6 = 0,475, donc P(${nB}) = <b>0,525</b>.<br>Vérif : 0,5×0,65 + 0,5×0,4 = 0,525.`},
+ {t:`Dans un groupe, 55 % sont des filles (F). 30 % des filles et 20 % des garçons (G) font l’option musique (M). On choisit une personne au hasard : P(M) ?`,tree:TE,num:0.255,tol:.002,
+  sol:`P(M) = 0,55×0,30 + 0,45×0,20 = 0,165 + 0,09 = <b>0,255</b>.`}
+],
+3:[
+ {t:`Arbre du niveau 1 : calculer ${P("B","A")} (sachant B, on a A).`,tree:T1,num:0.7,tol:.002,
+  sol:`${P("B","A")} = P(A∩B) / P(B) = 0,28 / 0,40 = <b>0,7</b>.<br><span class="n">Coïncidence : ici ${P("B","A")} = ${P("A","B")} = 0,7. En général c’est faux.</span>`},
+ {t:`Une pièce est défectueuse. Quelle est la probabilité qu’elle vienne de U₁ ? (arbre des usines)`,tree:TU,num:0.375,tol:.002,
+  sol:`${P("D","U₁")} = P(U₁∩D)/P(D) = 0,012 / 0,032 = <b>0,375</b> (3/8). U₁ produit 60 % des pièces mais seulement 37,5 % des défectueuses.`},
+ {t:`P(A) = 0,5 ; P(B) = 0,4 ; P(A∩B) = 0,2. A et B sont-ils indépendants ?`,qcm:["Oui","Non"],ok:0,
+  sol:`P(A)×P(B) = 0,5×0,4 = 0,2 = P(A∩B) → indépendants. De façon équivalente ${P("A","B")} = 0,2/0,5 = 0,4 = P(B).`},
+ {t:`Groupe filles/garçons : on sait que la personne choisie fait musique. Probabilité que ce soit une fille ?`,tree:TE,num:0.647,tol:.005,
+  sol:`${P("M","F")} = 0,165 / 0,255 = 11/17 ≈ <b>0,647</b>.`}
+],
+4:[
+ {t:`<b>Test médical.</b> Une maladie touche 1 personne sur 1000. Le test est positif pour 99 % des malades et, à tort, pour 5 % des non-malades. Un patient est positif : probabilité qu’il soit malade ? (donner la valeur décimale)`,num:0.0194,tol:.001,
+  sol:`Malade∩positif : 0,001×0,99 = 0,00099. Sain∩positif : 0,999×0,05 = 0,04995.<br>P(M|T) = 0,00099 / 0,05094 ≈ <b>0,019</b>, soit <b>environ 2 %</b>.<br>Sur 100 000 personnes : 99 vrais positifs contre 4 995 faux positifs. La rareté de la maladie domine.`},
+ {t:`<b>Monty Hall.</b> 3 portes, 1 voiture. Vous choisissez une porte, l’animateur (qui sait) ouvre une autre porte avec une chèvre, puis propose de changer. Probabilité de gagner <b>en changeant</b> ?`,num:2/3,tol:.005,
+  sol:`Vous avez 1/3 de chances d’avoir choisi la voiture au départ. Changer fait gagner dans tous les autres cas : <b>2/3</b>. L’animateur ne choisit pas au hasard : son geste apporte de l’information.`},
+ {t:`<b>Urne sans remise.</b> 5 boules rouges, 3 noires. Deux tirages successifs sans remise. Probabilité que la <b>2ᵉ</b> soit rouge ?`,num:0.625,tol:.002,
+  sol:`P(R₂) = 5/8×4/7 + 3/8×5/7 = 20/56 + 15/56 = 35/56 = <b>5/8</b>. Même valeur que P(R₁) : sans information sur le 1ᵉʳ tirage, rien ne change.`},
+ {t:`<b>Deux enfants.</b> Une famille a deux enfants, dont au moins un garçon. Probabilité que les deux soient des garçons ? (filles/garçons équiprobables)`,num:1/3,tol:.005,
+  sol:`Cas équiprobables : GG, GF, FG, FF. « Au moins un garçon » élimine FF : reste 3 cas, dont 1 favorable → <b>1/3</b> (et non 1/2).`}
+]};
+
+const FC=[
+ [`Que signifie ${P("A","B")} ?`,`Proportion de B <b>dans la population A</b> (« B sachant A »).`],
+ [`Définition de ${P("A","B")}`,`${P("A","B")} = P(A∩B) / P(A), avec P(A) ≠ 0.`],
+ [`Formule du produit pour P(A∩B)`,`P(A∩B) = P(A) × ${P("A","B")} = P(B) × ${P("B","A")}.`],
+ [`Somme des probabilités des branches issues d’un même nœud ?`,`Toujours <b>1</b>. Exemple : ${P("A","B")} + ${P("A",nB)} = 1.`],
+ [`Probabilité d’un chemin dans un arbre ?`,`Le <b>produit</b> des probabilités des branches du chemin.`],
+ [`Comment lire P(B) sur un arbre ?`,`<b>Somme</b> des probabilités de tous les chemins qui aboutissent à B.`],
+ [`Formule des probabilités totales (partition A, ${nA})`,`P(B) = P(A)·${P("A","B")} + P(${nA})·${P(nA,"B")}`],
+ [`Qu’est-ce qu’une partition de l’univers ?`,`Événements non vides, deux à deux disjoints, de réunion égale à l’univers.`],
+ [`Formule d’inversion (Bayes)`,`${P("B","A")} = P(A∩B)/P(B) = P(A)·${P("A","B")} / P(B)`],
+ [`${P("A","B")} = ${P("B","A")} ?`,`<b>Non</b>, pas en général. Les deux ont le même numérateur P(A∩B) mais des dénominateurs différents : P(A) et P(B).`],
+ [`${P("A","B")} + ${P(nA,"B")} = 1 ?`,`<b>Non</b>. Ce sont deux proportions de B dans deux populations différentes. La somme à 1 vaut pour ${P("A","B")} + ${P("A",nB)}.`],
+ [`Trois formulations de l’indépendance de A et B`,`P(A∩B) = P(A)·P(B) ⇔ ${P("A","B")} = P(B) ⇔ ${P("B","A")} = P(A).`],
+ [`A et B incompatibles (P(A), P(B) > 0) : sont-ils indépendants ?`,`<b>Non</b>. P(A∩B) = 0 ≠ P(A)·P(B). Savoir que A est réalisé exclut B : B dépend de A.`],
+ [`Test médical : pourquoi P(malade | positif) peut-elle être faible alors que le test est fiable ?`,`La maladie est rare : les faux positifs, pris dans une grande population saine, dépassent en nombre les vrais positifs. Erreur typique : confondre ${P("M","T")} (sensibilité) avec ${P("T","M")}.`],
+ [`Méthode si on est bloqué`,`Passer en <b>effectifs</b> : imaginer 1000 (ou 100 000) personnes et remplir l’arbre avec des entiers.`],
+ [`P(A) = 0,4 ; ${P("A","B")} = 0,7. Calculer P(A∩B).`,`0,4 × 0,7 = <b>0,28</b>.`]
+];
+function flash(m){
+  let q=FC.map((_,i)=>i).sort(()=>Math.random()-.5),first=0;const seen=new Set();
+  const draw=()=>{
+    if(!q.length){
+      m.innerHTML=`<div class="card"><h3>Série terminée</h3><p>Sues du premier coup : <b>${first}/${FC.length}</b>.</p><p class="n">Cette mesure repose sur ton auto-évaluation : elle n’a de valeur que si tu as répondu de tête avant de retourner la carte.</p><button class="go" id="rs">Recommencer</button></div>`;
+      $("rs").onclick=()=>flash(m);return;
+    }
+    const c=FC[q[0]];
+    m.innerHTML=`<p class="n" style="margin:0 2px 8px">Restantes : ${q.length} · Du premier coup : ${first}/${seen.size}</p><div class="fc" id="fc"><div class="fcl">Question</div><div>${c[0]}</div><div class="n">Réponds de tête, puis touche la carte pour la retourner.</div></div><div id="ev"></div>`;
+    $("fc").onclick=()=>{
+      if($("fc").classList.contains("back"))return;
+      $("fc").classList.add("back");
+      $("fc").innerHTML=`<div class="fcl">Réponse</div><div>${c[1]}</div>`;
+      $("ev").innerHTML='<div class="ev"><button class="no">À revoir</button><button class="yes">Je savais</button></div>';
+      const id=q[0],fresh=!seen.has(id);seen.add(id);
+      $("ev").querySelector(".no").onclick=()=>{q.push(q.shift());draw()};
+      $("ev").querySelector(".yes").onclick=()=>{if(fresh)first++;q.shift();draw()};
+    };
+  };
+  draw();
+}
+const TABS=["Rappels","Niveau 1","Niveau 2","Niveau 3","Classiques","Flashcards"];
+const sub=["","Lecture","Totales","Inversion","Classiques"];
+const done=new Set(),total=Object.values(EX).flat().length;
+const $=id=>document.getElementById(id);
+
+function parse(s){
+  s=s.trim().replace(",",".").replace(/\s/g,"");
+  const pc=s.endsWith("%");if(pc)s=s.slice(0,-1);
+  let v;if(s.includes("/")){const[a,b]=s.split("/");v=parseFloat(a)/parseFloat(b)}else v=parseFloat(s);
+  return pc?v/100:v;
+}
+function score(){$("sc").textContent=`${done.size}/${total} réussis`}
+
+function card(e,i,key){
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<h3>Exercice ${i+1}</h3><p>${e.t}</p>${e.tree?tree(e.tree):""}`;
+  const fb=document.createElement("div");fb.className="fb";
+  const win=()=>{fb.className="fb ok";fb.textContent="✓ Correct";done.add(key);score()};
+  const lose=()=>{fb.className="fb ko";fb.textContent="✗ Faux. Réessaie ou ouvre la solution."};
+  if(e.qcm){
+    e.qcm.forEach((o,k)=>{const b=document.createElement("button");b.className="q";b.innerHTML=o;b.onclick=()=>k===e.ok?win():lose();d.appendChild(b)});
+  }else{
+    const r=document.createElement("div");r.className="row";
+    r.innerHTML='<input inputmode="decimal" placeholder="ex. 0,35 · 7/20 · 35 %" autocomplete="off"><button class="go">Valider</button>';
+    const inp=r.querySelector("input"),chk=()=>{const v=parse(inp.value);if(isNaN(v))return;Math.abs(v-e.num)<=e.tol?win():lose()};
+    r.querySelector("button").onclick=chk;inp.onkeydown=ev=>{if(ev.key==="Enter")chk()};
+    d.appendChild(r);
+  }
+  d.appendChild(fb);
+  const g=document.createElement("button");g.className="ghost";g.textContent="Voir la solution";
+  const s=document.createElement("div");s.className="sol";s.hidden=true;s.innerHTML=e.sol;
+  g.onclick=()=>{s.hidden=!s.hidden;g.textContent=s.hidden?"Voir la solution":"Masquer la solution"};
+  d.append(g,s);return d;
+}
+
+const RAPPELS=`
+<div class="card"><h3>Interpréter « sachant que »</h3>
+<p>${P("A","B")} se lit « probabilité de B sachant A ». C’est la proportion de B <b>dans la population A</b>, pas dans l’ensemble.</p>
+<p>Attention : ${P("A","B")} ≠ ${P("B","A")} en général. « 90 % des fumeurs ont une toux » ne dit pas « 90 % des gens qui toussent fument ».</p></div>
+<div class="card"><h3>Lire un arbre pondéré</h3>${tree(T1)}
+<p>1. Les branches d’un même nœud ont une somme égale à 1.<br>2. Une branche du 2ᵉ niveau porte une probabilité conditionnelle.<br>3. Probabilité d’un chemin = <b>produit</b> des branches.<br>4. Probabilité d’un événement = <b>somme</b> des chemins qui y mènent.</p></div>
+<div class="card"><h3>Formules</h3>
+<div class="eq">P(A∩B) = P(A) × ${P("A","B")}</div>
+<div class="eq">P(B) = P(A∩B) + P(${nA}∩B)<br>= P(A)·${P("A","B")} + P(${nA})·${P(nA,"B")}</div>
+<p class="n">Formule des probabilités totales, valable pour toute partition (A, ${nA}) ou (A₁, …, Aₙ).</p>
+<div class="eq">${P("B","A")} = P(A∩B) / P(B)</div>
+<p class="n">Inversion (Bayes) : on remonte l’arbre en divisant par P(B).</p>
+<div class="eq">A, B indépendants ⇔ P(A∩B) = P(A)·P(B) ⇔ ${P("A","B")} = P(B)</div></div>
+<div class="card"><h3>Astuce</h3><p>En cas de blocage, passer en effectifs : imaginer 1000 (ou 100 000) personnes et remplir l’arbre avec des nombres entiers. Les proportions deviennent des comptages.</p></div>`;
+
+function show(k){
+  [...$("nav").children].forEach((b,i)=>b.classList.toggle("on",i===k));
+  const m=$("m");m.innerHTML="";
+  if(k===0){m.innerHTML=RAPPELS;return}
+  if(k===5){flash(m);return}
+  m.insertAdjacentHTML("beforeend",`<p class="n" style="margin:0 2px 8px">${["","Lecture directe de l’arbre et interprétation","Probabilités totales","Probabilités conditionnelles inverses, indépendance","Problèmes classiques"][k]}</p>`);
+  EX[k].forEach((e,i)=>m.appendChild(card(e,i,k+"-"+i)));
+  scrollTo(0,0);
+}
+TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>show(i);$("nav").appendChild(b)});
+score();show(0);
+</script>
+</body>
+</html>
