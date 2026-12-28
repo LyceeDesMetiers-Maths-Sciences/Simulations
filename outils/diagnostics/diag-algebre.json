@@ -1,0 +1,413 @@
+{
+  "id": "diag-algebre",
+  "slug": "passage-a-lalgebre",
+  "titre": "Prérequis — Passage à l'algèbre",
+  "sous_titre": "Du calcul numérique aux équations",
+  "description": "Vérifiez les calculs et les notions utiles avant d'entrer dans l'algèbre : priorités, nombres relatifs, fractions, substitution, équations et mise en équation.",
+  "matiere": "Ma",
+  "classes": [
+    "1CAP",
+    "2CAP",
+    "2BP",
+    "TermBP"
+  ],
+  "classe_export": "Diagnostic — Passage à l'algèbre",
+  "duree_min": 15,
+  "statut": "pilote",
+  "consignes": [
+    "Ce diagnostic porte sur les prérequis du calcul algébrique ; il ne compte pas pour une note.",
+    "24 questions courtes, à traiter en 15 minutes environ. Une seule réponse par question.",
+    "Le calcul mental ou posé suffit ; la calculatrice n'est pas nécessaire.",
+    "Vous pouvez revenir en arrière avant de valider. À la fin, un bilan par compétence vous est proposé avec des activités de remédiation."
+  ],
+  "seuils": [
+    {
+      "code": "MI",
+      "libelle": "Maîtrise insuffisante",
+      "min": 0
+    },
+    {
+      "code": "MF",
+      "libelle": "Maîtrise fragile",
+      "min": 40
+    },
+    {
+      "code": "MS1",
+      "libelle": "Maîtrise satisfaisante 1",
+      "min": 60
+    },
+    {
+      "code": "MS2",
+      "libelle": "Maîtrise satisfaisante 2",
+      "min": 75
+    },
+    {
+      "code": "MS3",
+      "libelle": "Maîtrise satisfaisante 3",
+      "min": 88
+    },
+    {
+      "code": "TBM",
+      "libelle": "Très bonne maîtrise",
+      "min": 96
+    }
+  ],
+  "competences": [
+    {
+      "id": "priorites",
+      "libelle": "Priorités de calcul",
+      "description": "Calculer une expression numérique en respectant l'ordre des opérations et les parenthèses.",
+      "remediations": {
+        "activites": [
+          "1CAP_Ma_Automatismes_Eval",
+          "2CAP_Ma_Automatismes_Eval"
+        ],
+        "notes": [
+          "Fiche AP NC-MF-5 — vérifier un calcul numérique impliquant des puissances",
+          "Fiche AP R MS3-4 — substituer dans une expression algébrique en respectant les priorités de calcul"
+        ]
+      }
+    },
+    {
+      "id": "relatifs",
+      "libelle": "Nombres relatifs",
+      "description": "Additionner, soustraire, multiplier et diviser des nombres relatifs.",
+      "remediations": {
+        "activites": [
+          "1CAP_Ma_Automatismes_Eval",
+          "2CAP_Ma_Automatismes_Eval"
+        ],
+        "notes": [
+          "Fiche AP NC-MF-1 — calculer avec des nombres relatifs"
+        ]
+      }
+    },
+    {
+      "id": "fractions",
+      "libelle": "Fractions",
+      "description": "Additionner, soustraire, comparer des fractions et calculer une fraction d'une quantité.",
+      "remediations": {
+        "activites": [
+          "1CAP_Ma_Fractions_Sim",
+          "1CAP_Ma_Automatismes_Eval"
+        ],
+        "notes": [
+          "Fiche AP NC-MF-3 — calculer la fraction d'une quantité",
+          "Fiche AP NC-MF-6 — passer d'une représentation à une autre (fraction, écriture décimale et pourcentage)",
+          "Fiche AP NC-MS3-4 — passer d'une écriture fractionnaire à une écriture décimale"
+        ]
+      }
+    },
+    {
+      "id": "substitution",
+      "libelle": "Substitution",
+      "description": "Remplacer une lettre par une valeur numérique et calculer la valeur d'une expression.",
+      "remediations": {
+        "activites": [
+          "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim",
+          "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
+        ],
+        "notes": [
+          "Fiche AP R MI-1 — substituer une valeur entière dans une expression algébrique du premier degré",
+          "Fiche AP R MF-3 — substituer dans une expression algébrique pour tester une égalité",
+          "Fiche AP R MS3-4 — substituer dans une expression algébrique en respectant les priorités de calcul"
+        ]
+      }
+    },
+    {
+      "id": "equations",
+      "libelle": "Égalités et équations",
+      "description": "Résoudre une équation du premier degré : x + b = d, ax = d, ax + b = d, ax + b = cx + d.",
+      "remediations": {
+        "activites": [
+          "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
+          "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
+          "2BP_Ma_ResolutionProblemePremierDegre_Sim"
+        ],
+        "notes": [
+          "Fiche AP R MS2-2 — résoudre une équation du premier degré de la forme ax = b",
+          "Fiche AP R MS3-2 — résoudre algébriquement des équations du premier degré",
+          "Fiche AP R MS3-1 — évaluer une solution donnée, critiquer un résultat"
+        ]
+      }
+    },
+    {
+      "id": "mise_en_equation",
+      "libelle": "Mise en équation et formules",
+      "description": "Traduire un énoncé par une égalité et transformer une formule pour exprimer une grandeur en fonction des autres.",
+      "remediations": {
+        "activites": [
+          "1CAP_Ma_ResolutionProblemePremierDegre_Sim",
+          "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
+          "2BP_Ma_ResolutionProblemePremierDegre_Sim",
+          "TermBP_Sc_ElectriciteEnergieElectrique_Sim"
+        ],
+        "notes": [
+          "Fiche AP R MS1-1 — mettre un problème en équation dans une situation de linéarité ou s'y ramenant",
+          "Fiche AP R MS1-2 — déterminer la structure d'une expression algébrique",
+          "Fiche AP R MS3-1 — évaluer une solution donnée, critiquer un résultat"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "competence": "priorites",
+      "type": "numerique",
+      "enonce": "Calculer : 7 + 3 × 4.",
+      "reponse": 19,
+      "tolerance": 0,
+      "explication": "La multiplication est prioritaire sur l'addition : 3 × 4 = 12, puis 7 + 12 = 19."
+    },
+    {
+      "id": "q02",
+      "competence": "priorites",
+      "type": "qcm",
+      "enonce": "Calculer : 10 − 2 × 3 + 4.",
+      "choix": [
+        "28",
+        "−4",
+        "8",
+        "4"
+      ],
+      "reponse": 2,
+      "explication": "La multiplication est prioritaire : 2 × 3 = 6. Puis, de gauche à droite : 10 − 6 + 4 = 8."
+    },
+    {
+      "id": "q03",
+      "competence": "priorites",
+      "type": "vrai_faux",
+      "enonce": "Vrai ou faux : dans l'expression 20 − 5 × 2, il faut d'abord calculer 5 × 2.",
+      "reponse": true,
+      "explication": "La multiplication est prioritaire sur la soustraction : on calcule d'abord 5 × 2 = 10, puis 20 − 10 = 10. L'affirmation est vraie."
+    },
+    {
+      "id": "q04",
+      "competence": "priorites",
+      "type": "numerique",
+      "enonce": "Calculer : 3 + 5 × 2².",
+      "reponse": 23,
+      "tolerance": 0,
+      "explication": "On calcule d'abord la puissance : 2² = 4, puis la multiplication : 5 × 4 = 20, et enfin l'addition : 3 + 20 = 23."
+    },
+    {
+      "id": "q05",
+      "competence": "relatifs",
+      "type": "numerique",
+      "enonce": "Calculer : (−7) + 12.",
+      "reponse": 5,
+      "tolerance": 0,
+      "explication": "On se déplace de 12 vers la droite à partir de −7 : −7 + 12 = 5."
+    },
+    {
+      "id": "q06",
+      "competence": "relatifs",
+      "type": "numerique",
+      "enonce": "Calculer : 4 − 9.",
+      "reponse": -5,
+      "tolerance": 0,
+      "explication": "4 − 9 = 4 + (−9) = −5."
+    },
+    {
+      "id": "q07",
+      "competence": "relatifs",
+      "type": "qcm",
+      "enonce": "Calculer : (−3) × (−6).",
+      "choix": [
+        "−18",
+        "18",
+        "9",
+        "−9"
+      ],
+      "reponse": 1,
+      "explication": "Le produit de deux nombres négatifs est positif : (−3) × (−6) = 18."
+    },
+    {
+      "id": "q08",
+      "competence": "relatifs",
+      "type": "numerique",
+      "enonce": "Calculer : (−36) ÷ 4.",
+      "reponse": -9,
+      "tolerance": 0,
+      "explication": "Le quotient d'un nombre négatif par un nombre positif est négatif : (−36) ÷ 4 = −9."
+    },
+    {
+      "id": "q09",
+      "competence": "fractions",
+      "type": "qcm",
+      "enonce": "Calculer : 2/3 + 1/6.",
+      "choix": [
+        "3/9",
+        "3/6",
+        "2/9",
+        "5/6"
+      ],
+      "reponse": 3,
+      "explication": "On met les fractions au même dénominateur (6) : 2/3 = 4/6, donc 2/3 + 1/6 = 4/6 + 1/6 = 5/6."
+    },
+    {
+      "id": "q10",
+      "competence": "fractions",
+      "type": "numerique",
+      "enonce": "Calculer les trois quarts de 20.",
+      "reponse": 15,
+      "tolerance": 0,
+      "explication": "3/4 × 20 = (3 × 20) ÷ 4 = 60 ÷ 4 = 15. On peut aussi calculer 20 ÷ 4 = 5, puis 5 × 3 = 15."
+    },
+    {
+      "id": "q11",
+      "competence": "fractions",
+      "type": "numerique",
+      "enonce": "Calculer 5/6 − 1/3. Donner le résultat en écriture décimale.",
+      "reponse": 0.5,
+      "tolerance": 0.001,
+      "explication": "5/6 − 1/3 = 5/6 − 2/6 = 3/6 = 1/2 = 0,5."
+    },
+    {
+      "id": "q12",
+      "competence": "fractions",
+      "type": "qcm",
+      "enonce": "Comparer les fractions 3/4 et 7/10.",
+      "choix": [
+        "3/4 > 7/10",
+        "3/4 < 7/10",
+        "3/4 = 7/10"
+      ],
+      "reponse": 0,
+      "explication": "3/4 = 0,75 et 7/10 = 0,7 ; donc 3/4 > 7/10."
+    },
+    {
+      "id": "q13",
+      "competence": "substitution",
+      "type": "numerique",
+      "enonce": "On considère l'expression A = 3x + 5. Calculer A pour x = 4.",
+      "reponse": 17,
+      "tolerance": 0,
+      "explication": "On remplace x par 4 : A = 3 × 4 + 5 = 12 + 5 = 17."
+    },
+    {
+      "id": "q14",
+      "competence": "substitution",
+      "type": "qcm",
+      "enonce": "On considère B = 2x² − 1. Que vaut B pour x = 3 ?",
+      "choix": [
+        "35",
+        "5",
+        "17",
+        "11"
+      ],
+      "reponse": 2,
+      "explication": "B = 2 × 3² − 1 = 2 × 9 − 1 = 18 − 1 = 17."
+    },
+    {
+      "id": "q15",
+      "competence": "substitution",
+      "type": "vrai_faux",
+      "enonce": "Vrai ou faux : si x = −2, alors 5 − 3x = −1.",
+      "reponse": false,
+      "explication": "On remplace x par −2 : 5 − 3 × (−2) = 5 + 6 = 11. L'égalité 5 − 3x = −1 est donc fausse pour x = −2."
+    },
+    {
+      "id": "q16",
+      "competence": "substitution",
+      "type": "numerique",
+      "enonce": "Pour x = 2, calculer 4(x + 3) − 5.",
+      "reponse": 15,
+      "tolerance": 0,
+      "explication": "On calcule d'abord la parenthèse : 2 + 3 = 5 ; puis 4 × 5 = 20 et 20 − 5 = 15."
+    },
+    {
+      "id": "q17",
+      "competence": "equations",
+      "type": "texte",
+      "enonce": "Résoudre l'équation x − 7 = 3. Quelle est la valeur de x ?",
+      "reponses": [
+        "10",
+        "x = 10",
+        "x=10"
+      ],
+      "explication": "On ajoute 7 aux deux membres : x = 3 + 7 = 10."
+    },
+    {
+      "id": "q18",
+      "competence": "equations",
+      "type": "numerique",
+      "enonce": "Résoudre l'équation 5x = 35. Quelle est la valeur de x ?",
+      "reponse": 7,
+      "tolerance": 0,
+      "explication": "On divise les deux membres par 5 : x = 35 ÷ 5 = 7."
+    },
+    {
+      "id": "q19",
+      "competence": "equations",
+      "type": "qcm",
+      "enonce": "Résoudre l'équation 3x + 4 = 19.",
+      "choix": [
+        "15",
+        "23/3",
+        "7",
+        "5"
+      ],
+      "reponse": 3,
+      "explication": "On retranche 4 aux deux membres : 3x = 15 ; puis on divise par 3 : x = 5."
+    },
+    {
+      "id": "q20",
+      "competence": "equations",
+      "type": "numerique",
+      "enonce": "Résoudre l'équation 2x − 5 = x + 3. Quelle est la valeur de x ?",
+      "reponse": 8,
+      "tolerance": 0,
+      "explication": "On retranche x aux deux membres : x − 5 = 3 ; puis on ajoute 5 : x = 8."
+    },
+    {
+      "id": "q21",
+      "competence": "mise_en_equation",
+      "type": "qcm",
+      "enonce": "Un stylo coûte x euros. Trois stylos identiques coûtent 4,50 € au total. Quelle équation traduit cette situation ?",
+      "choix": [
+        "x + 3 = 4,50",
+        "3x = 4,50",
+        "x/3 = 4,50",
+        "3x + 4,50 = 0"
+      ],
+      "reponse": 1,
+      "explication": "Trois stylos coûtent trois fois le prix d'un stylo : 3 × x = 4,50, soit 3x = 4,50."
+    },
+    {
+      "id": "q22",
+      "competence": "mise_en_equation",
+      "type": "numerique",
+      "enonce": "Quatre cahiers identiques et un classeur à 2,50 € coûtent 14,50 € au total. Quel est le prix d'un cahier ?",
+      "reponse": 3,
+      "tolerance": 0.01,
+      "unite": "€",
+      "explication": "Si x est le prix d'un cahier, alors 4x + 2,50 = 14,50, donc 4x = 12 et x = 3 : un cahier coûte 3 €."
+    },
+    {
+      "id": "q23",
+      "competence": "mise_en_equation",
+      "type": "qcm",
+      "enonce": "La loi d'Ohm s'écrit U = R × I, où U est la tension, R la résistance et I l'intensité. Quelle égalité exprime I en fonction de U et de R ?",
+      "choix": [
+        "I = U/R",
+        "I = U × R",
+        "I = R/U",
+        "I = U − R"
+      ],
+      "reponse": 0,
+      "explication": "Pour isoler I, on divise les deux membres par R (R ≠ 0) : I = U ÷ R, soit I = U/R."
+    },
+    {
+      "id": "q24",
+      "competence": "mise_en_equation",
+      "type": "numerique",
+      "enonce": "Un véhicule parcourt 150 km en 2 h à vitesse constante. Quelle est sa vitesse en km/h ?",
+      "reponse": 75,
+      "tolerance": 0,
+      "unite": "km/h",
+      "explication": "La relation est d = v × t, donc v = d ÷ t = 150 km ÷ 2 h = 75 km/h."
+    }
+  ]
+}

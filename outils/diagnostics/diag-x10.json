@@ -1,0 +1,363 @@
+{
+  "id": "diag-x10",
+  "slug": "automatismes-x10",
+  "titre": "Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000",
+  "sous_titre": "Décaler la virgule, estimer, convertir",
+  "description": "Entraînez-vous à décaler la virgule pour multiplier ou diviser par 10, 100 et 1 000, à estimer un ordre de grandeur et à appliquer ces automatismes aux unités et à la chimie. Utilisable en maths comme en sciences, dans toutes les classes ; les applications à la chimie visent particulièrement la Terminale.",
+  "matiere": "Ma",
+  "classes": [
+    "1CAP",
+    "2CAP",
+    "2BP",
+    "TermBP"
+  ],
+  "classe_export": "Diagnostic — Automatismes ×10 et ÷10",
+  "duree_min": 10,
+  "statut": "pilote",
+  "consignes": [
+    "Objectif : multiplier ou diviser un nombre par 10, 100 ou 1 000 en déplaçant la virgule, sans calculatrice.",
+    "20 questions courtes, à traiter en 10 minutes environ. Une seule réponse par question.",
+    "Utilisable en maths comme en sciences, dans toutes les classes ; les applications à la chimie visent particulièrement la Terminale.",
+    "Vous pouvez revenir en arrière avant de valider. À la fin, un bilan par compétence vous est proposé avec des activités d'entraînement."
+  ],
+  "seuils": [
+    {
+      "code": "MI",
+      "libelle": "Maîtrise insuffisante",
+      "min": 0
+    },
+    {
+      "code": "MF",
+      "libelle": "Maîtrise fragile",
+      "min": 40
+    },
+    {
+      "code": "MS1",
+      "libelle": "Maîtrise satisfaisante 1",
+      "min": 60
+    },
+    {
+      "code": "MS2",
+      "libelle": "Maîtrise satisfaisante 2",
+      "min": 75
+    },
+    {
+      "code": "MS3",
+      "libelle": "Maîtrise satisfaisante 3",
+      "min": 88
+    },
+    {
+      "code": "TBM",
+      "libelle": "Très bonne maîtrise",
+      "min": 96
+    }
+  ],
+  "competences": [
+    {
+      "id": "multiplier",
+      "libelle": "Multiplier par 10, 100, 1 000",
+      "description": "Déplacer la virgule vers la droite d'un, deux ou trois rangs, en complétant par des zéros si nécessaire.",
+      "remediations": {
+        "activites": [
+          "2CAP_Ma_Automatismes_Sim",
+          "1CAP_Ma_Automatismes_Eval",
+          "2CAP_Ma_Automatismes_Eval"
+        ],
+        "notes": [
+          "Fiche AP NC-MF-5 — vérifier un calcul numérique impliquant des puissances",
+          "Fiche AP NC-TBM-1 — effectuer des calculs et des comparaisons pour traiter des problèmes"
+        ]
+      }
+    },
+    {
+      "id": "diviser",
+      "libelle": "Diviser par 10, 100, 1 000",
+      "description": "Déplacer la virgule vers la gauche d'un, deux ou trois rangs, en ajoutant des zéros si nécessaire.",
+      "remediations": {
+        "activites": [
+          "2CAP_Ma_Automatismes_Sim",
+          "1CAP_Ma_Automatismes_Eval",
+          "2CAP_Ma_Automatismes_Eval"
+        ],
+        "notes": [
+          "Fiche AP NC-MF-5 — vérifier un calcul numérique impliquant des puissances",
+          "Fiche AP NC-TBM-1 — effectuer des calculs et des comparaisons pour traiter des problèmes"
+        ]
+      }
+    },
+    {
+      "id": "puissances",
+      "libelle": "Puissances de 10 et notation scientifique",
+      "description": "Relier 10, 100 et 1 000 aux puissances de 10 et écrire un nombre en notation scientifique.",
+      "remediations": {
+        "activites": [
+          "1CAP_Ma_Automatismes_Eval",
+          "2CAP_Ma_Automatismes_Eval",
+          "1CAP_Sc_Chimie_Sim"
+        ],
+        "notes": [
+          "Fiche AP NC-MF-5 — vérifier un calcul numérique impliquant des puissances"
+        ]
+      }
+    },
+    {
+      "id": "ordre_de_grandeur",
+      "libelle": "Ordre de grandeur",
+      "description": "Estimer un produit ou un quotient par un calcul approché et repérer un résultat aberrant.",
+      "remediations": {
+        "activites": [
+          "2CAP_Ma_Automatismes_Sim",
+          "1CAP_Sc_Chimie_Sim",
+          "2CAP_Ma_Automatismes_Eval"
+        ],
+        "notes": [
+          "Fiche AP NC-TBM-1 — effectuer des calculs et des comparaisons pour traiter des problèmes",
+          "Fiche AP NC-MF-5 — vérifier un calcul numérique impliquant des puissances"
+        ]
+      }
+    },
+    {
+      "id": "applications",
+      "libelle": "Unités et chimie",
+      "description": "Appliquer le décalage de la virgule aux conversions d'unités (L/mL, cm/mm, g/mg, V/mV) et aux calculs de concentration.",
+      "remediations": {
+        "activites": [
+          "2CAP_Ma_Automatismes_Sim",
+          "1CAP_Sc_Chimie_Sim",
+          "TermBP_Sc_ChimiePH_Sim",
+          "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
+          "TermBP_Sc_ElectriciteEnergieElectrique_Sim"
+        ],
+        "notes": [
+          "Fiche AP G-MF-5 — effectuer des conversions d'unités de longueur",
+          "Fiche AP G-MS2-1 — effectuer des conversions d'unités de longueur"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "competence": "multiplier",
+      "type": "qcm",
+      "enonce": "Calculer : 3,7 × 10.",
+      "choix": [
+        "0,37",
+        "37",
+        "370",
+        "3,07"
+      ],
+      "reponse": 1,
+      "explication": "Multiplier par 10 déplace la virgule d'un rang vers la droite : 3,7 × 10 = 37."
+    },
+    {
+      "id": "q02",
+      "competence": "multiplier",
+      "type": "numerique",
+      "enonce": "Calculer : 4,25 × 100.",
+      "reponse": 425,
+      "tolerance": 0,
+      "explication": "Multiplier par 100 déplace la virgule de deux rangs vers la droite : 4,25 × 100 = 425."
+    },
+    {
+      "id": "q03",
+      "competence": "multiplier",
+      "type": "numerique",
+      "enonce": "Calculer : 0,8 × 1 000.",
+      "reponse": 800,
+      "tolerance": 0,
+      "explication": "Multiplier par 1 000 déplace la virgule de trois rangs vers la droite ; on complète avec des zéros : 0,8 × 1 000 = 800."
+    },
+    {
+      "id": "q04",
+      "competence": "multiplier",
+      "type": "texte",
+      "enonce": "Par quel nombre faut-il multiplier 0,42 pour obtenir 420 ?",
+      "reponses": [
+        "1000",
+        "1 000",
+        "1000,0",
+        "1 000,0",
+        "mille"
+      ],
+      "explication": "0,42 × 1 000 = 420 : multiplier par 1 000 déplace la virgule de trois rangs vers la droite."
+    },
+    {
+      "id": "q05",
+      "competence": "diviser",
+      "type": "qcm",
+      "enonce": "Calculer : 85 ÷ 10.",
+      "choix": [
+        "0,85",
+        "850",
+        "8,05",
+        "8,5"
+      ],
+      "reponse": 3,
+      "explication": "Diviser par 10 déplace la virgule d'un rang vers la gauche : 85 ÷ 10 = 8,5."
+    },
+    {
+      "id": "q06",
+      "competence": "diviser",
+      "type": "numerique",
+      "enonce": "Calculer : 7,4 ÷ 100.",
+      "reponse": 0.074,
+      "tolerance": 0.0001,
+      "explication": "Diviser par 100 déplace la virgule de deux rangs vers la gauche : 7,4 ÷ 100 = 0,074."
+    },
+    {
+      "id": "q07",
+      "competence": "diviser",
+      "type": "numerique",
+      "enonce": "Calculer : 6 ÷ 1 000.",
+      "reponse": 0.006,
+      "tolerance": 0.0001,
+      "explication": "Diviser par 1 000 déplace la virgule de trois rangs vers la gauche : 6 ÷ 1 000 = 0,006."
+    },
+    {
+      "id": "q08",
+      "competence": "diviser",
+      "type": "vrai_faux",
+      "enonce": "Vrai ou faux : 4,2 ÷ 10 = 0,42.",
+      "reponse": true,
+      "explication": "Diviser par 10 déplace la virgule d'un rang vers la gauche : 4,2 ÷ 10 = 0,42. L'égalité est vraie."
+    },
+    {
+      "id": "q09",
+      "competence": "puissances",
+      "type": "qcm",
+      "enonce": "À quelle puissance de 10 le nombre 1 000 est-il égal ?",
+      "choix": [
+        "10³",
+        "10²",
+        "10⁴",
+        "10⁻³"
+      ],
+      "reponse": 0,
+      "explication": "1 000 = 10 × 10 × 10 = 10³."
+    },
+    {
+      "id": "q10",
+      "competence": "puissances",
+      "type": "qcm",
+      "enonce": "Quel nombre est égal à 10⁻² ?",
+      "choix": [
+        "0,1",
+        "−100",
+        "0,01",
+        "−2"
+      ],
+      "reponse": 2,
+      "explication": "10⁻² = 1 ÷ 10² = 1 ÷ 100 = 0,01."
+    },
+    {
+      "id": "q11",
+      "competence": "puissances",
+      "type": "qcm",
+      "enonce": "Parmi ces écritures, laquelle est la notation scientifique de 45 000 ?",
+      "choix": [
+        "45 × 10³",
+        "4,5 × 10³",
+        "0,45 × 10⁵",
+        "4,5 × 10⁴"
+      ],
+      "reponse": 3,
+      "explication": "En notation scientifique, le nombre s'écrit a × 10ⁿ avec 1 ≤ a < 10. Or 45 000 = 4,5 × 10 000 = 4,5 × 10⁴. Les écritures 45 × 10³ et 0,45 × 10⁵ sont égales à 45 000 mais ne sont pas en notation scientifique ; 4,5 × 10³ = 4 500."
+    },
+    {
+      "id": "q12",
+      "competence": "puissances",
+      "type": "numerique",
+      "enonce": "Calculer : 5 × 10⁻².",
+      "reponse": 0.05,
+      "tolerance": 0.0001,
+      "explication": "10⁻² = 0,01, donc 5 × 10⁻² = 5 × 0,01 = 0,05."
+    },
+    {
+      "id": "q13",
+      "competence": "ordre_de_grandeur",
+      "type": "qcm",
+      "enonce": "Sans calculatrice, quel est un ordre de grandeur de 19,8 × 51 ?",
+      "choix": [
+        "100",
+        "1 000",
+        "10 000",
+        "10"
+      ],
+      "reponse": 1,
+      "explication": "19,8 est proche de 20 et 51 est proche de 50 : 20 × 50 = 1 000. La valeur exacte est 1 009,8."
+    },
+    {
+      "id": "q14",
+      "competence": "ordre_de_grandeur",
+      "type": "qcm",
+      "enonce": "Sans calculatrice, le quotient 612 ÷ 0,98 est proche de :",
+      "choix": [
+        "600",
+        "6 000",
+        "60",
+        "60 000"
+      ],
+      "reponse": 0,
+      "explication": "0,98 est proche de 1, donc 612 ÷ 0,98 est proche de 612 ÷ 1 = 612, soit environ 600. La valeur exacte est d'ailleurs voisine de 624,5."
+    },
+    {
+      "id": "q15",
+      "competence": "ordre_de_grandeur",
+      "type": "vrai_faux",
+      "enonce": "Vrai ou faux : 8,2 ÷ 0,1 = 0,82.",
+      "reponse": false,
+      "explication": "Diviser par 0,1 revient à multiplier par 10 : 8,2 ÷ 0,1 = 82, et non 0,82."
+    },
+    {
+      "id": "q16",
+      "competence": "applications",
+      "type": "numerique",
+      "enonce": "Convertir 47 mm en centimètres (cm).",
+      "reponse": 4.7,
+      "tolerance": 0.001,
+      "unite": "cm",
+      "explication": "1 cm = 10 mm, donc 47 mm = 47 ÷ 10 = 4,7 cm."
+    },
+    {
+      "id": "q17",
+      "competence": "applications",
+      "type": "numerique",
+      "enonce": "Convertir 3,5 V en millivolts (mV).",
+      "reponse": 3500,
+      "tolerance": 0,
+      "unite": "mV",
+      "explication": "1 V = 1 000 mV, donc 3,5 V = 3,5 × 1 000 = 3 500 mV."
+    },
+    {
+      "id": "q18",
+      "competence": "applications",
+      "type": "numerique",
+      "enonce": "Convertir 0,75 g en milligrammes (mg).",
+      "reponse": 750,
+      "tolerance": 0,
+      "unite": "mg",
+      "explication": "1 g = 1 000 mg, donc 0,75 g = 0,75 × 1 000 = 750 mg."
+    },
+    {
+      "id": "q19",
+      "competence": "applications",
+      "type": "numerique",
+      "enonce": "Une solution contient 0,20 mol de soluté dans 100 mL de solution. Calculer sa concentration en mol/L.",
+      "reponse": 2,
+      "tolerance": 0.001,
+      "unite": "mol/L",
+      "explication": "On convertit le volume : 100 mL = 0,1 L. Puis c = n ÷ V = 0,20 mol ÷ 0,1 L = 2 mol/L."
+    },
+    {
+      "id": "q20",
+      "competence": "applications",
+      "type": "numerique",
+      "enonce": "Une solution de concentration 0,10 mol/L contient 0,025 mol de soluté. Quel volume de solution, en millilitres, cela représente-t-il ?",
+      "reponse": 250,
+      "tolerance": 0.01,
+      "unite": "mL",
+      "explication": "V = n ÷ c = 0,025 mol ÷ 0,10 mol/L = 0,25 L = 250 mL."
+    }
+  ]
+}

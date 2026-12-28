@@ -1,0 +1,3904 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔬 Chimie CAP — Exploration Interactive</title>
+<style>
+:root {
+  --bg: #090d16;
+  --bg2: #0f172a;
+  --ink: #f1f5f9;
+  --mut: #94a3b8;
+  --line: rgba(255, 255, 255, 0.08);
+  --acc: #38bdf8;
+  --acc-glow: rgba(56, 189, 248, 0.25);
+  --acc2: #34d399;
+  --acc2-glow: rgba(52, 211, 153, 0.25);
+  --warn: #fbbf24;
+  --danger: #ef4444;
+  --panel: rgba(15, 23, 42, 0.65);
+  --chip: rgba(30, 41, 59, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Background starry effect */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 150px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 80px 220px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 300px 180px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 250px 340px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 450px 120px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 580px 290px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 700px 190px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 850px 50px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 920px 400px, #fff, rgba(0,0,0,0));
+  background-size: 1000px 600px;
+  opacity: 0.25;
+  z-index: -1;
+  pointer-events: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.bar h1 {
+  font-size: 1.15rem;
+  margin: 0;
+  font-weight: 800;
+  background: linear-gradient(135deg, #38bdf8, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar .tag {
+  font-size: 0.72rem;
+  color: var(--acc2);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+nav.tabs button {
+  background: var(--chip);
+  color: var(--mut);
+  border: 1px solid var(--glass-border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+nav.tabs button:hover {
+  color: var(--ink);
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.15);
+}
+
+nav.tabs button.on {
+  background: var(--acc);
+  color: #0f172a;
+  border-color: var(--acc);
+  font-weight: 700;
+  box-shadow: 0 0 12px var(--acc-glow);
+}
+
+#muteBtn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mut);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+#muteBtn:hover {
+  color: var(--ink);
+  border-color: var(--mut);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+section {
+  display: none;
+  animation: fade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+section.on {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glassmorphism panels */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  border-left: 3px solid var(--acc);
+  padding-left: 10px;
+}
+
+/* Volets rétractables (partie texte à droite de l'échelle) */
+details.panel summary {
+  cursor: pointer;
+  list-style: none;
+  margin: -4px 0 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  border-left: 3px solid var(--acc);
+  padding-left: 10px;
+  user-select: none;
+}
+details.panel summary::-webkit-details-marker { display: none; }
+details.panel summary::before {
+  content: '▸';
+  color: var(--acc);
+  display: inline-block;
+  width: 16px;
+  margin-left: -16px;
+}
+details.panel[open] summary::before { content: '▾'; }
+details.panel .muted { margin-top: 0; }
+
+.muted {
+  color: var(--mut);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* Accueil Hero Grid */
+.hero {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  margin: 0 0 8px;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+.hero p {
+  color: var(--mut);
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--acc);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--acc), var(--acc2));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card .ico {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  margin: 8px 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.card p {
+  margin: 0 0 24px;
+  color: var(--mut);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.card .go {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  color: var(--acc);
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: transform 0.2s ease;
+}
+
+.card:hover .go {
+  transform: translateX(4px);
+}
+
+/* ÉCHELLE ACTIVITY */
+.ech-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .ech-wrap { grid-template-columns: 1fr; }
+}
+
+/* panneau texte rétractable : le canvas prend toute la largeur */
+.ech-wrap.collapsed { grid-template-columns: minmax(0, 1fr); }
+.ech-wrap.collapsed .ech-side { display: none; }
+
+.scenebox {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #f0f6fc 0%, #d7e3ef 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(15, 23, 42, 0.08);
+  aspect-ratio: 16/9;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  max-height: 580px;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.scalebar {
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: var(--mut);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.scalebar b {
+  color: #fff;
+}
+
+.ruler {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  bottom: 20px;
+  width: 50px;
+  border-right: 1px solid rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+}
+
+.ruler .tick {
+  position: absolute;
+  right: 6px;
+  font-size: 0.65rem;
+  color: #475569;
+  transform: translateY(-50%);
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.controls button {
+  background: var(--acc);
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--acc-glow);
+}
+
+.controls button.sec {
+  background: var(--chip);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+}
+
+.controls button.sec:hover {
+  background: rgba(255,255,255,0.06);
+  box-shadow: none;
+}
+
+.controls .now {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 0.86rem;
+}
+
+.controls .now b {
+  color: var(--acc2);
+}
+
+.legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.legend span {
+  font-size: 0.76rem;
+  color: var(--mut);
+  background: var(--chip);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+/* PUISSANCES DE 10 & CONVERTISSEUR */
+table.pw {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 0.88rem;
+}
+
+table.pw th, table.pw td {
+  border: 1px solid var(--glass-border);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+table.pw th {
+  background: rgba(14, 24, 48, 0.8);
+  font-weight: 700;
+  color: var(--acc);
+}
+
+table.pw tr {
+  transition: background 0.2s ease;
+}
+
+table.pw tr[data-e]:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+input[type=number], input[type=text] {
+  background: #0f172a;
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+input[type=number]:focus, input[type=text]:focus {
+  border-color: var(--acc);
+}
+
+button.act {
+  background: var(--acc2);
+  color: #081a13;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button.act:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--acc2-glow);
+}
+
+button.ghost {
+  background: var(--chip);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 600;
+}
+
+button.ghost:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.toast {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: none;
+  line-height: 1.5;
+  font-size: 0.88rem;
+}
+
+.toast.ok {
+  background: rgba(16, 185, 129, 0.1);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.toast.no {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* MOLECULE BUILDER */
+.atombasket {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.atom {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.15);
+  font-weight: 700;
+  color: #0f172a;
+  user-select: none;
+  box-shadow: inset -4px -4px 10px rgba(0,0,0,0.4), 2px 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.atom:hover {
+  transform: scale(1.1);
+}
+
+.atom small {
+  font-weight: 500;
+  font-size: 0.6rem;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #f4f7fb 0%, #dbe4ee 100%);
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+}
+
+#molCanvas {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 380px;
+  cursor: grab;
+}
+
+#molCanvas:active {
+  cursor: grabbing;
+}
+
+/* ACIDES & CLP */
+.picto {
+  width: 86px;
+  height: 86px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.picto.sel {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.4);
+}
+
+.picto .emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.picto .lbl {
+  color: #1e293b;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.tag {
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: #fff;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  transition: transform .1s, border-color .1s;
+}
+.tag:active { cursor: grabbing; transform: scale(0.96); }
+.tag:hover { border-color: var(--acc); }
+
+.pictorow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* FLOTTABILITÉ GRANULAIRE */
+.gran-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .gran-wrap { grid-template-columns: 1fr; }
+}
+
+.shakebox {
+  position: relative;
+  background: radial-gradient(circle at 50% 30%, #152445 0%, #060a12 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 8px;
+  aspect-ratio: 16/9;
+  max-height: 520px;
+}
+
+#granCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+#naclCanvas, #mCanvas, #histCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.gran-ctrls {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.gran-ctrls button {
+  background: var(--acc);
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.86rem;
+  transition: all 0.2s ease;
+}
+
+.gran-ctrls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--acc-glow);
+}
+
+.gran-ctrls button.sec {
+  background: var(--chip);
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+}
+
+.gran-ctrls button.sec:hover {
+  background: rgba(255,255,255,0.06);
+  box-shadow: none;
+}
+
+.gran-ctrls label {
+  color: var(--mut);
+  font-size: 0.86rem;
+}
+
+.gran-ctrls select {
+  background: #0f172a;
+  color: var(--ink);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.gran-ctrls input[type=range] {
+  width: 150px;
+  accent-color: var(--acc);
+}
+
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  color: var(--mut);
+  font-size: 0.76rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--chip);
+  border-radius: 6px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mut);
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>🔬 Chimie CAP · Exploration</h1>
+    <span class="tag">Programme 2026-2027</span>
+    <button id="muteBtn" title="Musique d'ambiance">🔊 Ambiance</button>
+    <nav class="tabs" id="tabs">
+      <button data-tab="accueil" class="on">Accueil</button>
+      <button data-tab="echelle">Échelle &amp; Puissances de 10</button>
+      <button data-tab="age">Quel âge ? L'eau</button>
+      <button data-tab="masse">Masse &amp; Conservation</button>
+      <button data-tab="molecule">Construire une molécule</button>
+      <button data-tab="acides">Sécurité Chimique</button>
+      <button data-tab="granulaire">Flottabilité granulaire</button>
+      <button data-tab="histoire">Histoire des sciences</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<!-- ============ ACCUEIL ============ -->
+<section id="accueil" class="on">
+  <div class="hero">
+    <h2>La matière, de l'humain au proton</h2>
+    <p>Explorez les dimensions de la matière, des ordres de grandeur subatomiques jusqu'à l'échelle macroscopique. Activités conformes au programme officiel de CAP Sciences Physiques.</p>
+  </div>
+  <div class="cards">
+    <div class="card" data-go="echelle">
+      <div class="ico">🌌</div>
+      <h3>Échelle &amp; Puissances de 10</h3>
+      <p>Zoomez continûment de l'adulte (1,7 m) au proton (10⁻¹⁵ m). Fourmi, bactérie, virus, ADN, atomes à l'échelle réelle. Glisse à gauche = ×10 vers le petit : la fourmi apparaît, l'humain grossit et sort à droite. Tableau de puissances synchronisé + convertisseur.</p>
+      <span class="go">Explorer →</span>
+    </div>
+    <div class="card" data-go="age">
+      <div class="ico">💧</div>
+      <h3>Quel âge ? L'eau</h3>
+      <p>Découvrez comment les atomes de CHNOPS circulent, et l'âge millénaire de l'eau que vous buvez.</p>
+      <span class="go">Analyser →</span>
+    </div>
+    <div class="card" data-go="molecule">
+      <div class="ico">⚛️</div>
+      <h3>Molécule en 3D</h3>
+      <p>Assemblez des atomes. Le moteur 3D calcule la forme spatiale en temps réel (VSEPR) avec rotation interactive.</p>
+      <span class="go">Construire →</span>
+    </div>
+    <div class="card" data-go="acides">
+      <div class="ico">⚠️</div>
+      <h3>Sécurité Chimique</h3>
+      <p>Mesurez des pH courants du quotidien. Testez vos connaissances sur les pictogrammes CLP de sécurité.</p>
+      <span class="go">Tester →</span>
+    </div>
+    <div class="card" data-go="granulaire">
+      <div class="ico">🥫</div>
+      <h3>Flottabilité granulaire</h3>
+      <p>Faites remonter une balle enfouie dans le sable par fluidisation vibrationnelle. Sécurité des silos à grains.</p>
+      <span class="go">Visualiser →</span>
+    </div>
+    <div class="card" data-go="masse">
+      <div class="ico">⚖️</div>
+      <h3>Masse &amp; Conservation</h3>
+      <p>D'où vient votre masse ? Les tonnes de matière qui transitent par votre corps, et le principe de Lavoisier.</p>
+      <span class="go">Découvrir →</span>
+    </div>
+    <div class="card" data-go="histoire">
+      <div class="ico">📜</div>
+      <h3>Histoire des sciences</h3>
+      <p>De l'atome de Démocrite à la taille des molécules (Franklin, Einstein), en passant par Lavoisier, Dalton et Mendeleïev.</p>
+      <span class="go">Remonter le temps →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉCHELLE + PUISSANCES (FUSIONNÉS) ============ -->
+<section id="echelle">
+  <div class="ech-wrap" id="echWrap">
+    <div>
+      <div class="scenebox" id="scenebox">
+        <svg id="scene" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-label="Échelle de la matière"></svg>
+        <div class="scalebar" id="scalebar"></div>
+        <div class="ruler" id="ruler"></div>
+      </div>
+      <div class="controls">
+        <button id="zoomOut">⟵ Dézoomer (×10)</button>
+        <button id="zoomIn">Zoomer ×10 ⟶</button>
+        <button class="sec" id="resetEch">↺ Humain</button>
+        <button class="sec" id="echToggle" onclick="toggleEchText()">◀ Masquer le texte</button>
+        <span class="now" id="nowLabel"></span>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="ech-side">
+      <details class="panel" open>
+        <summary>À lire — zoom ×10, décalage logique</summary>
+        <p class="muted">Chaque objet est dessiné à <b>son échelle relative réelle</b>. Quand vous zoomez <b>×10</b> (un pas = une décade), les objets défilent : la fourmi, invisible, <b>apparaît</b> ; l'humain, trop grand, <b>grossit et sort par la droite</b> (effet de plongée). Glisse à gauche pour zoomer vers le petit, à droite pour dézoomer. Axe log en bas : 10ⁿ m.</p>
+        <p class="muted" id="decadeLive" style="font-weight:700;color:var(--acc)"></p>
+      </details>
+      <details class="panel" open>
+        <summary>Puissances de 10 — du mètre au nanomètre (synchronisé)</summary>
+        <p class="muted">Le programme CAP utilise la concentration massique (g/L) et l'échelle microscopique. Les tailles atomiques et moléculaires se comptent en nanomètres (nm = 10⁻⁹ m) ; la gravure des microprocesseurs modernes atteint ~3 à 14 nm. La ligne en surbrillance correspond à la décade affichée.</p>
+        <table class="pw" id="pwTable"></table>
+      </details>
+      <details class="panel" open>
+        <summary>Convertisseur d'unités</summary>
+        <div class="row">
+          <label class="muted">Longueur (en mètres) :</label>
+          <input type="number" id="convIn" step="any" value="1.7">
+          <button class="act" onclick="conv()">Convertir</button>
+        </div>
+        <div id="convOut" class="row" style="margin-top:10px"></div>
+        <p class="muted" style="margin-top:8px">Exemples : un cheveu ≈ 1×10⁻⁴ m, un globule rouge ≈ 8×10⁻⁶ m, le VIH ≈ 1,2×10⁻⁷ m, l'ADN ≈ 2×10⁻⁹ m (2 nm), l'atome de carbone ≈ 2×10⁻¹⁰ m.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGE / EAU ============ -->
+<section id="age">
+  <div class="panel" style="grid-column:1/-1">
+    <h3>Le voyage d'une molécule</h3>
+    <p class="muted">Les atomes (H, O, C, N) circulent sur Terre depuis des milliards d'années, sans être créés ni détruits (Lavoisier). Choisissez un cycle et suivez le périple de plusieurs molécules.</p>
+  </div>
+  <div class="gran-wrap">
+    <div>
+      <div class="canvas-container"><canvas id="waterCanvas" width="720" height="430"></canvas></div>
+      <div class="row" style="margin-top:12px; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="act" id="waterPlay" onclick="toggleWaterPlay()">⏸ Pause</button>
+        <label class="muted">Vitesse</label>
+        <input type="range" id="waterSpeed" min="1" max="10" value="4" style="flex:0 0 150px" oninput="waterSpeedV=+this.value">
+        <button class="ghost" onclick="setCycle('eau')">💧 Eau</button>
+        <button class="ghost" onclick="setCycle('carbone')">🍃 Carbone</button>
+        <button class="ghost" onclick="setCycle('azote')">🌬️ Azote</button>
+        <button class="ghost" onclick="setCycle(waterCycleMode)">↺ Recommencer</button>
+      </div>
+      <div id="waterStage" class="toast" style="display:block; margin-top:10px;"></div>
+      <div id="waterEq" class="toast" style="display:block; margin-top:8px;"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3 id="cycleTitle">Le cycle de l'eau</h3>
+        <p class="muted" id="cycleInfo">L'eau circule en boucle : évaporation, précipitations, infiltration, évapotranspiration, transpiration, combustion, photolyse UV.</p>
+        <h3 style="margin-top:16px">Un principe de conservation</h3>
+        <p class="muted">La matière circule en boucle : « rien ne se perd, rien ne se crée, tout se transforme » (Lavoisier, 1789). Les atomes qui vous composent ont été des nuages, des plantes, des animaux… avant d'être vous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MASSE & CONSERVATION ============ -->
+<section id="masse">
+  <div class="panel" style="grid-column:1/-1">
+    <h3>D'où vient ta masse ?</h3>
+    <p class="muted">À la naissance tu pesais ~3,5 kg ; adulte ~70 kg. La différence vient de la <b>matière qui t'a traversé</b> (nourriture, eau, O₂) dont tu n'as rejeté qu'une partie. Et surtout : les atomes de ton corps <b>ne sont plus les mêmes</b> qu'à ta naissance — ils ont tous été remplacés. Comme un <b>temple japonais toujours neuf</b>, ou une voiture dont on change presque toutes les pièces.</p>
+  </div>
+  <div class="gran-wrap">
+    <div>
+      <div class="row" style="gap:12px; flex-wrap:wrap; align-items:center;">
+        <label class="muted">Âge à atteindre :</label>
+        <input type="range" id="massAgeSlider" min="1" max="90" step="1" value="16" style="flex:1; min-width:150px" oninput="massSetTarget(+this.value)">
+        <span id="massAgeLbl" class="muted" style="font-weight:700;">16 ans</span>
+        <button class="act" id="massPlay" onclick="massTogglePlay()">▶ Jouer</button>
+      </div>
+      <canvas id="mCanvas" width="900" height="520"></canvas>
+      <div class="row" style="margin-top:10px; gap:18px; justify-content:center; flex-wrap:wrap;">
+        <span class="muted">🔵 Entrée (nourriture + eau + O₂)</span>
+        <span class="muted">🟠 Sortie (surtout CO₂ expiré)</span>
+        <span class="muted">⚪ Atomes remplacés en continu</span>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Lavoisier et le temple japonais</h3>
+        <p class="muted">« Rien ne se perd, rien ne se crée, tout se transforme » (Lavoisier, 1789). Ton corps conserve sa forme mais renouvelle sans cesse sa matière : comme un temple japonais reconstruit à l'identique, ou une voiture dont on a changé presque toutes les pièces, tu es toujours « toi » sans être fait des mêmes atomes qu'avant.</p>
+        <p class="muted" style="margin-top:10px">💨 <b>On maigrit en expirant</b> : la matière que tu perds sort surtout sous forme de <b>CO₂</b> soufflé par les poumons (et d'eau, urine, sueur). Le « caca » ne compte pas vraiment : il n'a fait que traverser le tube digestif sans jamais être absorbé — il est déjà « topologiquement extérieur » à ton organisme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOLECULE ============ -->
+<section id="molecule">
+  <div class="panel">
+    <h3>Construire une molécule</h3>
+    <p class="muted"><b>Mode 2D :</b> <b>glissez un atome du panier</b> sur la grille. Rapprochez deux atomes pour créer une liaison <b>simple</b> ; <b>cliquez sur une liaison</b> pour changer son ordre (simple → double → triple → simple). Avec les <b>✂️ Ciseaux</b>, cliquez un atome pour le supprimer ou une liaison pour la couper. Glissez un atome pour le repositionner, ou glissez dans le vide pour déplacer toute la molécule.
+    <b>Mode 3D :</b> la molécule <b>légale</b> adopte sa géométrie VSEPR ; glissez dans le vide pour pivoter, sur un atome pour le déplacer. <b>⚡ Polarisation</b> montre les charges partielles δ+/δ−.</p>
+    <div class="atombasket" id="basket" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:16px; gap:8px; flex-wrap:wrap;">
+      <button class="act" id="btnMode2D" onclick="setDimension('2D')">2D (Édition)</button>
+      <button class="ghost" id="btnMode3D" onclick="setDimension('3D')">3D (Géométrie)</button>
+      <button class="ghost" id="btnStyle" onclick="toggleStyle()">Bâtonnets</button>
+      <button class="ghost" id="btnScissor" onclick="toggleScissor()">✂️ Ciseaux : OFF</button>
+      <button class="ghost" id="btnPol" onclick="togglePol()">⚡ Polarisation : OFF</button>
+      <button class="ghost" id="btnGame" onclick="toggleGame()">🎲 Jeu inverse</button>
+      <button class="ghost" onclick="molClear()">↺ Vider</button>
+      <button class="ghost" onclick="zoomView(1.2)" title="Zoomer">🔍 +</button>
+      <button class="ghost" onclick="zoomView(0.8)" title="Dézoomer">🔍 −</button>
+      <button class="ghost" onclick="resetView()" title="Recentrer la vue">🎯 Recentrer</button>
+      <button class="ghost" onclick="minimizeEnergy()" title="Optimiser la géométrie">⚡ Conformère min.</button>
+    </div>
+    <div id="molValidate" class="toast" style="margin-top:10px;display:none"></div>
+  </div>
+  <div class="panel" style="padding:10px;">
+    <div class="canvas-container"><canvas id="molCanvas" width="600" height="380"></canvas></div>
+    <div id="molName" class="toast" style="display:block"></div>
+    <div id="molSafety" style="margin-top:10px; display:none; background:#f4f7fb; border:1px solid rgba(15,23,42,0.12); border-radius:10px; padding:10px 14px;">
+      <div id="molPictos" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
+      <div id="molTemps" class="muted" style="margin-top:8px; font-size:0.85rem; color:#334155;"></div>
+    </div>
+  </div>
+  <div class="panel" id="gamePanel" style="margin-top:16px; display:none;">
+    <h3>🎲 Jeu inverse — analyse une molécule</h3>
+    <p class="muted">Une molécule est affichée (déjà construite). À toi de : (1) donner sa <b>formule brute</b>, (2) glisser son <b>nom</b> dans l'étiquette, (3) cocher ses <b>pictogrammes de danger CLP</b>.</p>
+    <button class="act" onclick="newRound()">🎲 Nouvelle molécule</button>
+    <div id="gameFormula" class="row" style="margin-top:12px; align-items:center;">
+      <span class="muted">Formule brute :</span>
+      <input id="formulaInput" style="flex:0 0 160px; padding:8px; border-radius:8px; border:1px solid var(--line); background:#0b1220; color:#fff;" placeholder="ex. H2O">
+      <button class="ghost" onclick="checkFormula()">Vérifier</button>
+      <span id="formulaOut"></span>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="muted" style="margin-bottom:6px;">Glisse le bon nom dans l'étiquette :</div>
+      <div id="nameBank" class="row" style="gap:8px; flex-wrap:wrap;"></div>
+      <div id="nameDrop" class="dropzone" style="margin-top:10px; min-height:46px; border:2px dashed var(--glass-border); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--mut);">⤵️ Étiquette molécule</div>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="muted" style="margin-bottom:6px;">Pictogrammes de danger (CLP) :</div>
+      <div class="pictorow" id="pictosGame" style="margin:0;"></div>
+      <div class="row" style="margin-top:12px; gap:8px;">
+        <button class="ghost" onclick="checkDanger()">Vérifier le danger</button>
+        <span id="dangerOut"></span>
+      </div>
+    </div>
+    <button class="ghost" style="margin-top:12px;" onclick="checkGame()">🏁 Valider tout</button>
+    <div id="gameResult" class="toast" style="display:none; margin-top:12px;"></div>
+  </div>
+</section>
+
+<!-- ============ ACIDES & SECURITE ============ -->
+<section id="acides">
+  <div class="panel">
+    <h3>Échelle interactive de pH</h3>
+    <p class="muted">Le pH caractérise le niveau d'acidité d'une solution aqueuse (mesure sans calculs de dosage). Ajustez la valeur ci-dessous pour voir l'effet de l'acidité et des exemples du quotidien.</p>
+    <div class="row" style="margin-top:12px">
+      <label class="muted">pH :</label>
+      <input type="range" id="ph" min="0" max="14" step="0.5" value="7" style="flex:1; accent-color: var(--acc);" oninput="phShow()">
+      <span id="phVal" style="min-width:60px; font-weight:800; font-size: 1.1rem; text-align: right; color: var(--acc2);">7</span>
+    </div>
+    <div id="phInfo" class="toast" style="display:block"></div>
+  </div>
+  <div class="panel">
+    <h3>1. La signification des pictogrammes</h3>
+    <p class="muted">À quoi correspond ce pictogramme ? Cliquez sur la bonne signification.</p>
+    <div class="row" style="gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+      <span id="clpScore" class="tag" style="cursor:default;">🎯 Score : 0 / 0</span>
+      <span id="clpTimer" class="tag" style="cursor:default; display:none;">⏱ 60 s</span>
+      <button class="ghost" id="clpChronoBtn" onclick="clpToggleChrono()">⏱ Mode chrono : OFF</button>
+    </div>
+    <div id="clpPic" style="text-align:center; margin:14px 0; min-height:70px;"></div>
+    <div id="clpChoices" class="row" style="gap:8px; flex-wrap:wrap; justify-content:center;"></div>
+    <div id="clpOut" class="toast" style="margin-top:12px; display:none;"></div>
+  </div>
+  <div class="panel">
+    <h3>2. Les produits et leurs pictogrammes</h3>
+    <p class="muted">Sélectionnez les pictogrammes de sécurité correspondants au produit demandé pour valider vos connaissances.</p>
+    <div class="pictorow" id="pictos" style="margin:16px 0"></div>
+    <div id="safeQ" style="font-weight: 700; color: #fff; margin-bottom: 12px;"></div>
+    <div class="row">
+      <button class="act" onclick="safeCheck()">Vérifier ma réponse</button>
+      <button class="ghost" onclick="safeNext()">Autre produit</button>
+    </div>
+    <div id="safeOut" class="toast"></div>
+  </div>
+</section>
+
+<!-- ============ FLOTTABILITÉ GRANULAIRE ============ -->
+<section id="granulaire">
+  <div class="panel" style="grid-column:1/-1">
+    <div class="row" style="gap:8px; flex-wrap:wrap;">
+      <button class="act" id="granTabFlot" onclick="granSetView('flot')">🌊 Flottabilité granulaire</button>
+      <button class="ghost" id="granTabDissolution" onclick="granSetView('dissolution')">🧂 Dissolution &amp; cristallisation</button>
+    </div>
+  </div>
+
+  <div id="granViewFlot">
+    <div class="gran-wrap">
+      <div class="gran-left">
+        <div class="shakebox">
+          <canvas id="granCanvas" width="900" height="520"></canvas>
+        </div>
+        <div class="gran-ctrls">
+          <label>Milieu d'étude :</label>
+          <select id="granMedium">
+            <option value="sable">Sable sec</option>
+            <option value="pois">Pois chiches</option>
+            <option value="eau">Eau (fluide newtonien)</option>
+            <option value="maizena">Maïzena + eau (non-newtonien)</option>
+          </select>
+          <button id="granVib">▶ Démarrer vibrations</button>
+          <label>Fréquence : <span id="granHzLbl" style="color: var(--acc); font-weight:700;">35</span> Hz</label>
+          <input type="range" id="granHz" min="5" max="80" value="35">
+          <button class="sec" id="granSpeed">⏱ Vitesse ×1</button>
+          <button class="sec" id="granReset">↺ Enfouir la balle</button>
+          <span id="granState" class="muted" style="margin-left:auto; font-weight: 700; color:#fff"></span>
+        </div>
+      </div>
+      <div class="gran-right">
+        <div class="panel">
+          <h3>Explications physiques</h3>
+          <p class="muted" id="granExplain"></p>
+          <h3 style="margin-top:16px">Application métier : silo à grains</h3>
+          <p class="muted">Lorsqu'un milieu granulaire est soumis à des vibrations (ou lors de la vidange d'un silo), il se fluidifie. Un opérateur marchant sur le grain peut s'enfoncer instantanément, de la même manière que dans des sables mouvants. C'est un risque majeur d'ensevelissement en industrie céréalière (consigne de sécurité stricte : port de harnais et interdiction d'accès lors du fonctionnement).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="granViewDissolution" style="display:none">
+    <div class="gran-wrap">
+      <div class="gran-left">
+        <div class="shakebox">
+          <canvas id="naclCanvas" width="720" height="400"></canvas>
+        </div>
+        <div class="gran-ctrls">
+          <button class="act" id="naclDissolve">💧 Dissoudre (ajouter de l'eau)</button>
+          <button class="ghost" id="naclCrystal">☀️ Cristalliser (évaporer l'eau)</button>
+          <button class="sec" id="naclSpeed">⏱ Vitesse ×1</button>
+          <span id="naclState" class="muted" style="margin-left:auto; font-weight:700; color:#fff"></span>
+        </div>
+      </div>
+      <div class="gran-right">
+        <div class="panel">
+          <h3>La dissolution aqueuse (NaCl)</h3>
+          <p class="muted">Dans l'eau, le sel de table (NaCl) se dissocie : les molécules d'eau, polaires, hydratent les ions — l'<b>oxygène δ⁻</b> se tourne vers <b>Na⁺</b>, les <b>hydrogènes δ⁺</b> vers <b>Cl⁻</b>. En évaporant l'eau (cristallisation), les ions se réassemblent en cristal ordonné.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTOIRE DES SCIENCES ============ -->
+<section id="histoire">
+  <div class="panel" style="grid-column:1/-1">
+    <h3>Histoire des sciences — la théorie atomique</h3>
+    <p class="muted">De l'« atome » insécable de Démocrite à la taille des molécules mesurée par Franklin et Einstein. Choisissez un savant et observez son expérience.</p>
+  </div>
+  <div class="gran-wrap">
+    <div>
+      <div class="row" style="gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button class="ghost" onclick="histSet('democrite')">🏛️ Démocrite</button>
+        <button class="ghost" onclick="histSet('franklin')">🫧 Franklin</button>
+        <button class="ghost" onclick="histSet('lavoisier')">⚖️ Lavoisier</button>
+        <button class="ghost" onclick="histSet('dalton')">🔬 Dalton</button>
+        <button class="ghost" onclick="histSet('mendeleev')">📊 Mendeleïev</button>
+        <button class="ghost" onclick="histSet('einstein')">🌾 Einstein</button>
+      </div>
+      <div class="canvas-container"><canvas id="histCanvas" width="720" height="440"></canvas></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3 id="histTitle">Démocrite</h3>
+        <p class="muted" id="histDesc">Coupe la matière en deux, encore en deux… jusqu'à une particule insécable : l'« atomos » (l'atome).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  Chimie CAP interactive — Simulation conforme aux instructions officielles du programme. Réalisation sans dépendance réseau externe.
+</footer>
+
+<!-- ===================== SVG SYMBOLES (échelle) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f4f8fc"/>
+    <stop offset="100%" stop-color="#dbe6f0"/>
+  </linearGradient>
+  <radialGradient id="podiumGrad" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="rgba(56, 189, 248, 0.35)"/>
+    <stop offset="70%" stop-color="rgba(56, 189, 248, 0.10)"/>
+    <stop offset="100%" stop-color="rgba(56, 189, 248, 0)"/>
+  </radialGradient>
+  <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="isoFloor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="rgba(148, 163, 184, 0.0)"/>
+    <stop offset="55%" stop-color="rgba(148, 163, 184, 0.18)"/>
+    <stop offset="100%" stop-color="rgba(100, 116, 139, 0.30)"/>
+  </linearGradient>
+    <g id="o-human">
+    <circle cx="50" cy="13" r="10" fill="#f5b995"/>
+    <rect x="45" y="22" width="10" height="9" rx="3" fill="#f5b995"/>
+    <path d="M32 32 Q50 27 68 32 Q72 48 66 66 Q50 72 34 66 Q28 48 32 32 Z" fill="#b96a45"/>
+    <path d="M34 36 Q26 44 24 64 Q23 74 28 76 Q33 74 33 64 Q33 50 38 42 Z" fill="#f5b995"/>
+    <path d="M66 36 Q74 44 76 64 Q77 74 72 76 Q67 74 67 64 Q67 50 62 42 Z" fill="#f5b995"/>
+    <path d="M40 64 Q37 82 38 96 Q39 100 44 99 Q46 84 46 68 Z" fill="#f5b995"/>
+    <path d="M60 64 Q63 82 62 96 Q61 100 56 99 Q54 84 54 68 Z" fill="#f5b995"/>
+  </g>
+    <g id="o-ant">
+    <ellipse cx="50" cy="30" rx="9" ry="8" fill="#1f1410"/>
+    <path d="M44 28 L40 23 M56 28 L60 23" stroke="#1f1410" stroke-width="1.5" fill="none"/>
+    <ellipse cx="50" cy="46" rx="7" ry="9" fill="#3a2415"/>
+    <ellipse cx="50" cy="66" rx="11" ry="13" fill="#1f1410"/>
+    <g stroke="#3a2415" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M43 42 L26 34"/><path d="M43 47 L24 50"/><path d="M43 52 L26 64"/>
+      <path d="M57 42 L74 34"/><path d="M57 47 L76 50"/><path d="M57 52 L74 64"/>
+    </g>
+    <path d="M45 28 L41 25 M55 28 L59 25" stroke="#1f1410" stroke-width="1.5" fill="none"/>
+  </g>
+    <g id="o-sand">
+    <polygon points="36,38 54,32 66,42 64,58 48,66 34,56" fill="#e8d4a8" stroke="#c9a86a" stroke-width="1.5"/>
+    <polygon points="44,44 58,42 62,52 50,60 42,54" fill="#d8be86" opacity="0.6"/>
+    <path d="M48 38 L46 52 L58 58 M52 34 L54 46" stroke="#b89a5a" stroke-width="1" fill="none" opacity="0.7"/>
+  </g>
+    <g id="o-hair">
+    <rect x="45" y="8" width="10" height="84" rx="5" fill="#5b3a26"/>
+    <g stroke="#3d2616" stroke-width="1.2" opacity="0.6">
+      <path d="M45 18 L40 22 M55 18 L60 22"/>
+      <path d="M45 30 L40 34 M55 30 L60 34"/>
+      <path d="M45 42 L40 46 M55 42 L60 46"/>
+      <path d="M45 54 L40 58 M55 54 L60 58"/>
+      <path d="M45 66 L40 70 M55 66 L60 70"/>
+      <path d="M45 78 L40 82 M55 78 L60 82"/>
+    </g>
+  </g>
+    <g id="o-cell">
+    <circle cx="50" cy="50" r="36" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="50" cy="50" r="13" fill="rgba(139,92,246,0.45)" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="50" cy="50" r="5" fill="#6d28d9"/>
+    <circle cx="32" cy="36" r="5" fill="#f59e0b" opacity="0.8"/>
+    <circle cx="68" cy="40" r="4" fill="#10b981" opacity="0.8"/>
+    <circle cx="36" cy="68" r="4" fill="#f43f5e" opacity="0.8"/>
+    <ellipse cx="66" cy="66" rx="6" ry="4" fill="#22d3ee" opacity="0.7"/>
+  </g>
+    <g id="o-cpu">
+    <rect x="20" y="40" width="60" height="20" rx="3" fill="#475569"/>
+    <rect x="44" y="20" width="12" height="60" rx="2" fill="#1e293b"/>
+    <rect x="36" y="36" width="28" height="8" rx="2" fill="#fbbf24"/>
+    <g stroke="#94a3b8" stroke-width="1.5">
+      <line x1="20" y1="44" x2="12" y2="44"/><line x1="20" y1="56" x2="12" y2="56"/>
+      <line x1="80" y1="44" x2="88" y2="44"/><line x1="80" y1="56" x2="88" y2="56"/>
+    </g>
+    <path d="M50 36 q6 -8 12 -8" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.7"/>
+  </g>
+    <g id="o-redcell">
+    <circle cx="50" cy="50" r="36" fill="#e11d48"/>
+    <ellipse cx="50" cy="50" rx="18" ry="14" fill="#9f1239"/>
+    <ellipse cx="50" cy="50" rx="11" ry="8" fill="#be123c"/>
+    <path d="M22 40 A30 30 0 0 1 40 22" stroke="#fca5a5" stroke-width="2" fill="none" opacity="0.5"/>
+  </g>
+    <g id="o-ecoli">
+    <rect x="34" y="38" width="40" height="22" rx="11" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+    <ellipse cx="54" cy="49" rx="9" ry="7" fill="#16a34a" opacity="0.5"/>
+    <g stroke="#166534" stroke-width="3.5" fill="none" stroke-linecap="round">
+      <path d="M34 44 Q16 34 10 46 Q4 58 14 64"/>
+      <path d="M34 49 Q14 49 8 58 Q3 66 14 70"/>
+      <path d="M34 54 Q18 56 12 64 Q7 72 18 74"/>
+    </g>
+    <g stroke="#15803d" stroke-width="1.6">
+      <line x1="46" y1="38" x2="46" y2="31"/><line x1="55" y1="38" x2="55" y2="31"/>
+      <line x1="64" y1="38" x2="64" y2="31"/>
+    </g>
+  </g>
+    <g id="o-flu">
+    <circle cx="50" cy="50" r="30" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="50" cy="50" r="22" fill="#f59e0b" opacity="0.4"/>
+    <g stroke="#b45309" stroke-width="2.5" stroke-linecap="round">
+      <line x1="50" y1="20" x2="50" y2="12"/><circle cx="50" cy="10" r="3" fill="#b45309"/>
+      <line x1="50" y1="80" x2="50" y2="88"/><circle cx="50" cy="90" r="3" fill="#b45309"/>
+      <line x1="20" y1="50" x2="12" y2="50"/><circle cx="10" cy="50" r="3" fill="#b45309"/>
+      <line x1="80" y1="50" x2="88" y2="50"/><circle cx="90" cy="50" r="3" fill="#b45309"/>
+      <line x1="28" y1="28" x2="22" y2="22"/><circle cx="20" cy="20" r="3" fill="#b45309"/>
+      <line x1="72" y1="28" x2="78" y2="22"/><circle cx="80" cy="20" r="3" fill="#b45309"/>
+      <line x1="28" y1="72" x2="22" y2="78"/><circle cx="20" cy="80" r="3" fill="#b45309"/>
+      <line x1="72" y1="72" x2="78" y2="78"/><circle cx="80" cy="80" r="3" fill="#b45309"/>
+    </g>
+  </g>
+  </g>
+    <g id="o-hiv">
+    <circle cx="50" cy="50" r="32" fill="#a855f7" stroke="#7e22ce" stroke-width="2.5"/>
+    <g stroke="#7e22ce" stroke-width="2" stroke-linecap="round">
+      <line x1="50" y1="18" x2="50" y2="12"/><circle cx="50" cy="10" r="3" fill="#7e22ce"/>
+      <line x1="18" y1="50" x2="12" y2="50"/><circle cx="10" cy="50" r="3" fill="#7e22ce"/>
+      <line x1="82" y1="50" x2="88" y2="50"/><circle cx="90" cy="50" r="3" fill="#7e22ce"/>
+      <line x1="27" y1="27" x2="22" y2="22"/><circle cx="20" cy="20" r="3" fill="#7e22ce"/>
+      <line x1="73" y1="27" x2="78" y2="22"/><circle cx="80" cy="20" r="3" fill="#7e22ce"/>
+      <line x1="27" y1="73" x2="22" y2="78"/><circle cx="20" cy="80" r="3" fill="#7e22ce"/>
+      <line x1="73" y1="73" x2="78" y2="78"/><circle cx="80" cy="80" r="3" fill="#7e22ce"/>
+    </g>
+    <polygon points="50,38 62,62 38,62" fill="#6b21a8" opacity="0.7"/>
+  </g>
+    <g id="o-fiber">
+    <path d="M14 50 Q30 28 46 50 T78 50" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+    <path d="M14 50 Q30 72 46 50 T78 50" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+    <g id="o-hemo">
+    <!-- 4 sous-unités en tétramère : hélice α (spiral) + feuillet β (flèche) -->
+    <g transform="translate(20,18)"><path d="M8 0 Q16 6 8 12 Q0 18 8 24 Q16 30 8 36" fill="none" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/><path d="M24 4 L24 34" stroke="#be123c" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(54,18)"><path d="M8 0 Q16 6 8 12 Q0 18 8 24 Q16 30 8 36" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/><path d="M24 4 L24 34" stroke="#9f1239" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(20,52)"><path d="M8 0 Q16 6 8 12 Q0 18 8 24 Q16 30 8 36" fill="none" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/><path d="M24 4 L24 34" stroke="#be123c" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(54,52)"><path d="M8 0 Q16 6 8 12 Q0 18 8 24 Q16 30 8 36" fill="none" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/><path d="M24 4 L24 34" stroke="#9f1239" stroke-width="7" stroke-linecap="round"/></g>
+    <circle cx="50" cy="50" r="3" fill="#fde047"/>
+  </g>
+    <g id="o-arn">
+    <path d="M12 52 Q30 26 48 52 T84 52" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M15 40 a7 7 0 0 1 14 0 z" fill="#facc15" stroke="#1e293b" stroke-width="0.6"/><path d="M33 52 a7 7 0 0 1 14 0 z" fill="#f472b6" stroke="#1e293b" stroke-width="0.6"/><path d="M51 52 a7 7 0 0 1 14 0 z" fill="#34d399" stroke="#1e293b" stroke-width="0.6"/><path d="M69 40 a7 7 0 0 1 14 0 z" fill="#38bdf8" stroke="#1e293b" stroke-width="0.6"/>
+    <g stroke="#334155" stroke-width="1.4">
+      <line x1="22" y1="44" x2="22" y2="34"/><line x1="40" y1="56" x2="40" y2="64"/>
+      <line x1="58" y1="56" x2="58" y2="64"/><line x1="76" y1="44" x2="76" y2="34"/>
+    </g>
+  </g>
+    <g id="o-adn">
+    <!-- squelette sucre-phosphate (2 rubans) -->
+    <path d="M28 10 Q52 30 28 50 Q52 70 28 90" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+    <path d="M72 10 Q48 30 72 50 Q48 70 72 90" fill="none" stroke="#10b981" stroke-width="3"/>
+    <!-- bases appariées (cycles colorés) -->
+    <path d="M33 22 a7 7 0 0 1 14 0 z" fill="#facc15" stroke="#1e293b" stroke-width="0.6"/><path d="M53 22 a7 7 0 0 1 14 0 z" fill="#38bdf8" stroke="#1e293b" stroke-width="0.6"/><path d="M33 38 a7 7 0 0 1 14 0 z" fill="#f472b6" stroke="#1e293b" stroke-width="0.6"/><path d="M53 38 a7 7 0 0 1 14 0 z" fill="#34d399" stroke="#1e293b" stroke-width="0.6"/><path d="M33 54 a7 7 0 0 1 14 0 z" fill="#facc15" stroke="#1e293b" stroke-width="0.6"/><path d="M53 54 a7 7 0 0 1 14 0 z" fill="#38bdf8" stroke="#1e293b" stroke-width="0.6"/><path d="M33 70 a7 7 0 0 1 14 0 z" fill="#f472b6" stroke="#1e293b" stroke-width="0.6"/><path d="M53 70 a7 7 0 0 1 14 0 z" fill="#34d399" stroke="#1e293b" stroke-width="0.6"/>
+    <g stroke="#334155" stroke-width="1.6">
+      <line x1="40" y1="22" x2="60" y2="22"/><line x1="40" y1="38" x2="60" y2="38"/>
+      <line x1="40" y1="54" x2="60" y2="54"/><line x1="40" y1="70" x2="60" y2="70"/>
+    </g>
+  </g>
+    <g id="o-glucose">
+    <!-- cycle pyranose (5 C + 1 O) vu en chaise simplifiée -->
+    <polygon points="50,18 72,30 78,54 60,74 36,72 24,50 34,28" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+    <circle cx="50" cy="18" r="5" fill="#334155"/><circle cx="72" cy="30" r="5" fill="#334155"/>
+    <circle cx="78" cy="54" r="5" fill="#334155"/><circle cx="60" cy="74" r="5" fill="#334155"/>
+    <circle cx="36" cy="72" r="5" fill="#334155"/><circle cx="24" cy="50" r="5" fill="#ef4444"/>
+    <!-- O du cycle (rouge) + branches -OH / -CH2OH -->
+    <circle cx="78" cy="54" r="2.5" fill="#fff"/><circle cx="72" cy="30" r="2.5" fill="#fff"/>
+    <line x1="60" y1="74" x2="66" y2="88" stroke="#64748b" stroke-width="2"/><circle cx="66" cy="90" r="4" fill="#334155"/>
+    <line x1="36" y1="72" x2="30" y2="86" stroke="#64748b" stroke-width="2"/><circle cx="30" cy="88" r="3" fill="#ef4444"/>
+    <line x1="24" y1="50" x2="10" y2="44" stroke="#64748b" stroke-width="2"/><circle cx="8" cy="43" r="3" fill="#ef4444"/>
+    <text x="50" y="52" font-size="10" fill="#047857" text-anchor="middle" font-weight="800">C₆H₁₂O₆</text>
+  </g>
+    <g id="o-water">
+    <ellipse cx="50" cy="40" rx="22" ry="16" fill="#bae6fd" opacity="0.4"/>
+    <circle cx="50" cy="52" r="14" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+    <circle cx="36" cy="34" r="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="64" cy="34" r="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="50" y="56" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">O</text>
+  </g>
+    <g id="o-o2">
+    <circle cx="36" cy="50" r="15" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+    <circle cx="64" cy="50" r="15" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+    <line x1="42" y1="46" x2="58" y2="46" stroke="#7f1d1d" stroke-width="3"/>
+    <line x1="42" y1="54" x2="58" y2="54" stroke="#7f1d1d" stroke-width="3"/>
+    <text x="36" y="54" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">O</text>
+    <text x="64" y="54" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">O</text>
+  </g>
+    <g id="o-c">
+    <!-- 4 orbitales s pointant vers les sommets d'un tétraèdre (vues en 2D) -->
+    <g stroke="#38bdf8" stroke-width="1.4" fill="none" opacity="0.8">
+      <ellipse cx="50" cy="20" rx="7" ry="13"/>
+      <ellipse cx="78" cy="66" rx="13" ry="7"/>
+      <ellipse cx="50" cy="80" rx="7" ry="13"/>
+      <ellipse cx="22" cy="66" rx="13" ry="7"/>
+    </g>
+    <circle cx="50" cy="50" r="14" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="50" y="54" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">C</text>
+    <!-- électrons sur les orbitales (hybrides sp3) -->
+    <circle cx="50" cy="20" r="3" fill="#fde047"/><circle cx="78" cy="66" r="3" fill="#fde047"/>
+    <circle cx="50" cy="80" r="3" fill="#fde047"/><circle cx="22" cy="66" r="3" fill="#fde047"/>
+  </g>
+    <g id="o-h">
+    <!-- orbitale 1s (nuage) -->
+    <circle cx="50" cy="50" r="30" fill="#e2e8f0" opacity="0.12" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="50" cy="50" r="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="50" y="53" font-size="9" fill="#0f172a" text-anchor="middle" font-weight="700">H</text>
+    <!-- électron 1s délocalisé (onde) -->
+    <circle cx="50" cy="50" r="3.5" fill="#fde047"><animate attributeName="cx" values="20;80;20" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="50;50;50" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite"/></circle>
+    <!-- deutérium : 2e sur l'orbitales (transition) -->
+    <circle cx="50" cy="50" r="2.5" fill="#fbbf24" opacity="0.8"><animate attributeName="cx" values="80;20;80" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/></circle>
+  </g>
+    <g id="o-proton">
+    <circle cx="50" cy="50" r="30" fill="#ef4444"/>
+    <circle cx="50" cy="50" r="30" fill="url(#protonGlow)" opacity="0.5"/>
+    <!-- quarks : uud -->
+    <circle cx="40" cy="42" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="1"/><text x="40" y="46" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="800">u</text>
+    <circle cx="62" cy="46" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="1"/><text x="62" y="50" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="800">u</text>
+    <circle cx="50" cy="64" r="8" fill="#a855f7" stroke="#1e293b" stroke-width="1"/><text x="50" y="68" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="800">d</text>
+    <!-- spin -->
+    <path d="M50 14 q10 6 0 12 q-10 -6 0 -12" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="16" font-size="10" fill="#fff" text-anchor="middle">↑</text>
+    <text x="50" y="57" font-size="18" fill="#fff" text-anchor="middle" font-weight="800">p⁺</text>
+  </g>
+    <g id="o-neutron">
+    <circle cx="50" cy="50" r="30" fill="#3b82f6"/>
+    <circle cx="50" cy="50" r="30" fill="url(#protonGlow)" opacity="0.5"/>
+    <circle cx="40" cy="42" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="1"/><text x="40" y="46" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="800">u</text>
+    <circle cx="62" cy="46" r="8" fill="#a855f7" stroke="#1e293b" stroke-width="1"/><text x="62" y="50" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="800">d</text>
+    <circle cx="50" cy="64" r="8" fill="#a855f7" stroke="#1e293b" stroke-width="1"/><text x="50" y="68" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="800">d</text>
+    <path d="M50 14 q10 6 0 12 q-10 -6 0 -12" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="16" font-size="10" fill="#fff" text-anchor="middle">↑</text>
+    <text x="50" y="57" font-size="18" fill="#fff" text-anchor="middle" font-weight="800">n⁰</text>
+  </g>
+    <g id="o-electron">
+    <circle cx="50" cy="50" r="16" fill="#eab308"/>
+    <circle cx="50" cy="50" r="16" fill="url(#protonGlow)" opacity="0.4"/>
+    <!-- flèche de spin qui bascule up/down -->
+    <text x="50" y="38" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="800"><animate attributeName="opacity" values="1;1;0;0;1" dur="2.4s" repeatCount="indefinite"/>↑</text>
+    <text x="50" y="74" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="800"><animate attributeName="opacity" values="0;0;1;1;0" dur="2.4s" repeatCount="indefinite"/>↓</text>
+    <text x="50" y="56" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="800">e⁻</text>
+  </g>
+</defs>
+</svg>
+
+<script>
+/* ---------- NAVIGATION SYSTEM ---------- */
+const tabs = document.getElementById('tabs');
+function showTab(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+  if (id === 'echelle' || id === 'puissances') { id='echelle'; drawEchelle(); }
+  if (id === 'molecule') initMoleculeBuilder();
+  if (id === 'acides') buildPictos();
+  if (id === 'granulaire') initGranulaire();
+  if (id === 'age') initWaterCycle();
+  if (id === 'masse') massInit();
+  if (id === 'histoire') histInit();
+}
+tabs.querySelectorAll('button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('.card').forEach(c => c.onclick = () => showTab(c.dataset.go));
+
+/* ---------- ÉCHELLE ACTIVITY ---------- */
+const OBJ = [
+  {id:'human',   name:'Humain',          size:1.7,        unit:'m',  fact:'1,7 m — Taille d’un être humain adulte.'},
+  {id:'ant',     name:'Fourmi',          size:5e-3,       unit:'m',  fact:'≈ 5 mm — Insecte commun de notre quotidien.'},
+  {id:'sand',    name:'Grain de sable',  size:5e-4,       unit:'m',  fact:'≈ 0,5 mm — Diamètre d’un grain de quartz fin.'},
+  {id:'hair',    name:'Épaisseur cheveu',size:1e-4,       unit:'m',  fact:'≈ 100 µm (0,1 mm) — Limite de visibilité à l’œil nu.'},
+  {id:'cell',    name:'Cellule',         size:1e-5,       unit:'m',  fact:'≈ 10 µm — Cellule eucaryote animale.'},
+  {id:'cpu',     name:'Élément de CPU',  size:1.4e-8,     unit:'m',  fact:'≈ 14 nm — Largeur de grille d’un transistor.'},
+  {id:'redcell', name:'Globule rouge',   size:8e-6,       unit:'m',  fact:'≈ 8 µm — Cellule sanguine transportant l’oxygène.'},
+  {id:'ecoli',   name:'Bactérie E. coli',size:2e-6,       unit:'m',  fact:'≈ 2 µm de longueur — Organisme unicellulaire.'},
+  {id:'flu',     name:'Virus grippe',    size:1e-7,       unit:'m',  fact:'≈ 100 nm — Virion sphérique de l’influenza.'},
+  {id:'hiv',     name:'VIH',             size:1.2e-7,     unit:'m',  fact:'≈ 120 nm — Rétrovirus de l’immunodéficience humaine.'},
+  {id:'fiber',   name:'Fibre moléculaire',size:1e-8,      unit:'m',  fact:'≈ 10 nm de large — Filaments protéiques structurels.'},
+  {id:'hemo',    name:'Hémoglobine',     size:5e-9,       unit:'m',  fact:'≈ 5 nm — Macromolécule transportant l’oxygène.'},
+  {id:'arn',     name:'ARNm',            size:2e-8,       unit:'m',  fact:'≈ 2 nm de largeur — Brin monocaténaire d’information.'},
+  {id:'adn',     name:'Largeur ADN',     size:2e-9,       unit:'m',  fact:'≈ 2 nm — Largeur de la double hélice génétique.'},
+  {id:'glucose', name:'Glucose',         size:1e-9,       unit:'m',  fact:'≈ 1 nm — Sucre simple (carbohydrate C₆H₁₂O₆).'},
+  {id:'water',   name:'Molécule d’eau',  size:3e-10,      unit:'m',  fact:'≈ 0,3 nm — Molécule de solvant H₂O.'},
+  {id:'o2',      name:'Dioxygène O₂',    size:3e-10,      unit:'m',  fact:'≈ 0,3 nm — Molécule indispensable à la respiration.'},
+  {id:'c',       name:'Atome de carbone',size:2e-10,      unit:'m',  fact:'Rayon covalent ≈ 0,2 nm (atome de base organique).'},
+  {id:'h',       name:'Atome d’hydrogène',size:1.2e-10,   unit:'m',  fact:'Rayon covalent ≈ 0,12 nm (le plus simple et léger).'},
+  {id:'proton',  name:'Proton',          size:1.6e-15,    unit:'m',  fact:'Rayon de charge ≈ 0,84 fm — Noyau de l’hydrogène.'},
+  {id:'neutron', name:'Neutron',         size:1.6e-15,    unit:'m',  fact:'Rayon ≈ 0,84 fm — Particule neutre du noyau.'},
+  {id:'electron',name:'Électron',        size:1e-18,      unit:'m',  fact:'Particule subatomique fondamentale négative.'}
+];
+
+const scene = document.getElementById('scene');
+const REF = 620;
+const ZF = 0.34;
+let scale = 2.0; // taille affichée sur REF pixels
+const CX = 500, CY = 300, PXDECADE = 140, BASE = 620, MAXD = 5000;
+
+function sup(n) {
+  const m = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+  return String(n).split('').map(c => m[c] || c).join('');
+}
+
+function fr(s) { return String(s).replace('.', ','); }
+
+function fmtSci(v, d) {
+  const [m, e] = v.toExponential(d == null ? 2 : d).split('e');
+  return fr(m) + '×10' + sup(e);
+}
+
+function fmtSize(o) {
+  const v = o.size;
+  if (v >= 1) return fr(v.toFixed(v < 10 ? 1 : 0)) + ' m';
+  const e = Math.floor(Math.log10(v));
+  const a = Math.pow(10, e);
+  const mant = v / a;
+  const unit = {'-3':'mm','-6':'µm','-9':'nm','-12':'pm','-15':'fm'}[e];
+  if (unit) return fr(mant.toFixed(mant < 1 ? 2 : 0)) + ' ' + unit;
+  return fmtSci(v, 1) + ' m';
+}
+
+function curIdx() {
+  let best = 0, bd = 1e9;
+  OBJ.forEach((o, i) => {
+    const d = Math.abs(Math.log10(o.size) - Math.log10(scale));
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+
+function drawEchelle() {
+  // Vue isométrique 3D « théâtre » : 3 podiums fixes (GAUCHE 1/10ᵉ · CENTRE unité · DROITE ×10),
+  // les objets tournent à travers ces emplacements (carrousel interpolé par animOffset).
+  const W = 1000, H = 600;
+  const C = Math.log10(scale);              // caméra log continue
+  while (scene.firstChild) scene.removeChild(scene.firstChild);
+
+  // Fond dégradé
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bg.setAttribute('width', W); bg.setAttribute('height', H); bg.setAttribute('fill', 'url(#bgGrad)');
+  scene.appendChild(bg);
+
+  // Scène 3D : sol isométrique (deux plans inclinés à 30°)
+  const floor = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  floor.setAttribute('points', `0,${H} 500,${H-120} 1000,${H} 500,${H+120}`);
+  floor.setAttribute('fill', 'url(#isoFloor)');
+  scene.appendChild(floor);
+
+  // Projecteur « théâtre » conique ciblant le podium central
+  const beam = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  beam.setAttribute('points', `500,0 380,${H-150} 620,${H-150}`);
+  beam.setAttribute('fill', 'url(#beamGrad)');
+  beam.setAttribute('opacity', '0.5');
+  scene.appendChild(beam);
+  // Halo au sol
+  const halo = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+  halo.setAttribute('cx', 500); halo.setAttribute('cy', H-150); halo.setAttribute('rx', 150); halo.setAttribute('ry', 28);
+  halo.setAttribute('fill', 'url(#beamGrad)'); halo.setAttribute('opacity', '0.7');
+  scene.appendChild(halo);
+
+  // Construire les 3 emplacements podium : objets CONSÉCUTIFS de OBJ (carrousel)
+  // central = objet le plus proche de la caméra log C ; gauche = précédent, droite = suivant.
+  const cidx = curIdx();
+  const order = OBJ.map((o,i)=>i).sort((a,b)=>OBJ[b].size - OBJ[a].size); // décroissant
+  const pos = order.indexOf(cidx);
+  const pick = k => OBJ[order[Math.max(0, Math.min(order.length-1, k))]];
+  const oL = pick(pos-1), oC = pick(pos), oR = pick(pos+1);
+  // gauche = micro (objet plus petit), droite = macro (objet plus grand)
+  const slots = [
+    { x: 175, base: oR, ref: oC, slot: -1 },
+    { x: 500, base: oC, ref: oC, slot:  0 },
+    { x: 825, base: oL, ref: oC, slot:  1 }
+  ];
+  // position d'objet = centre + décalage interpolé par animOffset (rotation-like)
+  const items = [];
+  slots.forEach(s => {
+    const objLog = Math.log10(s.base.size);
+    const offset = (objLog - C);                 // écart log objet↔caméra
+    const phase = offset - s.slot;               // écart résiduel (animation)
+    const ease = Math.max(-1, Math.min(1, phase));
+    const x = s.x + ease * 160;                  // glissement horizontal interpolé
+    const scl = x <= 500 ? 0.4 + (x - 175) / 325 * 0.6 : 1.0 + (x - 500) / 325 * 0.9; // zoom continu : grandit en passant à droite
+    const skip = (s.base === oC && s.slot !== 0);  // borne atteinte : podium latéral répète le centre
+    items.push({ o: s.base, x, scl, s, phase, skip });
+
+  });
+  // dessiner du plus petit au plus grand (profondeur)
+  items.sort((a,b) => a.scl - b.scl);
+
+  items.forEach(it => {
+    if (it.skip) return;            // borne atteinte : pas de podium doublon
+    const { o, x, scl, s } = it;
+    const baseY = H - 150 + (s.slot===0 ? 0 : s.slot*18);
+    const d = Math.max(28, Math.min(360, 150 * scl)); // suit la taille de l'objet (centre 150, macro plus grand, micro plus petit)
+    const op = s.slot===0 ? 1 : 0.82;
+
+    // Podium (socle elliptique isométrique) avec perspective 30°
+    const podium = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    podium.setAttribute('cx', x); podium.setAttribute('cy', baseY + d*0.5 + 16);
+    podium.setAttribute('rx', d*0.6); podium.setAttribute('ry', Math.max(7, d*0.16));
+    podium.setAttribute('fill', 'url(#podiumGrad)');
+    podium.setAttribute('stroke', '#0284c7'); podium.setAttribute('stroke-width', '1.5');
+    podium.setAttribute('opacity', op);
+    scene.appendChild(podium);
+    // ombre portée
+    const shade = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    shade.setAttribute('cx', x); shade.setAttribute('cy', baseY + d*0.5 + 16);
+    shade.setAttribute('rx', d*0.55); shade.setAttribute('ry', Math.max(5, d*0.13));
+    shade.setAttribute('fill', 'rgba(15, 23, 42, 0.15)'); shade.setAttribute('opacity', op*0.6);
+    scene.appendChild(shade);
+
+    // Objet (symbole SVG réutilisé, mis à l'échelle + ombrage volumétrique léger)
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#o-' + o.id);
+    use.setAttribute('transform', `translate(${x - d/2}, ${baseY - d/2}) scale(${d/100})`);
+    use.setAttribute('opacity', op);
+    scene.appendChild(use);
+
+    // Étiquette (nom + taille)
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    lbl.setAttribute('x', x); lbl.setAttribute('y', baseY + d*0.5 + 36);
+    lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('fill', s.slot===0 ? '#0f172a' : '#334155');
+    lbl.setAttribute('font-size', s.slot===0 ? 15 : 13); lbl.setAttribute('font-weight', s.slot===0 ? '700' : '600');
+    lbl.setAttribute('font-family', 'system-ui, sans-serif');
+    lbl.textContent = o.name + ' · ' + fmtSize(o);
+    scene.appendChild(lbl);
+  });
+
+  // Indicateurs de borne (10ⁿ m) discrets en haut
+  const ci = curIdx();
+  ['×0.1 (micro)','unité','×10 (macro)'].forEach((t,i) => {
+    const tx = [175,500,825][i];
+    const tag = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    tag.setAttribute('x', tx); tag.setAttribute('y', 58); tag.setAttribute('text-anchor', 'middle');
+    tag.setAttribute('fill', '#475569'); tag.setAttribute('font-size', '11'); tag.setAttribute('font-family', 'monospace');
+    tag.textContent = t; scene.appendChild(tag);
+  });
+
+  document.getElementById('scalebar').innerHTML = 'Échelle de vue : <b>' + fmtSize({ size: scale }) + '</b> · Glissez horizontalement pour naviguer';
+  document.getElementById('nowLabel').innerHTML = 'Objet central : <b>' + OBJ[ci].name + '</b> (' + fmtSize(OBJ[ci]) + ')';
+  document.getElementById('legend').innerHTML = OBJ.slice(Math.max(0, ci - 1), ci + 2).map(o => '<span>' + o.name + ' : ' + o.fact + '</span>').join('');
+  syncPowers(ci);
+}
+
+// Animation de glissement continue (carrousel « rotation-like ») : interpole scale vers une cible
+let animTarget = null, animating = false;
+function animateEchelle(target) {
+  animTarget = target;                 // clic répété = nouvelle cible (pas de blocage)
+  if (animating) return;
+  animating = true;
+  const step = () => {
+    if (animTarget == null) { animating = false; return; }
+    const diff = animTarget - scale;
+    if (Math.abs(diff) < Math.pow(10, Math.log10(scale) - 3.5)) {
+      scale = animTarget; animTarget = null; animating = false; drawEchelle(); syncPowers(curIdx()); return;
+    }
+    scale += diff * 0.18;
+    drawEchelle();
+    requestAnimationFrame(step);
+  };
+  step();
+}
+
+document.getElementById('zoomIn').onclick = () => { animateEchelle(Math.min(20.0, scale * 10)); };
+document.getElementById('zoomOut').onclick = () => { animateEchelle(Math.max(1e-20, scale / 10)); };
+document.getElementById('resetEch').onclick = () => { animateEchelle(2.0); };
+
+// Navigation tactile / souris par glissement (rotation continue du carrousel)
+function initEchelleDrag() {
+  const box = document.getElementById('scenebox');
+  const svg = document.getElementById('scene');
+  let dragging = false, lastX = 0;
+  const clamp = v => Math.min(20, Math.max(1e-20, v));
+  svg.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX;
+    box.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX; lastX = e.clientX;
+    scale = clamp(scale * Math.pow(10, dx / 220));   // 220 px ≈ une décade de glissement
+    drawEchelle();
+  });
+  const stop = () => { if (dragging) { dragging = false; box.style.cursor = 'grab'; } };
+  window.addEventListener('pointerup', stop);
+  window.addEventListener('pointercancel', stop);
+  box.style.cursor = 'grab';
+}
+initEchelleDrag();
+
+/* ---------- PUISSANCES DE 10 & CONVERSION ---------- */
+const POW = [
+  {e:3,  unit:'km',     ex:'1 km = 10³ m (échelle des déplacements)'},
+  {e:0,  unit:'m',      ex:'Humain = ~1,7 m = 10⁰ m'},
+  {e:-2, unit:'cm',     ex:'Ongle ≈ 1 cm = 10⁻² m'},
+  {e:-3, unit:'mm',     ex:'Fourmi ≈ 5 mm = 5×10⁻³ m'},
+  {e:-4, unit:'0,1 mm', ex:'Épaisseur cheveu ≈ 100 µm = 10⁻⁴ m'},
+  {e:-6, unit:'µm',     ex:'Globule rouge ≈ 8 µm = 8×10⁻⁶ m'},
+  {e:-7, unit:'0,1 µm', ex:'Virus de la grippe ≈ 100 nm = 10⁻⁷ m'},
+  {e:-8, unit:'10 nm',  ex:'Gravure microprocesseur (transistor) ≈ 14 nm'},
+  {e:-9, unit:'nm',     ex:'Double hélice ADN ≈ 2 nm = 2×10⁻⁹ m'},
+  {e:-10,unit:'pm / Å', ex:'Atome de carbone ≈ 200 pm = 2×10⁻¹⁰ m'},
+  {e:-15,unit:'fm',     ex:'Proton ≈ 1,6 fm = 1,6×10⁻¹⁵ m'}
+];
+
+function buildPowers() {
+  const tb = document.getElementById('pwTable');
+  if (tb && tb.dataset.built === '1') { syncPowers(curIdx()); return; }
+  tb.innerHTML = '<tr><th>Puissance</th><th>Unité naturelle</th><th>Exemples d’application</th></tr>' +
+    POW.map(p => `<tr data-e="${p.e}"><td>10${sup(p.e)} m</td><td><b>${p.unit}</b></td><td>${p.ex}</td></tr>`).join('') +
+    '<tr><td colspan="3"><div id="pwLive" class="muted"></div></td></tr>';
+  tb.dataset.built = '1';
+  syncPowers(curIdx());
+}
+
+function syncPowers(ci) {
+  const o = OBJ[ci];
+  const e = Math.round(Math.log10(o.size));
+  const table = document.getElementById('pwTable');
+  if (table) {
+    table.querySelectorAll('tr').forEach(tr => {
+      if (tr.dataset.e && +tr.dataset.e === e) tr.style.background = 'rgba(56, 189, 248, 0.15)';
+      else tr.style.background = '';
+    });
+  }
+  const live = document.getElementById('pwLive');
+  if (live) {
+    const nat = unitChain(o.size);
+    live.innerHTML = `🔬 Objet courant : <b>${o.name}</b> = ${fmtSci(o.size, 2)} m ≈ 10${sup(e)} m.<br>` +
+                     `Longueur en unité adaptée : <b>${nat}</b>.<br>` +
+                     `<button class="act" style="margin-top:8px;" onclick="gotoObj(${ci})">🔍 Centrer dans le visualiseur</button>`;
+  }
+  const dl = document.getElementById('decadeLive');
+  if (dl) {
+    const cam = Math.log10(scale);
+    const eCam = Math.round(cam);
+    dl.innerHTML = `📐 Caméra : échelle = 10${sup(Math.round(cam*10)/10)} m — décade 10${sup(eCam)} m en surbrillance. Glisse à gauche → ×10 vers le petit.`;
+  }
+}
+
+function unitChain(m) {
+  const cands = [['m', m], ['mm', m*1e3], ['µm', m*1e6], ['nm', m*1e9], ['pm', m*1e12], ['fm', m*1e15]];
+  for (const [u, v] of cands) {
+    if (v >= 1 && v < 1000) return fr(v.toFixed(v < 10 ? 2 : 0)) + ' ' + u;
+  }
+  return fmtSci(m, 2) + ' m';
+}
+
+function gotoObj(i) {
+  scale = OBJ[i].size * 1.4;
+  showTab('echelle');
+}
+
+function conv() {
+  const val = parseFloat(document.getElementById('convIn').value);
+  const out = document.getElementById('convOut');
+  if (isNaN(val)) return;
+  const list = [
+    ['m', val],
+    ['cm', val*1e2],
+    ['mm', val*1e3],
+    ['µm', val*1e6],
+    ['nm', val*1e9]
+  ];
+  out.innerHTML = list.map(([u, v]) => `<span class="legend"><span>${fmtSci(v, 2)} ${u}</span></span>`).join('');
+}
+
+/* ---------- AGE / EAU ---------- */
+function whereWereYou() {
+  const d = parseInt(document.getElementById('ageDays').value) || 1;
+  const yrs = (d / 365.25).toFixed(2);
+  const el = document.getElementById('ageOut');
+  el.className = 'toast ok';
+  el.innerHTML = `🔄 Il y a <b>${d} jours</b> (soit environ ${yrs} ans), la quasi-totalité des atomes de carbone, d'azote et d'oxygène de votre corps se situaient sous forme de gaz atmosphériques, d'eau océanique ou de molécules organiques chez d'autres êtres vivants. Les atomes de notre univers ne font que se <b>recycler</b> continuellement.`;
+}
+
+/* ---------- CYCLE DE L'EAU / VOYAGE D'UNE MOLÉCULE ---------- */
+let waterPlaying = true, waterSpeedV = 4, waterBuilt = false, waterRAF = null;
+let waters = [];
+let waterCycleMode = 'eau';
+
+const CYCLES = {
+  eau: {
+    title: 'Le cycle de l’eau',
+    molecule: 'H₂O',
+    info: 'L’eau circule en boucle : évaporation, précipitations, infiltration, évapotranspiration, transpiration, combustion, photolyse UV. La même eau circule sur Terre depuis ~4 milliards d’années.',
+    stages: [
+      { id:'nuage',  x:360, y:50,  icon:'☁️', label:'Nuage',          desc:'Vapeur d’eau transportée par les vents : nœud central du cycle.', eq:'' },
+      { id:'pluie',  x:360, y:165, icon:'🌧️', label:'Pluie / neige',  desc:'Condensation puis précipitation : l’eau retombe sur Terre.', eq:'' },
+      { id:'ocean',  x:130, y:295, icon:'🌊', label:'Océan / lac',    desc:'Plus grand réservoir (~97 %). S’évapore en continu vers les nuages.', eq:'' },
+      { id:'plante', x:360, y:360, icon:'🌿', label:'Plante',         desc:'Absorbe l’eau par les racines, la rejette par évapotranspiration.', eq:'6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂' },
+      { id:'animal', x:585, y:360, icon:'🐄', label:'Animal',         desc:'Boit, transpire et respire : l’eau repart dans l’air.', eq:'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O' },
+      { id:'comb',   x:585, y:165, icon:'🔥', label:'Combustion',     desc:'Végétation et bois brûlés : H₂O et CO₂ libérés.', eq:'' },
+      { id:'espace', x:585, y:45,  icon:'☀️', label:'Photolyse (UV)', desc:'Rayons UV : H₂O → H + OH ; l’hydrogène s’échappe (≈ 1 m d’eau / milliard d’années).', eq:'H₂O + UV → H + OH' }
+    ],
+    edges: [
+      ['nuage','pluie'], ['pluie','ocean'], ['ocean','nuage'],
+      ['pluie','plante'], ['plante','nuage'], ['plante','animal'],
+      ['animal','nuage'], ['plante','comb'], ['comb','nuage'],
+      ['nuage','espace']
+    ]
+  },
+  carbone: {
+    title: 'Le cycle du carbone',
+    molecule: 'CO₂',
+    info: 'Le carbone circule : photosynthèse (CO₂ → matière organique), respiration, décomposition, fossilisation, combustion et dissolution océanique.',
+    stages: [
+      { id:'atmo',    x:360, y:45,  icon:'🌫️', label:'Atmosphère (CO₂)', desc:'Le dioxyde de carbone de l’air, absorbé par les plantes et l’océan.', eq:'' },
+      { id:'plante',  x:360, y:340, icon:'🌿', label:'Plante',          desc:'Photosynthèse : la plante fixe le CO₂ en matière organique.', eq:'6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂' },
+      { id:'animal',  x:585, y:340, icon:'🐄', label:'Animal',          desc:'Respiration : la matière organique brûle, le CO₂ est rejeté.', eq:'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O' },
+      { id:'sol',     x:130, y:340, icon:'🍂', label:'Sol / décomposeurs', desc:'Litière, excréments, cadavres : décomposition qui libère du CO₂.', eq:'' },
+      { id:'comb',    x:585, y:165, icon:'🔥', label:'Combustion',      desc:'Bois, charbon, pétrole, gaz brûlés → CO₂ dans l’air.', eq:'C + O₂ → CO₂' },
+      { id:'fossile', x:585, y:45,  icon:'⛽', label:'Fossilisation',   desc:'Enfouissement de la matière organique → combustibles fossiles.', eq:'' },
+      { id:'ocean',   x:130, y:165, icon:'🌊', label:'Océan',           desc:'Dissolution et absorption du CO₂ (puits de carbone).', eq:'CO₂ + H₂O ⇌ H₂CO₃' }
+    ],
+    edges: [
+      ['atmo','plante'], ['plante','animal'], ['animal','atmo'],
+      ['animal','sol'], ['plante','sol'], ['sol','atmo'],
+      ['sol','fossile'], ['fossile','comb'], ['comb','atmo'],
+      ['atmo','ocean'], ['ocean','atmo']
+    ]
+  },
+  azote: {
+    title: 'Le cycle de l’azote',
+    molecule: 'N₂',
+    info: 'L’azote circule : fixation (N₂ → NH₄⁺), nitrification, absorption par les plantes, chaîne alimentaire, décomposition et dénitrification (→ N₂).',
+    stages: [
+      { id:'atmo',   x:360, y:45,  icon:'🌫️', label:'Atmosphère (N₂)', desc:'L’azote gazeux, forme majoritaire de l’air (~78 %).', eq:'' },
+      { id:'fix',    x:585, y:165, icon:'⚡', label:'Fixation',        desc:'Bactéries et éclairs transforment N₂ en ammonium NH₄⁺.', eq:'N₂ → NH₄⁺' },
+      { id:'sol',    x:130, y:340, icon:'🍂', label:'Sol (NH₄⁺ / NO₃⁻)', desc:'Nitrification : NH₄⁺ → NO₂⁻ → NO₃⁻.', eq:'NH₄⁺ → NO₃⁻' },
+      { id:'plante', x:360, y:340, icon:'🌿', label:'Plante',          desc:'Absorbe les nitrates NO₃⁻ et fabrique protéines et ADN.', eq:'' },
+      { id:'animal', x:585, y:340, icon:'🐄', label:'Animal',          desc:'Consomme l’azote via la chaîne alimentaire.', eq:'' },
+      { id:'decomp', x:360, y:165, icon:'🦠', label:'Décomposition',   desc:'Décomposeurs : matière organique → NH₄⁺ (ammonification).', eq:'' },
+      { id:'denitr', x:130, y:165, icon:'💨', label:'Dénitrification', desc:'Bactéries : NO₃⁻ → N₂, retour à l’atmosphère.', eq:'NO₃⁻ → N₂' }
+    ],
+    edges: [
+      ['atmo','fix'], ['fix','sol'], ['sol','plante'], ['plante','animal'],
+      ['animal','decomp'], ['decomp','sol'], ['sol','denitr'], ['denitr','atmo'],
+      ['plante','decomp']
+    ]
+  }
+};
+
+let WC = { stages: CYCLES.eau.stages, edges: CYCLES.eau.edges };
+
+function stageById(id){ return WC.stages.find(s => s.id === id); }
+function outgoingEdges(node){ return WC.edges.filter(e => e[0] === node); }
+
+function setCycle(mode) {
+  if (!CYCLES[mode]) return;
+  waterCycleMode = mode;
+  WC.stages = CYCLES[mode].stages;
+  WC.edges = CYCLES[mode].edges;
+  spawnWaters(6);
+  waterPlaying = true;
+  const pb = document.getElementById('waterPlay'); if (pb) pb.textContent = '⏸ Pause';
+  updateCycleInfo();
+  drawWaterCycle();
+}
+
+function spawnWaters(n) {
+  waters = [];
+  const starts = WC.stages.map(s => s.id).filter(id => id !== 'espace');
+  for (let i = 0; i < n; i++) {
+    const st = starts[i % starts.length];
+    const outs = outgoingEdges(st);
+    waters.push({ node: st, edge: outs.length ? outs[Math.floor(Math.random()*outs.length)] : [st, st], prog: Math.random(), death: 0 });
+  }
+}
+
+function drawWaterMolecule(ctx, x, y, r) {
+  const ang = 104.5 * Math.PI / 180;
+  const h1x = x + Math.cos(-ang/2) * r*1.7, h1y = y + Math.sin(-ang/2) * r*1.7;
+  const h2x = x + Math.cos(ang/2) * r*1.7,  h2y = y + Math.sin(ang/2) * r*1.7;
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(h1x,h1y); ctx.moveTo(x,y); ctx.lineTo(h2x,h2y); ctx.stroke();
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(h1x,h1y,r*0.42,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(h2x,h2y,r*0.42,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+}
+
+function drawCycleMolecule(ctx, x, y, r) {
+  if (waterCycleMode === 'carbone') {
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x - r*1.8, y); ctx.lineTo(x + r*1.8, y); ctx.stroke();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x - r*1.8, y, r*0.6, 0, 6.28); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x + r*1.8, y, r*0.6, 0, 6.28); ctx.fill();
+    ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill();
+  } else if (waterCycleMode === 'azote') {
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.stroke();
+    ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(x - r, y, r*0.8, 0, 6.28); ctx.fill();
+    ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(x + r, y, r*0.8, 0, 6.28); ctx.fill();
+  } else {
+    drawWaterMolecule(ctx, x, y, r);
+  }
+}
+
+function drawWaterDestruction(ctx, w) {
+  const s = stageById('espace'); if (!s) return;
+  const cx = s.x, cy = s.y;
+  const t = 1 - w.death;
+  ctx.fillStyle = 'rgba(250, 204, 21, ' + (0.7 * (1 - t)).toFixed(3) + ')';
+  ctx.beginPath(); ctx.arc(cx, cy, 12 + t*30, 0, Math.PI*2); ctx.fill();
+  const parts = [['#ef4444', 6, 0], ['#e2e8f0', 4, 2.1], ['#e2e8f0', 4, 4.2]];
+  parts.forEach(([c, rr, base]) => {
+    const ang = base + t * 0.8;
+    const dist = 14 + t * 36;
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(cx + Math.cos(ang)*dist, cy + Math.sin(ang)*dist, rr, 0, Math.PI*2); ctx.fill();
+  });
+}
+
+function drawWaterCycle() {
+  const cv = document.getElementById('waterCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H);
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0e1726'); g.addColorStop(1,'#0b1220');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // rayons UV autour du nœud photolyse (mode eau)
+  if (waterCycleMode === 'eau') {
+    const sun = stageById('espace');
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.4)'; ctx.lineWidth = 2;
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4 + Date.now() * 0.0005;
+      ctx.beginPath();
+      ctx.moveTo(sun.x + Math.cos(a)*32, sun.y + Math.sin(a)*32);
+      ctx.lineTo(sun.x + Math.cos(a)*46, sun.y + Math.sin(a)*46);
+      ctx.stroke();
+    }
+  }
+  // flèches du réseau
+  WC.edges.forEach(e => {
+    const a = stageById(e[0]), b = stageById(e[1]);
+    if (!a || !b) return;
+    const dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx,dy) || 1;
+    const off = 9, ox = -dy/d*off, oy = dx/d*off;
+    ctx.strokeStyle = 'rgba(56,189,248,0.22)'; ctx.lineWidth = 2; ctx.setLineDash([4,5]);
+    ctx.beginPath(); ctx.moveTo(a.x+ox, a.y+oy); ctx.lineTo(b.x+ox, b.y+oy); ctx.stroke(); ctx.setLineDash([]);
+    const ang = Math.atan2(b.y-a.y, b.x-a.x);
+    ctx.fillStyle = 'rgba(56,189,248,0.45)';
+    ctx.beginPath(); ctx.moveTo(b.x+ox, b.y+oy);
+    ctx.lineTo(b.x+ox-10*Math.cos(ang-0.42), b.y+oy-10*Math.sin(ang-0.42));
+    ctx.lineTo(b.x+ox-10*Math.cos(ang+0.42), b.y+oy-10*Math.sin(ang+0.42));
+    ctx.closePath(); ctx.fill();
+  });
+  // nœuds = pictogrammes (émoji + étiquette)
+  WC.stages.forEach(s => {
+    ctx.fillStyle = 'rgba(56,189,248,0.12)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 30, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.font = '30px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(s.icon, s.x, s.y - 6);
+    ctx.font = '600 11px system-ui'; ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(s.label, s.x, s.y + 24);
+  });
+  // molécules (plusieurs, simultanées)
+  waters.forEach(w => {
+    if (w.death > 0) { drawWaterDestruction(ctx, w); return; }
+    const a = stageById(w.edge[0]), b = stageById(w.edge[1]);
+    const mx = a.x + (b.x-a.x)*w.prog, my = a.y + (b.y-a.y)*w.prog;
+    drawCycleMolecule(ctx, mx, my, 6);
+  });
+}
+
+function respawnWater(w) {
+  const first = WC.stages[0].id;
+  w.node = first;
+  const outs = outgoingEdges(first);
+  w.edge = outs.length ? outs[Math.floor(Math.random()*outs.length)] : [first, first];
+  w.prog = 0; w.death = 0;
+}
+
+function waterLoop() {
+  if (waterPlaying) {
+    waters.forEach(w => {
+      if (w.death > 0) {
+        w.death -= 0.02;
+        if (w.death <= 0) respawnWater(w);
+        return;
+      }
+      w.prog += 0.004 * waterSpeedV;
+      if (w.prog >= 1) {
+        w.prog = 0;
+        w.node = w.edge[1];
+        if (waterCycleMode === 'eau' && w.node === 'espace') { w.death = 1; return; }
+        const outs = outgoingEdges(w.node);
+        w.edge = outs.length ? outs[Math.floor(Math.random()*outs.length)] : [w.node, w.node];
+      }
+    });
+  }
+  drawWaterCycle();
+  const lead = waters.find(w => w.death === 0) || waters[0];
+  const cur = lead ? stageById(lead.node) : WC.stages[0];
+  const st = document.getElementById('waterStage');
+  if (st) st.innerHTML = `💧 <b>Étape :</b> ${cur.label} — ${cur.desc}`;
+  const eq = document.getElementById('waterEq');
+  if (eq) eq.innerHTML = cur.eq ? `⚗️ <b>Réaction :</b> ${cur.eq}` : '';
+  waterRAF = requestAnimationFrame(waterLoop);
+}
+
+function initWaterCycle() {
+  if (waterBuilt) return; waterBuilt = true;
+  spawnWaters(6); waterPlaying = true;
+  const pb = document.getElementById('waterPlay'); if (pb) pb.textContent = '⏸ Pause';
+  updateCycleInfo();
+  waterLoop();
+}
+
+function toggleWaterPlay() {
+  waterPlaying = !waterPlaying;
+  const pb = document.getElementById('waterPlay');
+  if (pb) pb.textContent = waterPlaying ? '⏸ Pause' : '▶ Lecture';
+}
+
+function focusStage(id) {
+  const s = stageById(id); if (!s) return;
+  if (!waters.length) spawnWaters(6);
+  const outs = outgoingEdges(id);
+  waters[0] = { node: id, edge: outs.length ? outs[0] : [id, id], prog: 0, death: 0 };
+  waterPlaying = false;
+  const pb = document.getElementById('waterPlay'); if (pb) pb.textContent = '▶ Lecture';
+  drawWaterCycle();
+  document.getElementById('waterStage').innerHTML = `💧 <b>Étape :</b> ${s.label} — ${s.desc}`;
+  document.getElementById('waterEq').innerHTML = s.eq ? `⚗️ <b>Réaction :</b> ${s.eq}` : '';
+}
+
+function updateCycleInfo() {
+  const c = CYCLES[waterCycleMode];
+  const t = document.getElementById('cycleTitle');
+  if (t) t.textContent = c.title;
+  const i = document.getElementById('cycleInfo');
+  if (i) i.textContent = c.info;
+}
+
+/* ---------- MASSE : FLUX DE MATIÈRE (temple japonais toujours neuf) ---------- */
+let massPlaying = false, massAge = 0, massT = 0, massTarget = 16, massFrameId = null, massBuilt = false;
+let bodyAtoms = [], entering = [], exiting = [];
+let cumIn = 0, cumOut = 0;
+const ANNUAL_IN = 1560;  // kg/an : nourriture 550 + eau 730 + O₂ 280
+
+function massAt(age) {
+  if (age < 0.75) { const t = age / 0.75; return 3.5 * t * t * t; }  // prénatal : 1 cellule → 3,5 kg
+  const a = age - 0.75;
+  const growth = 3.5 + 66.5 * (1 - Math.exp(-a / 11));
+  const decline = a > 60 ? (a - 60) * 0.12 : 0;
+  return Math.max(3.5, growth - decline);
+}
+
+function massScale(age) { return Math.max(0.06, Math.cbrt(Math.max(0.001, massAt(age)) / 3.5) * 0.55); }
+
+function massStage(age) {
+  if (age < 0.02) return 'ovocyte fécondé (zygote)';
+  if (age < 0.08) return 'embryon (morula)';
+  if (age < 0.25) return 'embryon « têtard »';
+  if (age < 0.75) return 'fœtus (prêt à naître)';
+  if (age < 2) return 'bébé';
+  if (age < 12) return 'enfant';
+  if (age < 18) return 'adolescent·e';
+  if (age < 60) return 'adulte';
+  return 'personne âgée';
+}
+
+function shapePoint(i, n, age) {
+  // position normalisée (nx, ny) de la bille i : les billes FORMENT le corps selon le stade
+  if (age < 0.02) return { nx: 0, ny: 0 };                    // zygote : une cellule
+  if (age < 0.08) { const a = i * 2.399963, r = Math.sqrt((i + 0.5) / n) * 0.45, lump = Math.sin(a * 6) * 0.04, rr = r + lump; return { nx: Math.cos(a) * rr, ny: Math.sin(a) * rr * 0.95 }; }  // morula : grappe de cellules (mûre)
+  if (age < 0.25) { const headFrac = 0.55, r = i / n;  // têtard : grosse tête + queue effilée
+    if (r < headFrac) { const t = r / headFrac, a = i * 2.399963, rr = Math.sqrt(t) * 0.42; return { nx: Math.cos(a) * rr, ny: -0.2 + Math.sin(a) * rr * 0.85 }; }
+    const t = (r - headFrac) / (1 - headFrac), side = Math.sin(i * 1.9) * (0.16 * (1 - t)); return { nx: side, ny: 0.16 + t * 0.62 };
+  }
+  if (age < 0.75) { const a = i * 2.399963, r = Math.sqrt((i + 0.5) / n); return { nx: Math.cos(a)*r*0.42, ny: Math.sin(a)*r*0.62 }; }      // fœtus : ovoïde
+  const hunch = age > 60 ? Math.min(0.22, (age - 60) * 0.008) : 0;  // voûté en vieillissant
+  const r = i / n;
+  if (r < 0.16) { const t = r / 0.16, a = i * 2.399963, rr = Math.sqrt(t) * 0.24; return { nx: Math.cos(a)*rr, ny: -0.72 + Math.sin(a)*rr*0.9 + hunch*0.04 }; }           // tête
+  if (r < 0.54) { const t = (r - 0.16) / 0.38, a = i * 3.88322, rr = Math.sqrt(t); return { nx: Math.cos(a)*rr*0.34 + hunch*0.02, ny: -0.02 + Math.sin(a)*rr*0.44 }; }    // torse
+  if (r < 0.78) { const t = (r - 0.54) / 0.24, side = (i % 2 === 0) ? 1 : -1; return { nx: side * (0.34 + 0.06*Math.sin(t*6.283)), ny: -0.18 + t*0.55 }; }                  // bras
+  const t = (r - 0.78) / 0.22, side = (i % 2 === 0) ? 1 : -1; return { nx: side * (0.13 + 0.03*Math.sin(t*6.283)), ny: 0.36 + t*0.46 };                                       // jambes
+}
+
+function massRebuild() {
+  bodyAtoms = []; entering = []; exiting = [];
+  const n = 130;
+  for (let i = 0; i < n; i++) {
+    const p = shapePoint(i, n, massAge);
+    bodyAtoms.push({ i, x: p.nx, y: p.ny, life: Math.random() });
+  }
+}
+
+function massInit() {
+  if (massBuilt) return; massBuilt = true;
+  massAge = massTarget; massT = 1;
+  cumIn = ANNUAL_IN * Math.max(0, massTarget - 0.75);
+  cumOut = cumIn - Math.max(0, massAt(massTarget) - 3.5);
+  massRebuild();
+  massDraw();
+}
+
+function massSetTarget(v) {
+  massTarget = v;
+  document.getElementById('massAgeLbl').textContent = v + ' ans';
+  if (!massPlaying) {
+    massAge = v; massT = 1;
+    cumIn = ANNUAL_IN * Math.max(0, v - 0.75);
+    cumOut = cumIn - Math.max(0, massAt(v) - 3.5);
+    massRebuild(); massDraw();
+  }
+}
+
+function massTogglePlay() {
+  massPlaying = !massPlaying;
+  document.getElementById('massPlay').textContent = massPlaying ? '⏸ Pause' : '▶ Jouer';
+  if (massPlaying) {
+    if (massT >= 1) { massT = 0; massAge = 0; cumIn = 0; cumOut = 0; massRebuild(); }
+    massLoop();
+  }
+}
+
+function massLoop() {
+  if (massPlaying) {
+    massT += 0.0025;
+    if (massT > 1) massT = 1;
+    massAge = massT * massT * massTarget;   // étirement du début de vie (quadratique)
+    cumIn = ANNUAL_IN * Math.max(0, massAge - 0.75);
+    cumOut = cumIn - Math.max(0, massAt(massAge) - 3.5);
+    const s = massScale(massAge), hw = 42 * s;
+    const absorbX = 450 - hw, emitX = 450 + hw;
+    // billes entrantes (flux)
+    if (entering.length < 50 && Math.random() < 0.7) {
+      entering.push({ x: 6, y: 128 + Math.random()*44, vx: 2 + Math.random()*1.6, c: ['#a3e635','#38bdf8','#f472b6'][Math.floor(Math.random()*3)] });
+    }
+    entering.forEach(p => p.x += p.vx);
+    entering = entering.filter(p => p.x < absorbX);
+    // morphing des billes vers la forme du stade + renouvellement
+    const n = bodyAtoms.length;
+    bodyAtoms.forEach(b => {
+      const p = shapePoint(b.i, n, massAge);
+      b.x += (p.nx - b.x) * 0.08;
+      b.y += (p.ny - b.y) * 0.08;
+      b.life -= 0.004;
+      if (b.life <= 0) { b.life = 1; exiting.push({ x: emitX, y: 128 + Math.random()*44, vx: 2 + Math.random()*1.6, c: ['#94a3b8','#fbbf24','#94a3b8'][Math.floor(Math.random()*3)] }); }
+    });
+    exiting.forEach(p => p.x += p.vx);
+    exiting = exiting.filter(p => p.x < 890);
+    if (massT >= 1) { massPlaying = false; document.getElementById('massPlay').textContent = '▶ Jouer'; }
+  }
+  massDraw();
+  massFrameId = requestAnimationFrame(massLoop);
+}
+
+function massDraw() {
+  const cv = document.getElementById('mCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H);
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0e1726'); g.addColorStop(1,'#0b1220');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  const mass = massAt(massAge);
+  const s = massScale(massAge);
+  const cx = W/2, cy = 190, hw = 42 * s, S = 80 * s;
+
+  // libellés flux
+  ctx.fillStyle = '#38bdf8'; ctx.font = '700 12px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('ENTRÉES : nourriture + eau + O₂', 20, 24);
+  ctx.fillStyle = '#f97316'; ctx.textAlign = 'right';
+  ctx.fillText('SORTIES : surtout CO₂ expiré', W-20, 24);
+
+  // flèches
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(20, 150); ctx.lineTo(cx - hw, 150); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-hw,150); ctx.lineTo(cx-hw-11,144); ctx.lineTo(cx-hw-11,156); ctx.closePath(); ctx.fillStyle='#38bdf8'; ctx.fill();
+  ctx.strokeStyle = '#f97316';
+  ctx.beginPath(); ctx.moveTo(cx + hw, 150); ctx.lineTo(W-20, 150); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W-20,150); ctx.lineTo(W-20+11,144); ctx.lineTo(W-20+11,156); ctx.closePath(); ctx.fillStyle='#f97316'; ctx.fill();
+
+  // billes entrantes et sortantes
+  entering.forEach(p => { ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 6.28); ctx.fill(); });
+  exiting.forEach(p => { ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 6.28); ctx.fill(); });
+
+  // corps = les billes elles-mêmes forment la forme (pas de silhouette)
+  bodyAtoms.forEach(a => {
+    const px = cx + a.x * S, py = cy + a.y * S;
+    ctx.fillStyle = 'rgba(226,232,240,' + (0.35 + a.life*0.65).toFixed(2) + ')';
+    ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 6.28); ctx.fill();
+  });
+
+  // échelle (âge + masse + stade)
+  ctx.fillStyle = '#fff'; ctx.font = '700 15px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('Âge : ' + massAge.toFixed(1) + ' ans', 20, 300);
+  ctx.fillText('Masse : ' + mass.toFixed(1) + ' kg', 20, 318);
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '600 13px system-ui';
+  ctx.fillText(massStage(massAge), 20, 336);
+
+  // courbes cumulées (bas) avec axes gradués
+  const gy0 = 372, gy1 = H - 32, gx0 = 64, gx1 = W - 30;
+  const maxC = ANNUAL_IN * Math.max(0, massTarget - 0.75);
+  ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx1, gy0); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.stroke();
+  // graduations y (masse cumulée, tonnes)
+  ctx.fillStyle = '#94a3b8'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
+  for (let k = 0; k <= 4; k++) {
+    const y = gy1 - (k/4)*(gy1-gy0);
+    ctx.beginPath(); ctx.moveTo(gx0-4, y); ctx.lineTo(gx0, y); ctx.stroke();
+    ctx.fillText((maxC/1000 * k/4).toFixed(1) + ' t', gx0-8, y+3);
+  }
+  // graduations x (âge)
+  ctx.textAlign = 'center';
+  for (let k = 0; k <= 4; k++) {
+    const x = gx0 + (k/4)*(gx1-gx0);
+    ctx.beginPath(); ctx.moveTo(x, gy1); ctx.lineTo(x, gy1+4); ctx.stroke();
+    ctx.fillText((massTarget * k/4).toFixed(0) + ' a', x, gy1+14);
+  }
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#94a3b8'; ctx.fillText('masse cumulée (kg) — entrée vs sortie', gx0 + 4, gy0 - 6);
+  // courbes (révélées progressivement)
+  const prog = massAge / massTarget;
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let x=0; x<=prog; x+=0.01) { const a=x*massTarget; const px=gx0+x*(gx1-gx0); const py=gy1-(ANNUAL_IN*Math.max(0,a-0.75)/maxC)*(gy1-gy0); if(x===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+  ctx.stroke();
+  ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let x=0; x<=prog; x+=0.01) { const a=x*massTarget; const out=ANNUAL_IN*Math.max(0,a-0.75)-Math.max(0,massAt(a)-3.5); const px=gx0+x*(gx1-gx0); const py=gy1-(out/maxC)*(gy1-gy0); if(x===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+  ctx.stroke();
+  ctx.fillStyle = '#38bdf8'; ctx.font = '600 11px system-ui'; ctx.fillText('Entrée', gx1-64, gy0+16);
+  ctx.fillStyle = '#34d399'; ctx.fillText('Gain net (Δm)', gx1-64, gy0+30);
+  ctx.fillStyle = '#f97316'; ctx.fillText('Sortie', gx1-64, gy0+44);
+  ctx.fillStyle = '#34d399'; ctx.font = '700 12px system-ui'; ctx.fillText('Δm = ' + Math.max(0, mass-3.5).toFixed(1) + ' kg', gx0+4, gy1-4);
+}
+
+/* ---------- MOLECULE BUILDER ENGINE (refondu) ---------- */
+const ATOM_SPECS = {
+  H : { name:'Hydrogène',  color:'#e2e8f0', edge:'#94a3b8', r:15, val:1, en:2.20 },
+  C : { name:'Carbone',    color:'#334155', edge:'#0f172a', r:22, val:4, en:2.55 },
+  O : { name:'Oxygène',    color:'#ef4444', edge:'#991b1b', r:21, val:2, en:3.44 },
+  N : { name:'Azote',      color:'#3b82f6', edge:'#1e40af', r:21, val:3, en:3.04 },
+  Cl: { name:'Chlore',     color:'#22c55e', edge:'#15803d', r:23, val:1, en:3.16 },
+  S : { name:'Soufre',     color:'#eab308', edge:'#a16207', r:23, val:2, en:2.58 },
+  P : { name:'Phosphore',  color:'#f97316', edge:'#c2410c', r:22, val:3, en:2.19 }
+};
+// Molécules connues (CAP-friendly) : nom FR + géométrie VSEPR + polarité + note éventuelle
+const KNOWN = {
+  'H2':   { nom:'Dihydrogène',          geom:'linéaire',                 polaire:false, note:'' },
+  'O2':   { nom:'Dioxygène',            geom:'linéaire',                 polaire:false, note:'double liaison O=O' },
+  'N2':   { nom:'Diazote',              geom:'linéaire',                 polaire:false, note:'triple liaison N≡N' },
+  'HCl':  { nom:'Chlorure d’hydrogène', geom:'linéaire',                 polaire:true,  note:'' },
+  'H2O':  { nom:'Eau',                  geom:'coudée (104,5°)',          polaire:true,  note:'' },
+  'CO2':  { nom:'Dioxyde de carbone',   geom:'linéaire',                 polaire:false, note:'' },
+  'NH3':  { nom:'Ammoniac',             geom:'pyramidale à base triang.',polaire:true,  note:'' },
+  'CH4':  { nom:'Méthane',              geom:'tétraédrique',             polaire:false, note:'' },
+  'CO':   { nom:'Monoxyde de carbone',  geom:'linéaire',                 polaire:true,  note:'molécule RADICALAIRE (C≡O, doublet non apparié sur C)' },
+  'H2S':  { nom:'Sulfure d’hydrogène',  geom:'coudée',                   polaire:true,  note:'' },
+  'SO2':  { nom:'Dioxyde de soufre',    geom:'coudée',                   polaire:true,  note:'' },
+  'CH3OH':{ nom:'Méthanol',             geom:'tétraédrique (C)+coudée(O)',polaire:true, note:'' },
+  'C2H6O':{ nom:'Éthanol',              geom:'tétraédrique',             polaire:true,  note:'' },
+  'C2H4': { nom:'Éthylène',             geom:'plane (C=C)',              polaire:false, note:'' }
+};
+// Coordonnées 3D de référence (Å) pour les molécules connues
+const MOL_COORDS = {
+  'H2':   [{k:'H',x:0.37,y:0,z:0},{k:'H',x:-0.37,y:0,z:0}],
+  'O2':   [{k:'O',x:0.6,y:0,z:0},{k:'O',x:-0.6,y:0,z:0}],
+  'N2':   [{k:'N',x:0.55,y:0,z:0},{k:'N',x:-0.55,y:0,z:0}],
+  'HCl':  [{k:'H',x:0.64,y:0,z:0},{k:'Cl',x:-0.64,y:0,z:0}],
+  'H2O':  [{k:'O',x:0,y:0,z:0},{k:'H',x:0.96,y:0,z:0},{k:'H',x:-0.27,y:0.92,z:0}],
+  'CO2':  [{k:'C',x:0,y:0,z:0},{k:'O',x:1.16,y:0,z:0},{k:'O',x:-1.16,y:0,z:0}],
+  'NH3':  [{k:'N',x:0,y:0,z:0.38},{k:'H',x:0,y:0.94,z:0},{k:'H',x:0.81,y:-0.47,z:0},{k:'H',x:-0.81,y:-0.47,z:0}],
+  'CH4':  [{k:'C',x:0,y:0,z:0},{k:'H',x:0,y:1.09,z:0},{k:'H',x:1.03,y:-0.36,z:0},{k:'H',x:-0.51,y:-0.36,z:0.89},{k:'H',x:-0.51,y:-0.36,z:-0.89}],
+  'CO':   [{k:'C',x:-0.56,y:0,z:0},{k:'O',x:0.56,y:0,z:0}],
+  'H2S':  [{k:'S',x:0,y:0,z:0},{k:'H',x:0.96,y:0,z:0},{k:'H',x:-0.27,y:0.92,z:0}],
+  'SO2':  [{k:'S',x:0,y:0,z:0},{k:'O',x:1.16,y:0,z:0},{k:'O',x:-0.57,y:0.92,z:0}],
+  'CH3OH':[{k:'C',x:-0.7,y:0,z:0},{k:'O',x:0.7,y:0,z:0},{k:'H',x:1.1,y:0.8,z:0},{k:'H',x:-1.1,y:1.0,z:0},{k:'H',x:-1.1,y:-0.5,z:0.86},{k:'H',x:-1.1,y:-0.5,z:-0.86}],
+  'C2H6O':[{k:'C',x:-1.2,y:-0.2,z:0},{k:'C',x:0.2,y:0.3,z:0},{k:'O',x:1.2,y:-0.6,z:0},{k:'H',x:2.1,y:-0.3,z:0},{k:'H',x:-1.2,y:-1.3,z:0},{k:'H',x:-1.7,y:0.2,z:0.86},{k:'H',x:-1.7,y:0.2,z:-0.86},{k:'H',x:0.2,y:1.4,z:0},{k:'H',x:0.3,y:0.1,z:0.86}],
+  'C2H4': [{k:'C',x:-0.67,y:0,z:0},{k:'C',x:0.67,y:0,z:0},{k:'H',x:-1.2,y:0.9,z:0},{k:'H',x:-1.2,y:-0.9,z:0},{k:'H',x:1.2,y:0.9,z:0},{k:'H',x:1.2,y:-0.9,z:0}]
+};
+
+let atoms = [];
+let bonds = [];
+let forbiddenBonds = new Set();
+let activeDimension = '2D';
+let activeStyle = 'batonnets';
+let scissorMode = false;
+let polOn = false;
+let dragAtomId = null;
+let dragging = false, isRotating = false, panning = false, lastMX = 0, lastMY = 0;
+let yaw = 0, pitch = 0, zoom = 1;
+let atomSeq = 1;
+
+/* ===== MOTEUR DE NOMMAGE (engendré depuis la structure développée) ===== */
+function atomEl(id){ const a = atoms.find(x => x.id === id); return a ? a.k : null; }
+function neighborsOf(id){
+  const out = [];
+  for (const b of bonds){
+    if (b.atomA === id) out.push({ id:b.atomB, order:b.order, k:atomEl(b.atomB) });
+    else if (b.atomB === id) out.push({ id:b.atomA, order:b.order, k:atomEl(b.atomA) });
+  }
+  return out;
+}
+const ROOT = ['','méth','éth','prop','but','pent','hex','hept','oct','non','déc','undéc','dodéc'];
+function rootName(n){ return ROOT[n] || ('C'+n); }
+function carbonAdj(){
+  const adj = {};
+  atoms.filter(a => a.k === 'C').forEach(a => adj[a.id] = []);
+  bonds.forEach(b => {
+    if (atomEl(b.atomA) === 'C' && atomEl(b.atomB) === 'C'){
+      adj[b.atomA].push(b.atomB); adj[b.atomB].push(b.atomA);
+    }
+  });
+  return adj;
+}
+function longestChain(adj){
+  const ids = Object.keys(adj).map(Number);
+  if (!ids.length) return [];
+  let best = [];
+  (function dfs(u, prev, path){
+    path.push(u);
+    if (path.length > best.length) best = path.slice();
+    for (const v of adj[u]) if (v !== prev) dfs(v, u, path);
+    path.pop();
+  });
+  for (const s of ids) { const p=[]; (function d(u,prev){ p.push(u); if(p.length>best.length) best=p.slice(); for(const v of adj[u]) if(v!==prev) d(v,u); p.pop(); })(s,null); }
+  return best;
+}
+function chainLenFrom(start, exclude){
+  const adj = carbonAdj(); let best = 1;
+  (function d(u,prev,dep){ best=Math.max(best,dep); for(const v of (adj[u]||[])) if(v!==prev && v!==exclude) d(v,u,dep+1); })(start,exclude,1);
+  return best;
+}
+function nameMolecule(){
+  if (!atoms.length) return null;
+  const els = {}; atoms.forEach(a => els[a.k] = (els[a.k]||0)+1);
+  if (els.C && els.H) return nameOrganic(els);
+  return nameInorganic(els);
+}
+const ELNAME = { H:'hydrogène', C:'carbone', N:'azote', O:'oxygène', Cl:'chlore', S:'soufre', P:'phosphore' };
+function nameInorganic(els){
+  const ks = Object.keys(els).filter(k => els[k] > 0);
+  if (ks.length === 1){
+    const k = ks[0], n = els[k];
+    if (k === 'H') return n>1 ? 'dihydrogène' : 'hydrogène';
+    if (k === 'O') return n>1 ? 'dioxygène' : 'oxygène';
+    if (k === 'N') return n>1 ? 'diazote' : 'azote';
+    if (k === 'Cl') return 'dichlore';
+    return (n>1?'di':'') + (ELNAME[k]||k);
+  }
+  if (ks.length === 2){
+    const pr = { H:0, C:1, P:2, S:3, N:4, Cl:5, O:6 };
+    let [a,b] = ks;
+    if ((pr[a]??9) > (pr[b]??9)) [a,b] = [b,a];
+    if (a === 'H'){
+      if (b === 'O') return 'eau';
+      if (b === 'N') return 'ammoniac';
+      if (b === 'C') return 'méthane';
+      if (b === 'S') return 'sulfure d’hydrogène';
+      if (b === 'P') return 'phosphure d’hydrogène';
+      if (b === 'Cl') return 'chlorure d’hydrogène';
+    }
+    const pf = x => ({1:'',2:'di',3:'tri',4:'tétra',5:'penta',6:'hexa'}[x] || '');
+    const suf = x => ({ O:'oxyde', S:'sulfure', N:'nitride', Cl:'chlorure', C:'carbure', P:'phosphure', H:'hydrure' }[x] || (x+'ure'));
+    return pf(els[b]) + suf(b) + (b === 'H' ? ' d’hydrogène' : ' de ' + (ELNAME[a]||a));
+  }
+  // Acides oxygénés (H + X + O) : acide ...ique / ...eux
+  if (els.H && els.O && ks.length === 3) {
+    const X = ks.find(k => k !== 'H' && k !== 'O');
+    if (X) {
+      const nO = els.O;
+      const acids = {
+        S : {4:'sulfurique', 3:'sulfureux'},
+        N : {3:'nitrique', 2:'nitreux'},
+        C : {3:'carbonique'},
+        P : {4:'phosphorique', 3:'phosphoreux'},
+        Cl: {4:'perchlorique', 3:'chlorique', 2:'chloreux', 1:'hypochloreux'}
+      };
+      const m = acids[X];
+      if (m && m[nO]) return 'acide ' + m[nO];
+    }
+  }
+  // Composé ternaire non reconnu : nom générique par éléments
+  if (ks.length >= 3) return ks.map(k => ELNAME[k] || k).join(' · ');
+  return null;
+}
+function nameOrganic(els){
+  const nC = els.C, nO = els.O||0, nN = els.N||0;
+  const adj = carbonAdj();
+  const chain = longestChain(adj);
+  let hasAcid=false, hasAlde=false, hasKetone=false, hasAlcohol=false, hasEther=false, hasAmine=false;
+  let alcoholCs=[], amineCs=[];
+  for (const a of atoms){
+    if (a.k === 'O'){
+      const nb = neighborsOf(a.id);
+      const Cnb = nb.filter(n => n.k === 'C');
+      const Hnb = nb.filter(n => n.k === 'H');
+      if (Cnb.length === 1 && Hnb.length === 1){ hasAlcohol = true; alcoholCs.push(Cnb[0].id); }
+      else if (Cnb.length === 2 && Hnb.length === 0){ hasEther = true; }
+      else if (Cnb.length === 1 && Hnb.length === 0){
+        const c = Cnb[0].id;
+        const otherNb = nb.filter(n => n.id !== c);
+        if (otherNb.length && otherNb[0].k === 'O' && neighborsOf(otherNb[0].id).some(n => n.k === 'H')){
+          hasAcid = true;
+        } else {
+          const nonO = neighborsOf(c).filter(n => n.k !== 'O');
+          const hOnC = nonO.filter(n => n.k === 'H').length;
+          const cOnC = nonO.filter(n => n.k === 'C').length;
+          if (hOnC >= 1) hasAlde = true;
+          else if (cOnC >= 1) hasKetone = true;
+        }
+      }
+    }
+    if (a.k === 'N'){
+      const Cnb = neighborsOf(a.id).filter(n => n.k === 'C');
+      if (Cnb.length >= 1){ hasAmine = true; amineCs.push(Cnb[0].id); }
+    }
+  }
+  let unsatD = 0, unsatT = 0;
+  bonds.forEach(b => {
+    if (atomEl(b.atomA)==='C' && atomEl(b.atomB)==='C'){ if (b.order===2) unsatD++; if (b.order===3) unsatT++; }
+  });
+  const root = rootName(nC);
+  if (hasAcid) return 'acide ' + root + 'anoïque';
+  if (hasAlde) return root + 'anal';
+  if (hasKetone) return root + 'anone';
+  if (hasAmine){
+    let loc = '';
+    if (nC >= 3 && chain.length){ const p = chain.indexOf(amineCs[0]); if (p>=0 && p+1>1) loc = (p+1)+'-'; }
+    return loc + root + 'ylamine';
+  }
+  if (hasAlcohol){
+    let loc = '';
+    if (nC >= 3 && chain.length){ const p = chain.indexOf(alcoholCs[0]); if (p>=0 && p+1>1) loc = (p+1)+'-'; }
+    return loc + root + 'anol';
+  }
+  if (hasEther){
+    const o = atoms.find(a => a.k==='O' && neighborsOf(a.id).filter(n=>n.k==='C').length===2);
+    if (o){
+      const cs = neighborsOf(o.id).filter(n=>n.k==='C').map(n => chainLenFrom(n.id, o.id)).sort((x,y)=>x-y);
+      return rootName(cs[0]) + 'oxy' + rootName(cs[1]===undefined?cs[0]:cs[1]) + 'ane';
+    }
+  }
+  const isY = unsatT>0, isE = unsatD>0;
+  let suf = isY ? 'yne' : (isE ? 'ène' : 'ane');
+  let loc = '';
+  if ((isE||isY) && nC >= 3 && chain.length){
+    let best = 99;
+    bonds.forEach(b => { if (atomEl(b.atomA)==='C'&&atomEl(b.atomB)==='C'&&(b.order===2||b.order===3)){
+      const p1 = chain.indexOf(b.atomA), p2 = chain.indexOf(b.atomB);
+      const m = Math.min(p1,p2); if (m>=0 && m+1<best) best=m+1;
+    }});
+    if (best<99) loc = best+'-';
+  }
+  if (nC === 2 && isE) return 'éthylène';
+  if (nC === 2 && isY) return 'acétylène';
+  return loc + root + suf;
+}
+
+
+
+function initMoleculeBuilder() {
+  const basket = document.getElementById('basket');
+  basket.innerHTML = Object.entries(ATOM_SPECS).map(([k,a]) =>
+    `<div class="atom" data-k="${k}" style="background:${a.color}; color:${k==='H'?'#111':'#fff'}; border:1px solid ${a.edge}; cursor:grab">${k}<small>${a.name}</small></div>`
+  ).join('');
+  basket.querySelectorAll('.atom').forEach(el => {
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const k = el.dataset.k;
+      if (activeDimension === '3D') setDimension('2D');
+      const cv = document.getElementById('molCanvas');
+      const rect = cv.getBoundingClientRect();
+      const x = Math.max(30, Math.min(rect.width-30, e.clientX-rect.left));
+      const y = Math.max(30, Math.min(rect.height-30, e.clientY-rect.top));
+      spawnAtomAt(k, x, y);
+      dragAtomId = atoms[atoms.length-1].id;
+      dragging = true;
+    });
+  });
+
+  const cv = document.getElementById('molCanvas');
+  cv.onpointerdown = e => {
+    const rect = cv.getBoundingClientRect();
+    const cx = e.clientX-rect.left, cy = e.clientY-rect.top;
+    if (activeDimension === '2D') {
+      const a = hitAtom(cx, cy);
+      if (a) {
+        if (scissorMode) { deleteAtom(a.id); }
+        else { dragAtomId = a.id; dragging = true; }
+        return;
+      }
+      const b = hitBond(cx, cy);
+      if (b) {
+        if (scissorMode) { deleteBond(b.id); }
+        else { cycleBondOrder(b.id); }
+        return;
+      }
+      // espace vide : déplace toute la molécule
+      panning = true; lastMX = e.clientX; lastMY = e.clientY;
+    } else {
+      const a = hitAtom(cx, cy);
+      if (a) {
+        if (scissorMode) { deleteAtom(a.id); }
+        else { dragAtomId = a.id; dragging = true; lastMX = e.clientX; lastMY = e.clientY; }
+      }
+      else { isRotating = true; lastMX = e.clientX; lastMY = e.clientY; }
+    }
+  };
+  window.addEventListener('pointermove', e => {
+    if (dragging && dragAtomId !== null) {
+      const a = atoms.find(at => at.id === dragAtomId);
+      if (a) {
+        if (activeDimension === '3D') {
+          // déplacement relatif dans le plan (suit la souris) puis relaxation
+          a.x += (e.clientX - lastMX);
+          a.y -= (e.clientY - lastMY);
+          lastMX = e.clientX; lastMY = e.clientY;
+        } else {
+          const rect = cv.getBoundingClientRect();
+          a.x = Math.max(20, Math.min(rect.width-20, e.clientX-rect.left));
+          a.y = Math.max(20, Math.min(rect.height-20, e.clientY-rect.top));
+          autoInferBonds();
+        }
+        renderMolecule();
+      }
+    } else if (panning && activeDimension === '2D') {
+      const dx = e.clientX - lastMX, dy = e.clientY - lastMY;
+      atoms.forEach(a => { a.x += dx; a.y += dy; });
+      lastMX = e.clientX; lastMY = e.clientY;
+      renderMolecule();
+    } else if (isRotating && activeDimension === '3D') {
+      yaw += (e.clientX-lastMX)*0.01;
+      pitch += (e.clientY-lastMY)*0.01;
+      lastMX = e.clientX; lastMY = e.clientY;
+      renderMolecule();
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (dragging && activeDimension === '3D') {
+      const f = getFormula();
+      if (KNOWN[f]) {
+        // molécule connue : restaure la géométrie VSEPR exacte (angles respectés)
+        loadKnownCoords(f);
+      } else {
+        // molécule inédite : relaxation (longueurs de liaison + répulsion)
+        atoms.forEach(a => { a.vx = a.vy = a.vz = 0; });
+        for (let k = 0; k < 80; k++) relax3D();
+      }
+      renderMolecule();
+    }
+    dragging = false; dragAtomId = null; isRotating = false; panning = false;
+  });
+
+  atoms = []; bonds = []; forbiddenBonds.clear();
+  renderMolecule();
+}
+
+function hitAtom(cx, cy) {
+  for (let i = atoms.length-1; i >= 0; i--) {
+    const a = atoms[i];
+    const px = (activeDimension === '3D' && a.px !== undefined) ? a.px : a.x;
+    const py = (activeDimension === '3D' && a.py !== undefined) ? a.py : a.y;
+    if (Math.hypot(px-cx, py-cy) < ATOM_SPECS[a.k].r + 6) return a;
+  }
+  return null;
+}
+function distToSeg(p, v, w) {
+  const l2 = (v.x-w.x)**2 + (v.y-w.y)**2;
+  if (l2 === 0) return Math.hypot(p.x-v.x, p.y-v.y);
+  let t = ((p.x-v.x)*(w.x-v.x)+(p.y-v.y)*(w.y-v.y))/l2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p.x-(v.x+t*(w.x-v.x)), p.y-(v.y+t*(w.y-v.y)));
+}
+function hitBond(cx, cy) {
+  for (const b of bonds) {
+    const A = atoms.find(a => a.id === b.atomA), B = atoms.find(a => a.id === b.atomB);
+    if (A && B && distToSeg({x:cx,y:cy}, A, B) < 10) return b;
+  }
+  return null;
+}
+function spawnAtomAt(k, x, y) {
+  const id = atomSeq++;
+  atoms.push({ id, k, x, y, z:0, vx:0, vy:0, vz:0 });
+  autoInferBonds();
+  renderMolecule();
+}
+function spawnAtom(k) { spawnAtomAt(k, 300 + (Math.random()-0.5)*60, 190 + (Math.random()-0.5)*60); }
+function deleteAtom(id) {
+  atoms = atoms.filter(a => a.id !== id);
+  bonds = bonds.filter(b => b.atomA !== id && b.atomB !== id);
+  [...forbiddenBonds].forEach(key => { if (key.includes('-'+id+'-') || key.startsWith(id+'-') || key.endsWith('-'+id)) forbiddenBonds.delete(key); });
+  autoInferBonds(); renderMolecule();
+}
+function deleteBond(id) {
+  const b = bonds.find(x => x.id === id);
+  if (b) {
+    const A = atoms.find(a => a.id === b.atomA), B = atoms.find(a => a.id === b.atomB);
+    if (A && B) {
+      // écarte légèrement les atomes pour éviter qu'ils ne se recollent aussitôt
+      const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1;
+      const push = 30 / d;
+      A.x -= dx * push; A.y -= dy * push;
+      B.x += dx * push; B.y += dy * push;
+    }
+    bonds = bonds.filter(x => x.id !== id);
+  }
+  renderMolecule();
+}
+function cycleBondOrder(id) {
+  const b = bonds.find(x => x.id === id);
+  if (b) { b.order = (b.order % 3) + 1; renderMolecule(); }
+}
+function getKey(a, b) { return a < b ? a+'-'+b : b+'-'+a; }
+function molClear() { atoms = []; bonds = []; forbiddenBonds.clear(); renderMolecule(); }
+
+function getFormula() {
+  const c = {};
+  atoms.forEach(a => c[a.k] = (c[a.k]||0)+1);
+  const order = ['C','H','O','N','Cl','S','P'];
+  let f = '';
+  order.forEach(k => { if (c[k]) f += k + (c[k]>1 ? c[k] : ''); });
+  Object.keys(c).forEach(k => { if (!order.includes(k)) f += k + (c[k]>1?c[k]:''); });
+  return f;
+}
+function usedValence(id, list) {
+  return list.filter(b => b.atomA === id || b.atomB === id).reduce((s,b) => s+b.order, 0);
+}
+function autoInferBonds() {
+  if (activeDimension !== '2D') return;
+  // Conserve les liaisons déjà formées : elles ne se cassent pas quand on éloigne les atomes.
+  const nb = bonds.filter(b => {
+    const A = atoms.find(a => a.id === b.atomA), B = atoms.find(a => a.id === b.atomB);
+    return A && B && !forbiddenBonds.has(getKey(b.atomA, b.atomB));
+  });
+  const bonded = new Set(nb.map(b => getKey(b.atomA, b.atomB)));
+  const cands = [];
+  for (let i = 0; i < atoms.length; i++)
+    for (let j = i+1; j < atoms.length; j++) {
+      const A = atoms[i], B = atoms[j], key = getKey(A.id, B.id);
+      const d = Math.hypot(A.x-B.x, A.y-B.y);
+      if (d > 150 && forbiddenBonds.has(key)) forbiddenBonds.delete(key);
+      if (d < 100 && !forbiddenBonds.has(key) && !bonded.has(key)) cands.push({ A, B, d });
+    }
+  cands.sort((x,y) => x.d - y.d);
+  cands.forEach(c => {
+    const mA = ATOM_SPECS[c.A.k].val, mB = ATOM_SPECS[c.B.k].val;
+    const vA = usedValence(c.A.id, nb), vB = usedValence(c.B.id, nb);
+    if (vA < mA && vB < mB) { nb.push({ id: Math.random(), atomA: c.A.id, atomB: c.B.id, order: 1 }); bonded.add(getKey(c.A.id, c.B.id)); }
+  });
+  // PAS de promotion automatique en double/triple : l'élève choisit l'ordre
+  // en cliquant sur une liaison (simple → double → triple → simple).
+  bonds = nb;
+  // Longueur de liaison FIXE : on « clipse » les atomes liés à une distance constante (BONDLEN),
+  // indépendamment de où l'élève les a déposés -> la molécule garde une géométrie cohérente.
+  const BONDLEN = 70;
+  bonds.forEach(b => {
+    const A = atoms.find(a => a.id === b.atomA), B = atoms.find(a => a.id === b.atomB);
+    if (!A || !B) return;
+    const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1;
+    const k = (BONDLEN - d) / d * 0.5;
+    A.x -= dx * k; A.y -= dy * k; B.x += dx * k; B.y += dy * k;
+  });
+}
+function validateLewis() {
+  const f = getFormula();
+  if (KNOWN[f]) return { ok:true, radicalaire: !!KNOWN[f].note && /radicalaire/i.test(KNOWN[f].note), known:true, note:KNOWN[f].note };
+  for (const a of atoms) {
+    const used = usedValence(a.id, bonds);
+    if (used !== ATOM_SPECS[a.k].val) return { ok:false, atom:a.k, used, v:ATOM_SPECS[a.k].val };
+  }
+  return { ok:true, radicalaire:false, known:false };
+}
+function loadKnownCoords(f) {
+  const rec = MOL_COORDS[f]; if (!rec) return false;
+  const used = new Set();
+  rec.forEach(c => {
+    const a = atoms.find(x => x.k === c.k && !used.has(x.id));
+    if (a) { a.x = 300 + c.x*70; a.y = 190 - c.y*70; a.z = c.z*70; used.add(a.id); }
+  });
+  return true;
+}
+function setDimension(dim) {
+  activeDimension = dim;
+  document.getElementById('btnMode2D').className = dim==='2D' ? 'act' : 'ghost';
+  document.getElementById('btnMode3D').className = dim==='3D' ? 'act' : 'ghost';
+  if (dim === '3D') {
+    const f = getFormula();
+    if (!loadKnownCoords(f)) {
+      // molécule inédite mais légale : on déploie en 3D via relaxation
+      atoms.forEach(a => { if (!a._placed) { a.z = (Math.random()-0.5)*60; a._placed = true; } });
+    } else { atoms.forEach(a => a._placed = true); }
+  } else {
+    atoms.forEach(a => { a.z = 0; a.vx = a.vy = a.vz = 0; });
+    autoInferBonds();
+  }
+  renderMolecule();
+}
+function toggleStyle() {
+  activeStyle = activeStyle==='batonnets' ? 'remplissage' : 'batonnets';
+  document.getElementById('btnStyle').textContent = activeStyle==='batonnets' ? 'Bâtonnets' : 'Remplissage';
+  renderMolecule();
+}
+function toggleScissor() {
+  scissorMode = !scissorMode;
+  const b = document.getElementById('btnScissor');
+  b.textContent = scissorMode ? '✂️ Ciseaux : ON' : '✂️ Ciseaux : OFF';
+  b.className = scissorMode ? 'act' : 'ghost';
+  renderMolecule();
+}
+function togglePol() {
+  polOn = !polOn;
+  const b = document.getElementById('btnPol');
+  b.textContent = polOn ? '⚡ Polarisation : ON' : '⚡ Polarisation : OFF';
+  b.className = polOn ? 'act' : 'ghost';
+  renderMolecule();
+}
+function relax3D() {
+  for (let i=0;i<atoms.length;i++) for (let j=i+1;j<atoms.length;j++) {
+    const a=atoms[i], b=atoms[j];
+    const dx=b.x-a.x, dy=b.y-a.y, dz=b.z-a.z, d=Math.hypot(dx,dy,dz)||0.1;
+    if (d<120) { const f=0.5*(120-d)/d; a.vx-=dx*f;a.vy-=dy*f;a.vz-=dz*f;b.vx+=dx*f;b.vy+=dy*f;b.vz+=dz*f; }
+  }
+  bonds.forEach(b => {
+    const a=atoms.find(x=>x.id===b.atomA), c=atoms.find(x=>x.id===b.atomB);
+    if(!a||!c) return;
+    const dx=c.x-a.x,dy=c.y-a.y,dz=c.z-a.z,d=Math.hypot(dx,dy,dz)||0.1;
+    const f=0.15*(d-70)/d; a.vx+=dx*f;a.vy+=dy*f;a.vz+=dz*f;c.vx-=dx*f;c.vy-=dy*f;c.vz-=dz*f;
+  });
+  atoms.forEach(a=>{ a.x+=a.vx;a.y+=a.vy;a.z+=a.vz;a.vx*=0.65;a.vy*=0.65;a.vz*=0.65; });
+}
+function partialCharges() {
+  const q = {};
+  atoms.forEach(a => q[a.id] = 0);
+  bonds.forEach(b => {
+    const A=atoms.find(a=>a.id===b.atomA), B=atoms.find(a=>a.id===b.atomB);
+    if(!A||!B) return;
+    const dEN = ATOM_SPECS[B.k].en - ATOM_SPECS[A.k].en;
+    q[A.id] -= dEN*0.5; q[B.id] += dEN*0.5;
+  });
+  return q;
+}
+function drawBond(ctx, a, b, order) {
+  const dx=b.px-a.px, dy=b.py-a.py, len=Math.hypot(dx,dy)||1, nx=-dy/len, ny=dx/len;
+  ctx.strokeStyle = '#475569'; ctx.lineCap='round';
+  if (polOn) {
+    const grad = ctx.createLinearGradient(a.px,a.py,b.px,b.py);
+    grad.addColorStop(0, a._q>0?'#ef4444':(a._q<0?'#3b82f6':'#475569'));
+    grad.addColorStop(1, b._q>0?'#ef4444':(b._q<0?'#3b82f6':'#475569'));
+    ctx.strokeStyle = grad;
+  }
+  if (order===1) { ctx.lineWidth=10; ctx.beginPath(); ctx.moveTo(a.px,a.py); ctx.lineTo(b.px,b.py); ctx.stroke(); }
+  else if (order===2) { ctx.lineWidth=4; const o=6;
+    ctx.beginPath(); ctx.moveTo(a.px+nx*o,a.py+ny*o); ctx.lineTo(b.px+nx*o,b.py+ny*o); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(a.px-nx*o,a.py-ny*o); ctx.lineTo(b.px-nx*o,b.py-ny*o); ctx.stroke(); }
+  else { ctx.lineWidth=4; const o=8;
+    ctx.beginPath(); ctx.moveTo(a.px,a.py); ctx.lineTo(b.px,b.py); ctx.stroke();
+    ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(a.px+nx*o,a.py+ny*o); ctx.lineTo(b.px+nx*o,b.py+ny*o); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(a.px-nx*o,a.py-ny*o); ctx.lineTo(b.px-nx*o,b.py-ny*o); ctx.stroke(); }
+}
+function drawAtom(ctx, a) {
+  const spec = ATOM_SPECS[a.k];
+  let r = spec.r * (activeStyle==='remplissage'?1.7:1);
+  let fill = spec.color;
+  if (polOn && a._q !== undefined) {
+    if (a._q > 0.05) fill = '#ef4444';
+    else if (a._q < -0.05) fill = '#3b82f6';
+  }
+  // Orbitale (nuage électronique) en arrière-plan + couche de valence
+  ctx.save();
+  const og = ctx.createRadialGradient(a.px, a.py, r*0.4, a.px, a.py, r*2.0);
+  og.addColorStop(0, 'rgba(56,189,248,0.30)');
+  og.addColorStop(1, 'rgba(56,189,248,0)');
+  ctx.fillStyle = og;
+  ctx.beginPath(); ctx.arc(a.px, a.py, r*2.0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = 'rgba(37,99,235,0.45)'; ctx.lineWidth = 1.2; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.arc(a.px, a.py, r*1.55, 0, Math.PI*2); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  const grad = ctx.createRadialGradient(a.px-r/3, a.py-r/3, r/8, a.px, a.py, r);
+  grad.addColorStop(0,'#fff'); grad.addColorStop(0.25, fill); grad.addColorStop(1, spec.edge);
+  ctx.beginPath(); ctx.arc(a.px,a.py,r,0,2*Math.PI); ctx.fillStyle=grad; ctx.fill();
+  // Liseré sombre : détache l'atome du fond clair et des atomes voisins (anti-chevauchement)
+  ctx.strokeStyle = 'rgba(15,23,42,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+  if (activeDimension==='2D' && scissorMode) { ctx.strokeStyle='#ef4444'; ctx.lineWidth=2; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.arc(a.px,a.py,r+4,0,2*Math.PI); ctx.stroke(); ctx.setLineDash([]); }
+  if (activeStyle==='batonnets') { ctx.fillStyle = a.k==='H'?'#0f172a':'#fff'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(a.k, a.px, a.py); }
+  if (polOn && a._q !== undefined) {
+    ctx.fillStyle = a._q>0?'#fecaca':(a._q<0?'#bfdbfe':'#94a3b8');
+    ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(a._q>0.05?'δ−':(a._q<-0.05?'δ+':''), a.px, a.py - r - 8);
+  }
+}
+function renderMolecule() {
+  const cv = document.getElementById('molCanvas');
+  const ctx = cv.getContext('2d');
+  const w=cv.width, h=cv.height;
+  ctx.clearRect(0,0,w,h);
+  const f = getFormula();
+  const nameEl = document.getElementById('molName');
+  const valEl = document.getElementById('molValidate');
+  if (atoms.length === 0) {
+    ctx.fillStyle='#475569'; ctx.font='15px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(activeDimension==='2D'?'Glissez un atome du panier sur la grille':'Aucun atome', w/2, h/2);
+    nameEl.style.display='none'; valEl.style.display='none';
+    return;
+  }
+  // charges partielles
+  const q = polOn ? partialCharges() : {};
+  atoms.forEach(a => a._q = q[a.id] || 0);
+
+  nameEl.style.display='block'; valEl.style.display='block';
+  const known = KNOWN[f];
+  const v = validateLewis();
+  const eng = (v.ok || known) ? nameMolecule() : null;
+  if (known) {
+    const pol = known.polaire ? 'polaire (moment dipolaire)' : 'apolaire';
+    const engTxt = (eng && eng !== known.nom) ? ` · <b>Nommage : ${eng}</b>` : '';
+    nameEl.className='toast ok';
+    nameEl.innerHTML = `✅ <b>${known.nom}</b> · formule ${f} · géométrie VSEPR : <b>${known.geom}</b> · ${pol}` + engTxt + (known.note?` · ⚠️ ${known.note}`:'');
+    valEl.className='toast ok'; valEl.innerHTML = v.ok ? 'Structure correcte (valence respectée).' : `Valence non respectée : ${v.atom} a ${v.used} liaison(s) / ${v.v} attendues.`;
+  } else if (v.ok) {
+    nameEl.className='toast ok';
+    nameEl.innerHTML = `✅ <b>${eng || 'Molécule légale'}</b> · formule ${f} · géométrie VSEPR adoptée en 3D.`;
+    valEl.className='toast ok'; valEl.innerHTML='Molécule inédite mais chimiquement possible (nom engendré par le moteur).';
+  } else {
+    nameEl.className='toast no';
+    nameEl.innerHTML = `⚠️ Formule <b>${f||'vide'}</b> · ${atoms.length} atome(s). Rapprochez les atomes pour créer des liaisons.`;
+    valEl.className='toast no';
+    valEl.innerHTML = `❌ Valence non respectée : ${v.atom} a ${v.used} liaison(s) au lieu de ${v.v} (règle de Lewis).`;
+  }
+
+  // projection
+  if (activeDimension === '2D') {
+    atoms.forEach(a => { a.px=a.x; a.py=a.y; });
+  } else {
+    const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+    atoms.forEach(a => {
+      const x=a.x-300, y=a.y-190, z=a.z;
+      const x1=x*cy - z*sy, z1=x*sy + z*cy;
+      const y2=y*cp - z1*sp, z2=y*sp + z1*cp;
+      a.rz=z2; a.px=300+x1*zoom; a.py=190-y2*zoom;
+    });
+  }
+  // Liaisons d'abord (toujours sous les atomes) puis atomes au-dessus :
+  // les bâtonnets ne masquent plus l'atome central.
+  const bondsDraw = [];
+  bonds.forEach(b => {
+    const A = atoms.find(a => a.id === b.atomA), B = atoms.find(a => a.id === b.atomB);
+    if (A && B) bondsDraw.push({ z: ((A.rz||0)+(B.rz||0))/2, A, B, order: b.order });
+  });
+  bondsDraw.sort((x, y) => x.z - y.z);
+  // En mode « remplissage », on ne dessine pas les liaisons (sphères jointives)
+  if (activeStyle !== 'remplissage') bondsDraw.forEach(it => drawBond(ctx, it.A, it.B, it.order));
+  const atomsDraw = atoms.slice().sort((a, b) => (a.rz||0) - (b.rz||0));
+  atomsDraw.forEach(a => drawAtom(ctx, a));
+  // Repère unitaire (X rouge, Y vert, Z bleu) en 3D
+  if (activeDimension === '3D') drawAxes(ctx, h);
+  // Pictogrammes de sécurité + points de fusion/ébullition
+  updateSafety(f);
+}
+
+function drawAxes(ctx, h) {
+  const ox = 48, oy = h - 48, L = 34;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const dirs = [['X', 1, 0, 0, '#e11d48'], ['Y', 0, 1, 0, '#16a34a'], ['Z', 0, 0, 1, '#2563eb']];
+  dirs.forEach(([lab, vx, vy, vz, color]) => {
+    const x1 = vx*cy - vz*sy;
+    const z1 = vx*sy + vz*cy;
+    const y2 = vy*cp - z1*sp;
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + x1*L, oy - y2*L); ctx.stroke();
+    ctx.fillStyle = color; ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(lab, ox + x1*L*1.3, oy - y2*L*1.3 + 4);
+  });
+  ctx.fillStyle = '#334155';
+  ctx.beginPath(); ctx.arc(ox, oy, 3, 0, Math.PI*2); ctx.fill();
+}
+
+function zoomView(f) {
+  zoom = Math.max(0.3, Math.min(3, zoom * f));
+  renderMolecule();
+}
+function resetView() {
+  yaw = 0; pitch = 0; zoom = 1;
+  renderMolecule();
+}
+function minimizeEnergy() {
+  if (activeDimension !== '3D') setDimension('3D');
+  const f = getFormula();
+  if (KNOWN[f]) { loadKnownCoords(f); }
+  else {
+    atoms.forEach(a => { a.vx = a.vy = a.vz = 0; });
+    for (let k = 0; k < 200; k++) relax3D();
+  }
+  renderMolecule();
+}
+function updateSafety(f) {
+  const el = document.getElementById('molSafety');
+  if (!el) return;
+  const pictos = document.getElementById('molPictos');
+  const temps = document.getElementById('molTemps');
+  const dang = MOL_DANGER[f];
+  const saf = MOL_SAFETY[f];
+  if ((!dang || !dang.length) && !saf) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  pictos.innerHTML = (dang && dang.length) ? dang.map(k => CLP_SVG(k)).join('') : '<span class="muted">Aucun pictogramme de danger</span>';
+  temps.innerHTML = saf ? '<b>Point de fusion :</b> ' + saf.fus + ' &nbsp;·&nbsp; <b>Ébullition :</b> ' + saf.eb : '';
+}
+
+setInterval(() => {
+  if (activeDimension==='3D' && atoms.length>0 && !KNOWN[getFormula()]) {
+    if (!dragging && !isRotating) { yaw += 0.004; relax3D(); renderMolecule(); }
+  }
+}, 33);
+
+
+
+/* ---------- MOLECULE INVERSE GAME ---------- */
+const MOL_DANGER = {
+  'H2O':[], 'CO2':[], 'N2':[],
+  'NH3':['tox','health'], 'HCl':['corr','tox'], 'CH4':['flam'],
+  'CH3OH':['flam','tox','health'], 'C2H6O':['flam'], 'CO':['tox'],
+  'H2':['flam','gaz'], 'O2':['ox'], 'SO2':['tox','health','env'],
+  'H2S':['tox','flam'], 'C2H4':['flam']
+};
+// Points de fusion / ébullition (à 1 atm) pour la sécurité
+const MOL_SAFETY = {
+  'H2':   { fus:'−259 °C', eb:'−253 °C' },
+  'O2':   { fus:'−218 °C', eb:'−183 °C' },
+  'N2':   { fus:'−210 °C', eb:'−196 °C' },
+  'HCl':  { fus:'−114 °C', eb:'−85 °C' },
+  'H2O':  { fus:'0 °C',    eb:'100 °C' },
+  'CO2':  { fus:'−78 °C',  eb:'−78 °C (sublime)' },
+  'NH3':  { fus:'−78 °C',  eb:'−33 °C' },
+  'CH4':  { fus:'−182 °C', eb:'−161 °C' },
+  'CO':   { fus:'−205 °C', eb:'−191 °C' },
+  'H2S':  { fus:'−82 °C',  eb:'−60 °C' },
+  'SO2':  { fus:'−72 °C',  eb:'−10 °C' },
+  'CH3OH':{ fus:'−98 °C',  eb:'65 °C' },
+  'C2H6O':{ fus:'−114 °C', eb:'78 °C' },
+  'C2H4': { fus:'−169 °C', eb:'−104 °C' }
+};
+let gameFormula = null, gameDnDready = false;
+
+function toggleGame() {
+  const p = document.getElementById('gamePanel');
+  const open = p.style.display === 'none' || !p.style.display;
+  p.style.display = open ? 'block' : 'none';
+  if (open) { setupGameDnD(); newRound(); }
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function setupGameDnD() {
+  if (gameDnDready) return; gameDnDready = true;
+  const drop = document.getElementById('nameDrop');
+  drop.ondragover = e => { e.preventDefault(); drop.style.borderColor = 'var(--acc)'; };
+  drop.ondragleave = () => { drop.style.borderColor = 'var(--glass-border)'; };
+  drop.ondrop = e => {
+    e.preventDefault();
+    const n = e.dataTransfer.getData('text');
+    drop.textContent = n;
+    const ok = (n === KNOWN[gameFormula].nom);
+    drop.dataset.ok = ok ? '1' : '0';
+    drop.style.borderColor = ok ? '#34d399' : '#f87171';
+  };
+}
+function newRound() {
+  const pool = Object.keys(KNOWN).filter(f => MOL_DANGER[f] !== undefined);
+  gameFormula = pool[Math.floor(Math.random() * pool.length)];
+  molClear();
+  setDimension('2D');
+  MOL_COORDS[gameFormula].forEach(c => spawnAtomAt(c.k, 300 + c.x*70, 190 - c.y*70));
+  autoInferBonds();
+  setDimension('3D');
+  document.getElementById('formulaInput').value = '';
+  document.getElementById('formulaOut').textContent = '';
+  document.getElementById('dangerOut').textContent = '';
+  document.getElementById('gameResult').style.display = 'none';
+  const others = shuffle(Object.keys(KNOWN).filter(f => f !== gameFormula).map(f => KNOWN[f].nom)).slice(0, 3);
+  const names = shuffle([KNOWN[gameFormula].nom, ...others]);
+  document.getElementById('nameBank').innerHTML = names.map(n =>
+    `<div class="tag" draggable="true" ondragstart="event.dataTransfer.setData('text',this.textContent)">${n}</div>`).join('');
+  const drop = document.getElementById('nameDrop');
+  drop.textContent = '⤵️ Étiquette molécule'; drop.dataset.ok = ''; drop.style.borderColor = 'var(--glass-border)';
+  buildPictosGame();
+}
+function buildPictosGame() {
+  const wrap = document.getElementById('pictosGame');
+  const list = [['expl','Explosif'],['flam','Inflammable'],['ox','Comburant'],['corr','Corrosif'],['tox','Toxique'],['health','Danger santé'],['env','Environnement'],['gaz','Gaz pression']];
+  wrap.innerHTML = list.map(([k,l]) =>
+    `<div class="picto" data-k="${k}" onclick="this.classList.toggle('sel')"><span class="emoji">${CLP_SVG(k)}</span><span class="lbl">${l}</span></div>`).join('');
+}
+
+function checkFormula() {
+  const val = document.getElementById('formulaInput').value.replace(/\s+/g,'').toUpperCase();
+  const ok = val === gameFormula.toUpperCase();
+  const el = document.getElementById('formulaOut');
+  el.textContent = ok ? '✅' : '❌';
+  el.style.color = ok ? '#34d399' : '#f87171';
+}
+function checkDanger() {
+  const sel = [...document.querySelectorAll('#pictosGame .picto.sel')].map(p => p.dataset.k).sort();
+  const ans = [...(MOL_DANGER[gameFormula]||[])].sort();
+  const ok = sel.length === ans.length && sel.every((k,i) => k === ans[i]);
+  const el = document.getElementById('dangerOut');
+  const show = ans.length ? ans.map(k => CLP_SVG(k)).join(' ') : 'aucun danger';
+  el.textContent = ok ? ('✅ ' + show) : ('❌ Attendu : ' + show);
+  el.style.color = ok ? '#34d399' : '#f87171';
+}
+function checkGame() {
+  const fOk = document.getElementById('formulaInput').value.replace(/\s+/g,'').toUpperCase() === gameFormula.toUpperCase();
+  const nOk = document.getElementById('nameDrop').dataset.ok === '1';
+  const sel = [...document.querySelectorAll('#pictosGame .picto.sel')].map(p => p.dataset.k).sort();
+  const ans = [...(MOL_DANGER[gameFormula]||[])].sort();
+  const dOk = sel.length === ans.length && sel.every((k,i) => k === ans[i]);
+  const el = document.getElementById('gameResult'); el.style.display = 'block';
+  const allOk = fOk && nOk && dOk;
+  el.className = 'toast ' + (allOk ? 'ok' : 'no');
+  const danger = ans.length ? ans.map(k => CLP_SVG(k)).join(' ') : 'aucun danger';
+  el.innerHTML = allOk
+    ? `🎉 <b>Bravo !</b> ${KNOWN[gameFormula].nom} (${gameFormula}) — dangers : ${danger}`
+    : `Réponses — formule ${fOk?'✅':'❌'}, nom ${nOk?'✅':'❌'}, danger ${dOk?'✅':'❌'}.<br>Corrigé : <b>${KNOWN[gameFormula].nom}</b> = ${gameFormula} · dangers : ${danger}.`;
+}
+
+
+
+/* ---------- ACIDES & CLP ---------- */
+function CLP_SVG(k){
+  // Pictogrammes officiels CLP/GHS (losange bord rouge + fond blanc + symbole noir)
+  const FILE = { tox:'skull', flam:'flamme', ox:'rondflam', corr:'acid', health:'silhouette', env:'pollu', gaz:'bottle', expl:'explos', exclam:'exclam' };
+  const f = FILE[k];
+  if (!f) return '';
+  return '<img src="pictos/GHS-pictogram-' + f + '.svg" width="52" height="52" alt="pictogramme de sécurité" style="display:inline-block; vertical-align:middle;">';
+}
+
+/* Activité 1 : associer un pictogramme à sa signification */
+const CLP_MEANINGS = {
+  expl: 'Explosif',
+  flam: 'Inflammable',
+  ox: 'Comburant',
+  corr: 'Corrosif',
+  tox: 'Toxique',
+  health: 'Danger pour la santé',
+  env: 'Dangereux pour l\'environnement',
+  gaz: 'Gaz sous pression'
+};
+let clpPicKey = null, clpChoicesArr = [];
+/* Gamification : tirage sans répétition (sac mélangé) + score bonnes réponses/total + mode chrono */
+let clpBag = [], clpPrevKey = null, clpOk = 0, clpTotal = 0, clpAnswered = false, clpLocked = false;
+let clpLeft = 0, clpTimerId = null, clpExpired = false;
+const CLP_CHRONO_S = 60;
+
+function clpDraw() {
+  if (!clpBag.length) {
+    clpBag = shuffle(Object.keys(CLP_MEANINGS));
+    if (clpBag[clpBag.length - 1] === clpPrevKey) {          // jamais deux fois le même picto d'affilée
+      const j = Math.floor(Math.random() * (clpBag.length - 1));
+      [clpBag[j], clpBag[clpBag.length - 1]] = [clpBag[clpBag.length - 1], clpBag[j]];
+    }
+  }
+  return (clpPrevKey = clpBag.pop());
+}
+
+function clpUpdateScore() {
+  document.getElementById('clpScore').textContent = `🎯 Score : ${clpOk} / ${clpTotal}`;
+}
+function clpUpdateTimer() {
+  document.getElementById('clpTimer').textContent = `⏱ ${clpLeft} s`;
+}
+
+function clpNextPic() {
+  if (clpExpired) return;
+  clpPicKey = clpDraw();
+  clpAnswered = false; clpLocked = false;
+  document.getElementById('clpPic').innerHTML = CLP_SVG(clpPicKey);
+  const others = shuffle(Object.keys(CLP_MEANINGS).filter(k => k !== clpPicKey).map(k => CLP_MEANINGS[k])).slice(0, 3);
+  clpChoicesArr = shuffle([CLP_MEANINGS[clpPicKey], ...others]);
+  document.getElementById('clpChoices').innerHTML = clpChoicesArr.map((m, i) =>
+    `<button class="ghost" onclick="clpPick(${i})">${m}</button>`).join('');
+  const out = document.getElementById('clpOut');
+  if (out) out.style.display = 'none';
+}
+
+function clpPick(i) {
+  if (clpLocked || clpExpired) return;
+  const ok = clpChoicesArr[i] === CLP_MEANINGS[clpPicKey];
+  const first = !clpAnswered;                               // une seule réponse compte par pictogramme
+  if (first) { clpAnswered = true; clpTotal++; if (ok) clpOk++; clpUpdateScore(); }
+  const el = document.getElementById('clpOut');
+  el.style.display = 'block';
+  el.className = 'toast ' + (ok ? 'ok' : 'no');
+  el.innerHTML = ok
+    ? (first ? '🎉 <b>Correct !</b>' : '✅ <b>Correct</b> (2ᵉ essai : pas de point)')
+    : `❌ <b>Faux.</b> Ce pictogramme signifie : <b>${CLP_MEANINGS[clpPicKey]}</b>. Réessaie.`;
+  if (ok) { clpLocked = true; setTimeout(clpNextPic, 1100); }
+}
+
+function clpToggleChrono() {
+  if (clpTimerId !== null) { clpStopChrono(false); return; }
+  clpBag = []; clpPrevKey = null; clpOk = 0; clpTotal = 0; clpExpired = false;
+  clpLeft = CLP_CHRONO_S;
+  clpUpdateScore(); clpUpdateTimer();
+  document.getElementById('clpTimer').style.display = '';
+  document.getElementById('clpChronoBtn').textContent = '⏹ Arrêter le chrono';
+  document.getElementById('clpChronoBtn').className = 'act';
+  clpNextPic();
+  clpTimerId = setInterval(() => { clpLeft--; clpUpdateTimer(); if (clpLeft <= 0) clpStopChrono(true); }, 1000);
+}
+
+function clpStopChrono(expired) {
+  clearInterval(clpTimerId); clpTimerId = null;
+  const btn = document.getElementById('clpChronoBtn');
+  btn.textContent = '⏱ Mode chrono : OFF';
+  btn.className = 'ghost';
+  const r = clpTotal ? Math.round(clpOk / clpTotal * 100) : 0;
+  const out = document.getElementById('clpOut');
+  out.style.display = 'block'; out.className = 'toast ok';
+  out.innerHTML = expired
+    ? `⏱ <b>Temps écoulé !</b> Score : <b>${clpOk} / ${clpTotal}</b> bonnes réponses (${r} %). Relance « Mode chrono » pour rejouer.`
+    : `⏹ Chrono arrêté. Score : <b>${clpOk} / ${clpTotal}</b> (${r} %).`;
+  if (expired) { clpExpired = true; clpUpdateTimer(); }
+  else document.getElementById('clpTimer').style.display = 'none';
+}
+
+let safeProdTarget = null;
+function phShow() {
+  const val = parseFloat(document.getElementById('ph').value);
+  document.getElementById('phVal').textContent = val;
+  const el = document.getElementById('phInfo');
+  el.style.display = 'block';
+
+  let cat = 'ok', msg = '';
+  if (val < 3) {
+    cat = 'no'; msg = "Solution acide forte (pH très faible). Exemples : acide chlorhydrique domestique, jus gastrique. Risques élevés de corrosion.";
+  } else if (val < 6) {
+    cat = 'ok'; msg = "Solution modérément acide. Exemples : pluie acide, café, jus de fruit.";
+  } else if (val <= 8) {
+    cat = 'ok'; msg = "Solution neutre. pH autour de 7 (eau pure).";
+  } else if (val <= 11) {
+    cat = 'ok'; msg = "Solution modérément basique. Exemples : bicarbonate de sodium, eau de mer.";
+  } else {
+    cat = 'no'; msg = "Solution basique forte. Exemples : ammoniaque, déboucheur chimique (soude caustique). Très corrosif.";
+  }
+  el.className = 'toast ' + cat;
+  el.innerHTML = `⚠️ <b>Analyse :</b> ${msg}`;
+}
+
+function buildPictos() {
+  const wrap = document.getElementById('pictos');
+  if (wrap.dataset.b) return;
+  wrap.dataset.b = '1';
+  const list = [
+    ['expl','Explosif'],
+    ['flam','Inflammable'],
+    ['ox','Comburant'],
+    ['corr','Corrosif'],
+    ['tox','Toxique'],
+    ['health','Danger santé'],
+    ['env','Environnement'],
+    ['gaz','Gaz pression']
+  ];
+  wrap.innerHTML = list.map(([k, l]) => {
+    return `<div class="picto" data-k="${k}" onclick="this.classList.toggle('sel')">
+              <span class="emoji">${CLP_SVG(k)}</span>
+            </div>`;
+  }).join('');
+  safeNext();
+  clpNextPic();
+}
+
+const CLP_QUESTIONS = [
+  { prod: 'Acide chlorhydrique concentré', ans: ['corr','tox'] },
+  { prod: 'Bouteille de butane', ans: ['flam','gaz'] },
+  { prod: 'White-spirit', ans: ['flam','health','env'] },
+  { prod: 'Eau de Javel', ans: ['corr','env'] },
+  { prod: 'Eau oxygénée', ans: ['ox','corr'] },
+  { prod: 'Bouteille d\'acétylène', ans: ['flam','gaz'] },
+  { prod: 'Huile de vidange usagée', ans: ['health','env'] },
+  { prod: 'Lubrifiant machine (graisse)', ans: ['health'] },
+  { prod: 'Arsenic (composés)', ans: ['tox','health','env'] },
+  { prod: 'Mercure', ans: ['tox','health','env'] },
+  { prod: 'Soude caustique (déboucheur)', ans: ['corr'] },
+  { prod: 'Acétone', ans: ['flam'] },
+  { prod: 'Ammoniaque concentrée', ans: ['corr','tox','env'] },
+  { prod: 'Chlore (dichlore)', ans: ['tox','ox','corr'] },
+  { prod: 'Nitrate d\'ammonium (engrais)', ans: ['ox'] }
+];
+
+function safeNext() {
+  safeProdTarget = CLP_QUESTIONS[Math.floor(Math.random() * CLP_QUESTIONS.length)];
+  document.getElementById('safeQ').innerHTML = `Quel(s) pictogramme(s) CLP s'applique(nt) à : <span style="color: var(--acc2); font-size:1.15rem;">${safeProdTarget.prod}</span> ?`;
+  document.querySelectorAll('#pictos .picto').forEach(p => p.classList.remove('sel'));
+  document.getElementById('safeOut').style.display = 'none';
+}
+
+function safeCheck() {
+  const sel = [...document.querySelectorAll('#pictos .picto.sel')].map(p => p.dataset.k).sort();
+  const ans = [...safeProdTarget.ans].sort();
+  const ok = sel.length === ans.length && sel.every((k,i) => k === ans[i]);
+  const el = document.getElementById('safeOut');
+  el.style.display = 'block';
+  el.className = 'toast ' + (ok ? 'ok' : 'no');
+  if (ok) {
+    el.innerHTML = "🎉 <b>Correct !</b> Les pictogrammes correspondent parfaitement aux risques CLP du produit.";
+  } else {
+    el.innerHTML = `❌ <b>Faux.</b> Pour le produit <b>${safeProdTarget.prod}</b>, les pictogrammes attendus sont : ${safeProdTarget.ans.map(k => CLP_SVG(k)).join(' ')}`;
+  }
+}
+
+/* ---------- WEBAUDIO AMBIENCE SYNTHESIZER ---------- */
+let audioCtx = null, gainNode = null, isPlayingAudio = false;
+
+function startAudio() {
+  if (audioCtx) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+    gainNode.connect(audioCtx.destination);
+
+    // Synthèse sonore continue planante (A2, E3, A3, C#4)
+    const notes = [110.0, 164.81, 220.0, 277.18];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+      osc.frequency.value = freq;
+
+      const oscGain = audioCtx.createGain();
+      oscGain.gain.value = 0.22;
+
+      // Oscillateur de tremolo lent (LFO)
+      const lfo = audioCtx.createOscillator();
+      lfo.frequency.value = 0.06 + idx * 0.02;
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 0.08;
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(oscGain.gain);
+
+      osc.connect(oscGain);
+      oscGain.connect(gainNode);
+
+      lfo.start();
+      osc.start();
+    });
+
+    gainNode.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 3);
+  } catch (e) {
+    console.warn("Synthèse WebAudio bloquée ou non supportée.", e);
+  }
+}
+
+function toggleAudio() {
+  isPlayingAudio = !isPlayingAudio;
+  const btn = document.getElementById('muteBtn');
+  if (!audioCtx) startAudio();
+  if (audioCtx) {
+    gainNode.gain.linearRampToValueAtTime(isPlayingAudio ? 0.04 : 0.0, audioCtx.currentTime + 0.5);
+  }
+  btn.textContent = isPlayingAudio ? '🔇 Ambiance' : '🔊 Ambiance';
+}
+document.getElementById('muteBtn').onclick = toggleAudio;
+document.addEventListener('click', () => { if (!isPlayingAudio) startAudio(); }, { once: true });
+
+/* ---------- FLOTTABILITÉ GRANULAIRE PHYSICS ---------- */
+const gCanvas = document.getElementById('granCanvas');
+const gCtx = gCanvas.getContext('2d');
+const gW = gCanvas.width, gH = gCanvas.height;
+const G_WALL = { x0: gW * 0.3, x1: gW * 0.7, y0: 80, y1: gH - 40 };
+
+let grains = [];
+let pingBall = null;
+let currentMedium = 'sable';
+let vibrationActive = false;
+let vibrationHz = 35;
+let granSpeed = 1;
+let granFrameId = null;
+
+const MEDIUM_SPECS = {
+  sable:   { r: 5,  color: '#e2cb9c', count: 640, buoy: 0.34 },
+  pois:    { r: 12, color: '#a3e635', count: 200, buoy: 0.30 },
+  eau:     { r: 0,  color: '#38bdf8', count: 0,   buoy: 0.45 },
+  maizena: { r: 7,  color: '#f1f5f9', count: 420, buoy: 0.0 }
+};
+
+function granSetView(v) {
+  const showFlot = v === 'flot';
+  document.getElementById('granViewFlot').style.display = showFlot ? '' : 'none';
+  document.getElementById('granViewDissolution').style.display = showFlot ? 'none' : '';
+  document.getElementById('granTabFlot').className = showFlot ? 'act' : 'ghost';
+  document.getElementById('granTabDissolution').className = showFlot ? 'ghost' : 'act';
+}
+
+function initGranulaire() {
+  if (granFrameId) return;
+
+  document.getElementById('granVib').onclick = () => {
+    vibrationActive = !vibrationActive;
+    document.getElementById('granVib').textContent = vibrationActive ? 'Arrêter vibrations' : 'Démarrer vibrations';
+    updateGranExplain();
+  };
+
+  document.getElementById('granHz').oninput = e => {
+    vibrationHz = parseInt(e.target.value);
+    document.getElementById('granHzLbl').textContent = vibrationHz;
+  };
+
+  document.getElementById('granMedium').onchange = e => {
+    currentMedium = e.target.value;
+    resetGranularSimulation();
+  };
+
+  document.getElementById('granSpeed').onclick = () => {
+    granSpeed = granSpeed === 1 ? 2 : granSpeed === 2 ? 4 : 1;
+    document.getElementById('granSpeed').textContent = '⏱ Vitesse ×' + granSpeed;
+  };
+
+  document.getElementById('granReset').onclick = resetGranularSimulation;
+
+  resetGranularSimulation();
+  runGranularLoop();
+  initNaClDissolution();
+}
+
+function resetGranularSimulation() {
+  grains = [];
+  const spec = MEDIUM_SPECS[currentMedium];
+  if (spec.count > 0) {
+    for (let i = 0; i < spec.count; i++) {
+      grains.push({
+        x: G_WALL.x0 + 15 + Math.random() * (G_WALL.x1 - G_WALL.x0 - 30),
+        y: G_WALL.y0 + 20 + Math.random() * (G_WALL.y1 - G_WALL.y0 - 40),
+        vx: 0, vy: 0, r: spec.r, c: spec.color
+      });
+    }
+  }
+  pingBall = {
+    x: (G_WALL.x0 + G_WALL.x1) / 2,
+    y: G_WALL.y1 - 25,
+    vx: 0, vy: 0, r: 20
+  };
+  updateGranExplain();
+}
+
+function updateGranExplain() {
+  const el = document.getElementById('granExplain');
+  const txt = {
+    sable: "Sable sec : au repos, la friction maintient le milieu solide et la balle reste bloquée. Sous vibrations, le sable se fluidifie ; la balle, moins dense, remonte lentement par poussée d'Archimède granulaire.",
+    pois: "Pois chiches : milieu granulaire à gros grains. Les vides sont plus importants. La trajectoire de la balle est plus chaotique et saccadée.",
+    eau: "Eau : fluide classique. La balle remonte sans vibrations grâce à la force d'Archimède hydrostatique.",
+    maizena: "Mélange Maïzena/Eau : fluide non-newtonien. Au repos ou sous faible contrainte, il se comporte comme un liquide. Sous forte vibration, il se solidifie, empêchant la balle de remonter proprement."
+  };
+  el.textContent = txt[currentMedium] || '';
+}
+
+function runGranularLoop() {
+  for (let s = 0; s < granSpeed; s++) updateGranPhysics();
+  drawGranSimulation();
+  granFrameId = requestAnimationFrame(runGranularLoop);
+}
+
+function updateGranPhysics() {
+  const spec = MEDIUM_SPECS[currentMedium];
+  const shakeAmplitude = vibrationActive ? (vibrationHz / 35) * 5 : 0;
+
+  grains.forEach(g => {
+    g.vy += 0.22;
+    if (vibrationActive) {
+      g.vx += (Math.random() - 0.5) * shakeAmplitude * 0.8;
+      g.vy += (Math.random() - 0.5) * shakeAmplitude * 0.8;
+    }
+    g.x += g.vx; g.y += g.vy; g.vx *= 0.8; g.vy *= 0.8;
+
+    if (g.x < G_WALL.x0 + g.r) { g.x = G_WALL.x0 + g.r; g.vx *= -0.2; }
+    if (g.x > G_WALL.x1 - g.r) { g.x = G_WALL.x1 - g.r; g.vx *= -0.2; }
+    if (g.y > G_WALL.y1 - g.r) { g.y = G_WALL.y1 - g.r; g.vy *= -0.2; }
+    if (g.y < G_WALL.y0 + g.r) { g.y = G_WALL.y0 + g.r; g.vy *= -0.2; }
+  });
+
+  for (let i = 0; i < grains.length; i++) {
+    for (let j = i + 1; j < grains.length; j++) {
+      const a = grains[i], b = grains[j];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      const rr = a.r + b.r;
+      if (dist > 0 && dist < rr) {
+        const overlap = (rr - dist) / 2;
+        const nx = dx / dist, ny = dy / dist;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
+      }
+    }
+  }
+
+  // Poussée : forte dans l'eau, progressive dans les grains fluidisés, nulle sinon.
+  let buoyancy = 0;
+  if (currentMedium === 'eau') buoyancy = spec.buoy;
+  else if (vibrationActive && currentMedium !== 'maizena') buoyancy = spec.buoy;
+
+  pingBall.vy += 0.22;
+  pingBall.vy -= buoyancy;
+
+  if (vibrationActive) {
+    pingBall.vx += (Math.random() - 0.5) * shakeAmplitude * 0.4;
+    pingBall.vy += (Math.random() - 0.5) * shakeAmplitude * 0.4;
+  }
+
+  // Collision balle ↔ grains : la balle ne traverse plus le milieu.
+  let ballHit = false;
+  grains.forEach(g => {
+    const dx = pingBall.x - g.x, dy = pingBall.y - g.y;
+    const dist = Math.hypot(dx, dy);
+    const rr = pingBall.r + g.r;
+    if (dist > 0 && dist < rr) {
+      const overlap = rr - dist;
+      const nx = dx / dist, ny = dy / dist;
+      pingBall.x += nx * overlap * 0.5;
+      pingBall.y += ny * overlap * 0.5;
+      g.x -= nx * overlap * 0.5;
+      g.y -= ny * overlap * 0.5;
+      ballHit = true;
+    }
+  });
+  if (ballHit) { pingBall.vx *= 0.88; pingBall.vy *= 0.88; }
+
+  pingBall.x += pingBall.vx; pingBall.y += pingBall.vy;
+  pingBall.vx *= 0.85; pingBall.vy *= 0.85;
+  // Plafond de vitesse : la balle ne « s'envole » plus.
+  const maxV = 3;
+  pingBall.vx = Math.max(-maxV, Math.min(maxV, pingBall.vx));
+  pingBall.vy = Math.max(-maxV, Math.min(maxV, pingBall.vy));
+
+  if (pingBall.x < G_WALL.x0 + pingBall.r) { pingBall.x = G_WALL.x0 + pingBall.r; pingBall.vx *= -0.2; }
+  if (pingBall.x > G_WALL.x1 - pingBall.r) { pingBall.x = G_WALL.x1 - pingBall.r; pingBall.vx *= -0.2; }
+  if (pingBall.y > G_WALL.y1 - pingBall.r) { pingBall.y = G_WALL.y1 - pingBall.r; pingBall.vy *= -0.1; }
+  if (pingBall.y < G_WALL.y0 + 20 + pingBall.r) {
+    pingBall.y = G_WALL.y0 + 20 + pingBall.r;
+    pingBall.vy = Math.max(0, pingBall.vy);
+  }
+}
+
+function drawGranSimulation() {
+  gCtx.clearRect(0, 0, gW, gH);
+
+  gCtx.strokeStyle = '#38bdf8';
+  gCtx.lineWidth = 4;
+  gCtx.fillStyle = 'rgba(15, 23, 42, 0.4)';
+  gCtx.beginPath();
+  gCtx.moveTo(G_WALL.x0 - 20, G_WALL.y0 - 30);
+  gCtx.lineTo(G_WALL.x0, G_WALL.y0);
+  gCtx.lineTo(G_WALL.x0, G_WALL.y1);
+  gCtx.lineTo(G_WALL.x1, G_WALL.y1);
+  gCtx.lineTo(G_WALL.x1, G_WALL.y0);
+  gCtx.lineTo(G_WALL.x1 + 20, G_WALL.y0 - 30);
+  gCtx.stroke();
+  gCtx.fill();
+
+  if (currentMedium === 'eau') {
+    gCtx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+    gCtx.fillRect(G_WALL.x0, G_WALL.y0 + 20, G_WALL.x1 - G_WALL.x0, G_WALL.y1 - G_WALL.y0 - 20);
+  }
+
+  // Z-order : dessine du bas (grand y) vers le haut (petit y) → la balle enfouie reste derrière les grains.
+  const drawables = grains.map(g => ({ y: g.y, d: () => {
+    gCtx.beginPath();
+    gCtx.arc(g.x, g.y, g.r, 0, 2 * Math.PI);
+    gCtx.fillStyle = g.c;
+    gCtx.fill();
+    gCtx.lineWidth = 1;
+    gCtx.strokeStyle = 'rgba(0,0,0,0.15)';
+    gCtx.stroke();
+  }}));
+  drawables.push({ y: pingBall.y, d: () => {
+    const r = pingBall.r;
+    const grad = gCtx.createRadialGradient(pingBall.x - r/3, pingBall.y - r/3, r/6, pingBall.x, pingBall.y, r);
+    grad.addColorStop(0, '#ffedd5');
+    grad.addColorStop(0.3, '#f97316');
+    grad.addColorStop(1, '#ea580c');
+    gCtx.beginPath();
+    gCtx.arc(pingBall.x, pingBall.y, r, 0, 2 * Math.PI);
+    gCtx.fillStyle = grad;
+    gCtx.fill();
+    gCtx.strokeStyle = '#ea580c';
+    gCtx.lineWidth = 1.5;
+    gCtx.stroke();
+  }});
+  drawables.sort((a, b) => b.y - a.y);
+  drawables.forEach(dd => dd.d());
+
+  const stateEl = document.getElementById('granState');
+  const emu = pingBall.y <= G_WALL.y0 + 40 + pingBall.r;
+  if (currentMedium === 'eau') {
+    stateEl.textContent = emu ? "🌊 Flotte en surface" : "🌊 Balle sous l'eau";
+  } else {
+    stateEl.textContent = vibrationActive ? (emu ? "✅ Balle remontée !" : "⏳ Fluidification en cours...") : "⏸ Au repos (balle bloquée)";
+  }
+}
+
+/* ---------- DISSOLUTION / CRISTALLISATION NaCl ---------- */
+let naclIons = [], naclWaters = [], naclWaterLevel = 0, naclTargetLevel = 0, naclSpeed = 1, naclBuilt = false, naclAnimId = null;
+const NACL_GRID = 5, NACL_CELL = 30;
+let NACL_CX = 0, NACL_CY = 0;
+
+function naclGridX(i) { return NACL_CX + (i - (NACL_GRID - 1) / 2) * NACL_CELL; }
+function naclGridY(j) { return NACL_CY + (j - (NACL_GRID - 1) / 2) * NACL_CELL; }
+function naclThreshold(o) { const d = Math.min(o.gi, o.gj, NACL_GRID - 1 - o.gi, NACL_GRID - 1 - o.gj); return (d + 0.5) / 2.8; }
+
+function initNaClDissolution() {
+  if (naclBuilt) return; naclBuilt = true;
+  const cv = document.getElementById('naclCanvas');
+  NACL_CX = cv.width / 2; NACL_CY = cv.height - 84;
+  naclIons = []; naclWaters = [];
+  for (let j = 0; j < NACL_GRID; j++) for (let i = 0; i < NACL_GRID; i++) {
+    naclIons.push({
+      gi: i, gj: j,
+      x: naclGridX(i), y: naclGridY(j),
+      kind: (i + j) % 2 === 0 ? 'Na' : 'Cl',
+      attached: true, vx: 0, vy: 0, shell: []
+    });
+  }
+  const W = cv.width, H = cv.height;
+  for (let i = 0; i < 26; i++) {
+    naclWaters.push({ x: 60 + Math.random() * (W - 120), y: 30 + Math.random() * (H - 50), ang: Math.random() * 6.28, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5 });
+  }
+  document.getElementById('naclDissolve').onclick = () => { naclTargetLevel = 1; };
+  document.getElementById('naclCrystal').onclick = () => { naclTargetLevel = 0; };
+  document.getElementById('naclSpeed').onclick = () => {
+    naclSpeed = naclSpeed === 1 ? 2 : naclSpeed === 2 ? 4 : 1;
+    document.getElementById('naclSpeed').textContent = '⏱ Vitesse ×' + naclSpeed;
+  };
+  naclLoop();
+}
+
+function naclStep() {
+  const cv = document.getElementById('naclCanvas'); if (!cv) return;
+  const W = cv.width, H = cv.height;
+  naclWaterLevel += (naclTargetLevel - naclWaterLevel) * 0.02;
+  const waterTop = (H - 20) - naclWaterLevel * (H - 50);
+  // dissoudre / recristalliser selon le niveau d'eau
+  naclIons.forEach(o => {
+    const shouldDissolve = naclWaterLevel > naclThreshold(o);
+    if (shouldDissolve && o.attached) {
+      o.attached = false; o.shell = [];
+      for (let k = 0; k < 4; k++) o.shell.push({ a: k / 4 * 6.28 + Math.random() * 0.4, d: 22 + Math.random() * 7 });
+      o.vx = (Math.random() - 0.5) * 0.6; o.vy = -Math.random() * 0.6;
+    } else if (!shouldDissolve && !o.attached) {
+      o.attached = true; o.shell = []; o.vx = 0; o.vy = 0;
+      o.x = naclGridX(o.gi); o.y = naclGridY(o.gj);
+    }
+  });
+  // molécules d'eau
+  naclWaters.forEach(w => {
+    w.x += w.vx; w.y += w.vy; w.ang += 0.004;
+    if (w.x <= 60 || w.x >= W - 60) w.vx *= -1;
+    if (w.y <= 30 || w.y >= H - 20) w.vy *= -1;
+    w.x = Math.max(60, Math.min(W - 60, w.x));
+    w.y = Math.max(30, Math.min(H - 20, w.y));
+  });
+  // ions dissous : dérivent dans l'eau
+  naclIons.forEach(o => {
+    if (!o.attached) {
+      o.vx += (Math.random() - 0.5) * 0.03; o.vy += (Math.random() - 0.5) * 0.03;
+      o.x += o.vx; o.y += o.vy; o.vx *= 0.98; o.vy *= 0.98;
+      o.x = Math.max(70, Math.min(W - 70, o.x));
+      o.y = Math.max(waterTop + 12, Math.min(H - 30, o.y));
+    }
+  });
+}
+
+function naclLoop() {
+  for (let s = 0; s < naclSpeed; s++) naclStep();
+  drawNaCl();
+  naclAnimId = requestAnimationFrame(naclLoop);
+}
+
+function drawNaClWater(ctx, x, y, ang) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, 6.28); ctx.fill();   // O (δ⁻)
+  ctx.fillStyle = '#e2e8f0';
+  ctx.beginPath(); ctx.arc(10, -4, 3.5, 0, 6.28); ctx.fill();                          // H (δ⁺)
+  ctx.beginPath(); ctx.arc(10, 4, 3.5, 0, 6.28); ctx.fill();                           // H (δ⁺)
+  ctx.restore();
+}
+
+function drawNaCl() {
+  const cv = document.getElementById('naclCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0e1726'); g.addColorStop(1, '#0b1220');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const waterTop = (H - 20) - naclWaterLevel * (H - 50);
+  // bécher
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+  ctx.strokeRect(60, 30, W - 120, H - 50);
+  // eau
+  if (naclWaterLevel > 0.01) {
+    ctx.fillStyle = 'rgba(56,189,248,0.28)';
+    ctx.fillRect(61, waterTop, W - 122, (H - 20) - waterTop - 1);
+  }
+  // molécules d'eau (sous le niveau)
+  naclWaters.forEach(w => { if (w.y > waterTop) drawNaClWater(ctx, w.x, w.y, w.ang); });
+  // ions + coquilles d'hydratation
+  naclIons.forEach(o => {
+    if (!o.attached) {
+      o.shell.forEach(s => {
+        const wx = o.x + Math.cos(s.a) * s.d, wy = o.y + Math.sin(s.a) * s.d;
+        const ang = Math.atan2(wy - o.y, wx - o.x) + (o.kind === 'Na' ? 0 : Math.PI);
+        drawNaClWater(ctx, wx, wy, ang);
+      });
+    }
+    ctx.fillStyle = o.kind === 'Na' ? '#8b5cf6' : '#22c55e';
+    ctx.beginPath(); ctx.arc(o.x, o.y, o.kind === 'Na' ? 10 : 12, 0, 6.28); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '700 9px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(o.kind === 'Na' ? 'Na⁺' : 'Cl⁻', o.x, o.y);
+  });
+  // état
+  const el = document.getElementById('naclState');
+  if (el) {
+    const pct = Math.round(naclWaterLevel * 100);
+    el.textContent = naclWaterLevel > 0.92 ? '✅ Tout est dissous (ions hydratés)'
+      : naclWaterLevel < 0.08 ? '🧂 Cristal reformé (eau évaporée)'
+      : (naclTargetLevel > naclWaterLevel ? '💧 Dissolution… ' + pct + '%' : '☀️ Cristallisation… ' + pct + '%');
+  }
+}
+
+/* ---------- HISTOIRE DES SCIENCES (animations) ---------- */
+let histMode = 'democrite', histT = 0, histFrame = null, histBuilt = false;
+let histLast = 0, einstein = null;
+
+const HIST = {
+  democrite: { title: 'Démocrite (~460 av. J.-C.)', desc: 'Coupe la matière en deux, encore en deux… jusqu\'à une particule insécable : l\'« atomos » (l\'atome). Une intuition philosophique, sans expérience.' },
+  lavoisier: { title: 'Lavoisier (1789)', desc: 'La balance ne ment pas : masse des réactifs = masse des produits. « Rien ne se perd, rien ne se crée, tout se transforme. »' },
+  dalton: { title: 'Dalton (1803)', desc: 'Chaque élément = un atome distinct ; les atomes se combinent en proportions simples et fixes (toujours 2 H pour 1 O dans l\'eau).' },
+  mendeleev: { title: 'Mendeleïev (1869)', desc: 'Il classe 63 éléments en tableau et laisse des cases vides, prédisant les éléments manquants : l\'« eka-aluminium » deviendra le gallium.' },
+  einstein: { title: 'Einstein (1905)', desc: 'Le mouvement brownien : une particule visible, bousculée par des molécules invisibles, révèle leur existence — et permet de calculer leur taille.' },
+  franklin: { title: 'Benjamin Franklin (1773)', desc: 'Une cuillère d\'huile s\'étale sur l\'eau en une nappe monomoléculaire d\'épaisseur ~2 nm. Un siècle plus tard, Rayleigh et Pockels en déduisent la taille d\'une molécule.' }
+};
+
+function histSet(mode) { histMode = mode; histT = 0; histLast = 0; einstein = null; updateHistInfo(); histDraw(0.016); }
+function updateHistInfo() {
+  const h = HIST[histMode];
+  document.getElementById('histTitle').textContent = h.title;
+  document.getElementById('histDesc').textContent = h.desc;
+}
+function histInit() { if (histBuilt) return; histBuilt = true; updateHistInfo(); histLoop(performance.now()); }
+function histLoop(ts) {
+  const dt = histLast ? Math.min(0.05, (ts - histLast) / 1000) : 0.016;
+  histLast = ts; histT += dt;
+  histDraw(dt);
+  histFrame = requestAnimationFrame(histLoop);
+}
+
+function histBg(ctx, W, H) {
+  const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0e1726'); g.addColorStop(1,'#0b1220');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+}
+function atomDot(ctx, x, y, r, c, label) {
+  ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill();
+  if (label) { ctx.fillStyle = '#0f172a'; ctx.font = '700 ' + Math.round(r*0.9) + 'px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(label, x, y+0.5); }
+}
+function histDraw(dt) {
+  const cv = document.getElementById('histCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  histBg(ctx, W, H);
+  const t = histT;
+  if (histMode === 'democrite') drawDemocrite(ctx, W, H, t);
+  else if (histMode === 'lavoisier') drawLavoisier(ctx, W, H, t);
+  else if (histMode === 'dalton') drawDalton(ctx, W, H, t);
+  else if (histMode === 'mendeleev') drawMendeleev(ctx, W, H, t);
+  else if (histMode === 'einstein') drawEinstein(ctx, W, H, t, dt);
+  else drawFranklin(ctx, W, H, t);
+}
+
+function drawDemocrite(ctx, W, H, t) {
+  const cx = W/2, cy = H/2 - 20;
+  const n = Math.floor(t * 0.6) % 6;   // 0..5 divisions
+  const grid = Math.pow(2, n);
+  const size = 240 / grid;
+  const ox = cx - 120, oy = cy - 120;
+  for (let i = 0; i < grid; i++) for (let j = 0; j < grid; j++) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(ox + i*size + 1, oy + j*size + 1, Math.max(1, size - 2), Math.max(1, size - 2));
+  }
+  ctx.fillStyle = '#fff'; ctx.font = '700 15px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(n === 5 ? '1/32 … jusqu\'à l\'ATOMOS (insécable) !' : 'moitié de la moitié… : 1/' + Math.pow(2, n), cx, H - 28);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui';
+  ctx.fillText('coupe en deux, encore en deux…', cx, H - 8);
+}
+
+function drawLavoisier(ctx, W, H, t) {
+  const cx = W/2, top = 100, panY = 250;
+  const tilt = Math.sin(t * 1.5) * 3;
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx, top); ctx.lineTo(cx, top + 70); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - 170, top); ctx.lineTo(cx + 170, top + tilt); ctx.stroke();
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx - 170, top); ctx.lineTo(cx - 170, panY);
+  ctx.moveTo(cx + 170, top + tilt); ctx.lineTo(cx + 170, panY); ctx.stroke();
+  ctx.fillStyle = '#475569';
+  ctx.beginPath(); ctx.ellipse(cx - 170, panY, 75, 16, 0, 0, 6.28); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx + 170, panY, 75, 16, 0, 0, 6.28); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cx-170-60, panY-30, 120, 14); ctx.fillRect(cx+170-60, panY-30, 120, 14);
+  ctx.fillStyle = '#fff'; ctx.font = '700 14px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('Réactifs', cx - 170, panY + 42);
+  ctx.fillText('Produits', cx + 170, panY + 42);
+  ctx.fillStyle = '#34d399'; ctx.font = '700 16px system-ui';
+  ctx.fillText('masse égale', cx, top + 112);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui';
+  ctx.fillText('la balance reste horizontale', cx, top + 132);
+}
+
+function drawDalton(ctx, W, H, t) {
+  const cx = W/2;
+  // --- H₂O (eau) ---
+  const y1 = 140;
+  // réactifs : atomes séparés
+  atomDot(ctx, cx-200, y1-30, 15, '#e2e8f0', 'H');
+  atomDot(ctx, cx-200, y1+30, 15, '#e2e8f0', 'H');
+  atomDot(ctx, cx-100, y1, 21, '#ef4444', 'O');
+  // flèche
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx-50, y1); ctx.lineTo(cx+10, y1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+10, y1); ctx.lineTo(cx+2, y1-7); ctx.lineTo(cx+2, y1+7); ctx.closePath(); ctx.fillStyle='#94a3b8'; ctx.fill();
+  // produit : la molécule d'eau (O lié à 2 H)
+  const wOx = cx+115, wOy = y1;
+  ctx.beginPath(); ctx.moveTo(wOx, wOy); ctx.lineTo(wOx-34, wOy-26); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(wOx, wOy); ctx.lineTo(wOx+34, wOy-26); ctx.stroke();
+  atomDot(ctx, wOx, wOy, 21, '#ef4444', 'O');
+  atomDot(ctx, wOx-34, wOy-26, 15, '#e2e8f0', 'H');
+  atomDot(ctx, wOx+34, wOy-26, 15, '#e2e8f0', 'H');
+  ctx.fillStyle = '#fff'; ctx.font = '700 14px system-ui'; ctx.textAlign='center';
+  ctx.fillText('2 H + 1 O → H₂O  (eau)', cx, y1 + 55);
+  // --- H₂O₂ (eau oxygénée) ---
+  const y2 = 285;
+  atomDot(ctx, cx-200, y2-30, 15, '#e2e8f0', 'H');
+  atomDot(ctx, cx-200, y2+30, 15, '#e2e8f0', 'H');
+  atomDot(ctx, cx-110, y2-22, 21, '#ef4444', 'O');
+  atomDot(ctx, cx-110, y2+22, 21, '#ef4444', 'O');
+  ctx.beginPath(); ctx.moveTo(cx-50, y2); ctx.lineTo(cx+10, y2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+10, y2); ctx.lineTo(cx+2, y2-7); ctx.lineTo(cx+2, y2+7); ctx.closePath(); ctx.fillStyle='#94a3b8'; ctx.fill();
+  // produit : la molécule H₂O₂ (chaîne H–O–O–H)
+  const pO1x = cx+80, pO2x = cx+150, pOy = y2;
+  ctx.beginPath(); ctx.moveTo(pO1x, pOy); ctx.lineTo(pO2x, pOy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pO1x, pOy); ctx.lineTo(pO1x-32, pOy-28); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pO2x, pOy); ctx.lineTo(pO2x+32, pOy-28); ctx.stroke();
+  atomDot(ctx, pO1x, pOy, 21, '#ef4444', 'O');
+  atomDot(ctx, pO2x, pOy, 21, '#ef4444', 'O');
+  atomDot(ctx, pO1x-32, pOy-28, 15, '#e2e8f0', 'H');
+  atomDot(ctx, pO2x+32, pOy-28, 15, '#e2e8f0', 'H');
+  ctx.fillStyle = '#fff'; ctx.fillText('2 H + 2 O → H₂O₂  (eau oxygénée)', cx, y2 + 55);
+  // rapport
+  ctx.fillStyle = '#34d399'; ctx.font = '700 15px system-ui';
+  ctx.fillText('pour 2 H : 1 O ou 2 O  →  rapport 1 : 2', cx, H - 18);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui';
+  ctx.fillText('proportions multiples en nombres entiers simples', cx, H - 6);
+}
+
+function drawMendeleev(ctx, W, H, t) {
+  const cx = W/2, top = 70, cw = 70, ch = 60, gap = 8;
+  const els = ['H','Li','Be','B','C','N','O','F','Na','Mg','Al','?','Si','P','S','Cl','K','Ca','Ga','As'];
+  const fill = Math.floor(t * 0.4) % 2 === 1;
+  let k = 0;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+    const x = cx - 2*(cw+gap) + c*(cw+gap), y = top + r*(ch+gap);
+    const sym = els[k++];
+    if (sym === '?') {
+      if (!fill) {
+        ctx.fillStyle = 'rgba(56,189,248,0.15)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([4,3]);
+        ctx.beginPath(); ctx.rect(x-cw/2, y-ch/2, cw, ch); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#38bdf8'; ctx.font = '700 18px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('?', x, y);
+      } else {
+        ctx.fillStyle = '#34d399'; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.rect(x-cw/2, y-ch/2, cw, ch); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#064e3b'; ctx.font = '700 18px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('Ga', x, y);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(148,163,184,0.12)'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.rect(x-cw/2, y-ch/2, cw, ch); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '600 15px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(sym, x, y);
+    }
+  }
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#fff'; ctx.font = '700 15px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(fill ? '…découvert plus tard : le gallium (Ga)' : 'une case vide… l\'« eka-aluminium » prédit !', cx, H - 28);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui';
+  ctx.fillText('le tableau périodique prévoit l\'inconnu', cx, H - 8);
+}
+
+/* Einstein : mouvement brownien simulé — les molécules bombardent la particule au hasard */
+function einsteinInit() {
+  const mid = 360, cy = 150;
+  const bounds = [
+    { x1: 14, x2: mid - 14, y1: 52, y2: 250 },   // gauche : temps court
+    { x1: mid + 14, x2: 706, y1: 52, y2: 250 }   // droite : temps long
+  ];
+  einstein = { mols: [], part: [] };
+  for (let b = 0; b < 2; b++) {
+    const B = bounds[b];
+    einstein.part.push({ x: (b === 0 ? mid / 2 : mid + mid / 2), y: cy, vx: 0, vy: 0, trail: [] });
+    for (let i = 0; i < 16; i++) {
+      const a = Math.random() * 6.283;
+      const sp = 70 + Math.random() * 90;
+      einstein.mols.push({
+        x: B.x1 + 10 + Math.random() * (B.x2 - B.x1 - 20),
+        y: B.y1 + 10 + Math.random() * (B.y2 - B.y1 - 20),
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, b
+      });
+    }
+  }
+}
+
+function einsteinStep(dt) {
+  const mid = 360, cy = 150;
+  const bounds = [
+    { x1: 14, x2: mid - 14, y1: 52, y2: 250 },
+    { x1: mid + 14, x2: 706, y1: 52, y2: 250 }
+  ];
+  const PR = 18, MR = 3.5;
+  // molécules : trajectoires rectilignes, rebonds sur les parois
+  for (const m of einstein.mols) {
+    m.x += m.vx * dt; m.y += m.vy * dt;
+    const B = bounds[m.b];
+    if (m.x < B.x1 + MR) { m.x = B.x1 + MR; m.vx = -m.vx; }
+    if (m.x > B.x2 - MR) { m.x = B.x2 - MR; m.vx = -m.vx; }
+    if (m.y < B.y1 + MR) { m.y = B.y1 + MR; m.vy = -m.vy; }
+    if (m.y > B.y2 - MR) { m.y = B.y2 - MR; m.vy = -m.vy; }
+  }
+  for (let i = 0; i < 2; i++) {
+    const p = einstein.part[i], B = bounds[i];
+    // chocs : la molécule tape la particule au hasard, lui donne une impulsion
+    for (const m of einstein.mols) {
+      if (m.b !== i) continue;
+      const dx = m.x - p.x, dy = m.y - p.y;
+      const d = Math.hypot(dx, dy);
+      if (d < PR + MR && d > 0.001) {
+        const nx = dx / d, ny = dy / d;
+        const dot = m.vx * nx + m.vy * ny;
+        if (dot < 0) { m.vx -= 2 * dot * nx; m.vy -= 2 * dot * ny; }
+        m.x = p.x + nx * (PR + MR + 0.5);
+        m.y = p.y + ny * (PR + MR + 0.5);
+        p.vx += nx * (i === 0 ? 1.2 : 5.0);
+        p.vy += ny * (i === 0 ? 1.2 : 5.0);
+      }
+    }
+    if (i === 0) {
+      // gauche : ressort vers le centre → la particule vibre, ne part pas
+      p.vx += (mid / 2 - p.x) * 10 * dt;
+      p.vy += (cy - p.y) * 10 * dt;
+      p.vx *= Math.pow(0.15, dt); p.vy *= Math.pow(0.15, dt);
+    } else {
+      // droite : libre, les chocs s'accumulent → marche au hasard
+      p.vx *= Math.pow(0.5, dt); p.vy *= Math.pow(0.5, dt);
+    }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.x < B.x1 + PR) { p.x = B.x1 + PR; p.vx = -p.vx * 0.4; }
+    if (p.x > B.x2 - PR) { p.x = B.x2 - PR; p.vx = -p.vx * 0.4; }
+    if (p.y < B.y1 + PR) { p.y = B.y1 + PR; p.vy = -p.vy * 0.4; }
+    if (p.y > B.y2 - PR) { p.y = B.y2 - PR; p.vy = -p.vy * 0.4; }
+    // trace du chemin aléatoire (panneau de droite)
+    if (i === 1) {
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > 600) p.trail.shift();
+    }
+  }
+}
+
+function drawEinstein(ctx, W, H, t, dt) {
+  const mid = W/2, cy = 150;
+  if (!einstein) einsteinInit();
+  einsteinStep(dt || 0.016);
+  // séparateur vertical entre les deux échelles de temps
+  ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(mid, 30); ctx.lineTo(mid, 262); ctx.stroke();
+
+  // ===== GAUCHE : temps court = agitation sur place =====
+  const cx1 = mid/2;
+  ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('temps court', cx1, 40);
+  // molécules qui bombardent la particule au hasard
+  for (const m of einstein.mols) if (m.b === 0) atomDot(ctx, m.x, m.y, 3.5, '#38bdf8', '');
+  const p1 = einstein.part[0];
+  atomDot(ctx, p1.x, p1.y, 18, '#f5b995', '');
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '600 12px system-ui';
+  ctx.fillText('agitation sur place', cx1, cy + 68);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui';
+  ctx.fillText('les chocs s\'équilibrent : la particule vibre, ne part pas', cx1, cy + 86);
+
+  // ===== DROITE : temps long = zigzag tracé par la particule =====
+  const cx2 = mid + mid/2;
+  ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('temps long', cx2, 40);
+  // molécules (mêmes chocs, mais les déplacements s'accumulent)
+  for (const m of einstein.mols) if (m.b === 1) atomDot(ctx, m.x, m.y, 3.5, '#38bdf8', '');
+  // chemin aléatoire de la grosse particule jaune
+  const p2 = einstein.part[1], tr = p2.trail;
+  if (tr.length > 1) {
+    ctx.lineWidth = 2;
+    for (let i = 1; i < tr.length; i++) {
+      ctx.strokeStyle = 'rgba(245,185,149,' + (0.08 + 0.7 * i / tr.length).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(tr[i-1].x, tr[i-1].y); ctx.lineTo(tr[i].x, tr[i].y); ctx.stroke();
+    }
+  }
+  atomDot(ctx, p2.x, p2.y, 18, '#f5b995', '');
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '600 12px system-ui';
+  ctx.fillText('le zigzag : déplacement net', cx2, cy + 68);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui';
+  ctx.fillText('la particule dérive au hasard et trace sa marche', cx2, cy + 86);
+
+  // ===== formule + paramètres (bas) =====
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '600 13px system-ui';
+  ctx.fillText('le carré moyen du déplacement croît avec le temps :', 60, 296);
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '700 16px system-ui';
+  ctx.fillText('⟨x²⟩ = 2 · D · t', 60, 322);
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '600 13px system-ui';
+  ctx.fillText('coefficient de diffusion (Einstein–Stokes) :', 60, 352);
+  ctx.fillStyle = '#7dd3fc'; ctx.font = '700 16px system-ui';
+  ctx.fillText('D = k · T / (6 · π · η · r)', 60, 378);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui';
+  ctx.fillText('k : Boltzmann · T : température · η : viscosité · r : rayon', 60, 404);
+}
+
+function drawFranklin(ctx, W, H, t) {
+  const cx = W/2, cy = 140;
+  // eau
+  ctx.fillStyle = 'rgba(56,189,248,0.15)';
+  ctx.fillRect(0, cy - 38, W, 76);
+  // goutte qui s'étale
+  const r = 20 + ((t * 0.22) % 1) * 220;
+  ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+  ctx.beginPath(); ctx.ellipse(cx, cy, Math.min(r, 320), 24, 0, 0, 6.28); ctx.fill();
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(cx, cy, Math.min(r, 320), 24, 0, 0, 6.28); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = '700 14px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('une cuillère d\'huile s\'étale sur l\'eau…', cx, cy + 62);
+  // le calcul
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '600 14px system-ui';
+  ctx.fillText('V = 1 cuillère ≈ 5 cm³ = 5 × 10⁻⁶ m³', 60, 270);
+  ctx.fillText('S ≈ 2000 m²  (demi-acre)', 60, 296);
+  ctx.fillStyle = '#fbbf24'; ctx.font = '600 14px system-ui';
+  ctx.fillText('e = V ÷ S = 5 × 10⁻⁶ ÷ 2000', 60, 328);
+  ctx.fillStyle = '#34d399'; ctx.font = '700 16px system-ui';
+  ctx.fillText('e ≈ 2,5 × 10⁻⁹ m  =  2,5 nm', 60, 358);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui';
+  ctx.fillText('l\'épaisseur de la nappe = la taille d\'une molécule', 60, 388);
+}
+
+/* Panneau texte rétractable (échelle) : agrandir le canvas */
+function toggleEchText() {
+  const wrap = document.getElementById('echWrap');
+  const collapsed = wrap.classList.toggle('collapsed');
+  const btn = document.getElementById('echToggle');
+  btn.textContent = collapsed ? '▶ Afficher le texte' : '◀ Masquer le texte';
+}
+
+/* INITIALISATION FINALE PAR DEFAUT */
+buildPowers();
+phShow();
+</script>
+</body>
+</html>

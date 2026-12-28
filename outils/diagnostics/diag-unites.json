@@ -1,0 +1,440 @@
+{
+  "id": "diag-unites",
+  "slug": "grandeurs-unites-conversions",
+  "titre": "Grandeurs, unités et conversions",
+  "sous_titre": "Reconnaître, convertir, contrôler",
+  "description": "Reconnaître une grandeur et son unité, lire les préfixes, convertir des valeurs simples ou composées et contrôler la cohérence d'un résultat.",
+  "matiere": "Sc",
+  "classes": [
+    "1CAP",
+    "2CAP",
+    "2BP",
+    "TermBP"
+  ],
+  "classe_export": "Diagnostic — Grandeurs, unités et conversions",
+  "duree_min": 15,
+  "statut": "pilote",
+  "consignes": [
+    "Objectif : reconnaître une grandeur, son unité et convertir des valeurs usuelles.",
+    "24 questions, à traiter en 15 minutes environ. Une seule réponse par question.",
+    "Vous pouvez revenir en arrière avant de valider.",
+    "À la fin, un bilan par compétence vous est proposé avec des activités de remédiation."
+  ],
+  "seuils": [
+    {
+      "code": "MI",
+      "libelle": "Maîtrise insuffisante",
+      "min": 0
+    },
+    {
+      "code": "MF",
+      "libelle": "Maîtrise fragile",
+      "min": 40
+    },
+    {
+      "code": "MS1",
+      "libelle": "Maîtrise satisfaisante 1",
+      "min": 60
+    },
+    {
+      "code": "MS2",
+      "libelle": "Maîtrise satisfaisante 2",
+      "min": 75
+    },
+    {
+      "code": "MS3",
+      "libelle": "Maîtrise satisfaisante 3",
+      "min": 88
+    },
+    {
+      "code": "TBM",
+      "libelle": "Très bonne maîtrise",
+      "min": 96
+    }
+  ],
+  "competences": [
+    {
+      "id": "grandeur_unite_valeur",
+      "libelle": "Grandeur, unité et valeur",
+      "description": "Distinguer la grandeur mesurée, l'unité utilisée et la valeur numérique.",
+      "remediations": {
+        "activites": [
+          "1CAP_Sc_Chimie_Sim",
+          "2CAP_Ma_Automatismes_Sim"
+        ],
+        "notes": [
+          "Fiche AP G-MS2-2 — mener des calculs impliquant des grandeurs mesurables"
+        ]
+      }
+    },
+    {
+      "id": "symboles",
+      "libelle": "Symboles et unités usuelles",
+      "description": "Associer une grandeur à son unité et à son symbole : masse, volume, concentration, température, électricité.",
+      "remediations": {
+        "activites": [
+          "1CAP_Sc_Chimie_Sim",
+          "TermBP_Sc_ChimiePH_Sim",
+          "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
+          "TermBP_Sc_ElectriciteEnergieElectrique_Sim"
+        ],
+        "notes": [
+          "Fiche AP G-MS2-2 — mener des calculs impliquant des grandeurs mesurables"
+        ]
+      }
+    },
+    {
+      "id": "prefixes",
+      "libelle": "Préfixes",
+      "description": "Interpréter les préfixes du Système international (k, m, µ, n, etc.) et leurs facteurs.",
+      "remediations": {
+        "activites": [
+          "1CAP_Sc_Chimie_Sim",
+          "2CAP_Ma_Automatismes_Sim"
+        ],
+        "notes": [
+          "Fiche AP G-MF-5 — effectuer des conversions d'unités de longueur",
+          "Fiche AP G-MS2-1 — effectuer des conversions d'unités de longueur"
+        ]
+      }
+    },
+    {
+      "id": "conversions",
+      "libelle": "Conversions simples",
+      "description": "Convertir une valeur dans une unité adaptée : longueur, masse, volume, durée.",
+      "remediations": {
+        "activites": [
+          "1CAP_Sc_Chimie_Sim",
+          "2CAP_Ma_Automatismes_Sim"
+        ],
+        "notes": [
+          "Fiche AP G-MS2-1 — effectuer des conversions d'unités de longueur",
+          "Fiche AP NC-MS2-2 — calcul sur les durées",
+          "Fiche AP G-MS2-2 — mener des calculs impliquant des grandeurs mesurables"
+        ]
+      }
+    },
+    {
+      "id": "conversions_composees",
+      "libelle": "Unités composées et concentrations",
+      "description": "Convertir des unités composées (km/h en m/s, g/L en mg/L) et exploiter les relations c = m/V et c = n/V.",
+      "remediations": {
+        "activites": [
+          "TermBP_Sc_ChimiePH_Sim",
+          "TermBP_Sc_ChimieSynthesesOrganiques_Sim",
+          "1CAP_Sc_Chimie_Sim"
+        ],
+        "notes": [
+          "Fiche AP R MS1-2 — déterminer la structure d'une expression algébrique",
+          "Fiche AP G-MS2-2 — mener des calculs impliquant des grandeurs mesurables"
+        ]
+      }
+    },
+    {
+      "id": "coherence",
+      "libelle": "Cohérence et ordre de grandeur",
+      "description": "Vérifier la cohérence entre une grandeur, son unité et la valeur trouvée ; estimer un ordre de grandeur plausible.",
+      "remediations": {
+        "activites": [
+          "1CAP_Sc_Chimie_Sim",
+          "TermBP_Sc_ElectriciteEnergieElectrique_Sim",
+          "2CAP_Ma_Automatismes_Sim"
+        ],
+        "notes": [
+          "Fiche AP G-MS2-2 — mener des calculs impliquant des grandeurs mesurables",
+          "Fiche AP NC-TBM-1 — effectuer des calculs et des comparaisons pour traiter des problèmes"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "competence": "grandeur_unite_valeur",
+      "type": "qcm",
+      "enonce": "Dans l'écriture « la masse du colis est de 2,5 kg », que représente le nombre 2,5 ?",
+      "choix": [
+        "la grandeur mesurée",
+        "l'unité de mesure",
+        "la valeur numérique",
+        "le symbole de l'unité"
+      ],
+      "reponse": 2,
+      "explication": "2,5 est la valeur numérique ; la grandeur mesurée est la masse et l'unité est le kilogramme (kg)."
+    },
+    {
+      "id": "q02",
+      "competence": "grandeur_unite_valeur",
+      "type": "qcm",
+      "enonce": "Parmi ces phrases, laquelle associe correctement une grandeur, sa valeur et son unité ?",
+      "choix": [
+        "La longueur du couloir est de 12 m.",
+        "La longueur du couloir est de 12.",
+        "La longueur du couloir est de 12 kg.",
+        "La longueur du couloir est de 12 m²."
+      ],
+      "reponse": 0,
+      "explication": "Une longueur s'exprime en mètres (m). Le kilogramme (kg) est une unité de masse et le mètre carré (m²) une unité d'aire."
+    },
+    {
+      "id": "q03",
+      "competence": "grandeur_unite_valeur",
+      "type": "vrai_faux",
+      "enonce": "Vrai ou faux : dans « la température est de 20 °C », la valeur est 20 et l'unité est le degré Celsius.",
+      "reponse": true,
+      "explication": "La grandeur est la température, la valeur numérique est 20 et l'unité est le degré Celsius (°C)."
+    },
+    {
+      "id": "q04",
+      "competence": "grandeur_unite_valeur",
+      "type": "qcm",
+      "enonce": "Sur l'étiquette d'un paquet, on lit « masse nette : 250 g ». Quelle grandeur est indiquée ?",
+      "choix": [
+        "un volume",
+        "une longueur",
+        "une température",
+        "une masse"
+      ],
+      "reponse": 3,
+      "explication": "La masse nette est une masse ; elle s'exprime ici en grammes (g). Le volume s'exprimerait en litres ou en mètres cubes."
+    },
+    {
+      "id": "q05",
+      "competence": "symboles",
+      "type": "qcm",
+      "enonce": "Quelle est l'unité de masse du Système international (SI) ?",
+      "choix": [
+        "le gramme (g)",
+        "le kilogramme (kg)",
+        "le newton (N)",
+        "le litre (L)"
+      ],
+      "reponse": 1,
+      "explication": "L'unité SI de masse est le kilogramme (kg) ; le gramme est un sous-multiple (1 kg = 1 000 g), le newton est une unité de force et le litre une unité de volume."
+    },
+    {
+      "id": "q06",
+      "competence": "symboles",
+      "type": "texte",
+      "enonce": "Quel est le symbole de l'unité d'intensité du courant électrique ?",
+      "reponses": [
+        "a"
+      ],
+      "explication": "L'intensité du courant électrique se mesure en ampères, de symbole A (lettre majuscule)."
+    },
+    {
+      "id": "q07",
+      "competence": "symboles",
+      "type": "qcm",
+      "enonce": "Quelle unité utilise-t-on couramment pour exprimer une concentration en masse ?",
+      "choix": [
+        "le gramme (g)",
+        "le litre (L)",
+        "la mole (mol)",
+        "le gramme par litre (g/L)"
+      ],
+      "reponse": 3,
+      "explication": "Une concentration en masse s'exprime en grammes de soluté par litre de solution (g/L)."
+    },
+    {
+      "id": "q08",
+      "competence": "symboles",
+      "type": "qcm",
+      "enonce": "Quelle est l'unité de tension électrique ?",
+      "choix": [
+        "l'ampère (A)",
+        "l'ohm (Ω)",
+        "le volt (V)",
+        "le watt (W)"
+      ],
+      "reponse": 2,
+      "explication": "La tension électrique se mesure en volts (V). L'ampère mesure l'intensité, l'ohm la résistance et le watt la puissance."
+    },
+    {
+      "id": "q09",
+      "competence": "prefixes",
+      "type": "qcm",
+      "enonce": "Que signifie le préfixe « kilo » (k) ?",
+      "choix": [
+        "10³",
+        "10²",
+        "10⁻³",
+        "10⁶"
+      ],
+      "reponse": 0,
+      "explication": "Le préfixe kilo (k) correspond à 10³ : 1 km = 1 000 m, 1 kg = 1 000 g."
+    },
+    {
+      "id": "q10",
+      "competence": "prefixes",
+      "type": "qcm",
+      "enonce": "Un millilitre (mL) est égal à :",
+      "choix": [
+        "0,01 L",
+        "0,001 L",
+        "0,1 L",
+        "1 000 L"
+      ],
+      "reponse": 1,
+      "explication": "Le préfixe milli (m) signifie 10⁻³ : 1 mL = 0,001 L. Autrement dit, 1 L = 1 000 mL."
+    },
+    {
+      "id": "q11",
+      "competence": "prefixes",
+      "type": "qcm",
+      "enonce": "Un micromètre (µm) est égal à :",
+      "choix": [
+        "10⁻³ m",
+        "10⁻⁹ m",
+        "10³ m",
+        "10⁻⁶ m"
+      ],
+      "reponse": 3,
+      "explication": "Le préfixe micro (µ) signifie 10⁻⁶ : 1 µm = 0,000 001 m."
+    },
+    {
+      "id": "q12",
+      "competence": "prefixes",
+      "type": "qcm",
+      "enonce": "Quel préfixe correspond à 10⁻⁹ ?",
+      "choix": [
+        "nano (n)",
+        "micro (µ)",
+        "milli (m)",
+        "méga (M)"
+      ],
+      "reponse": 0,
+      "explication": "nano (n) = 10⁻⁹ ; micro (µ) = 10⁻⁶, milli (m) = 10⁻³ et méga (M) = 10⁶."
+    },
+    {
+      "id": "q13",
+      "competence": "conversions",
+      "type": "numerique",
+      "enonce": "Convertir 2,5 km en mètres.",
+      "reponse": 2500,
+      "tolerance": 0,
+      "unite": "m",
+      "explication": "1 km = 1 000 m, donc 2,5 km = 2,5 × 1 000 = 2 500 m."
+    },
+    {
+      "id": "q14",
+      "competence": "conversions",
+      "type": "numerique",
+      "enonce": "Convertir 450 g en kilogrammes.",
+      "reponse": 0.45,
+      "tolerance": 0.001,
+      "unite": "kg",
+      "explication": "1 kg = 1 000 g, donc 450 g = 450 ÷ 1 000 = 0,45 kg."
+    },
+    {
+      "id": "q15",
+      "competence": "conversions",
+      "type": "numerique",
+      "enonce": "Convertir 0,75 L en centilitres (cL).",
+      "reponse": 75,
+      "tolerance": 0,
+      "unite": "cL",
+      "explication": "1 L = 100 cL, donc 0,75 L = 0,75 × 100 = 75 cL."
+    },
+    {
+      "id": "q16",
+      "competence": "conversions",
+      "type": "numerique",
+      "enonce": "Convertir 45 min en heures. Donner le résultat en écriture décimale.",
+      "reponse": 0.75,
+      "tolerance": 0.001,
+      "unite": "h",
+      "explication": "1 h = 60 min, donc 45 min = 45 ÷ 60 = 0,75 h."
+    },
+    {
+      "id": "q17",
+      "competence": "conversions_composees",
+      "type": "numerique",
+      "enonce": "Convertir 36 km/h en mètres par seconde (m/s).",
+      "reponse": 10,
+      "tolerance": 0.01,
+      "unite": "m/s",
+      "explication": "36 km/h = 36 000 m ÷ 3 600 s = 10 m/s."
+    },
+    {
+      "id": "q18",
+      "competence": "conversions_composees",
+      "type": "numerique",
+      "enonce": "Une solution a une concentration en masse de 25 g/L. Quelle masse de soluté contient 0,5 L de cette solution ?",
+      "reponse": 12.5,
+      "tolerance": 0.01,
+      "unite": "g",
+      "explication": "m = c × V = 25 g/L × 0,5 L = 12,5 g."
+    },
+    {
+      "id": "q19",
+      "competence": "conversions_composees",
+      "type": "numerique",
+      "enonce": "Convertir 2,5 g/L en milligrammes par litre (mg/L).",
+      "reponse": 2500,
+      "tolerance": 0,
+      "unite": "mg/L",
+      "explication": "1 g = 1 000 mg, donc 2,5 g/L = 2,5 × 1 000 mg/L = 2 500 mg/L."
+    },
+    {
+      "id": "q20",
+      "competence": "conversions_composees",
+      "type": "numerique",
+      "enonce": "Une solution contient 0,50 mol de soluté dans 2,0 L de solution. Calculer sa concentration en mol/L.",
+      "reponse": 0.25,
+      "tolerance": 0.001,
+      "unite": "mol/L",
+      "explication": "c = n ÷ V = 0,50 mol ÷ 2,0 L = 0,25 mol/L."
+    },
+    {
+      "id": "q21",
+      "competence": "coherence",
+      "type": "vrai_faux",
+      "enonce": "Vrai ou faux : un élève écrit « la tension de la pile est de 4,5 A ». Cette écriture est cohérente.",
+      "reponse": false,
+      "explication": "La tension se mesure en volts (V) ; l'ampère (A) est l'unité d'intensité. Il faut écrire « 4,5 V »."
+    },
+    {
+      "id": "q22",
+      "competence": "coherence",
+      "type": "qcm",
+      "enonce": "Quelle valeur est la plus plausible pour la masse d'un adulte ?",
+      "choix": [
+        "70 g",
+        "70 kg",
+        "7 kg",
+        "700 g"
+      ],
+      "reponse": 1,
+      "explication": "La masse d'un adulte est de l'ordre de 70 kg. Les autres valeurs (7 kg, 700 g, 70 g) sont beaucoup trop petites."
+    },
+    {
+      "id": "q23",
+      "competence": "coherence",
+      "type": "qcm",
+      "enonce": "Une voiture roule à 90 km/h. Quelle valeur est cohérente pour sa vitesse exprimée en m/s ?",
+      "choix": [
+        "250 m/s",
+        "9 m/s",
+        "25 m/s",
+        "0,25 m/s"
+      ],
+      "reponse": 2,
+      "explication": "90 km/h = 90 000 m ÷ 3 600 s = 25 m/s. Les autres valeurs sont trop grandes ou trop petites."
+    },
+    {
+      "id": "q24",
+      "competence": "coherence",
+      "type": "qcm",
+      "enonce": "Un élève écrit : « la concentration de la solution est de 0,10 g ». Quelle est l'erreur ?",
+      "choix": [
+        "La valeur 0,10 est trop petite pour une concentration.",
+        "Il faudrait écrire 0,10 mol.",
+        "Il n'y a pas d'erreur : le gramme est une unité de concentration.",
+        "Il manque l'unité de volume : une concentration s'exprime en g/L."
+      ],
+      "reponse": 3,
+      "explication": "Une concentration en masse est une masse de soluté par volume de solution : elle s'exprime en g/L (ou g·L⁻¹), et non en grammes."
+    }
+  ]
+}

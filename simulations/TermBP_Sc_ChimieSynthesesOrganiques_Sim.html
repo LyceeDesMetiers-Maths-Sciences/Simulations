@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chimie organique · réaction / séparation / analyse</title>
+<style>
+  :root{
+    --bg:#0e1726;--panel:#16233b;--panel2:#1d2f4d;--ink:#e8eef7;--muted:#9fb0c9;
+    --line:#2c4066;--acc:#39d3c6;--acc2:#ffb454;--danger:#ff6b6b;--good:#5cd6a0;
+    --blue:#7fb3ff;--shadow:0 8px 30px rgba(0,0,0,.35)
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1c2f52 0,var(--bg) 60%);
+       color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  .lv-hide{display:none !important}
+  header.hero{padding:26px 18px 14px;text-align:center;border-bottom:1px solid var(--line)}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--acc);font-weight:700}
+  h1{margin:.3em 0;font-size:clamp(22px,3.2vw,34px);overflow-wrap:break-word}
+  .sub{color:var(--muted);max-width:760px;margin:0 auto;font-size:14px}
+  .levels{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .levels button{border:1px solid var(--line);background:#12213a;color:var(--muted);padding:8px 14px;
+      border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}
+  .levels button.on{background:var(--acc);color:#06201e;border-color:var(--acc)}
+  .tabbar{position:sticky;top:0;z-index:30;background:rgba(14,23,38,.94);backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px}
+  .tabbar button,.subbar button{border:1px solid var(--line);background:transparent;color:var(--muted);
+      padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:800;font-size:13px;transition:.18s}
+  .tabbar button:hover,.subbar button:hover{border-color:var(--acc);color:var(--ink)}
+  .tabbar button.on,.subbar button.on{background:var(--acc);color:#06201e;border-color:var(--acc)}
+  .subbar{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .subbar button{padding:7px 14px;font-size:12px;border-style:dashed}
+  .subbar button.on{border-style:solid}
+  main{max-width:1120px;margin:0 auto;padding:22px 16px 70px}
+  .tab-panel{display:none}.tab-panel.active{display:block}
+  .sub-panel{display:none}.sub-panel.active{display:block}
+  .phase{margin-bottom:18px}
+  h2{font-size:22px;margin:0 0 5px;display:flex;align-items:center;gap:9px}
+  h2 .num{font-size:12px;color:var(--bg);background:var(--acc);width:26px;height:26px;border-radius:8px;
+          display:inline-grid;place-items:center;font-weight:800}
+  h3.t{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px}
+  .lead{color:var(--muted);margin:0 0 12px;font-size:14px}
+  .card{background:linear-gradient(180deg,var(--panel),#13203a);border:1px solid var(--line);
+        border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:16px}.g2{grid-template-columns:1.25fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+  .lab{position:relative;min-height:390px;background:linear-gradient(180deg,#1a2c49,#122039 60%,#0d192c);
+       border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .bench{position:absolute;bottom:0;left:0;right:0;height:64px;background:linear-gradient(180deg,#2b3d5e,#1a2740);border-top:3px solid #3d557f}
+  .stage{position:absolute;inset:0 0 64px 0;display:flex;align-items:flex-end;justify-content:center}
+  .controls{display:flex;flex-direction:column;gap:11px}
+  .ctl{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px}
+  .ctl h4{margin:0 0 8px;font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.07em}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#12213a;color:var(--muted);border-radius:9px;
+        padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;user-select:none}
+  .chip:hover{border-color:var(--acc)}
+  .chip.on{background:rgba(57,211,198,.16);border-color:var(--acc);color:#d6fff9}
+  .chip.warn.on{background:rgba(255,107,107,.18);border-color:var(--danger);color:#ffd9d9}
+  select{background:#12213a;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px;font-size:13px;max-width:100%}
+  button.act{background:var(--acc);color:#06201e;border:0;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer;font-size:13px}
+  button.act:hover{filter:brightness(1.08)}
+  button.act.alt{background:var(--acc2);color:#3a2400}
+  button.act.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  button.act.done{background:rgba(92,214,160,.18);border:1px solid var(--good);color:#d9ffee}
+  button.act.sm{padding:6px 10px;font-size:11px;font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--acc)}
+  .tempval{font-variant-numeric:tabular-nums;font-weight:800;color:var(--acc2)}
+  .progress{height:13px;background:#0c1626;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--good));transition:width .2s}
+  .msg{min-height:42px;font-size:13px;color:var(--muted);background:#0f1b2e;padding:9px 11px;border-radius:9px;border-left:3px solid var(--acc)}
+  .msg.ok{border-color:var(--good);color:#d9ffee}.msg.warn{border-color:var(--danger);color:#ffd9d9}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:#0f1b2e;border:1px solid var(--line);
+         border-radius:999px;padding:6px 11px;font-size:13px}
+  .eq{font-size:clamp(14px,2.2vw,21px);text-align:center;background:#0f1b2e;padding:15px;border-radius:11px;
+      border:1px dashed var(--line);line-height:1.8}
+  .acid{color:var(--acc2)}.alc{color:var(--blue)}.ester{color:var(--good)}.eau{color:#3a86ff}.base{color:#d7a4ff}
+  .info{margin-top:11px;background:#0f1b2e;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:13px;color:var(--muted)}
+  .info b{color:var(--ink)}
+  .odour{font-size:30px;line-height:1}
+  .pictos{display:flex;gap:9px;flex-wrap:wrap}
+  .ghs{width:88px;text-align:center;font-size:10px;color:var(--muted)}
+  .ghs svg{width:42px;height:42px;display:block;margin:0 auto 3px}
+  .quiz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.quiz{grid-template-columns:1fr}}
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .q h4{margin:0 0 8px;font-size:13px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .opt{border:1px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px;transition:.15s}
+  .opt:hover{border-color:var(--acc)}
+  .opt.correct{background:rgba(92,214,160,.16);border-color:var(--good);color:#d9ffee}
+  .opt.wrong{background:rgba(255,107,107,.16);border-color:var(--danger);color:#ffd9d9}
+  .scorebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .mini{font-size:12px;color:var(--muted)}
+  .chartbox{margin-top:10px;background:#0b1424;border:1px solid var(--line);border-radius:10px;padding:6px}
+  /* Représentations intégrées dans la vue principale */
+  #reprCard{border:1px solid #94a3b8;background:#ffffff;color:#111827;margin-top:14px;padding:12px;box-shadow:none}
+  .repr-head{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;
+      color:#111827;font-weight:800;font-size:13px;cursor:pointer;padding:4px 0;text-align:left}
+  .repr-head #reprChevron{color:#111827;font-size:26px;line-height:1}
+  .repr-bodyWrap{padding-top:10px}
+  .repr-figures.fond-blanc{background:#ffffff}
+  .repr-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .repr-tabs button{border:1px solid var(--line);background:#12213a;color:var(--muted);border-radius:8px;
+      padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+  .repr-tabs button.on{background:var(--acc);color:#06201e;border-color:var(--acc)}
+  .repr-opts{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#334155;
+      background:#f1f5f9;border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px;margin-bottom:10px}
+  .repr-opts select{background:#ffffff;color:#111827;border-color:#cbd5e1}
+  .repr-opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+  .repr-body{display:block}
+  .repr-figures,.repr-semi{background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:9px;
+      display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;color:#111827}
+  .repr-semi{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#111827;align-items:flex-start}
+  .repr-semi .repr-op{margin-top:20px;align-self:flex-start}
+  .molUnit{flex:0 0 170px;width:170px;min-height:175px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;text-align:center;white-space:normal}
+  .repr-semi .molUnit{flex:0 0 160px;display:block;width:160px;min-height:175px;line-height:1.45;color:#111827;white-space:pre-line}
+  .repr-semi .molUnit.vert{text-align:left}
+  .tg-row{white-space:nowrap}
+  .tg-bar{width:3.2ch;text-align:center;line-height:1}
+  .repr-op{flex:0 0 auto;font-size:18px;color:#111827;font-weight:800;padding:0 3px}
+  .molTitle{font-size:9px;color:#111827;margin:0 0 3px;font-weight:700;white-space:normal;line-height:1.25;min-height:23px}
+  .repr-figures svg{max-height:240px;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#334155;margin-top:10px;
+      border-top:1px solid #cbd5e1;padding-top:8px}
+  .legend i{display:inline-block;width:11px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .repr-note{font-size:12px;color:#334155;margin-top:8px;line-height:1.5}
+  .flipbtn{border:1px solid #cbd5e1;background:#ffffff;color:#334155;border-radius:999px;
+      padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer}
+  .flipbtn.on{background:#111827;color:#ffffff;border-color:#111827}
+  .repr-rsel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .rbtn{width:32px;height:32px;border-radius:50%;border:1px solid #cbd5e1;background:#ffffff;
+      color:#111827;font-weight:800;font-size:12px;cursor:pointer;padding:0}
+  .rbtn.on{background:#111827;color:#ffffff;border-color:#111827}
+  .rinfo{font-size:12px;color:#334155}
+  .tag{font-size:10px;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--muted)}
+  small.note{color:var(--muted)}
+</style>
+</head>
+<body data-level="lycee" data-tab="ester" data-sub="react">
+
+<header class="hero">
+  <div class="eyebrow">Chimie organique · activité différenciée</div>
+  <h1>Estérification / Saponification / Analyse</h1>
+  <p class="sub">Deux réactions, leurs étapes de séparation avec la verrerie adaptée, et les outils d'analyse.</p>
+  <div class="levels" id="levels">
+    <button data-lv="bacpro">Bac pro</button>
+    <button data-lv="lycee" class="on">Lycée général</button>
+    <button data-lv="l1">L1 / supérieur</button>
+  </div>
+</header>
+
+<div class="tabbar" role="tablist" aria-label="Réactions">
+  <button data-tab="ester" class="on" role="tab" aria-selected="true">⚗️ Estérification</button>
+  <button data-tab="sapon" role="tab" aria-selected="false">🧼 Saponification</button>
+  <button data-tab="analyse" role="tab" aria-selected="false">🔬 Analyse</button>
+</div>
+
+<main>
+
+<!-- ================= ESTÉRIFICATION ================= -->
+<div class="tab-panel active" id="tab-ester" role="tabpanel">
+  <div class="sub-panel active" id="ester-react">
+    <div class="phase">
+      <h2><span class="num">1</span> Comprendre la réaction</h2>
+      <div class="card">
+        <div class="eq">
+          <span class="acid" id="eqAcid">CH₃COOH</span> + <span class="alc" id="eqAlc">CH₃CH₂OH</span>
+          &nbsp;⇌&nbsp; <span class="ester" id="eqEster">CH₃COOCH₂CH₃</span> + <span class="eau">H₂O</span>
+        </div>
+        <div class="info" data-levels="bacpro">
+          <b>Bac pro :</b> acide carboxylique + alcool + quelques gouttes d'<b>H₂SO₄ concentré</b>, puis chauffage.
+          On obtient un <b>ester</b> odorant. La réaction est lente : on chauffe.
+        </div>
+        <div class="info lv-hide" data-levels="lycee l1">
+          <b>Réactivité :</b> le groupement <b>–COOH</b> est stabilisé par résonance : l'acide est peu réactif.
+          L'H₂SO₄ est le <b>catalyseur</b> : il accélère la réaction sans être consommé. La réaction est <b>réversible</b>.
+        </div>
+        <div class="info lv-hide" data-levels="l1">
+          <b>L1 :</b> <b>K = [ester][H₂O] / ([acide][alcool])</b>, K ≈ 4 pour le couple acide éthanoïque / éthanol.
+          Le catalyseur abaisse l'énergie d'activation mais <b>ne change pas K</b>.
+        </div>
+        <div id="reprHostEster"></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <h2><span class="num">2</span> Manipuler : synthèse d'un ester</h2>
+      <div class="grid g2">
+        <div class="card">
+          <div class="lab">
+            <div class="bench"></div>
+            <div class="stage">
+              <svg viewBox="0 0 300 340" width="300" height="340" aria-label="Montage de reflux avec thermomètre">
+                <g id="refrigerant" opacity="0.22">
+                  <rect x="126" y="16" width="46" height="122" rx="10" fill="none" stroke="#9fd0ff" stroke-width="3"/>
+                  <rect x="132" y="22" width="34" height="110" rx="6" fill="rgba(120,200,255,.12)"/>
+                  <path d="M126 40 h-16 v72 h16 M172 110 h16 v-72 h-16" fill="none" stroke="#5a8fc0" stroke-width="4"/>
+                  <g id="gouttes"><circle cx="140" cy="40" r="3" fill="#7fd4ff"/><circle cx="158" cy="70" r="3" fill="#7fd4ff"/><circle cx="148" cy="100" r="3" fill="#7fd4ff"/></g>
+                </g>
+                <g id="thermo">
+                  <rect x="232" y="36" width="16" height="132" rx="8" fill="#eef3fb" stroke="#7f91ad"/>
+                  <rect x="238.5" y="48" width="3" height="120" fill="#f4c7c7"/>
+                  <rect id="mercure" x="238.5" y="168" width="3" height="0" fill="#ff4d4d"/>
+                  <circle cx="240" cy="181" r="12" fill="#ff4d4d" stroke="#c33" stroke-width="2"/>
+                  <g stroke="#6d7f9b" stroke-width="1.2"><path d="M248 48 h9 M248 72 h6 M248 96 h9 M248 120 h6 M248 144 h9 M248 168 h9"/></g>
+                  <g fill="#aebbd0" font-size="8" text-anchor="start">
+                    <text x="259" y="51">100</text><text x="259" y="75">80</text><text x="259" y="99">60</text>
+                    <text x="259" y="123">40</text><text x="259" y="147">20</text><text x="259" y="171">0</text>
+                  </g>
+                  <rect x="224" y="16" width="42" height="16" rx="5" fill="#0b1220" stroke="#39d3c6"/>
+                  <text id="thermoTxt" x="245" y="28" text-anchor="middle" fill="#39d3c6" font-size="11" font-weight="bold">20°C</text>
+                </g>
+                <g id="flask">
+                  <path d="M120 148 L120 203 L78 290 Q72 303 90 303 L210 303 Q228 303 222 290 L180 203 L180 148 Z"
+                        fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="3"/>
+                  <rect x="116" y="140" width="68" height="10" rx="4" fill="#aebfd8"/>
+                  <clipPath id="liqClip"><path d="M120 148 L120 203 L78 290 Q72 303 90 303 L210 303 Q228 303 222 290 L180 203 L180 148 Z"/></clipPath>
+                  <rect id="liquide" x="70" y="248" width="160" height="60" fill="#8fb6d8" opacity="0" clip-path="url(#liqClip)"/>
+                  <g id="bulles" clip-path="url(#liqClip)"></g>
+                  <text x="150" y="322" text-anchor="middle" fill="#9fb0c9" font-size="10">erlenmeyer</text>
+                </g>
+                <g id="plaque">
+                  <rect x="92" y="304" width="116" height="18" rx="4" fill="#3a4d6e" stroke="#5a739e"/>
+                  <circle id="chauffe" cx="150" cy="313" r="6" fill="#44536f"/>
+                  <text x="150" y="337" text-anchor="middle" fill="#9fb0c9" font-size="9">plaque chauffante</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="controls">
+            <div class="subbar" data-for="ester" style="margin-bottom:2px">
+              <button data-sub="react" class="on">Réaction</button>
+              <button data-sub="sep">Séparation</button>
+            </div>
+            <div class="ctl">
+              <h4>1 · Réactifs (chaîne carbonée)</h4>
+              <div class="row"><select id="selAcid" aria-label="Acide"></select><span class="mini">+</span><select id="selAlcool" aria-label="Alcool"></select></div>
+            </div>
+            <div class="ctl">
+              <h4>2 · Catalyse & montage</h4>
+              <div class="row"><span class="chip warn" data-react="catalyst">H₂SO₄ concentré</span><span class="chip" data-react="reflux">Réfrigérant</span></div>
+            </div>
+            <div class="ctl">
+              <h4>3 · Chauffage</h4>
+              <div class="row"><button class="act" id="btnHeat">▶ Chauffer</button><button class="act ghost" id="btnStop">■ Arrêter</button><span class="tempval" id="tempLab">20 °C</span></div>
+              <input type="range" id="tempRange" min="20" max="110" value="78">
+            </div>
+            <div class="ctl">
+              <h4>4 · Produit</h4>
+              <div class="row">
+                <span class="odour" id="odour">🍎</span>
+                <div><b id="esterName">éthanoate d'éthyle</b><br><small class="note" id="esterOdor">odeur de pomme verte</small></div>
+                <span class="tag" id="esterFormule">C₄H₈O₂</span>
+              </div>
+              <div class="progress" style="margin-top:9px"><i id="bar"></i></div>
+              <p class="mini" style="margin:5px 0 0">Avancement : <b id="pct">0 %</b></p>
+            </div>
+            <div class="msg" id="msg">Ajoutez le catalyseur et chauffez vers 70–80 °C.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h3 class="t" style="margin:0">Courbe de température · estérification</h3>
+          <button class="act ghost" id="chartEsterBtn">📈 Afficher</button>
+        </div>
+        <div id="chartEsterBox" class="chartbox lv-hide"><svg id="chartEsterSvg" viewBox="0 0 320 130" width="100%" height="130"></svg></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 class="t">Sécurité · pictogrammes CLP</h3>
+        <div class="pictos">
+          <div class="ghs"><svg viewBox="0 0 60 60" aria-label="Pictogramme GHS05 corrosif"><path d="M30 4 L56 30 L30 56 L4 30 Z" fill="#fff" stroke="#d00" stroke-width="3.2"/><g fill="#111" stroke="#111" stroke-width="1.2" stroke-linecap="round"><path d="M19 19 L27 24 L25 26 L17 21 Z"/><path d="M41 19 L33 24 L35 26 L43 21 Z"/><circle cx="24" cy="29" r="1.4"/><circle cx="36" cy="29" r="1.4"/><path d="M14 36 H27 V39 H14 Z"/><path d="M32 37 C34 34 39 34 44 36 L44 39 L33 39 Z"/></g></svg>GHS05 corrosif</div>
+          <div class="ghs"><svg viewBox="0 0 60 60" aria-label="Pictogramme GHS02 inflammable"><path d="M30 4 L56 30 L30 56 L4 30 Z" fill="#fff" stroke="#d00" stroke-width="3.2"/><path d="M30 14 C34 21 39 25 38 33 C38 38 34 42 30 42 C25 42 22 38 22 33 C22 28 25 25 27 22 C27 26 29 27 30 27 C29 22 29 18 30 14 Z" fill="#111"/><path d="M19 44 H41" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>GHS02 inflammable</div>
+          <div class="ghs"><svg viewBox="0 0 60 60" aria-label="Port des lunettes obligatoire"><circle cx="30" cy="30" r="24" fill="#fff" stroke="#169" stroke-width="3"/><text x="30" y="38" text-anchor="middle" font-size="20" fill="#169">👓</text></svg>Lunettes</div>
+          <div class="ghs"><svg viewBox="0 0 60 60" aria-label="Port des gants obligatoire"><circle cx="30" cy="30" r="24" fill="#fff" stroke="#169" stroke-width="3"/><text x="30" y="38" text-anchor="middle" font-size="19" fill="#169">✋</text></svg>Gants</div>
+          <div class="ghs"><svg viewBox="0 0 60 60" aria-label="Travail sous hotte"><rect x="8" y="12" width="44" height="36" rx="4" fill="#fff" stroke="#169" stroke-width="3"/><text x="30" y="37" text-anchor="middle" font-size="19" fill="#169">⇩</text></svg>Hotte</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="ester-sep">
+    <h2><span class="num">1</span> Séparation et purification de l'ester</h2>
+    <p class="lead">Lavage dans une ampoule à décanter, séparation des phases (ester moins dense au-dessus), séchage puis distillation.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lab">
+          <div class="bench"></div>
+          <div class="stage">
+            <svg viewBox="0 0 300 340" width="300" height="340" aria-label="Séparation et purification de l'ester">
+              <!-- SCÈNE 1 : Ampoule à décanter (étapes 0, 1, 2, 3) -->
+              <g id="sepAmpoule">
+                <path d="M52 24 V312 M44 312 H78 M52 108 H108" fill="none" stroke="#475e85" stroke-width="4" stroke-linecap="round"/>
+                <rect id="ampBouchon" x="142" y="12" width="16" height="16" rx="4" fill="#9fb0c9" stroke="#cfe0f7" stroke-width="1.5"/>
+                <clipPath id="ampClip">
+                  <path d="M142 28 H158 V54 L190 108 Q202 134 182 162 L155 190 V214 H145 V190 L118 162 Q98 134 110 108 L142 54 Z"/>
+                </clipPath>
+                <!-- Mélange brut homogène (étape 1 : transvasé) -->
+                <rect id="ampMix" x="95" y="102" width="110" height="90" fill="#88c2b4" opacity="0" clip-path="url(#ampClip)"/>
+                <!-- Phase supérieure : ESTER (organique, moins dense, VERT) -->
+                <rect id="ampHaut" x="95" y="96" width="110" height="44" fill="#5cd6a0" opacity="0" clip-path="url(#ampClip)"/>
+                <!-- Phase inférieure : EAU SALÉE (aqueuse, plus dense, BLEU) -->
+                <rect id="ampBas" x="95" y="140" width="110" height="54" fill="#63a4e8" opacity="0" clip-path="url(#ampClip)"/>
+                <!-- Ester descendu après soutirage de la phase aqueuse (étape 3) -->
+                <rect id="ampEsterRest" x="95" y="136" width="110" height="58" fill="#5cd6a0" opacity="0" clip-path="url(#ampClip)"/>
+                <line id="ampInterface" x1="106" y1="140" x2="194" y2="140" stroke="#e8eef7" stroke-width="1.4" stroke-dasharray="3 2" opacity="0" clip-path="url(#ampClip)"/>
+                <path d="M142 28 H158 V54 L190 108 Q202 134 182 162 L155 190 V214 H145 V190 L118 162 Q98 134 110 108 L142 54 Z"
+                      fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.6"/>
+                <rect id="ampRobinet" x="136" y="195" width="28" height="7" rx="3" fill="#ffb454" stroke="#8a5a14" stroke-width="1.2"/>
+                <line id="ampStream" x1="150" y1="214" x2="150" y2="274" stroke="#63a4e8" stroke-width="3" stroke-dasharray="5 3" opacity="0"/>
+                <text id="ampVideTxt" x="150" y="138" text-anchor="middle" fill="#9fb0c9" font-size="10">ampoule vide</text>
+                <g id="ampLabels2Ph" opacity="0">
+                  <line x1="186" y1="118" x2="210" y2="112" stroke="#5cd6a0" stroke-width="1.4"/>
+                  <text x="214" y="110" fill="#d9ffee" font-size="9.5" font-weight="700">ester (haut)</text>
+                  <text x="214" y="121" fill="#9fb0c9" font-size="8.5">d &lt; 1</text>
+                  <line x1="184" y1="162" x2="210" y2="168" stroke="#63a4e8" stroke-width="1.4"/>
+                  <text x="214" y="166" fill="#cfe6ff" font-size="9.5" font-weight="700">eau salée</text>
+                  <text x="214" y="177" fill="#9fb0c9" font-size="8.5">d &gt; 1 (bas)</text>
+                </g>
+                <g id="ampLabelRest" opacity="0">
+                  <line x1="184" y1="160" x2="208" y2="154" stroke="#5cd6a0" stroke-width="1.4"/>
+                  <text x="212" y="152" fill="#d9ffee" font-size="9.5" font-weight="700">ester gardé</text>
+                  <text x="212" y="163" fill="#9fb0c9" font-size="8.5">phase org.</text>
+                </g>
+                <g id="sepErlen" opacity="0">
+                  <clipPath id="recClip"><path d="M132 228 H168 V248 L194 296 Q198 304 186 304 H114 Q102 304 106 296 L132 248 Z"/></clipPath>
+                  <rect id="recLiq" x="100" y="270" width="100" height="38" fill="#63a4e8" opacity="0" clip-path="url(#recClip)"/>
+                  <path d="M132 228 H168 V248 L194 296 Q198 304 186 304 H114 Q102 304 106 296 L132 248 Z"
+                        fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.4"/>
+                  <line x1="184" y1="288" x2="208" y2="288" stroke="#63a4e8" stroke-width="1.4"/>
+                  <text x="212" y="286" fill="#cfe6ff" font-size="9" font-weight="700">phase aq.</text>
+                  <text x="212" y="297" fill="#9fb0c9" font-size="8.5">éliminée</text>
+                </g>
+                <rect x="88" y="306" width="124" height="10" rx="4" fill="#3a4d6e" stroke="#5a739e"/>
+                <text id="sepAmpCap" x="150" y="331" text-anchor="middle" fill="#9fb0c9" font-size="10">ampoule à décanter</text>
+              </g>
+
+              <!-- SCÈNE 2 : Séchage sur MgSO4 anhydre (étape 4) -->
+              <g id="sepDry" opacity="0">
+                <clipPath id="dryClip"><path d="M126 116 H174 V168 L216 286 Q220 302 202 302 H98 Q80 302 84 286 L126 168 Z"/></clipPath>
+                <rect x="78" y="220" width="144" height="86" fill="#5cd6a0" opacity=".82" clip-path="url(#dryClip)"/>
+                <g fill="#f8fafc" stroke="#cbd5e1" stroke-width=".6" clip-path="url(#dryClip)">
+                  <circle cx="116" cy="294" r="4"/><circle cx="128" cy="296" r="4.5"/><circle cx="141" cy="293" r="4"/>
+                  <circle cx="154" cy="296" r="5"/><circle cx="167" cy="294" r="4"/><circle cx="180" cy="295" r="4.2"/>
+                  <circle cx="135" cy="288" r="3.2"/><circle cx="160" cy="288" r="3.4"/><circle cx="148" cy="286" r="3"/>
+                </g>
+                <path d="M126 116 H174 V168 L216 286 Q220 302 202 302 H98 Q80 302 84 286 L126 168 Z"
+                      fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.8"/>
+                <rect x="122" y="108" width="56" height="9" rx="4" fill="#aebfd8"/>
+                <line x1="196" y1="244" x2="220" y2="238" stroke="#5cd6a0" stroke-width="1.4"/>
+                <text x="223" y="236" fill="#d9ffee" font-size="9.5" font-weight="700">ester</text>
+                <text x="223" y="247" fill="#9fb0c9" font-size="8.5">séché</text>
+                <line x1="186" y1="294" x2="218" y2="294" stroke="#f8fafc" stroke-width="1.4"/>
+                <text x="222" y="292" fill="#f8fafc" font-size="9.5" font-weight="700">MgSO₄</text>
+                <text x="222" y="303" fill="#9fb0c9" font-size="8.5">piège H₂O</text>
+                <rect x="88" y="306" width="124" height="10" rx="4" fill="#3a4d6e" stroke="#5a739e"/>
+                <text x="150" y="331" text-anchor="middle" fill="#9fb0c9" font-size="10">séchage sur MgSO₄ anhydre</text>
+              </g>
+
+              <!-- SCÈNE 3 : Montage de distillation simple (étape 5) -->
+              <g id="sepDist" opacity="0">
+                <rect x="34" y="292" width="88" height="14" rx="4" fill="#3a4d6e" stroke="#5a739e"/>
+                <circle cx="78" cy="299" r="4.5" fill="#ff6b3d"/>
+                <clipPath id="distBallClip"><circle cx="78" cy="242" r="44"/></clipPath>
+                <rect x="30" y="240" width="96" height="50" fill="#5cd6a0" opacity=".78" clip-path="url(#distBallClip)"/>
+                <circle cx="78" cy="242" r="44" fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.6"/>
+                <rect x="70" y="128" width="16" height="72" fill="rgba(200,225,255,.08)" stroke="#cfe0f7" stroke-width="2.4"/>
+                <rect x="76" y="72" width="4" height="74" rx="2" fill="#eef3fb" stroke="#7f91ad" stroke-width=".8"/>
+                <circle cx="78" cy="148" r="4" fill="#ff4d4d"/>
+                <text x="78" y="64" text-anchor="middle" fill="#39d3c6" font-size="9" font-weight="700">T_éb ester</text>
+                <path d="M86 144 L218 198 L218 220" fill="none" stroke="#cfe0f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M104 142 L202 182 L195 198 L97 158 Z" fill="rgba(120,200,255,.18)" stroke="#7fb3ff" stroke-width="2"/>
+                <text x="155" y="148" text-anchor="middle" fill="#9fd0ff" font-size="9">réfrigérant</text>
+                <circle cx="218" cy="232" r="3" fill="#5cd6a0"/>
+                <clipPath id="distRecClip"><path d="M204 238 H232 V254 L256 296 Q260 304 248 304 H188 Q176 304 180 296 L204 254 Z"/></clipPath>
+                <rect x="176" y="274" width="84" height="32" fill="#5cd6a0" opacity=".88" clip-path="url(#distRecClip)"/>
+                <path d="M204 238 H232 V254 L256 296 Q260 304 248 304 H188 Q176 304 180 296 L204 254 Z"
+                      fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.4"/>
+                <text x="218" y="318" text-anchor="middle" fill="#d9ffee" font-size="9" font-weight="700">ester purifié</text>
+                <text x="150" y="333" text-anchor="middle" fill="#9fb0c9" font-size="10">distillation simple</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="controls">
+          <div class="subbar" data-for="ester" style="margin-bottom:2px">
+            <button data-sub="react">Réaction</button>
+            <button data-sub="sep" class="on">Séparation</button>
+          </div>
+          <div class="ctl"><h4>Étapes de séparation</h4>
+            <div class="row">
+              <button class="act alt" id="seTransfert">↗ Transvaser</button>
+              <button class="act ghost" id="seLavage">💧 Laver (eau salée)</button>
+              <button class="act ghost" id="sePhase">🔀 Séparer les phases</button>
+              <button class="act ghost" id="seSechage">🧂 Sécher (MgSO₄)</button>
+              <button class="act" id="seDistill">🔥 Distiller</button>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="act ghost sm" id="seSkipReact">⚡ Mélange prêt</button>
+              <button class="act ghost sm" id="seReset">↺ Réinitialiser</button>
+            </div>
+          </div>
+          <div class="ctl"><h4>Suivi</h4>
+            <div class="progress"><i id="seBar"></i></div>
+            <p class="mini" style="margin:6px 0 0" id="seEtat">Étape 0 / 5</p>
+          </div>
+          <div class="msg" id="seMsg">Terminez la synthèse (≥ 50 %) dans l'onglet Réaction, puis transvasez dans l'ampoule à décanter.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SAPONIFICATION ================= -->
+<div class="tab-panel" id="tab-sapon" role="tabpanel">
+  <div class="sub-panel active" id="sapon-react">
+    <div class="phase">
+      <h2><span class="num">1</span> Comprendre : saponification d'une huile</h2>
+      <div class="card">
+        <div class="eq" style="font-size:15px">
+          <span class="ester" id="sapOilEq" style="overflow-wrap:anywhere">CH₂-O-CO-C₁₇H₃₁ | CH-O-CO-C₁₇H₃₃ | CH₂-O-CO-C₁₇H₃₁</span> <span style="white-space:nowrap">+ <span class="base">3 NaOH</span></span>
+          &nbsp;→&nbsp; <span class="alc" style="white-space:nowrap">CH₂OH-CHOH-CH₂OH</span> <span class="acid" style="white-space:nowrap">+ 3 R-COONa</span>
+        </div>
+        <div class="mini" style="text-align:center;margin-top:2px" id="sapOilName">huile de tournesol (triglycéride)</div>
+        <div class="info" data-levels="bacpro">
+          <b>Bac pro :</b> une huile est une <b>graisse</b>. Chauffée avec de la soude, elle donne un <b>savon</b>. La soude est corrosive : lunettes et gants.
+        </div>
+        <div class="info lv-hide" data-levels="lycee l1">
+          <b>Réaction :</b> l'huile est un <b>triglycéride</b>. Les HO⁻ hydrolysent les 3 fonctions ester : on obtient du <b>glycérol</b> et 3 <b>carboxylates de sodium</b>. Réaction irréversible en milieu basique.
+        </div>
+        <div class="info lv-hide" data-levels="l1">
+          <b>Mécanisme :</b> addition de HO⁻ sur chaque carbonyle → intermédiaires tétraédriques → élimination de l'alcoolate → transfert de proton irréversible.
+        </div>
+        <div class="info"><b>Faut-il neutraliser avant le Mg²⁺ ?</b> Oui si le pH reste très basique (&gt; 11) : sinon Mg²⁺ donnerait surtout Mg(OH)₂. On ajuste vers pH 8–9 pour précipiter le savon de magnésium.</div>
+        <div id="reprHostSapon"></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <h2><span class="num">2</span> Manipuler : chauffage dans le ballon</h2>
+      <div class="grid g2">
+        <div class="card">
+          <div class="lab">
+            <div class="bench"></div>
+            <div class="stage">
+              <svg viewBox="0 0 300 340" width="300" height="340" aria-label="Ballon de saponification à reflux">
+                <g id="sapRef" opacity="0.2">
+                  <rect x="126" y="16" width="46" height="100" rx="10" fill="none" stroke="#9fd0ff" stroke-width="3"/>
+                  <path d="M126 40 h-16 v62 h16 M172 100 h16 v-62 h-16" fill="none" stroke="#5a8fc0" stroke-width="4"/>
+                </g>
+                <g id="sapBallon">
+                  <rect x="142" y="108" width="16" height="52" rx="5" fill="rgba(200,225,255,.1)" stroke="#cfe0f7" stroke-width="2"/>
+                  <circle cx="150" cy="222" r="68" fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="3"/>
+                  <clipPath id="ballonClip"><circle cx="150" cy="222" r="68"/></clipPath>
+                  <rect id="sapLiqBallon" x="80" y="204" width="140" height="90" fill="#e7c98a" opacity=".85" clip-path="url(#ballonClip)"/>
+                  <g id="sapBubBallon" clip-path="url(#ballonClip)"></g>
+                  <text x="150" y="300" text-anchor="middle" fill="#9fb0c9" font-size="10">ballon (huile + soude)</text>
+                </g>
+                <g id="sapPlaque">
+                  <rect x="88" y="304" width="124" height="18" rx="4" fill="#3a4d6e" stroke="#5a739e"/>
+                  <circle id="sapChauffe" cx="150" cy="313" r="6" fill="#44536f"/>
+                  <text x="150" y="338" text-anchor="middle" fill="#9fb0c9" font-size="9">plaque chauffante</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="controls">
+            <div class="subbar" data-for="sapon" style="margin-bottom:2px">
+              <button data-sub="react" class="on">Réaction</button>
+              <button data-sub="sep">Séparation</button>
+            </div>
+            <div class="ctl"><h4>1 · Huile végétale</h4><select id="selHuile" aria-label="Huile"></select></div>
+            <div class="ctl"><h4>2 · Réactifs et montage</h4>
+              <div class="row"><span class="chip warn" id="sapNaoh">Ajouter NaOH</span><span class="chip" id="sapReflux">Réfrigérant</span></div>
+            </div>
+            <div class="ctl"><h4>3 · Chauffage</h4>
+              <div class="row"><button class="act" id="sapHeat">▶ Chauffer</button><button class="act ghost" id="sapStop">■ Arrêter</button><span class="tempval" id="sapTemp">20 °C</span></div>
+              <input type="range" id="sapRange" min="20" max="100" value="75">
+            </div>
+            <div class="ctl"><h4>4 · Suivi</h4>
+              <div class="progress"><i id="sapBar"></i></div>
+              <p class="mini" style="margin:6px 0 0">Saponification : <b id="sapPct">0 %</b></p>
+            </div>
+            <div class="msg" id="sapMsg">Choisissez une huile, ajoutez la soude et chauffez.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h3 class="t" style="margin:0">Courbe de température · saponification</h3>
+          <button class="act ghost" id="chartSapBtn">📈 Afficher</button>
+        </div>
+        <div id="chartSapBox" class="chartbox lv-hide"><svg id="chartSapSvg" viewBox="0 0 320 130" width="100%" height="130"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-panel" id="sapon-sep">
+    <h2><span class="num">1</span> Séparation du savon</h2>
+    <p class="lead">Transvasement, pH, neutralisation, précipitation au Mg²⁺ puis filtration, lavage et séchage avec la verrerie adaptée.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lab">
+          <div class="bench"></div>
+          <div class="stage">
+            <svg viewBox="0 0 300 340" width="300" height="340" aria-label="Bécher puis filtration du savon">
+              <!-- SCÈNE 1 : Bécher (étapes 0 à 5) -->
+              <g id="sapBecher">
+                <clipPath id="becherClip"><path d="M98 126 L98 290 Q98 302 110 302 L190 302 Q202 302 202 290 L202 126 Z"/></clipPath>
+                <rect id="sapLiqBecher" x="94" y="172" width="112" height="134" fill="#d9d49a" opacity="0" clip-path="url(#becherClip)"/>
+                <path id="sapPrecipBase" d="M96 278 Q125 270 150 276 Q175 270 204 278 V304 H96 Z" fill="#f7f4e8" opacity="0" clip-path="url(#becherClip)"/>
+                <g id="sapPrecip" clip-path="url(#becherClip)"></g>
+                <path d="M98 126 L98 290 Q98 302 110 302 L190 302 Q202 302 202 290 L202 126 Z"
+                      fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.8"/>
+                <rect x="95" y="120" width="110" height="9" rx="4" fill="#aebfd8"/>
+                <text id="sapBecherVide" x="150" y="218" text-anchor="middle" fill="#9fb0c9" font-size="10">bécher vide</text>
+                <text id="sapPrecipLbl" x="150" y="294" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="700" opacity="0">précipité de savon</text>
+                <g id="sapPapier" opacity="0.28">
+                  <rect x="224" y="152" width="14" height="84" rx="3" fill="#e9dcb4" stroke="#a99b70"/>
+                  <rect id="phpaper" x="224" y="202" width="14" height="34" fill="#e9dcb4"/>
+                  <text x="231" y="144" text-anchor="middle" fill="#cdd9ec" font-size="10" font-weight="700">pH</text>
+                  <text id="sapPhSvgTxt" x="231" y="252" text-anchor="middle" fill="#cfe0f7" font-size="10" font-weight="700">—</text>
+                </g>
+                <text id="sapBecherCap" x="150" y="331" text-anchor="middle" fill="#9fb0c9" font-size="10">bécher (en attente de transvasement)</text>
+              </g>
+
+              <!-- SCÈNE 2 : Filtration, lavage, séchage (étapes 6, 7, 8) -->
+              <g id="sapFiltre" opacity="0">
+                <path d="M104 92 L196 92 L157 156 V202 H143 V156 Z"
+                      fill="rgba(200,225,255,.08)" stroke="#cfe0f7" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M111 95 L150 154 L189 95" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-dasharray="4 2"/>
+                <path id="sapGateau" d="M124 118 Q150 104 176 118 L156 149 H144 Z" fill="#f7f4e8" stroke="#cbd5e1" stroke-width="1"/>
+                <g id="sapWashDrops" opacity="0" fill="#7fb3ff">
+                  <circle cx="140" cy="64" r="3"/><circle cx="150" cy="76" r="3.2"/><circle cx="160" cy="66" r="3"/>
+                  <text x="150" y="52" text-anchor="middle" fill="#9fd0ff" font-size="9" font-weight="700">eau froide (lavage)</text>
+                </g>
+                <g id="sapDryWaves" opacity="0" stroke="#ffb454" stroke-width="1.8" fill="none" stroke-linecap="round">
+                  <path d="M130 78 Q134 68 130 58"/><path d="M150 76 Q154 66 150 56"/><path d="M170 78 Q174 68 170 58"/>
+                  <text x="150" y="46" text-anchor="middle" fill="#ffd89e" font-size="9.5" font-weight="700">savon séché ✔</text>
+                </g>
+                <clipPath id="filClip"><path d="M126 184 H174 V224 L214 292 Q218 302 204 302 H96 Q82 302 86 292 L126 224 Z"/></clipPath>
+                <rect id="filLiq" x="82" y="266" width="136" height="38" fill="#7fb3ff" opacity=".78" clip-path="url(#filClip)"/>
+                <path d="M126 184 H174 V224 L214 292 Q218 302 204 302 H96 Q82 302 86 292 L126 224 Z"
+                      fill="rgba(200,225,255,.06)" stroke="#cfe0f7" stroke-width="2.6"/>
+                <line x1="176" y1="126" x2="210" y2="122" stroke="#f7f4e8" stroke-width="1.3"/>
+                <text x="214" y="120" fill="#f8fafc" font-size="9.5" font-weight="700">savon Mg</text>
+                <text id="sapGateauSub" x="214" y="131" fill="#9fb0c9" font-size="8.5">sur filtre</text>
+                <line x1="196" y1="284" x2="214" y2="284" stroke="#7fb3ff" stroke-width="1.3"/>
+                <text x="217" y="282" fill="#cfe6ff" font-size="9" font-weight="700">filtrat</text>
+                <text x="217" y="293" fill="#9fb0c9" font-size="8.5">eau + glycérol</text>
+                <text id="sapFiltreCap" x="150" y="331" text-anchor="middle" fill="#9fb0c9" font-size="10">filtration (entonnoir + papier filtre + erlenmeyer)</text>
+              </g>
+              <rect x="88" y="306" width="124" height="10" rx="4" fill="#3a4d6e" stroke="#5a739e"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="controls">
+          <div class="subbar" data-for="sapon" style="margin-bottom:2px">
+            <button data-sub="react">Réaction</button>
+            <button data-sub="sep" class="on">Séparation</button>
+          </div>
+          <div class="ctl"><h4>1 · Transvasement</h4>
+            <div class="row">
+              <button class="act alt" id="sapTransfer">↗ Transvaser dans un bécher</button>
+              <button class="act ghost sm" id="sapSkipReact">⚡ Mélange prêt</button>
+              <button class="act ghost sm" id="sapSepReset">↺ Réinitialiser</button>
+            </div>
+          </div>
+          <div class="ctl"><h4>2 · Neutralisation et Mg²⁺</h4>
+            <div class="row">
+              <button class="act ghost" id="sapPh">🧪 Tester pH</button>
+              <button class="act ghost" id="sapNeutral">⚖️ Neutraliser</button>
+              <button class="act" id="sapMg">➕ Mg²⁺</button>
+              <button class="act ghost" id="sapFinalPh">🧪 pH final</button>
+            </div>
+          </div>
+          <div class="ctl"><h4>3 · Filtration</h4>
+            <div class="row">
+              <button class="act ghost" id="sapFilter">🔻 Filtrer</button>
+              <button class="act ghost" id="sapWash">💧 Laver le précipité</button>
+              <button class="act ghost" id="sapDry">🌬️ Sécher</button>
+            </div>
+          </div>
+          <div class="ctl"><h4>Suivi</h4>
+            <div class="progress" style="margin-bottom:6px"><i id="sapSepBar"></i></div>
+            <p class="mini" style="margin:0">pH <b id="sapPhVal">—</b> · étape <b id="sapStepTxt">0 / 8</b></p>
+          </div>
+          <div class="msg" id="sapSepMsg">Terminez la saponification (≥ 90 %) avant de passer à la séparation, ou cliquez sur « Mélange prêt ».</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ANALYSE ================= -->
+<div class="tab-panel" id="tab-analyse" role="tabpanel">
+  <h2><span class="num">1</span> Modules analytiques interactifs</h2>
+  <p class="lead">Chromatographie, spectre IR et tests physiques pour identifier les produits.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3 class="t">Chromatographie sur couche mince (CCM)</h3>
+      <div class="row">
+        <button class="act alt" id="depAcide">Déposer acide</button>
+        <button class="act alt" id="depAlc">Déposer alcool</button>
+        <button class="act alt" id="depEster">Déposer ester</button>
+        <button class="act" id="eluer">▶ Éluer</button>
+        <button class="act ghost" id="resetCcm">Réinitialiser</button>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:12px;align-items:center">
+        <svg viewBox="0 0 200 270" width="170" height="230" style="background:#e9e6dc;border-radius:6px">
+          <rect x="10" y="10" width="180" height="250" fill="#efece1" stroke="#b9b5a6"/>
+          <path d="M25 224 H175" stroke="#555" stroke-width="2"/>
+          <path id="frontLigne" d="M25 40 H175" stroke="#7fb3ff" stroke-width="1.5" stroke-dasharray="4 3" opacity="0"/>
+          <g id="ccmSpots"></g>
+          <text x="100" y="243" text-anchor="middle" font-size="9" fill="#555">départ</text>
+          <text id="frontTxt" x="100" y="30" text-anchor="middle" font-size="9" fill="#2e7fd0" opacity="0">front du solvant</text>
+        </svg>
+        <div style="font-size:12px;color:var(--muted);flex:1">
+          <p style="margin:0 0 8px"><b style="color:var(--ink)">Principe :</b> le solvant monte par capillarité et entraîne les substances plus ou moins loin.</p>
+          <div id="rfTable"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-levels="lycee l1">
+      <h3 class="t">Spectre infrarouge (IR) — repérer l'ester</h3>
+      <svg viewBox="0 0 400 190" width="100%" style="background:#0f1b2e;border-radius:9px">
+        <path d="M10 170 H390" stroke="#35506f" stroke-width="1"/>
+        <path d="M10 25 L45 25 L55 140 L65 35 L90 35 L100 120 L110 40 L150 40 L158 148 L170 40 L210 40 L218 95 L230 42 L270 42 L278 135 L290 45 L330 45 L340 118 L350 46 L390 46"
+              fill="none" stroke="#9fd0ff" stroke-width="2"/>
+        <g id="bandes">
+          <rect data-b="coh" x="45" y="20" width="30" height="150" fill="transparent" style="cursor:pointer"/>
+          <rect data-b="co"  x="150" y="20" width="30" height="150" fill="transparent" style="cursor:pointer"/>
+          <rect data-b="ch"  x="325" y="20" width="30" height="150" fill="transparent" style="cursor:pointer"/>
+        </g>
+        <g fill="#7f91ad" font-size="9"><text x="10" y="186">3500</text><text x="175" y="186">1700</text><text x="320" y="186">1000 cm⁻¹</text></g>
+      </svg>
+      <p class="mini" style="margin:6px 0 0">Cliquez sur une bande pour l'identifier.</p>
+      <div class="msg" id="irMsg" style="margin-top:8px">Quelle bande prouve la présence du groupement ester ?</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 class="t">Tests physiques rapides</h3>
+    <div class="row" id="testBtns">
+      <button class="act ghost" data-test="odeur">👃 Odeur</button>
+      <button class="act ghost" data-test="solubilite">💧 Solubilité</button>
+      <button class="act ghost" data-test="densite">⚖️ Densité</button>
+      <button class="act ghost" data-test="eb">🌡️ Point d'ébullition</button>
+    </div>
+    <div class="msg" id="testMsg" style="margin-top:10px">Cliquez sur un test pour observer le résultat.</div>
+  </div>
+  <h2 style="margin-top:26px"><span class="num">2</span> Vérifiez vos acquis</h2>
+  <div class="scorebar"><span class="mini">Questions courtes — réponse immédiate</span><span class="badge" id="score">Score : 0 / 8</span></div>
+  <div class="quiz" id="quiz"></div>
+</div>
+
+<!-- ================= REPRÉSENTATIONS INTÉGRÉES ================= -->
+<div class="card" id="reprCard">
+  <button class="repr-head" id="reprToggle" aria-expanded="true">
+    <span>Représentations des molécules — semi-développée / 2D / 3D</span>
+    <span id="reprChevron">▾</span>
+  </button>
+  <div class="repr-bodyWrap" id="reprBody">
+  <div class="repr-tabs" id="reprTabs">
+    <button data-view="semi" class="on">Semi-développée</button>
+    <button data-view="2d">2D</button>
+    <button data-view="3d">3D</button>
+  </div>
+  <div class="repr-opts">
+    <button class="flipbtn" id="flipBtn" aria-pressed="false">flip 2ᵉ réactif : OFF</button>
+    <label><input type="checkbox" id="hlCheck" checked> Mise en évidence des groupes</label>
+    <label><input type="checkbox" id="cpkCheck"> Couleurs conventionnelles (CPK)</label>
+    <label>Dyschromatopsie
+      <select id="dysSelect">
+        <option value="none">Aucune</option>
+        <option value="all">Tous types</option>
+        <option value="deuteranopia">Deutéranopie (rouge-vert)</option>
+        <option value="protanopia">Protanopie (rouge-vert)</option>
+        <option value="tritanopia">Tritanopie (bleu-jaune)</option>
+      </select>
+    </label>
+  </div>
+  <div class="repr-body">
+    <div class="repr-semi" id="reprSemi"></div>
+    <div class="repr-figures lv-hide" id="reprFigures"></div>
+  </div>
+  <div class="repr-rsel lv-hide" id="reprRsel"></div>
+  <div class="legend" id="reprLegend"></div>
+  <div class="repr-note" id="reprNote"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ================= DONNÉES ================= */
+const ACIDS=[
+  {id:'meth',name:'acide méthanoïque',form:'HCOOH',R:'H',root:'méthanoate'},
+  {id:'eth', name:'acide éthanoïque', form:'CH₃COOH',R:'CH₃',root:'éthanoate'},
+  {id:'prop',name:'acide propanoïque',form:'CH₃CH₂COOH',R:'CH₃CH₂',root:'propanoate'},
+  {id:'but', name:'acide butanoïque', form:'CH₃CH₂CH₂COOH',R:'CH₃CH₂CH₂',root:'butanoate'}
+];
+const ALCOHOLS=[
+  {id:'meth',name:'méthanol',    form:'CH₃OH',alkyl:'CH₃',root:'méthyle'},
+  {id:'eth', name:'éthanol',     form:'CH₃CH₂OH',alkyl:'CH₂CH₃',root:'éthyle'},
+  {id:'prop',name:'propan-1-ol', form:'CH₃CH₂CH₂OH',alkyl:'CH₂CH₂CH₃',root:'propyle'},
+  {id:'but', name:'butan-1-ol',  form:'CH₃CH₂CH₂CH₂OH',alkyl:'CH₂CH₂CH₂CH₃',root:'butyle'}
+];
+const OILS={
+  tournesol:{name:'huile de tournesol',R:['C₁₇H₃₁','C₁₇H₃₃','C₁₇H₃₁']},
+  arachide :{name:'huile d’arachide',R:['C₁₇H₃₃','C₁₇H₃₁','C₁₅H₃₁']},
+  olive    :{name:'huile d’olive',R:['C₁₇H₃₃','C₁₇H₃₃','C₁₅H₃₁']},
+  colza    :{name:'huile de colza',R:['C₁₇H₃₃','C₁₇H₃₁','C₂₁H₄₁']},
+  palme    :{name:'huile de palme',R:['C₁₅H₃₁','C₁₇H₃₃','C₁₅H₃₁']}
+};
+const ODORS={
+  'eth-eth':['🍎','pomme verte'],'eth-prop':['🍐','poire'],'eth-but':['🍍','ananas'],
+  'but-eth':['🍌','banane'],'but-but':['🍇','raisin'],'prop-eth':['🍈','melon'],
+  'meth-eth':['🍊','agrumes'],'meth-but':['🍋','citron'],'prop-but':['🍑','pêche'],
+  'meth-prop':['🍏','fruit vert'],'prop-prop':['🥝','kiwi'],'but-prop':['🍒','cerise']
+};
+const S={
+  level:'lycee',tab:'ester',sub:{ester:'react',sapon:'react'},
+  acid:'eth',alcohol:'eth',catalyst:false,reflux:false,heating:false,temp:20,set:78,progress:0,
+  sap:{oil:'tournesol',naoh:false,reflux:false,heating:false,temp:20,set:75,progress:0,
+       transferred:false,phTested:false,neutralized:false,mgAdded:false,finalPhTested:false,
+       filtered:false,washed:false,dried:false},
+  sep:{transferred:false,washed:false,separated:false,dried:false,distilled:false},
+  ccm:{spots:[],front:0,eluting:false},
+  ir:'',test:'',structView:'semi',highlight:true,cpkMode:false,dys:'none',flip:false,rKey:null,reprOpen:true,
+  chartE:false,chartS:false,histE:[],histS:[],logs:[]
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const log=m=>{S.logs.push(m);if(S.logs.length>9)S.logs.shift();};
+const acid=()=>ACIDS.find(a=>a.id===S.acid);
+const alc=()=>ALCOHOLS.find(a=>a.id===S.alcohol);
+const oil=()=>OILS[S.sap.oil];
+const toSub=s=>String(s).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const esterInfo=()=>{
+  const o=ODORS[S.acid+'-'+S.alcohol]||['🍏','fruité'];
+  const C=['meth','eth','prop','but'].indexOf(S.acid)+1;
+  const Ca=['meth','eth','prop','but'].indexOf(S.alcohol)+1;
+  const r=alc().root,l=/^[aeiouyéèêëàâîïôûù]/i.test(r)?"d'":'de ';
+  return{name:acid().root+' '+l+r,odor:o[1],emoji:o[0],form:'C'+toSub(C+Ca)+'H'+toSub((C+Ca)*2)+'O₂'};
+};
+const sapPh=()=>S.sap.neutralized?(S.sap.mgAdded?8.4:8.7):12.5;
+
+/* ================= ONGLETS / SOUS-ONGLETS ================= */
+function mountRepr(){
+  const card=$('#reprCard');
+  const host=S.tab==='sapon'?$('#reprHostSapon'):S.tab==='ester'?$('#reprHostEster'):null;
+  if(host&&S.sub[S.tab]==='react'){host.appendChild(card);card.classList.remove('lv-hide');updateStruct();}
+  else card.classList.add('lv-hide');
+}
+$$('.tabbar button').forEach(b=>b.addEventListener('click',()=>{
+  S.tab=b.dataset.tab;document.body.dataset.tab=S.tab;
+  $$('.tabbar button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);});
+  $$('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+S.tab));
+  mountRepr();log('onglet = '+S.tab);window.scrollTo({top:0,behavior:'smooth'});
+}));
+function setSub(r,sub){
+  S.sub[r]=sub;
+  $$('.subbar[data-for="'+r+'"] button').forEach(x=>x.classList.toggle('on',x.dataset.sub===sub));
+  $$('#tab-'+r+' .sub-panel').forEach(p=>p.classList.toggle('active',p.id===r+'-'+sub));
+  document.body.dataset.sub=sub;mountRepr();log(r+' / '+sub);
+}
+$$('.subbar button').forEach(b=>b.addEventListener('click',()=>setSub(b.closest('.subbar').dataset.for,b.dataset.sub)));
+
+/* ================= NIVEAU ================= */
+function applyLevel(){
+  document.body.dataset.level=S.level;
+  $$('[data-levels]').forEach(el=>el.classList.toggle('lv-hide',!el.dataset.levels.split(' ').includes(S.level)));
+  $$('#levels button').forEach(b=>b.classList.toggle('on',b.dataset.lv===S.level));
+  renderCcm();buildQuiz();log('niveau = '+S.level);
+}
+$$('#levels button').forEach(b=>b.addEventListener('click',()=>{S.level=b.dataset.lv;applyLevel();}));
+
+/* ================= ESTÉRIFICATION ================= */
+$('#selAcid').innerHTML=ACIDS.map(a=>`<option value="${a.id}">${a.name} · ${a.form}</option>`).join('');
+$('#selAlcool').innerHTML=ALCOHOLS.map(a=>`<option value="${a.id}">${a.name} · ${a.form}</option>`).join('');
+$('#selAcid').value=S.acid;$('#selAlcool').value=S.alcohol;
+$('#selAcid').addEventListener('change',e=>{S.acid=e.target.value;S.progress=0;resetEsterSep();log('acide = '+acid().name);updateProduct();updateMsg();updateStruct();});
+$('#selAlcool').addEventListener('change',e=>{S.alcohol=e.target.value;S.progress=0;resetEsterSep();log('alcool = '+alc().name);updateProduct();updateMsg();updateStruct();});
+function updateProduct(){
+  const i=esterInfo(),col={Ra:'#ff9f1c',A:'#ef476f',Rb:'#06d6a0',B:'#3a86ff'};
+  const t=(txt,c)=>'<span style="color:'+col[c]+'">'+txt+'</span>';
+  $('#odour').textContent=i.emoji;$('#esterName').textContent=i.name;
+  $('#esterOdor').textContent='odeur : '+i.odor;$('#esterFormule').textContent=i.form;
+  $('#eqAcid').innerHTML=t(acid().R,'Ra')+t('COOH','A');
+  $('#eqAlc').innerHTML=t(alc().form.slice(0,-2),'Rb')+t('OH','B');
+  $('#eqEster').innerHTML=t(acid().R,'Ra')+t('C','A')+t('O','A')+t('O','B')+t(alc().alkyl,'Rb');
+}
+updateProduct();
+$$('.chip[data-react]').forEach(c=>c.addEventListener('click',()=>{
+  S[c.dataset.react]=!S[c.dataset.react];c.classList.toggle('on',S[c.dataset.react]);
+  if(c.dataset.react==='reflux')$('#refrigerant').setAttribute('opacity',S.reflux?1:0.22);
+  log(c.dataset.react+' = '+S[c.dataset.react]);updateMsg();
+}));
+$('#tempRange').addEventListener('input',e=>{S.set=+e.target.value;});
+$('#btnHeat').addEventListener('click',()=>{S.heating=true;$('#chauffe').setAttribute('fill','#ff6b3d');log('chauffe ester ON');updateMsg();});
+$('#btnStop').addEventListener('click',()=>{S.heating=false;$('#chauffe').setAttribute('fill','#44536f');log('chauffe ester OFF');updateMsg();});
+function updateMsg(){
+  let t='';
+  if(!S.catalyst)t='Ajoutez le catalyseur H₂SO₄ (sinon la réaction est très lente).';
+  else if(!S.heating)t='Catalyseur présent : lancez le chauffage vers 70–80 °C.';
+  else if(S.temp>85&&!S.reflux)t='Trop chaud sans réfrigérant : l’alcool s’évapore ! Activez le reflux.';
+  else if(S.temp<45)t='Température trop basse : la réaction est lente.';
+  else t='Réaction en cours : l’ester se forme (odeur '+esterInfo().odor+').';
+  const m=$('#msg');m.textContent=t;m.className='msg'+(t.includes('Trop')||t.includes('Ajoutez')?' warn':' ok');
+}
+
+/* ================= SÉPARATION ESTER ================= */
+const SE_BTN=['seTransfert','seLavage','sePhase','seSechage','seDistill'];
+const SE_KEYS=['transferred','washed','separated','dried','distilled'];
+const SE_DONE_MSG=[
+  'Mélange réactionnel transvasé dans l’ampoule à décanter. Étape suivante : lavez à l’eau salée (relargage).',
+  'Lavage à l’eau salée effectué : deux phases se séparent — l’ester (moins dense, vert) surnage au-dessus de la phase aqueuse salée (bleue).',
+  'Robinet ouvert : la phase aqueuse inférieure s’écoule dans l’erlenmeyer ; la phase organique (ester) reste dans l’ampoule.',
+  'Phase organique séchée sur MgSO₄ anhydre : les traces d’eau résiduelles sont piégées.',
+  'Distillation terminée : l’ester purifié est recueilli dans l’erlenmeyer récepteur.'
+];
+function seDoneCount(){return SE_KEYS.filter(k=>S.sep[k]).length;}
+function seMsg(t,c){const m=$('#seMsg');m.textContent=t;m.className='msg'+(c?' '+c:'');}
+function renderEsterSep(){
+  const p=S.sep, n=seDoneCount();
+  const inAmp=!p.dried&&!p.distilled;
+  const inDry=p.dried&&!p.distilled;
+  const inDist=p.distilled;
+  $('#sepAmpoule').setAttribute('opacity',inAmp?'1':'0');
+  $('#sepDry').setAttribute('opacity',inDry?'1':'0');
+  $('#sepDist').setAttribute('opacity',inDist?'1':'0');
+  $('#ampVideTxt').setAttribute('opacity',!p.transferred?'1':'0');
+  $('#ampMix').setAttribute('opacity',p.transferred&&!p.washed?'0.82':'0');
+  $('#ampHaut').setAttribute('opacity',p.washed&&!p.separated?'0.85':'0');
+  $('#ampBas').setAttribute('opacity',p.washed&&!p.separated?'0.85':'0');
+  $('#ampInterface').setAttribute('opacity',p.washed&&!p.separated?'0.9':'0');
+  $('#ampLabels2Ph').setAttribute('opacity',p.washed&&!p.separated?'1':'0');
+  $('#ampEsterRest').setAttribute('opacity',p.separated&&!p.dried?'0.88':'0');
+  $('#ampLabelRest').setAttribute('opacity',p.separated&&!p.dried?'1':'0');
+  $('#ampStream').setAttribute('opacity',p.separated&&!p.dried?'0.85':'0');
+  $('#sepErlen').setAttribute('opacity',p.separated&&!p.dried?'1':'0');
+  $('#recLiq').setAttribute('opacity',p.separated&&!p.dried?'0.85':'0');
+  $('#ampRobinet').setAttribute('transform',p.separated&&!p.dried?'rotate(90 150 198.5)':'');
+  $('#sepAmpCap').textContent=!p.transferred?'ampoule à décanter (vide)'
+    :!p.washed?'ampoule à décanter (mélange brut)'
+    :!p.separated?'décantation : ester en haut, eau salée en bas'
+    :'soutirage : phase aqueuse éliminée, ester conservé';
+  SE_BTN.forEach((b,j)=>$('#'+b).classList.toggle('done',p[SE_KEYS[j]]));
+  $('#seBar').style.width=(n*20)+'%';
+  $('#seEtat').textContent='Étape '+n+' / 5';
+  const skipBtn=$('#seSkipReact');
+  if(skipBtn)skipBtn.classList.toggle('lv-hide',S.progress>=50||n>0);
+}
+function updateEsterSepMsg(){
+  const n=seDoneCount();
+  if(n===0){
+    if(S.progress<50)seMsg('Terminez la synthèse (≥ 50 %) dans l’onglet Réaction, ou cliquez sur « Mélange prêt », puis transvasez.','');
+    else seMsg('Synthèse prête ('+S.progress.toFixed(0)+' %) : transvasez le mélange réactionnel dans l’ampoule à décanter.','ok');
+  }else if(n===5){
+    seMsg('Distillation terminée : l’ester purifié ('+esterInfo().name+') est recueilli dans l’erlenmeyer récepteur.','ok');
+  }else{
+    seMsg(SE_DONE_MSG[n-1],'ok');
+  }
+}
+function resetEsterSep(){
+  SE_KEYS.forEach(k=>S.sep[k]=false);
+  renderEsterSep();updateEsterSepMsg();
+}
+SE_BTN.forEach((id,i)=>$('#'+id).addEventListener('click',()=>{
+  if(S.sep[SE_KEYS[i]]){
+    seMsg('Étape '+(i+1)+' déjà validée. '+(seDoneCount()<5?'Poursuivez avec l’étape '+(seDoneCount()+1)+' / 5.':'Séparation complète — cliquez sur « Réinitialiser » pour recommencer.'),'ok');
+    return;
+  }
+  if(i===0&&S.progress<50){
+    seMsg('La synthèse n’est pas assez avancée ('+S.progress.toFixed(0)+' % < 50 %) : chauffez dans l’onglet Réaction ou cliquez sur « Mélange prêt ».','warn');
+    return;
+  }
+  if(i>0&&!S.sep[SE_KEYS[i-1]]){
+    seMsg('Respectez l’ordre des étapes : effectuez d’abord l’étape '+i+' / 5.','warn');
+    return;
+  }
+  S.sep[SE_KEYS[i]]=true;
+  renderEsterSep();
+  updateEsterSepMsg();
+  log('séparation ester étape '+(i+1));
+}));
+$('#seSkipReact').addEventListener('click',()=>{
+  S.catalyst=true;S.reflux=true;S.heating=false;S.progress=67;
+  $$('.chip[data-react]').forEach(c=>c.classList.add('on'));
+  $('#refrigerant').setAttribute('opacity',1);
+  $('#chauffe').setAttribute('fill','#44536f');
+  updateMsg();renderEsterSep();updateEsterSepMsg();render();
+  log('mélange ester prêt (accès direct)');
+});
+$('#seReset').addEventListener('click',()=>{resetEsterSep();log('séparation ester reset');});
+
+/* ================= SAPONIFICATION ================= */
+$('#selHuile').innerHTML=Object.keys(OILS).map(k=>`<option value="${k}">${OILS[k].name}</option>`).join('');
+$('#selHuile').value=S.sap.oil;
+const oilFormula=()=>['CH₂','CH','CH₂'].map((c,i)=>c+'-O-CO-'+oil().R[i]).join(' | ');
+function updateOilEq(){
+  $('#sapOilEq').textContent=oilFormula();
+  $('#sapOilName').textContent=oil().name+' (triglycéride)';
+}
+updateOilEq();
+$('#selHuile').addEventListener('change',e=>{
+  S.sap.oil=e.target.value;S.sap.progress=0;S.sap.heating=false;
+  $('#sapChauffe').setAttribute('fill','#44536f');
+  resetSapSep();updateOilEq();sapMsg();log('huile = '+oil().name);updateStruct();
+});
+$('#sapNaoh').addEventListener('click',()=>{S.sap.naoh=!S.sap.naoh;$('#sapNaoh').classList.toggle('on',S.sap.naoh);log('NaOH = '+S.sap.naoh);sapMsg();});
+$('#sapReflux').addEventListener('click',()=>{S.sap.reflux=!S.sap.reflux;$('#sapReflux').classList.toggle('on',S.sap.reflux);
+  $('#sapRef').setAttribute('opacity',S.sap.reflux?1:0.2);log('reflux = '+S.sap.reflux);sapMsg();});
+$('#sapRange').addEventListener('input',e=>{S.sap.set=+e.target.value;});
+$('#sapHeat').addEventListener('click',()=>{S.sap.heating=true;$('#sapChauffe').setAttribute('fill','#ff6b3d');log('chauffe sapon ON');sapMsg();});
+$('#sapStop').addEventListener('click',()=>{S.sap.heating=false;$('#sapChauffe').setAttribute('fill','#44536f');log('chauffe sapon OFF');sapMsg();});
+const SAP_BTN=['sapTransfer','sapPh','sapNeutral','sapMg','sapFinalPh','sapFilter','sapWash','sapDry'];
+const SAP_KEYS=['transferred','phTested','neutralized','mgAdded','finalPhTested','filtered','washed','dried'];
+function sapDoneCount(){return SAP_KEYS.filter(k=>S.sap[k]).length;}
+function renderSapSep(){
+  const q=S.sap, n=sapDoneCount();
+  const inBecher=!q.filtered;
+  $('#sapBecher').setAttribute('opacity',inBecher?'1':'0');
+  $('#sapFiltre').setAttribute('opacity',q.filtered?'1':'0');
+  $('#sapBecherVide').setAttribute('opacity',!q.transferred?'1':'0');
+  $('#sapLiqBecher').setAttribute('opacity',q.transferred?'0.86':'0');
+  $('#sapLiqBecher').setAttribute('fill',q.mgAdded?'#dce8df':q.neutralized?'#cbe3d5':'#d9d49a');
+  $('#sapPrecipBase').setAttribute('opacity',q.mgAdded?'0.92':'0');
+  $('#sapPrecipLbl').setAttribute('opacity',q.mgAdded?'1':'0');
+  $('#sapPapier').setAttribute('opacity',q.phTested||q.finalPhTested?'1':'0.28');
+  if(q.phTested||q.finalPhTested){
+    const ph=sapPh();
+    $('#phpaper').setAttribute('fill',ph>11?'#a06bff':ph>8.5?'#63b3ed':'#5cd6a0');
+    $('#sapPhSvgTxt').textContent=ph.toFixed(1).replace('.',',');
+  }else{
+    $('#phpaper').setAttribute('fill','#e9dcb4');
+    $('#sapPhSvgTxt').textContent='—';
+  }
+  $('#sapBecherCap').textContent=!q.transferred?'bécher (en attente de transvasement)'
+    :!q.phTested?'bécher (mélange saponifié transvasé)'
+    :!q.neutralized?'pH ≈ 12,5 (milieu très basique)'
+    :!q.mgAdded?'pH ≈ 8,7 (neutralisé, prêt pour Mg²⁺)'
+    :!q.finalPhTested?'précipité de savon de magnésium formé'
+    :'précipité prêt à filtrer (pH ≈ 8,4)';
+  $('#sapWashDrops').setAttribute('opacity',q.washed&&!q.dried?'1':'0');
+  $('#sapDryWaves').setAttribute('opacity',q.dried?'1':'0');
+  $('#sapGateau').setAttribute('fill',q.dried?'#ffffff':q.washed?'#faf8f0':'#ebe6d5');
+  $('#sapGateauSub').textContent=q.dried?'sec et pur':q.washed?'lavé (eau froide)':'sur filtre';
+  $('#sapFiltreCap').textContent=q.dried?'savon de magnésium isolé, lavé et séché'
+    :q.washed?'précipité lavé à l’eau froide sur filtre'
+    :'filtration (entonnoir + papier filtre + erlenmeyer)';
+  SAP_BTN.forEach((id,i)=>$('#'+id).classList.toggle('done',q[SAP_KEYS[i]]));
+  $('#sapStepTxt').textContent=n+' / 8';
+  const bar=$('#sapSepBar');if(bar)bar.style.width=((n/8)*100).toFixed(0)+'%';
+  const skipBtn=$('#sapSkipReact');
+  if(skipBtn)skipBtn.classList.toggle('lv-hide',q.progress>=90||n>0);
+}
+function resetSapSep(){
+  SAP_KEYS.forEach(k=>S.sap[k]=false);
+  const p=$('#sapPrecip');if(p)p.innerHTML='';
+  renderSapSep();sapMsg();render();
+}
+function sapStep(k){
+  const q=S.sap;
+  if(q[SAP_KEYS[k]]){
+    const n=sapDoneCount();
+    sapFlash('Étape '+(k+1)+' déjà validée. '+(n<8?'Poursuivez avec l’étape '+(n+1)+' / 8.':'Séparation complète — cliquez sur « Réinitialiser » pour recommencer.'),'ok');
+    return;
+  }
+  const req=[()=>q.progress>=90,()=>q.transferred,()=>q.phTested,()=>q.neutralized,
+             ()=>q.mgAdded,()=>q.finalPhTested,()=>q.filtered,()=>q.washed];
+  if(!req[k]()){
+    if(k===0)sapFlash('La saponification n’est pas terminée ('+q.progress.toFixed(0)+' % < 90 %) : chauffez dans l’onglet Réaction ou cliquez sur « Mélange prêt ».','warn');
+    else sapFlash('Respectez l’ordre des étapes : effectuez d’abord l’étape '+k+' / 8.','warn');
+    return;
+  }
+  q[SAP_KEYS[k]]=true;
+  if(k===0){q.heating=false;$('#sapChauffe').setAttribute('fill','#44536f');}
+  renderSapSep();sapMsg();render();log('séparation savon étape '+(k+1));
+}
+SAP_BTN.forEach((id,i)=>$('#'+id).addEventListener('click',()=>sapStep(i)));
+$('#sapSkipReact').addEventListener('click',()=>{
+  S.sap.naoh=true;S.sap.reflux=true;S.sap.heating=false;S.sap.progress=100;
+  $('#sapNaoh').classList.add('on');$('#sapReflux').classList.add('on');
+  $('#sapRef').setAttribute('opacity',1);$('#sapChauffe').setAttribute('fill','#44536f');
+  renderSapSep();sapMsg();render();log('mélange saponification prêt (accès direct)');
+});
+$('#sapSepReset').addEventListener('click',()=>{resetSapSep();log('séparation savon reset');});
+function sapFlash(t,cls){const m=$('#sapSepMsg');m.textContent=t;m.className='msg'+(cls?' '+cls:'');}
+function sapMsg(){
+  const q=S.sap;
+  let tr='',clsr='';
+  if(!q.naoh)tr='Choisissez l’huile, ajoutez la soude puis chauffez le ballon.';
+  else if(!q.heating&&q.progress<90)tr='Soude ajoutée : lancez le chauffage à reflux du ballon.';
+  else if(q.progress<90)tr='Saponification en cours : l’huile se transforme en savon et glycérol.';
+  else{tr='Saponification terminée ('+q.progress.toFixed(0)+' %) : passez à l’onglet Séparation pour isoler le savon.';clsr=' ok';}
+  const mr=$('#sapMsg');mr.textContent=tr;mr.className='msg'+clsr;
+  let ts='',clss='';
+  if(q.progress<90&&!q.transferred)ts='Terminez la saponification (≥ 90 %) dans l’onglet Réaction, ou cliquez sur « Mélange prêt », puis transvasez.';
+  else if(!q.transferred){ts='Saponification prête : transvasez le mélange dans le bécher.';clss=' ok';}
+  else if(!q.phTested){ts='Solution transvasée dans le bécher : testez le pH avec la bande indicatrice.';clss=' ok';}
+  else if(!q.neutralized){ts='pH ≈ 12,5 : neutralisez l’excès de soude (pour éviter la formation de Mg(OH)₂) avant d’ajouter Mg²⁺.';clss=' ok';}
+  else if(!q.mgAdded){ts='pH ajusté à ≈ 8,7 : ajoutez la solution de Mg²⁺ pour précipiter le savon de magnésium.';clss=' ok';}
+  else if(!q.finalPhTested){ts='Précipité de savon formé : mesurez le pH final de contrôle.';clss=' ok';}
+  else if(!q.filtered){ts='pH final ≈ 8,4 vérifié : filtrez sur entonnoir pour récupérer le savon solide.';clss=' ok';}
+  else if(!q.washed){ts='Savon retenu sur le filtre : lavez le précipité à l’eau froide pour éliminer les sels résiduels.';clss=' ok';}
+  else if(!q.dried){ts='Précipité lavé : séchez le savon pour achever la séparation.';clss=' ok';}
+  else{ts='Savon de magnésium isolé, lavé et séché (pH final ≈ 8,4). Séparation terminée.';clss=' ok';}
+  const ms=$('#sapSepMsg');ms.textContent=ts;ms.className='msg'+clss;
+  renderSapSep();
+}
+
+/* ================= CCM ================= */
+const RFS={acide:0.22,alc:0.45,ester:0.78};
+function depose(k){
+  if(S.ccm.spots.some(s=>s.k===k)||S.ccm.spots.length>=3)return;
+  S.ccm.spots.push({k,rf:RFS[k]});log('CCM dépôt '+k);renderCcm();
+}
+$('#depAcide').addEventListener('click',()=>depose('acide'));
+$('#depAlc').addEventListener('click',()=>depose('alc'));
+$('#depEster').addEventListener('click',()=>depose('ester'));
+$('#eluer').addEventListener('click',()=>{if(S.ccm.spots.length){S.ccm.eluting=true;log('CCM élution');}});
+$('#resetCcm').addEventListener('click',()=>{S.ccm={spots:[],front:0,eluting:false};renderCcm();log('CCM reset');});
+function renderCcm(){
+  const g=$('#ccmSpots');if(!g)return;g.innerHTML='';
+  const y0=224,span=184;
+  S.ccm.spots.forEach((s,i)=>{
+    const x=60+i*40,y=y0-s.rf*span*(S.ccm.front/100);
+    const c=s.k==='ester'?'#2e8b57':s.k==='acide'?'#c0392b':'#2e6fc0';
+    g.insertAdjacentHTML('beforeend',`<path d="M${x} ${y0} L${x} ${y}" stroke="${c}" stroke-width="2" opacity=".35"/><circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`);
+  });
+  $('#frontLigne').setAttribute('opacity',S.ccm.front>0?1:0);
+  $('#frontLigne').setAttribute('d',`M25 ${224-span*S.ccm.front/100} H175`);
+  $('#frontTxt').setAttribute('opacity',S.ccm.front>90?1:0);
+  const tab=$('#rfTable');
+  if(!S.ccm.spots.length){tab.innerHTML='<span class="mini">Déposez au moins un échantillon.</span>';return;}
+  if(S.ccm.front<90){tab.innerHTML='<span class="mini">Élution en cours…</span>';return;}
+  tab.innerHTML=S.ccm.spots.map(s=>{
+    const simple=S.level==='bacpro';
+    return `<div style="padding:3px 0">${s.k==='ester'?'🟢':s.k==='acide'?'🔴':'🔵'} ${s.k} : `+
+      (simple?`<b style="color:var(--ink)">${s.k==='ester'?'migre le plus loin ✔':'migre moins loin'}</b>`:`<b style="color:var(--ink)">Rf = ${s.rf.toFixed(2)}</b>`)+`</div>`;
+  }).join('')+(S.level==='bacpro'?'<small class="note">Bac pro : comparaison des distances.</small>':'');
+}
+
+/* ================= IR / TESTS ================= */
+const IR={
+  coh:"Bande O–H vers 3300 cm⁻¹ : acide ou alcool (pas l'ester).",
+  co:"Bande C=O vers 1740 cm⁻¹ : caractéristique de l’ester ✔ (confirmée par la bande C–O vers 1200 cm⁻¹).",
+  ch:"Bandes C–H vers 2900 cm⁻¹ : communes à presque tous les composés organiques."
+};
+$$('#bandes rect').forEach(r=>r.addEventListener('click',()=>{
+  S.ir=r.dataset.b;$('#irMsg').textContent=IR[S.ir];$('#irMsg').className='msg'+(S.ir==='co'?' ok':' warn');log('IR '+S.ir);
+}));
+const TESTS={
+  odeur:()=>"Odeur fruitée agréable : typique de l’ester (ici : "+esterInfo().odor+').',
+  solubilite:()=>"L’ester est peu soluble dans l’eau : deux phases se forment.",
+  densite:()=>"L’ester est moins dense que l’eau : il forme la couche supérieure.",
+  eb:()=>"Point d’ébullition plus bas que celui de l’acide : on peut le distiller."
+};
+$$('#testBtns button').forEach(b=>b.addEventListener('click',()=>{S.test=b.dataset.test;$('#testMsg').textContent=TESTS[S.test]();log('test '+S.test);}));
+
+/* ================= COURBES T ================= */
+function toggleChart(k){
+  if(k==='ester'){
+    S.chartE=!S.chartE;$('#chartEsterBox').classList.toggle('lv-hide',!S.chartE);
+    $('#chartEsterBtn').textContent=S.chartE?'📉 Masquer':'📈 Afficher';drawChart('ester');
+  }else{
+    S.chartS=!S.chartS;$('#chartSapBox').classList.toggle('lv-hide',!S.chartS);
+    $('#chartSapBtn').textContent=S.chartS?'📉 Masquer':'📈 Afficher';drawChart('sapon');
+  }
+  log('courbe '+k+'='+(k==='ester'?S.chartE:S.chartS));
+}
+$('#chartEsterBtn').addEventListener('click',()=>toggleChart('ester'));
+$('#chartSapBtn').addEventListener('click',()=>toggleChart('sapon'));
+function drawChart(k){
+  const h=k==='ester'?S.histE:S.histS,svg=k==='ester'?$('#chartEsterSvg'):$('#chartSapSvg');
+  if(!svg||h.length<2)return;
+  const L=30,W=320,x=i=>L+i/(h.length-1)*(W-L-8),y=v=>10+(1-(v-20)/90)*98;
+  let o='<line x1="30" y1="10" x2="30" y2="108" stroke="#35506f"/><line x1="30" y1="108" x2="312" y2="108" stroke="#35506f"/>';
+  [20,60,100].forEach(v=>o+='<line x1="30" y1="'+y(v)+'" x2="312" y2="'+y(v)+'" stroke="#1d3550" stroke-dasharray="3 3"/><text x="2" y="'+(y(v)+3)+'" fill="#7f91ad" font-size="9">'+v+'°</text>');
+  o+='<polyline points="'+h.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')+'" fill="none" stroke="#ffb454" stroke-width="2"/>';
+  o+='<circle cx="'+x(h.length-1).toFixed(1)+'" cy="'+y(h[h.length-1]).toFixed(1)+'" r="3.5" fill="#39d3c6"/>';
+  svg.innerHTML=o;
+}
+
+/* ================= REPRÉSENTATIONS ================= */
+const FUNC={Ra:'#ff9f1c',A:'#ef476f',Rb:'#06d6a0',B:'#3a86ff',Na:'#a06bff'};
+const DYS={
+  all:{label:'tous types',pal:{Ra:'#E69F00',A:'#D55E00',Rb:'#009E73',B:'#0072B2',Na:'#CC79A7'}},
+  deuteranopia:{label:'deutéranopie',pal:{Ra:'#E69F00',A:'#0072B2',Rb:'#CC79A7',B:'#F0E442',Na:'#984EA3'}},
+  protanopia:{label:'protanopie',pal:{Ra:'#E69F00',A:'#0072B2',Rb:'#009E73',B:'#F0E442',Na:'#762A83'}},
+  tritanopia:{label:'tritanopie',pal:{Ra:'#D55E00',A:'#CC79A7',Rb:'#009E73',B:'#0072B2',Na:'#984EA3'}}
+};
+const dysOn=()=>S.dys!=='none';
+const dysPal=()=>DYS[S.dys]?DYS[S.dys].pal:FUNC;
+const CPK={C:'#2d3436',O:'#d62828',H:'#1e293b',Na:'#a06bff',R:'#7a869a'};
+const PAT={Ra:'',A:'7 4',Rb:'2 3',B:'11 3 2 3'};
+const KLAB={Ra:'R acide / chaîne grasse',A:'groupe acide –COOH / ester',Rb:'R alcool / glycérol',B:'hydroxyle –OH / O du pont',Na:'Na⁺'};
+const cAtom=(k,el)=>{
+  if(!S.highlight)return S.cpkMode?CPK[el]:'#9aa5b1';
+  if(dysOn())return dysPal()[k]||CPK[el]||'#1e293b';
+  if(S.cpkMode)return CPK[el]||'#1e293b';
+  return FUNC[k]||'#1e293b';
+};
+const cBond=k=>!S.highlight||(S.cpkMode&&!dysOn())?'#1e293b':dysPal()[k]||'#1e293b';
+const dashOf=k=>(S.highlight&&dysOn()&&!S.cpkMode&&PAT[k])?PAT[k]:'';
+const atom3DColor=a=>{
+  if(dysOn()){
+    const p=dysPal();
+    return ({C:p.A,O:p.B,H:'#f8fafc',Na:p.Na,R:p.Ra})[a.el]||'#9aa5b1';
+  }
+  return ({C:'#111827',O:'#d62828',H:'#ffffff',Na:'#a06bff',R:'#9aa5b1'})[a.el]||'#9aa5b1';
+};
+const sp=(k,el,t)=>{
+  if(!S.highlight)return t;
+  let c,deco='';
+  if(dysOn()){c=dysPal()[k]||CPK[el];if(PAT[k])deco='text-decoration:underline dotted;';}
+  else if(S.cpkMode)c=CPK[el]||'#2d3436';
+  else c=FUNC[k]||'#0f172a';
+  return '<span style="color:'+c+';'+deco+'">'+t+'</span>';
+};
+function molAcid(){return{
+  title:'Acide carboxylique — '+acid().name,
+  semi:sp('Ra','R','R')+'-'+sp('A','C','COOH'),
+  spec:{viewBox:'0 5 140 110',boxKey:'A',
+    atoms:{R:{x:20,y:60,label:'R',el:'R',ck:'Ra'},C:{x:60,y:60,label:'C',el:'C',ck:'A'},
+           O1:{x:80,y:25.4,label:'O',el:'O',ck:'A'},O2:{x:80,y:94.6,label:'O',el:'O',ck:'A'},
+           H:{x:120,y:94.6,label:'H',el:'H',ck:'A'}},
+    bonds:[{a:'R',b:'C',ck:'Ra'},{a:'C',b:'O1',order:2,ck:'A'},{a:'C',b:'O2',ck:'A'},{a:'O2',b:'H',ck:'A'}]}
+};}
+function molAlcohol(){return{
+  title:'Alcool — '+alc().name,
+  semi:S.flip?(sp('B','O','HO')+'-'+sp('Rb','R',"R'")):(sp('Rb','R',"R'")+'-'+sp('B','O','OH')),
+  mirror:true,
+  spec:{viewBox:'0 20 105 80',boxKey:'B',
+    atoms:{R:{x:20,y:45,label:'R',el:'R',ck:'Rb'},O:{x:60,y:45,label:'O',el:'O',ck:'B'},H:{x:80,y:79.6,label:'H',el:'H',ck:'B'}},
+    bonds:[{a:'R',b:'O',ck:'Rb'},{a:'O',b:'H',ck:'B',stereo:true}]}
+};}
+function molEster(){return{
+  title:'Ester — '+esterInfo().name,
+  semi:sp('Ra','R','R')+'-'+sp('A','C','C(=O)')+'-'+sp('B','O','O')+'-'+sp('Rb','R',"R'"),
+  spec:{viewBox:'0 5 150 115',boxKeys:['A','B'],
+    atoms:{R:{x:20,y:60,label:'R',el:'R',ck:'Ra'},C:{x:60,y:60,label:'C',el:'C',ck:'A'},
+           O1:{x:60,y:20,label:'O',el:'O',ck:'A'},O2:{x:88,y:88,label:'O',el:'O',ck:'B'},
+           Rp:{x:128,y:88,label:'R′',el:'R',ck:'Rb'}},
+    bonds:[{a:'R',b:'C',ck:'Ra'},{a:'C',b:'O1',order:2,ck:'A'},{a:'C',b:'O2',ck:'A'},{a:'O2',b:'Rp',ck:'B'}]}
+};}
+function molTriglyceride(){
+  const o=oil(),at={},b=[];
+  [[38,'₁'],[85,'₂'],[132,'₃']].forEach(([y,i],k)=>{
+    at['C'+k]={x:30,y:y,label:k===1?'CH':'CH₂',el:'C',ck:'Rb'};
+    at['O'+k]={x:60,y:y,label:'O',el:'O',ck:'B'};
+    at['K'+k]={x:90,y:y,label:'C',el:'C',ck:'A'};
+    at['D'+k]={x:90,y:y-35,label:'O',el:'O',ck:'A'};
+    at['R'+k]={x:150,y:y,label:'R'+i,el:'R',ck:'Ra'};
+    b.push({a:'O'+k,b:'K'+k,ck:'B'},{a:'K'+k,b:'D'+k,order:2,ck:'A'},{a:'K'+k,b:'R'+k,ck:'Ra'});
+    if(k>0)b.push({a:'C'+(k-1),b:'C'+k,ck:'Rb',stereo:true});
+    b.push({a:'C'+k,b:'O'+k,ck:'Rb'});
+  });
+  return{
+    title:'Triglycéride — '+o.name,
+    semi:'<div class="tg-row">'+sp('Rb','C','CH₂')+'-O-'+sp('A','C','CO-')+sp('Ra','R',o.R[0])+'</div>'+
+      '<div class="tg-bar">|</div>'+
+      '<div class="tg-row">'+sp('Rb','C','CH')+'-O-'+sp('A','C','CO-')+sp('Ra','R',o.R[1])+'</div>'+
+      '<div class="tg-bar">|</div>'+
+      '<div class="tg-row">'+sp('Rb','C','CH₂')+'-O-'+sp('A','C','CO-')+sp('Ra','R',o.R[2])+'</div>',
+    semiClass:'vert',
+    spec:{viewBox:'0 0 190 185',boxKey:'A',atoms:at,bonds:b}
+  };
+}
+function molGlycerol(){return{
+  title:'Glycérol (issu de l’huile)',
+  semi:'<div class="tg-row">CH₂OH</div><div class="tg-bar">|</div>'+
+    '<div class="tg-row">CHOH</div><div class="tg-bar">|</div>'+
+    '<div class="tg-row">CH₂OH</div>',
+  semiClass:'vert',
+  spec:{viewBox:'25 15 90 140',boxKey:'B',
+    atoms:{C1:{x:45,y:35,label:'CH₂',el:'C',ck:'Rb'},C2:{x:45,y:80,label:'CH',el:'C',ck:'Rb'},
+           C3:{x:45,y:125,label:'CH₂',el:'C',ck:'Rb'},O1:{x:85,y:35,label:'OH',el:'O',ck:'B'},
+           O2:{x:85,y:80,label:'OH',el:'O',ck:'B'},O3:{x:85,y:125,label:'OH',el:'O',ck:'B'}},
+    bonds:[{a:'C1',b:'C2',ck:'Rb'},{a:'C2',b:'C3',ck:'Rb'},{a:'C1',b:'O1',ck:'B'},
+           {a:'C2',b:'O2',ck:'B',stereo:true},{a:'C3',b:'O3',ck:'B'}]}
+};}
+function molSoap(){return{
+  title:'Savon — carboxylate de sodium',
+  semi:sp('Ra','R','R')+'-'+sp('A','C','COO⁻')+' '+sp('Na','Na','Na⁺'),
+  spec:{viewBox:'0 15 165 80',boxKey:'A',
+    atoms:{R:{x:15,y:70,label:'R',el:'R',ck:'Ra'},C:{x:55,y:70,label:'C',el:'C',ck:'A'},
+           O1:{x:55,y:35,label:'O',el:'O',ck:'A'},O2:{x:95,y:70,label:'O⁻',el:'O',ck:'A'},
+           Na:{x:135,y:70,label:'Na⁺',el:'Na',ck:'Na'}},
+    bonds:[{a:'R',b:'C',ck:'Ra'},{a:'C',b:'O1',order:2,ck:'A'},{a:'C',b:'O2',ck:'A'},{a:'O2',b:'Na',ck:'Na'}]}
+};}
+function buildMolecules(){
+  if(S.tab==='sapon')return[molTriglyceride(),molGlycerol(),molSoap()];
+  return[molAcid(),molAlcohol(),molEster()];
+}
+function mirrorSpec(spec){
+  const vb=spec.viewBox.split(' ').map(Number),at={};
+  Object.entries(spec.atoms).forEach(([k,a])=>at[k]={...a,x:vb[0]+vb[2]-a.x});
+  return{...spec,atoms:at};
+}
+function bond2D(p,q,b,col){
+  const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+  const x1=p.x+ux*12,y1=p.y+uy*12,x2=q.x-ux*12,y2=q.y-uy*12;
+  const st='stroke="'+col+'" stroke-width="2" stroke-linecap="round"'+(dashOf(b.ck)?' stroke-dasharray="'+dashOf(b.ck)+'"':'');
+  if(b.order===2){
+    const px=-uy*2,py=ux*2;
+    return '<line x1="'+(x1+px)+'" y1="'+(y1+py)+'" x2="'+(x2+px)+'" y2="'+(y2+py)+'" '+st+'/>'+
+           '<line x1="'+(x1-px)+'" y1="'+(y1-py)+'" x2="'+(x2-px)+'" y2="'+(y2-py)+'" '+st+'/>';
+  }
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+st+'/>';
+}
+function t3(p,vb){const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;
+  return{x:cx+(p.x-cx)-(p.y-cy)*0.35,y:cy+(p.y-cy)*0.62+(p.x-cx)*0.16};}
+function bond3D(p,q,b,col,vb){
+  const P=t3(p,vb),Q=t3(q,vb),dx=Q.x-P.x,dy=Q.y-P.y,L=Math.hypot(dx,dy)||1;
+  const ux=dx/L,uy=dy/L,x1=P.x+ux*12,y1=P.y+uy*12,x2=Q.x-ux*12,y2=Q.y-uy*12;
+  const pat=dashOf(b.ck)?' stroke-dasharray="'+dashOf(b.ck)+'"':'';
+  let o='';
+  if(b.stereo){const px=-uy*6,py=ux*6;
+    o+='<polygon points="'+x1+','+y1+' '+(x2+px)+','+(y2+py)+' '+(x2-px)+','+(y2-py)+'" fill="'+col+'" opacity=".85"/>';}
+  else o+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"'+pat+'/>';
+  if(b.order===2){const px=-uy*3,py=ux*3;
+    o+='<line x1="'+(x1+px)+'" y1="'+(y1+py)+'" x2="'+(x2+px)+'" y2="'+(y2+py)+'" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round"'+pat+'/>';}
+  return o;
+}
+function atomSvg(a,mode,col,vb){
+  let x=a.x,y=a.y;const l=a.label;
+  if(mode==='3d'){const q=t3({x,y},vb);x=q.x;y=q.y;}
+  if(mode==='2d'){
+    const w=l.length>1?13:10;
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+w+'" fill="#fff"/>'+
+      '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="600" fill="'+col+'">'+l+'</text>';
+  }
+  if(a.el==='R')return '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" '+
+    'font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#111827">'+l+'</text>';
+  const hGrad=l==='H'&&!dysOn();
+  const fill=hGrad?'url(#gH3)':col;
+  const stroke=hGrad?'#64748b':'#0f172a';
+  const strokeOp=hGrad?0.9:(l==='H'?0.85:0.3);
+  let s='<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+fill+'" stroke="'+stroke+'" stroke-opacity="'+strokeOp+'"/>';
+  if(l!=='H')s+='<circle cx="'+(x-3.5)+'" cy="'+(y-3.5)+'" r="3.5" fill="#fff" opacity=".45"/>';
+  return s;   /* 3D : boules seules, aucun symbole d'élément */
+}
+function molSvg(mol,mode){
+  let spec=mol.spec;
+  if(S.flip&&mol.mirror)spec=mirrorSpec(spec);
+  const A=spec.atoms,B=spec.bonds,vb=spec.viewBox.split(' ').map(Number);
+  let o='';
+  const U=0.85; /* échelle commune à tous les réactifs et produits */
+    o+='<svg viewBox="'+spec.viewBox+'" width="'+(vb[2]*U).toFixed(1)+'" height="'+(vb[3]*U).toFixed(1)+'" style="background:transparent">';
+  if(mode==='3d')o+='<defs><radialGradient id="gH3" cx="35%" cy="28%" r="72%">'+
+    '<stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f1f5f9"/>'+
+    '<stop offset="1" stop-color="#94a3b8"/></radialGradient></defs>';
+  if(mode==='2d'&&S.highlight&&(spec.boxKey||spec.boxKeys)&&!S.cpkMode){
+    const c=dysPal()[spec.boxKey||spec.boxKeys[0]];
+    const keys=spec.boxKeys||[spec.boxKey];
+    const pts=Object.values(A).filter(a=>keys.includes(a.ck));
+    const clusters=[];
+    pts.forEach(p=>{
+      const g=clusters.find(cl=>cl.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<55));
+      if(g)g.push(p);else clusters.push([p]);
+    });
+    clusters.forEach(cl=>{
+      const xs=cl.map(a=>a.x),ys=cl.map(a=>a.y);
+      const x0=Math.min(...xs)-12,y0=Math.min(...ys)-12,x1=Math.max(...xs)+12,y1=Math.max(...ys)+12;
+      o+='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" rx="8" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-opacity=".65" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    });
+  }
+  B.forEach(b=>{
+    const p=A[b.a],q=A[b.b];
+    const col=mode==='3d'?'#1e293b':cBond(b.ck);
+    o+=mode==='3d'?bond3D(p,q,b,col,vb):bond2D(p,q,b,col);
+  });
+  Object.values(A).forEach(a=>o+=atomSvg(a,mode,mode==='3d'?atom3DColor(a):cAtom(a.ck,a.el),vb));
+  return o+'</svg>';
+}
+function renderRSel(){
+  const box=$('#reprRsel');
+  if(S.structView!=='semi'||!S.reprOpen){box.classList.add('lv-hide');box.innerHTML='';return;}
+  box.classList.remove('lv-hide');
+  const items=S.tab==='sapon'
+    ? oil().R.map((v,i)=>({k:'R'+(i+1),label:'R'+(i+1),txt:'R'+(i+1)+' = '+v+' (chaîne grasse)'}))
+    : [{k:'R',label:'R',txt:'R = '+acid().R+' ('+acid().name+')'},
+       {k:'R′',label:'R′',txt:'R′ = '+alc().form.slice(0,-2)+' ('+alc().name+')'}];
+  if(!items.some(x=>x.k===S.rKey))S.rKey=items[0].k;
+  box.innerHTML=items.map(x=>'<button class="rbtn'+(x.k===S.rKey?' on':'')+'" data-r="'+x.k+'">'+x.label+'</button>').join('')+
+    '<span class="rinfo">'+items.find(x=>x.k===S.rKey).txt+'</span>';
+  $$('#reprRsel .rbtn').forEach(b=>b.addEventListener('click',()=>{S.rKey=b.dataset.r;renderRSel();}));
+}
+function updateStruct(){
+  if($('#reprCard').classList.contains('lv-hide'))return;
+  const mols=buildMolecules();
+  const figs=$('#reprFigures');
+  $('#reprSemi').classList.toggle('lv-hide',S.structView!=='semi');
+  figs.classList.toggle('lv-hide',S.structView==='semi');
+  figs.classList.toggle('fond-blanc',S.structView==='3d');
+  const ops=S.tab==='sapon'?[' + 3 NaOH → ',' + 3 ','']:[' + ',' ⇌ ',' + H₂O'];
+  const seq=arr=>arr.map((u,i)=>(i?'<span class="repr-op">'+ops[i-1]+'</span>':'')+u).join('')+
+    (ops[arr.length-1]?'<span class="repr-op">'+ops[arr.length-1]+'</span>':'');
+  if(S.structView==='semi'){
+    $('#reprSemi').innerHTML=seq(mols.map(m=>'<span class="molUnit'+(m.semiClass?' '+m.semiClass:'')+'"><b>'+m.title.split(' — ')[0]+'</b><br>'+m.semi+'</span>'));
+    figs.innerHTML='';
+  }else{
+    figs.innerHTML=seq(mols.map(m=>'<div class="molUnit"><div class="molTitle">'+m.title+'</div>'+molSvg(m,S.structView)+'</div>'));
+  }
+  renderRSel();
+  const balls='<span><i style="background:#111827;border-radius:50%;width:13px;height:13px"></i>C (carbone)</span>'+
+    '<span><i style="background:#d62828;border-radius:50%;width:13px;height:13px"></i>O (oxygène)</span>'+
+    '<span><i style="background:#ffffff;border-radius:50%;width:13px;height:13px;border:1px solid #0f172a"></i>H (hydrogène)</span>'+
+    '<span><i style="background:#9aa5b1;border-radius:50%;width:13px;height:13px"></i>R (chaîne)</span>'+
+    '<span><i style="background:#a06bff;border-radius:50%;width:13px;height:13px"></i>Na⁺</span>';
+  let lg='';
+  if(S.structView==='3d'&&!dysOn())lg=balls;
+  else if(!S.highlight)lg='<span>Mise en évidence désactivée — couleurs neutres</span>';
+  else if(dysOn()){
+    const ks=S.tab==='sapon'?['Ra','A','Rb','B','Na']:['Ra','A','Rb','B'];
+    const pal=dysPal();
+    lg=ks.map(k=>'<span><i style="background:'+pal[k]+'"></i>'+KLAB[k]+(PAT[k]?' (tirets)':'')+'</span>').join('')+
+      '<span style="width:100%">Dyschromatopsie · mode '+DYS[S.dys].label+' : palette adaptée, doublée par des tirets.</span>';
+  }else if(S.cpkMode)lg=balls;
+  else{
+    const ks=S.tab==='sapon'?['Ra','A','Rb','B','Na']:['Ra','A','Rb','B'];
+    lg=ks.map(k=>'<span><i style="background:'+FUNC[k]+'"></i>'+KLAB[k]+'</span>').join('')+
+      (S.tab==='sapon'
+        ?'<span style="width:100%">Chaîne grasse orange, squelette glycérol vert, oxygène bleu, carboxylate rouge, Na⁺ violet.</span>'
+        :'<span style="width:100%">L’ester associe les couleurs des deux réactifs (rouge/orange de l’acide, vert/bleu de l’alcool).</span>');
+  }
+  $('#reprLegend').innerHTML=lg;
+  $('#reprNote').textContent=S.structView==='3d'
+    ?'Vue 3D (modèle CPK) : boules sans symbole — C noir, O rouge, H blanc, Na violet. Schéma dérivé de la vue 2D : C=O verticale et O–R′ horizontale. La bascule « flip 2ᵉ réactif » inverse uniquement l’alcool, pas l’ester.'
+    :S.structView==='2d'
+    ?'Vue 2D schématique : R–C et O–R′ horizontales, C=O verticale, C–O à 45° sens horaire. Attention : cela donne des angles de 90°/135°/135° autour du carbonyle, donc un schéma pédagogique lisible mais pas une trigonale stricte à 120°.'
+    :'Vue semi-développée : les couleurs suivent les atomes des deux réactifs. La bascule « flip 2ᵉ réactif » inverse uniquement l’alcool.';
+}
+$('#reprToggle').addEventListener('click',()=>{
+  S.reprOpen=!S.reprOpen;
+  $('#reprBody').classList.toggle('lv-hide',!S.reprOpen);
+  $('#reprToggle').setAttribute('aria-expanded',S.reprOpen);
+  $('#reprChevron').textContent=S.reprOpen?'▾':'▸';
+  renderRSel();
+  if(S.reprOpen)updateStruct();
+});
+$$('#reprTabs button').forEach(b=>b.addEventListener('click',()=>{
+  S.structView=b.dataset.view;
+  $$('#reprTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  updateStruct();log('vue = '+S.structView);
+}));
+$('#flipBtn').addEventListener('click',()=>{
+  S.flip=!S.flip;
+  const b=$('#flipBtn');
+  b.classList.toggle('on',S.flip);
+  b.setAttribute('aria-pressed',S.flip);
+  b.textContent='flip 2ᵉ réactif : '+(S.flip?'ON':'OFF');
+  updateStruct();log('flip 2ᵉ réactif='+S.flip);
+});
+$('#hlCheck').addEventListener('change',e=>{S.highlight=e.target.checked;updateStruct();});
+$('#cpkCheck').addEventListener('change',e=>{
+  S.cpkMode=e.target.checked;
+  if(S.cpkMode){S.dys='none';$('#dysSelect').value='none';}
+  updateStruct();
+});
+$('#dysSelect').addEventListener('change',e=>{
+  S.dys=e.target.value;
+  if(dysOn()){S.cpkMode=false;$('#cpkCheck').checked=false;}
+  updateStruct();log('dyschromatopsie = '+S.dys);
+});
+
+/* ================= QUIZ ================= */
+const Q=[
+ {q:"Catalyseur de l'estérification ?",o:["NaOH","H₂SO₄","Eau","Huile"],a:1},
+ {q:"L'éthanoate d'éthyle sent :",o:["Le vinaigre","La pomme","L'ail","Rien"],a:1},
+ {q:"Une huile est un :",o:["Triglycéride","Aldéhyde","Hydrocarbure","Alcool"],a:0},
+ {q:"La soude donne avec l'huile :",o:["Savon + glycérol","Ester + eau","Savon seul","Alcool seul"],a:0},
+ {q:"Pourquoi neutraliser avant Mg²⁺ ?",o:["Éviter Mg(OH)₂","Refroidir","Dissoudre l'huile","Inutile"],a:0},
+ {q:"En CCM, l'ester migre :",o:["Moins loin","Autant","Le plus loin","Pas du tout"],a:2},
+ {q:"Bande IR C=O de l'ester :",o:["3300 cm⁻¹","1740 cm⁻¹","2900 cm⁻¹","Aucune"],a:1,hideBacpro:true},
+ {q:"Verrerie pour séparer deux phases ?",o:["Ampoule à décanter","Bécher","Ballon","Thermomètre"],a:0}
+];
+let score=0;
+function buildQuiz(){
+  score=0;
+  const box=$('#quiz');box.innerHTML='';
+  $('#score').textContent='Score : 0 / '+Q.filter(q=>!(q.hideBacpro&&S.level==='bacpro')).length;
+  Q.filter(q=>!(q.hideBacpro&&S.level==='bacpro')).forEach((qq,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<h4>'+(qi+1)+'. '+qq.q+'</h4>';
+    const wrap=document.createElement('div');wrap.className='opts';
+    qq.o.forEach((o,oi)=>{
+      const b=document.createElement('div');b.className='opt';b.textContent=o;
+      b.addEventListener('click',()=>{
+        if(d.dataset.done)return;d.dataset.done='1';
+        [...wrap.children].forEach((x,i)=>{const c=i===qq.a?'correct':(x===b?'wrong':null);if(c)x.classList.add(c);});
+        if(oi===qq.a){score++;$('#score').textContent='Score : '+score+' / '+Q.filter(q=>!(q.hideBacpro&&S.level==='bacpro')).length;}
+      });
+      wrap.appendChild(b);
+    });
+    d.appendChild(wrap);box.appendChild(d);
+  });
+}
+buildQuiz();
+
+/* ================= BOUCLE ================= */
+let last=performance.now(),lastKey='',lastSapKey='',sampleAcc=0;
+setInterval(()=>{
+  const now=performance.now(),dt=Math.min(2.0,(now-last)/1000);last=now;
+  if(S.heating)S.temp=Math.min(S.set,S.temp+14*dt);else S.temp=Math.max(20,S.temp-9*dt);
+  let rate=0;
+  if(S.catalyst&&S.heating){
+    const tf=Math.max(0,Math.min(1,(S.temp-30)/40));rate=9*tf;
+    if(S.temp>85&&!S.reflux)rate*=.25;
+  }
+  if(rate>0&&S.progress<67)S.progress=Math.min(67,S.progress+rate*dt);
+  const bk=S.temp<45?0:(S.temp>85?2:1),k=[S.catalyst,S.heating,S.reflux,bk,S.progress>=50].join('');
+  if(k!==lastKey){lastKey=k;updateMsg();renderEsterSep();if(seDoneCount()===0)updateEsterSepMsg();}
+  if(S.sap.heating)S.sap.temp=Math.min(S.sap.set,S.sap.temp+11*dt);else S.sap.temp=Math.max(20,S.sap.temp-8*dt);
+  if(S.sap.naoh&&S.sap.heating&&S.sap.temp>40)S.sap.progress=Math.min(100,S.sap.progress+9*dt);
+  const sk=[S.sap.naoh,S.sap.heating,S.sap.progress>=90].join('');
+  if(sk!==lastSapKey){lastSapKey=sk;sapMsg();}
+  if(S.ccm.eluting){
+    S.ccm.front=Math.min(100,S.ccm.front+26*dt);
+    if(S.ccm.front>=100)S.ccm.eluting=false;
+    renderCcm();
+  }
+  sampleAcc+=dt;
+  if(sampleAcc>=.4){
+    sampleAcc=0;S.histE.push(S.temp);S.histS.push(S.sap.temp);
+    if(S.histE.length>240)S.histE.shift();
+    if(S.histS.length>240)S.histS.shift();
+    if(S.chartE)drawChart('ester');if(S.chartS)drawChart('sapon');
+  }
+  render();
+},120);
+
+function render(){
+  const h=Math.max(0,Math.min(120,S.temp*1.2));
+  $('#mercure').setAttribute('height',h.toFixed(1));$('#mercure').setAttribute('y',(168-h).toFixed(1));
+  $('#thermoTxt').textContent=Math.round(S.temp)+'°C';$('#tempLab').textContent=Math.round(S.temp)+' °C';
+  const f=S.progress/100,liq=$('#liquide');
+  liq.setAttribute('opacity',.75);
+  liq.setAttribute('fill',`rgb(${Math.round(143-45*f)},${Math.round(182+28*f)},${Math.round(216-118*f)})`);
+  liq.setAttribute('y',(248-6*f).toFixed(1));
+  $('#bar').style.width=S.progress.toFixed(0)+'%';$('#pct').textContent=S.progress.toFixed(0)+' %';
+  const bub=$('#bulles');
+  if(S.heating&&S.temp>55&&Math.random()<.25){
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',110+Math.random()*80);c.setAttribute('cy',290);c.setAttribute('r',2+Math.random()*3);
+    c.setAttribute('fill','rgba(255,255,255,.5)');bub.appendChild(c);setTimeout(()=>c.remove(),900);
+  }
+  $$('#bulles circle').forEach(c=>c.setAttribute('cy',+c.getAttribute('cy')-2));
+  if(S.reflux&&S.heating)$$('#gouttes circle').forEach((c,i)=>c.setAttribute('cy',40+i*30+((Date.now()/20+i*40)%70)));
+  const sf=S.sap.progress/100;
+  $('#sapLiqBallon').setAttribute('fill',`rgb(${Math.round(231-20*sf)},${Math.round(201+15*sf)},${Math.round(138+20*sf)})`);
+  $('#sapBar').style.width=S.sap.progress.toFixed(0)+'%';$('#sapPct').textContent=S.sap.progress.toFixed(0)+' %';
+  $('#sapTemp').textContent=Math.round(S.sap.temp)+' °C';
+  $('#sapPhVal').textContent=(S.sap.phTested||S.sap.finalPhTested)?sapPh().toFixed(1).replace('.',','):'—';
+  if(S.sap.heating&&S.sap.temp>50&&Math.random()<.3){
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',100+Math.random()*100);c.setAttribute('cy',275);c.setAttribute('r',2+Math.random()*3);
+    c.setAttribute('fill','rgba(255,255,255,.55)');$('#sapBubBallon').appendChild(c);setTimeout(()=>c.remove(),900);
+  }
+  $$('#sapBubBallon circle').forEach(c=>c.setAttribute('cy',+c.getAttribute('cy')-2));
+  if(S.sap.mgAdded&&!S.sap.filtered&&Math.random()<.4){
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',105+Math.random()*90);c.setAttribute('cy',175+Math.random()*100);
+    c.setAttribute('r',4+Math.random()*5);c.setAttribute('fill','rgba(255,252,235,.85)');
+    $('#sapPrecip').appendChild(c);setTimeout(()=>c.remove(),1800);
+  }
+}
+
+applyLevel();updateMsg();renderEsterSep();updateEsterSepMsg();sapMsg();renderCcm();mountRepr();render();
+</script>
+</body>
+</html>

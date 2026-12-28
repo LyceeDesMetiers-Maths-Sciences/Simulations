@@ -1,0 +1,825 @@
+{
+  "version": 1,
+  "classes": [
+    {
+      "code": "1CAP",
+      "libelle": "CAP 1re année",
+      "court": "CAP 1re",
+      "accroche": "Première année de CAP : installer les automatismes et les premières notions de maths et de sciences."
+    },
+    {
+      "code": "2CAP",
+      "libelle": "CAP 2e année",
+      "court": "CAP 2e",
+      "accroche": "Deuxième année de CAP : consolider les acquis et préparer le CCF."
+    },
+    {
+      "code": "2BP",
+      "libelle": "2nde Bac Pro",
+      "court": "2nde BP",
+      "accroche": "Seconde Bac Pro : découvrir les fonctions, les équations et les fluctuations d'échantillonnage."
+    },
+    {
+      "code": "TermBP",
+      "libelle": "Terminale Bac Pro",
+      "court": "Term. BP",
+      "accroche": "Terminale Bac Pro : dérivation, suites, probabilités et sciences, en vue du CCF."
+    }
+  ],
+  "matieres": [
+    {
+      "code": "Ma",
+      "libelle": "Maths",
+      "etiquette": "Mathématiques"
+    },
+    {
+      "code": "Sc",
+      "libelle": "Sciences",
+      "etiquette": "Sciences"
+    }
+  ],
+  "chapitres": [
+    {
+      "id": "1cap-ma-automatismes",
+      "classe": "1CAP",
+      "matiere": "Ma",
+      "titre": "Automatismes",
+      "resume": "Entretenir le calcul mental et les automatismes numériques, puis vérifier ses acquis.",
+      "ordre": 10,
+      "prerequis": [
+        "diag-x10"
+      ],
+      "competences": [
+        "Ordonner des nombres sur une droite graduée",
+        "Additionner et soustraire en s'appuyant sur l'axe gradué",
+        "Multiplier et diviser par 10, 100, 1000",
+        "Reconnaître et simplifier des fractions",
+        "Lire l'heure et calculer des durées",
+        "Écrire et calculer avec les puissances de 10"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Sept modules d'entraînement",
+          "objectif": "S'entraîner sur les sept modules de calcul mental (ordonner, additionner et soustraire, ×10/÷10, multiplier, fractions, horloge, puissances de 10) et suivre ses records.",
+          "consigne": "Ouvrir la simulation, choisir un module, enchaîner les questions et repérer son record ; le bouton « Export » télécharge le relevé des records.",
+          "activites": [
+            "1CAP_Ma_Automatismes_Eval"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Évaluation",
+          "objectif": "Passer l'évaluation de 10 questions (QCM et réponses ouvertes) et exporter sa copie.",
+          "consigne": "Ouvrir le module « Évaluation », saisir prénom, nom et classe, répondre aux 10 questions sans quitter la page, puis exporter la copie en JSON.",
+          "activites": [
+            "1CAP_Ma_Automatismes_Eval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1cap-ma-fractions",
+      "classe": "1CAP",
+      "matiere": "Ma",
+      "titre": "Fractions",
+      "resume": "Représenter, comparer et calculer avec les fractions, en cinq étapes progressives.",
+      "ordre": 20,
+      "prerequis": [],
+      "competences": [
+        "Représenter une fraction (partage, droite graduée)",
+        "Comparer et simplifier des fractions",
+        "Additionner et soustraire des fractions",
+        "Multiplier, diviser et prendre l'inverse d'une fraction",
+        "Passer d'une fraction à un décimal et calculer une proportion",
+        "Résoudre des problèmes à étapes et découvrir l'usage de Fraction en Python"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Découvrir les fractions",
+          "objectif": "Colorier, lire et reconnaître une fraction, puis découvrir la droite graduée et le dénominateur commun.",
+          "consigne": "Dans la carte de l'aventure, commencer par le Tutoriel, l'Atelier des Représentations et le Temple des Axes.",
+          "activites": [
+            "1CAP_Ma_Fractions_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Additionner, soustraire, simplifier",
+          "objectif": "Additionner et soustraire des fractions, puis simplifier un résultat.",
+          "consigne": "Enchaîner la Colline des Additions, la Vallée des Soustractions et l'Atelier de Simplification (trois niveaux chacun).",
+          "activites": [
+            "1CAP_Ma_Fractions_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Multiplier, diviser, décimaux",
+          "objectif": "Multiplier et diviser des fractions, manipuler l'inverse, les nombres décimaux et les ÷ 10, 100, 1000.",
+          "consigne": "Enchaîner la Forêt des Multiplications, le Laboratoire de l'Inverse, la Rivière des Divisions, le Village des Nombres à Virgule, l'Atelier ÷ 10, 100, 1000 et l'Atelier du Signe.",
+          "activites": [
+            "1CAP_Ma_Fractions_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Proportions et algorithmique",
+          "objectif": "Comparer des fractions, calculer une fraction d'une quantité, mêler les opérations, découvrir le module Python fractions.Fraction et s'initier à l'algorithmique.",
+          "consigne": "Enchaîner la Balance des Comparaisons, le Marché des Proportions, l'Atelier des Calculs Mêlés, le Laboratoire Python, le Défi Diamant et le Circuit des Fractions Continues.",
+          "activites": [
+            "1CAP_Ma_Fractions_Sim"
+          ]
+        },
+        {
+          "id": "n5",
+          "titre": "Niveau 5 — Consolider et s'évaluer",
+          "objectif": "Réviser toutes les familles de questions, s'autoévaluer et passer l'évaluation aléatoire.",
+          "consigne": "Terminer par le Marathon des Fractions, les Flashcards, l'Évaluation (export JSON) et le Bilan.",
+          "activites": [
+            "1CAP_Ma_Fractions_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1cap-ma-resolution-premier-degre",
+      "classe": "1CAP",
+      "matiere": "Ma",
+      "titre": "Résolution d'un problème du premier degré",
+      "resume": "Isoler l'inconnue x avec une balance, du niveau guidé jusqu'à la mise en équation.",
+      "ordre": 30,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Appliquer la même opération aux deux membres d'une équation",
+        "Isoler l'inconnue dans une équation du premier degré",
+        "Traduire une situation ou une figure par une équation",
+        "Vérifier une solution",
+        "Présenter ses essais et sa démarche"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Balance algébrique",
+          "objectif": "Découvrir la règle d'or de l'algèbre : toute opération faite d'un côté doit l'être aussi de l'autre.",
+          "consigne": "Ouvrir l'onglet « Balance algébrique » pour manipuler les deux plateaux, puis jouer le niveau 1 dans le « Défi ÉquaQuest ».",
+          "activites": [
+            "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Défi ÉquaQuest",
+          "objectif": "Résoudre les équations du niveau 2 en choisissant ses opérations et en notant ses essais.",
+          "consigne": "Jouer le niveau 2 du « Défi ÉquaQuest » ; l'aide en une étape et le bouton « Réinitialiser » sont disponibles.",
+          "activites": [
+            "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Mise en équation",
+          "objectif": "Traduire une situation ou une figure géométrique par une équation du premier degré.",
+          "consigne": "Jouer le niveau 3, puis ouvrir l'onglet « Mise en équation » : méthode par induction ou construction de l'équation à partir d'une figure.",
+          "activites": [
+            "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Évaluation",
+          "objectif": "Jouer le niveau 4, passer l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
+          "consigne": "Terminer par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard, avec bronze, argent ou or à la clé.",
+          "activites": [
+            "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1cap-sc-chimie",
+      "classe": "1CAP",
+      "matiere": "Sc",
+      "titre": "Chimie",
+      "resume": "Explorer la matière, de l'échelle humaine au proton, à travers sept activités interactives.",
+      "ordre": 40,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Se repérer dans les ordres de grandeur et les puissances de 10",
+        "Décrire la matière et les molécules",
+        "Identifier les risques et les pictogrammes de sécurité",
+        "Expliquer la conservation de la masse",
+        "Situer quelques étapes de l'histoire de l'atome"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — La matière et ses échelles",
+          "objectif": "Zoomer de l'humain au proton, comprendre le cycle de l'eau et la conservation de la masse.",
+          "consigne": "Dans le menu, commencer par « Échelle & Puissances de 10 », « Quel âge ? L'eau » et « Masse & Conservation ».",
+          "activites": [
+            "1CAP_Sc_Chimie_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Molécules et histoire de l'atome",
+          "objectif": "Construire des molécules, observer leur forme dans l'espace et situer quelques étapes de l'histoire de l'atome.",
+          "consigne": "Ouvrir « Construire une molécule » (2D, 3D, jeu inverse) puis « Histoire des sciences ».",
+          "activites": [
+            "1CAP_Sc_Chimie_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Sécurité et transformations",
+          "objectif": "Mesurer des pH, reconnaître les pictogrammes CLP, observer la flottabilité granulaire et la dissolution.",
+          "consigne": "Ouvrir « Sécurité chimique » (échelle de pH, pictogrammes), puis « Flottabilité granulaire » et sa partie dissolution / cristallisation.",
+          "activites": [
+            "1CAP_Sc_Chimie_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-ma-automatismes",
+      "classe": "2CAP",
+      "matiere": "Ma",
+      "titre": "Automatismes",
+      "resume": "Décaler la virgule pour multiplier et diviser par 10, 100, 1000, puis s'évaluer sur six modules.",
+      "ordre": 50,
+      "prerequis": [
+        "diag-x10"
+      ],
+      "competences": [
+        "Multiplier et diviser un nombre par 10, 100, 1000",
+        "Décaler la virgule et contrôler l'ordre de grandeur",
+        "Lire l'heure et calculer des durées",
+        "Mobiliser les automatismes en contexte professionnel",
+        "Organiser ses calculs et vérifier ses réponses"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — ×10, ×100, ×1000 et ÷",
+          "objectif": "Calculer et expliquer le décalage de la virgule, pas à pas, puis s'entraîner sur des exercices.",
+          "consigne": "Ouvrir le simulateur : choisir l'opération, calculer avec le clavier, lire les étapes, puis faire l'exercice et vérifier la grille de spiralisation.",
+          "activites": [
+            "2CAP_Ma_Automatismes_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Automatismes et évaluation",
+          "objectif": "Réviser les six modules (ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées) et passer l'évaluation de 10 questions.",
+          "consigne": "Ouvrir l'évaluation d'automatismes : faire les modules d'entraînement, puis l'Évaluation avec prénom, nom et classe, et exporter la copie en JSON.",
+          "activites": [
+            "2CAP_Ma_Automatismes_Eval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-ma-resolution-premier-degre",
+      "classe": "2CAP",
+      "matiere": "Ma",
+      "titre": "Résolution d'un problème du premier degré",
+      "resume": "Consolider la résolution des équations du premier degré avec la balance ÉquaQuest, en quatre niveaux.",
+      "ordre": 60,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Appliquer la même opération aux deux membres d'une équation",
+        "Isoler l'inconnue dans une équation du premier degré",
+        "Traduire une situation ou une figure par une équation",
+        "Vérifier une solution",
+        "Présenter ses essais et sa démarche"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Balance algébrique",
+          "objectif": "Revoir la règle d'or de l'algèbre et résoudre les équations du niveau 1 en gardant l'équilibre.",
+          "consigne": "Ouvrir l'onglet « Balance algébrique » pour manipuler les plateaux, puis jouer le niveau 1 du « Défi ÉquaQuest ».",
+          "activites": [
+            "2CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Défi ÉquaQuest",
+          "objectif": "Résoudre les équations du niveau 2 en choisissant ses opérations et en notant ses essais.",
+          "consigne": "Jouer le niveau 2 du « Défi ÉquaQuest » ; utiliser l'aide en une étape si nécessaire.",
+          "activites": [
+            "2CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Mise en équation",
+          "objectif": "Traduire une situation ou une figure géométrique par une équation du premier degré.",
+          "consigne": "Jouer le niveau 3, puis ouvrir l'onglet « Mise en équation » : induction ou construction de l'équation à partir d'une figure.",
+          "activites": [
+            "2CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Évaluation",
+          "objectif": "Jouer le niveau 4, passer l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
+          "consigne": "Terminer par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard, avec bronze, argent ou or à la clé.",
+          "activites": [
+            "2CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2bp-ma-fonctions",
+      "classe": "2BP",
+      "matiere": "Ma",
+      "titre": "Fonctions",
+      "resume": "De la situation concrète à la courbe, puis à l'expression algébrique h(t).",
+      "ordre": 70,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Associer une situation à un tableau de valeurs et à une courbe",
+        "Lire une image et un antécédent sur un graphique",
+        "Résoudre graphiquement f(x) = k et repérer un extremum",
+        "Construire et interpréter un tableau de variations",
+        "Modéliser une chute ou un tir par une fonction"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — D'une situation à une courbe",
+          "objectif": "Observer neuf situations, relever les valeurs, construire la courbe et résumer les variations ; s'entraîner à la lecture graphique.",
+          "consigne": "Dans la simulation, choisir une situation et dérouler les trois étapes (observer et relever, graphique, variations), puis ouvrir l'atelier de lecture graphique et l'évaluation Bronze, Argent ou Or.",
+          "activites": [
+            "2BP_Ma_FonctionsPartie1LectureGraphique_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Aspect algébrique : chute libre et catapulte",
+          "objectif": "Simuler une chute ou un tir, placer les points (t ; h(t)), construire la courbe et remplir le tableau de variations.",
+          "consigne": "Dans la seconde simulation, choisir « Chute libre » ou « Catapulte », lancer la chute, ajouter les points du tableau de valeurs puis compléter le tableau de variations.",
+          "activites": [
+            "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2bp-ma-resolution-premier-degre",
+      "classe": "2BP",
+      "matiere": "Ma",
+      "titre": "Résolution d'un problème du premier degré",
+      "resume": "Réviser les équations du premier degré avec la balance ÉquaQuest, de la manipulation à la mise en équation.",
+      "ordre": 80,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Appliquer la même opération aux deux membres d'une équation",
+        "Isoler l'inconnue dans une équation du premier degré",
+        "Traduire une situation ou une figure par une équation",
+        "Vérifier une solution",
+        "Présenter ses essais et sa démarche"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Balance algébrique",
+          "objectif": "Réviser la règle d'or de l'algèbre et résoudre les équations du niveau 1 en gardant l'équilibre.",
+          "consigne": "Ouvrir l'onglet « Balance algébrique » pour manipuler les plateaux, puis jouer le niveau 1 du « Défi ÉquaQuest ».",
+          "activites": [
+            "2BP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Défi ÉquaQuest",
+          "objectif": "Résoudre les équations du niveau 2 et noter ses essais pour comprendre ses erreurs.",
+          "consigne": "Jouer le niveau 2 du « Défi ÉquaQuest » ; noter ses essais dans l'onglet « Mise en équation ».",
+          "activites": [
+            "2BP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Mise en équation",
+          "objectif": "Traduire une situation ou une figure géométrique par une équation du premier degré.",
+          "consigne": "Jouer le niveau 3, puis ouvrir l'onglet « Mise en équation » : induction ou construction de l'équation à partir d'une figure.",
+          "activites": [
+            "2BP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Évaluation",
+          "objectif": "Jouer le niveau 4, passer l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
+          "consigne": "Terminer par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard, avec bronze, argent ou or à la clé.",
+          "activites": [
+            "2BP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2bp-ma-fluctuations-echantillonnage",
+      "classe": "2BP",
+      "matiere": "Ma",
+      "titre": "Fluctuations d'échantillonnage",
+      "resume": "Expérimenter, simuler puis calculer la probabilité que deux anniversaires tombent le même jour.",
+      "ordre": 90,
+      "prerequis": [
+        "diag-x10"
+      ],
+      "competences": [
+        "Simuler une expérience aléatoire",
+        "Estimer une fréquence et observer sa fluctuation",
+        "Comparer fréquence observée et probabilité",
+        "Calculer une probabilité par l'événement contraire",
+        "Lire un programme Python de simulation"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Expérimentale : jouer et observer",
+          "objectif": "Tirer des dates d'anniversaire, observer les collisions et la fréquence des coïncidences.",
+          "consigne": "Ouvrir l'onglet « Expérimentale » : choisir le nombre de personnages, cliquer sur « Jouer » ou « Répéter » et lire le calendrier, les statistiques et le graphe n ↦ f(n).",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Fréquentiste : simuler et mesurer",
+          "objectif": "Répéter un grand nombre de tirages et observer la convergence de la fréquence.",
+          "consigne": "Ouvrir l'onglet « Fréquentiste » : lancer un lot de tirages, suivre la convergence et lire le code Python de la simulation.",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Probabiliste : calculer exactement",
+          "objectif": "Calculer la probabilité exacte par l'événement contraire et la comparer à la théorie.",
+          "consigne": "Ouvrir l'onglet « Probabiliste » : animer le calcul, comparer le résultat exact à la théorie (2,7 % pour 5 personnes) et lire le code Python du calcul.",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-ma-derivation",
+      "classe": "TermBP",
+      "matiere": "Ma",
+      "titre": "Dérivation",
+      "resume": "De la pente d'une montagne au tableau de variations : lire, calculer, étudier et évaluer.",
+      "ordre": 100,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Relier nombre dérivé, tangente et pente",
+        "Calculer une dérivée et résoudre f′(x) = 0",
+        "Étudier le signe de f′(x) et construire un tableau de variations",
+        "Interpréter un extremum et utiliser la calculatrice",
+        "Présenter une étude de fonction complète"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Lecture graphique",
+          "objectif": "Promener un point sur une courbe, observer la tangente, la pente et la marche d'escalier.",
+          "consigne": "Ouvrir « 1. Lecture graphique » : déplacer le promeneur, lire la pente en fraction et le tableau de variation.",
+          "activites": [
+            "TermBP_Ma_DerivationNbreDerive_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Calcul de la dérivée",
+          "objectif": "Calculer une dérivée pas à pas, avec les règles de dérivation et un quiz.",
+          "consigne": "Ouvrir « 2. Calcul de la dérivée » : suivre le pas à pas à deux colonnes puis faire le quiz.",
+          "activites": [
+            "TermBP_Ma_DerivationNbreDerive_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Calculatrice scientifique",
+          "objectif": "Utiliser les touches f(x), f′(x), SOLVE, SIGNE, VAR et EXE pour étudier une fonction.",
+          "consigne": "Ouvrir « 3. Calculatrice scientifique » : suivre les touches dans l'ordre et interpréter chaque affichage.",
+          "activites": [
+            "TermBP_Ma_DerivationNbreDerive_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Étude de fonction",
+          "objectif": "Remettre les étapes de l'étude dans l'ordre et construire un tableau de variations à partir de f′(x).",
+          "consigne": "Ouvrir « 4. Étude de fonction » : faire l'activité 1 (ordre des étapes) puis l'activité 2 (tableau de variations).",
+          "activites": [
+            "TermBP_Ma_DerivationNbreDerive_Sim"
+          ]
+        },
+        {
+          "id": "n5",
+          "titre": "Niveau 5 — Évaluation",
+          "objectif": "Passer l'évaluation chronométrée de 9 questions et exporter sa copie.",
+          "consigne": "Ouvrir « 5. Évaluation » : renseigner son identité, choisir le banc (entiers ou fractions), répondre aux 9 questions ; les sorties d'onglet sont signalées et la copie s'exporte en .json (clé .txt).",
+          "activites": [
+            "TermBP_Ma_DerivationNbreDerive_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-ma-suites",
+      "classe": "TermBP",
+      "matiere": "Ma",
+      "titre": "Suites numériques",
+      "resume": "Observer des suites géométriques concrètes, puis calculer terme général, somme et taux d'évolution.",
+      "ordre": 110,
+      "prerequis": [
+        "diag-algebre",
+        "diag-x10"
+      ],
+      "competences": [
+        "Reconnaître une suite géométrique et déterminer sa raison",
+        "Calculer un terme de proche en proche ou avec le terme général",
+        "Calculer la somme des premiers termes et chercher un rang de seuil",
+        "Modéliser une évolution en pourcentage par un coefficient multiplicateur",
+        "Lire un nuage de points et interpréter une suite"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Observer",
+          "objectif": "Manipuler les nénufars, l'échiquier de riz, le carbone 14, le flocon de von Koch, l'arbre et le poumon, sans formule.",
+          "consigne": "Ouvrir le niveau 1 : manipuler chaque situation et décrire ce qui se passe.",
+          "activites": [
+            "TermBP_Ma_SuitesNumeriques_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — De proche en proche",
+          "objectif": "Repérer comment passer d'un nombre au suivant et trouver le coefficient multiplicateur.",
+          "consigne": "Ouvrir le niveau 2 : compléter les listes de nombres et expliciter le passage d'un terme à l'autre.",
+          "activites": [
+            "TermBP_Ma_SuitesNumeriques_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Nommer les termes",
+          "objectif": "Noter les termes u0, u1… et construire une suite de proche en proche.",
+          "consigne": "Ouvrir le niveau 3 : écrire les termes avec la notation u_n et compléter la construction.",
+          "activites": [
+            "TermBP_Ma_SuitesNumeriques_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Terme général et somme",
+          "objectif": "Utiliser la relation de récurrence, le terme général, la somme des premiers termes et chercher un rang de seuil.",
+          "consigne": "Ouvrir le niveau 4 : choisir le départ (n = 0 ou 1), lire le nuage de points et calculer terme général et somme.",
+          "activites": [
+            "TermBP_Ma_SuitesNumeriques_Sim"
+          ]
+        },
+        {
+          "id": "n5",
+          "titre": "Niveau 5 — Coefficient et taux d'évolution",
+          "objectif": "Traduire une hausse de p % par un coefficient multiplicateur et calculer une durée de doublement ; passer l'évaluation.",
+          "consigne": "Ouvrir le niveau 5 (inflation, ressources), puis l'Évaluation : questions tirées au hasard, remise dans l'ordre et export de la copie en JSON.",
+          "activites": [
+            "TermBP_Ma_SuitesNumeriques_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-ma-probabilites",
+      "classe": "TermBP",
+      "matiere": "Ma",
+      "titre": "Probabilités conditionnelles",
+      "resume": "Ranger, traduire et inverser : tableau à double entrée, arbres pondérés et probabilités conditionnelles.",
+      "ordre": 120,
+      "prerequis": [
+        "diag-x10"
+      ],
+      "competences": [
+        "Organiser des données dans un tableau à double entrée",
+        "Traduire un énoncé par une probabilité conditionnelle",
+        "Construire un arbre pondéré et calculer une probabilité totale",
+        "Inverser un arbre (Bayes)",
+        "Utiliser l'événement contraire"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Tableau à double entrée",
+          "objectif": "Ranger chaque objet dans un tableau forme × couleur et lire les effectifs.",
+          "consigne": "Commencer par les prérequis (erreurs fréquentes) et l'atelier fractions, puis ouvrir le niveau 1 : glisser chaque objet dans le tableau à double entrée.",
+          "activites": [
+            "TermBP_Ma_Probabilites_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Arbres pondérés",
+          "objectif": "Placer les probabilités sur les branches de deux arbres (couleur puis forme, forme puis couleur).",
+          "consigne": "Ouvrir le niveau 2 : glisser les fractions sur les branches des deux arbres.",
+          "activites": [
+            "TermBP_Ma_Probabilites_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Du texte à la probabilité",
+          "objectif": "Traduire une phrase en écriture mathématique, en respectant l'ordre de la condition.",
+          "consigne": "Ouvrir le niveau 3 : traduire chaque phrase en probabilité conditionnelle, sans inverser condition et événement.",
+          "activites": [
+            "TermBP_Ma_Probabilites_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Probabilités totales",
+          "objectif": "Décomposer un événement B en deux parties disjointes et calculer sa probabilité.",
+          "consigne": "Ouvrir le niveau 4 : utiliser la décomposition B = (A ∩ B) ∪ (Ā ∩ B), donc P(B) = P(A ∩ B) + P(Ā ∩ B).",
+          "activites": [
+            "TermBP_Ma_Probabilites_Sim"
+          ]
+        },
+        {
+          "id": "n5",
+          "titre": "Niveau 5 — Arbre et inversion (Bayes)",
+          "objectif": "Construire un arbre A → B, l'inverser en B → A et calculer une probabilité conditionnelle ; passer l'évaluation.",
+          "consigne": "Ouvrir le niveau 5 : construire l'arbre, l'inverser (Bayes), puis terminer par l'Évaluation (questions tirées au hasard, copie exportée en JSON).",
+          "activites": [
+            "TermBP_Ma_Probabilites_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-sc-electricite",
+      "classe": "TermBP",
+      "matiere": "Sc",
+      "titre": "Électricité",
+      "resume": "Comparer piles et cellules, lire l'échelle rédox et suivre tension et énergie en décharge ou en charge.",
+      "ordre": 130,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Identifier les couples oxydant/réducteur et le sens des électrons",
+        "Relier métaux, nombre d'éléments et tension d'une pile",
+        "Décrire la charge et la décharge d'une batterie",
+        "Lire les courbes U(t) et E(t)",
+        "Comparer capacité, énergie stockée et énergie par kg"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Batterie (pile Volta)",
+          "objectif": "Composer une pile en série, choisir les métaux, la capacité et l'état de charge, puis suivre U(t) et E(t).",
+          "consigne": "Ouvrir le mode « Batterie (pile Volta) » : régler les paramètres, passer de la décharge à la charge et lire les courbes de tension et d'énergie.",
+          "activites": [
+            "TermBP_Sc_ElectriciteEnergieElectrique_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Cellule Daniell",
+          "objectif": "Observer une pile à deux béchers, faire varier les métaux, les concentrations et la taille des électrodes, puis lire la f.é.m. (Nernst) et la tension.",
+          "consigne": "Ouvrir le mode « Cellule Daniell (2 béchers) » : changer les métaux, les concentrations de Zn²⁺ et de Cu²⁺ et la taille des électrodes, puis lire la f.é.m. (Nernst), la tension et l'énergie.",
+          "activites": [
+            "TermBP_Sc_ElectriciteEnergieElectrique_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Échelle rédox",
+          "objectif": "Situer les couples oxydant/réducteur sur l'échelle, appliquer la règle du gamma et prévoir une réaction spontanée.",
+          "consigne": "Ouvrir le mode « Échelle rédox (couples) » : cliquer un oxydant puis un réducteur, lire la règle du gamma et le caractère spontané de la réaction.",
+          "activites": [
+            "TermBP_Sc_ElectriciteEnergieElectrique_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-sc-chimie-ph",
+      "classe": "TermBP",
+      "matiere": "Sc",
+      "titre": "Chimie — pH",
+      "resume": "Comprendre un titrage pH-métrique avec un modèle particulaire, de l'acidité titrable à la dilution.",
+      "ordre": 140,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Relier pH, concentration en ions H3O+ et acidité titrable",
+        "Déterminer le volume à l'équivalence",
+        "Décrire les espèces avant, proche et après l'équivalence",
+        "Distinguer dilution et ajout de soude",
+        "Interpréter l'équilibre d'un acide faible (mode avancé)"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Paramètres et pH initial",
+          "objectif": "Régler l'acidité titrable, le pH initial et la concentration de soude, et lire les grandeurs calculées.",
+          "consigne": "Régler les curseurs d'acidité titrable, de pH initial et de concentration de soude, puis relever [H3O+], la quantité d'ions et le volume à l'équivalence.",
+          "activites": [
+            "TermBP_Sc_ChimiePH_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Manipulation : avant, proche, après l'équivalence",
+          "objectif": "Ajouter de la soude et décrire l'état des ions et l'évolution du pH.",
+          "consigne": "Déplacer le curseur « Volume de soude versé » ou cliquer sur « Lecture », observer les billes et le texte d'état, puis répondre aux questions liées au modèle.",
+          "activites": [
+            "TermBP_Sc_ChimiePH_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Dilution et équilibre acide faible",
+          "objectif": "Distinguer dilution et ajout de soude, et comprendre le déplacement de l'équilibre de l'acide faible.",
+          "consigne": "Répondre aux questions liées à la dilution, puis ouvrir le « Mode avancé : équilibre de l'acide faible ».",
+          "activites": [
+            "TermBP_Sc_ChimiePH_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-sc-chimie-organique",
+      "classe": "TermBP",
+      "matiere": "Sc",
+      "titre": "Chimie organique",
+      "resume": "Comprendre et manipuler l'estérification et la saponification, puis analyser les produits (CCM, IR, tests).",
+      "ordre": 150,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Écrire et interpréter une estérification et une saponification",
+        "Choisir réactifs, catalyseur et montage, suivre la température",
+        "Séparer et purifier un ester ou un savon",
+        "Identifier les produits par CCM, spectre infrarouge et tests physiques",
+        "Repérer les dangers des produits (pictogrammes CLP)"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Estérification",
+          "objectif": "Comprendre la réaction, synthétiser un ester, suivre la température et séparer le produit.",
+          "consigne": "Ouvrir l'onglet « Estérification » : observer la réaction, choisir les réactifs, chauffer, puis séparer et purifier l'ester ; regarder les pictogrammes CLP.",
+          "activites": [
+            "TermBP_Sc_ChimieSynthesesOrganiques_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Saponification",
+          "objectif": "Comprendre la saponification d'une huile, chauffer dans le ballon et séparer le savon.",
+          "consigne": "Ouvrir l'onglet « Saponification » : choisir l'huile, chauffer, puis transvaser, neutraliser, filtrer, laver et sécher le savon.",
+          "activites": [
+            "TermBP_Sc_ChimieSynthesesOrganiques_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Analyse et quiz",
+          "objectif": "Déposer une CCM, lire un spectre infrarouge, réaliser des tests physiques et vérifier ses acquis.",
+          "consigne": "Ouvrir l'onglet « Analyse » : déposer acides, alcools et esters sur la CCM, lire le spectre IR, faire les tests physiques, puis répondre aux 8 questions « Vérifiez vos acquis ».",
+          "activites": [
+            "TermBP_Sc_ChimieSynthesesOrganiques_Sim"
+          ]
+        }
+      ]
+    }
+  ]
+}

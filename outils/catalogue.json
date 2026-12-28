@@ -1,0 +1,312 @@
+{
+  "site": {
+    "nom": "Parcours — Maths & Sciences",
+    "etablissement": "Lycée des Métiers — Maths & Sciences",
+    "baseline": "CAP · Bac Pro",
+    "slogan": "Comprendre en manipulant, chapitre par chapitre.",
+    "intro": "Des parcours de maths et de sciences organisés par classe et par chapitre : des simulations interactives à lancer en classe ou à la maison, des diagnostics pour situer les prérequis et des bilans à télécharger, sans installation ni compte.",
+    "annee": "2026-2027",
+    "depot": "https://github.com/LyceeDesMetiers-Maths-Sciences/Simulations",
+    "url": "https://lyceedesmetiers-maths-sciences.github.io/Simulations/",
+    "licence": "CC BY-NC 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/deed.fr",
+    "credit": "SMS — SimMathsSciences"
+  },
+  "niveaux": [
+    {
+      "code": "1CAP",
+      "libelle": "CAP 1re année",
+      "court": "CAP 1re"
+    },
+    {
+      "code": "2CAP",
+      "libelle": "CAP 2e année",
+      "court": "CAP 2e"
+    },
+    {
+      "code": "2BP",
+      "libelle": "2nde Bac Pro",
+      "court": "2nde BP"
+    },
+    {
+      "code": "TermBP",
+      "libelle": "Terminale Bac Pro",
+      "court": "Term. BP"
+    }
+  ],
+  "matieres": [
+    {
+      "code": "Ma",
+      "libelle": "Maths",
+      "etiquette": "Mathématiques"
+    },
+    {
+      "code": "Sc",
+      "libelle": "Sciences",
+      "etiquette": "Sciences"
+    }
+  ],
+  "livrables": [
+    {
+      "code": "Sim",
+      "libelle": "Simulation",
+      "pluriel": "Simulations"
+    },
+    {
+      "code": "Eval",
+      "libelle": "Évaluation",
+      "pluriel": "Évaluations"
+    }
+  ],
+  "simulations": [
+    {
+      "fichier": "1CAP_Ma_Automatismes_Eval.html",
+      "titre": "Automatismes Maths",
+      "theme": "Automatismes",
+      "description": "Sept modules d'automatismes numériques, dont ×10/÷10, horloge et puissances de 10, avec suivi des records. L'évaluation de 10 questions, QCM et réponses ouvertes, demande prénom, nom et classe, détecte les sorties d'onglet et exporte la copie en JSON.",
+      "tags": [
+        "Calcul mental",
+        "Nombres",
+        "Horloge",
+        "Puissances de 10",
+        "Évaluation"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "1CAP_Ma_Fractions_Sim.html",
+      "titre": "Mission Fractions",
+      "theme": "Fractions",
+      "description": "Une aventure en 65 étapes pour représenter, comparer et calculer avec les fractions (addition, soustraction, simplification, multiplication, division, nombres décimaux, proportions), avec étoiles, badges et sauvegarde automatique. L'évaluation finale est aléatoire et s'exporte en JSON.",
+      "tags": [
+        "Fractions",
+        "Nombres",
+        "Calcul",
+        "Décimaux",
+        "Progression",
+        "Jeu"
+      ],
+      "marque": ""
+    },
+    {
+      "fichier": "1CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+      "titre": "ÉquaQuest — Jeu & Balance",
+      "theme": "Résolution d'équations",
+      "description": "Un jeu de balance pour découvrir les équations du premier degré : appliquer la même opération des deux côtés pour isoler x, avec quatre niveaux et un mode libre. L'onglet « Mise en équation » permet de traduire une situation par une équation, puis l'évaluation propose 6 questions tirées au hasard.",
+      "tags": [
+        "Équations",
+        "1er degré",
+        "Balance",
+        "Initiation",
+        "Jeu"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "1CAP_Sc_Chimie_Sim.html",
+      "titre": "Chimie CAP — Exploration interactive",
+      "theme": "Chimie",
+      "description": "Sept activités sur la matière : zoom de l'humain au proton et puissances de 10, cycle de l'eau, molécules à construire en 3D, pH et pictogrammes de sécurité, flottabilité granulaire, conservation de la masse et histoire de l'atome.",
+      "tags": [
+        "Puissances de 10",
+        "Molécules",
+        "Sécurité",
+        "pH",
+        "Masse",
+        "Atomes"
+      ],
+      "marque": ""
+    },
+    {
+      "fichier": "2CAP_Ma_Automatismes_Sim.html",
+      "titre": "×10, ×100, ×1000 — Multiplier et diviser",
+      "theme": "Automatismes",
+      "description": "Un simulateur de décalage de virgule : choisir une opération (×10, ×100, ×1000, ÷10, ÷100, ÷1000), calculer, lire le détail des étapes et s'entraîner sur des exercices à vérifier, avec la grille de répartition des automatismes sur les séances.",
+      "tags": [
+        "Numération",
+        "Virgule",
+        "Multiplication",
+        "Division",
+        "Calcul mental"
+      ],
+      "marque": "urgent"
+    },
+    {
+      "fichier": "2CAP_Ma_Automatismes_Eval.html",
+      "titre": "Automatismes Maths — Agent de sécurité",
+      "theme": "Automatismes",
+      "description": "Six modules d'automatismes adaptés au CAP Agent de sécurité, dont ×10/÷10, multiplications et horloge, avec score global. L'évaluation de 10 questions, QCM et réponses ouvertes, demande prénom, nom et classe, détecte les sorties d'onglet et exporte la copie en JSON.",
+      "tags": [
+        "Calcul mental",
+        "Sécurité",
+        "Horloge",
+        "Durées",
+        "Évaluation"
+      ],
+      "marque": "urgent"
+    },
+    {
+      "fichier": "2CAP_Ma_ResolutionProblemePremierDegre_Sim.html",
+      "titre": "ÉquaQuest — Jeu & Balance",
+      "theme": "Résolution d'équations",
+      "description": "Un jeu de balance pour s'entraîner aux équations du premier degré : appliquer la même opération des deux côtés pour isoler x, avec quatre niveaux et un mode libre. L'onglet « Mise en équation » permet de traduire une situation par une équation, puis l'évaluation propose 6 questions tirées au hasard.",
+      "tags": [
+        "Équations",
+        "1er degré",
+        "Balance",
+        "Entraînement",
+        "Mise en équation"
+      ],
+      "marque": "important"
+    },
+    {
+      "fichier": "2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html",
+      "titre": "D'une situation à une courbe",
+      "theme": "Fonctions",
+      "description": "Relier neuf situations concrètes à leur courbe en trois étapes : observer et relever un tableau de valeurs, construire le graphique, puis résumer les variations. Un atelier de lecture graphique (image, antécédent, extremum) et une évaluation aléatoire Bronze, Argent ou Or complètent le parcours.",
+      "tags": [
+        "Lecture graphique",
+        "Tableau de valeurs",
+        "Courbes",
+        "Variations",
+        "Évaluation"
+      ],
+      "marque": "favori",
+      "source": "_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html",
+      "version": "v11GLM53"
+    },
+    {
+      "fichier": "2BP_Ma_FonctionsPartie2AspectAlgebrique_Sim.html",
+      "titre": "Simulations de chute",
+      "theme": "Fonctions",
+      "description": "Simuler la chute libre d'une balle depuis une tour de 45 m ou le tir vertical d'une catapulte depuis un rempart de 20 m, puis construire la courbe h(t), placer les points du tableau de valeurs et remplir le tableau de variations.",
+      "tags": [
+        "Chute libre",
+        "Catapulte",
+        "Tableau de valeurs",
+        "Courbe",
+        "Variations"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
+      "titre": "Le paradoxe des anniversaires",
+      "theme": "Probabilités",
+      "description": "Expérimenter le paradoxe des anniversaires : simuler des dates de naissance, observer la fréquence des collisions et la fluctuation d'échantillonnage, puis calculer la probabilité exacte par l'événement contraire, avec des scripts Python.",
+      "tags": [
+        "Anniversaires",
+        "Collisions",
+        "Fréquences",
+        "Événement contraire",
+        "Python",
+        "Algorithme"
+      ],
+      "marque": ""
+    },
+    {
+      "fichier": "2BP_Ma_ResolutionProblemePremierDegre_Sim.html",
+      "titre": "ÉquaQuest — Jeu & Balance",
+      "theme": "Résolution d'équations",
+      "description": "Un jeu de balance pour réviser les équations du premier degré : appliquer la même opération des deux côtés pour isoler x, avec quatre niveaux et un mode libre. L'onglet « Mise en équation » permet de traduire une situation par une équation, puis l'évaluation propose 6 questions tirées au hasard.",
+      "tags": [
+        "Équations",
+        "1er degré",
+        "Balance",
+        "Révision",
+        "Défi"
+      ],
+      "marque": "urgent"
+    },
+    {
+      "fichier": "TermBP_Ma_DerivationNbreDerive_Sim.html",
+      "titre": "Dérivation — de la montagne aux formules",
+      "theme": "Dérivation",
+      "description": "Cinq activités autour de la dérivation : lire la pente et la tangente sur une promenade en montagne, calculer une dérivée pas à pas, utiliser la calculatrice (SOLVE, SIGNE, VAR) et construire un tableau de variations. L'évaluation chronométrée de 9 questions détecte les sorties d'onglet et exporte la copie en JSON.",
+      "tags": [
+        "Nombre dérivé",
+        "Tangente",
+        "Tableau de variations",
+        "Calculatrice",
+        "Étude de fonction",
+        "Évaluation"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "TermBP_Ma_Probabilites_Sim.html",
+      "titre": "Probabilités conditionnelles",
+      "theme": "Probabilités",
+      "description": "Ranger des objets dans un tableau à double entrée, compléter des arbres pondérés, traduire une phrase en probabilité et inverser un arbre (Bayes), après un rappel des confusions fréquentes et un atelier de calcul. L'évaluation est tirée au hasard et la copie s'exporte en JSON.",
+      "tags": [
+        "Arbres pondérés",
+        "Tableau à double entrée",
+        "Bayes",
+        "Probabilités totales",
+        "Événement contraire",
+        "Évaluation"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "TermBP_Ma_SuitesNumeriques_Sim.html",
+      "titre": "Suites géométriques",
+      "theme": "Suites numériques",
+      "description": "Observer des suites géométriques à partir de situations concrètes (nénufars, échiquier de riz, carbone 14, flocon de von Koch, arbre, poumon), puis nommer les termes, calculer le terme général et la somme et traduire une évolution en pourcentage par un coefficient. L'évaluation finale est tirée au hasard et la copie s'exporte en JSON.",
+      "tags": [
+        "Raison",
+        "Terme général",
+        "Somme",
+        "Fractales",
+        "Pourcentages",
+        "Évaluation"
+      ],
+      "marque": "important"
+    },
+    {
+      "fichier": "TermBP_Sc_ChimiePH_Sim.html",
+      "titre": "Dosage pH-métrique",
+      "theme": "Chimie — pH",
+      "description": "Modéliser un titrage pH-métrique avec un modèle particulaire : régler l'acidité titrable, le pH initial et la concentration de soude, verser la soude et observer les ions et le pH avant, proche et après l'équivalence. Des questions sur le modèle et la dilution, ainsi qu'un mode avancé sur l'équilibre de l'acide faible, accompagnent la manipulation.",
+      "tags": [
+        "Titrage",
+        "pH",
+        "Équivalence",
+        "Acide-base",
+        "Modèle particulaire",
+        "Dilution"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "TermBP_Sc_ChimieSynthesesOrganiques_Sim.html",
+      "titre": "Estérification, saponification et analyse",
+      "theme": "Chimie organique",
+      "description": "Comprendre et manipuler l'estérification et la saponification : choisir réactifs et montage, chauffer, suivre la température, séparer le produit, avec les pictogrammes de sécurité. Un volet analyse (CCM, spectre infrarouge, tests physiques) et huit questions de vérification complètent l'activité.",
+      "tags": [
+        "Estérification",
+        "Saponification",
+        "CCM",
+        "Spectre infrarouge",
+        "Sécurité CLP",
+        "Synthèse"
+      ],
+      "marque": "favori"
+    },
+    {
+      "fichier": "TermBP_Sc_ElectriciteEnergieElectrique_Sim.html",
+      "titre": "Piles et énergie électrique",
+      "theme": "Électricité",
+      "description": "Comparer une pile Volta, une cellule Daniell et l'échelle rédox : choisir les métaux, le nombre d'éléments, la capacité et l'état de charge, puis suivre la tension U(t) et l'énergie E(t) en décharge ou en charge.",
+      "tags": [
+        "Piles",
+        "Rédox",
+        "Énergie",
+        "Tension",
+        "Électrochimie",
+        "Batterie"
+      ],
+      "marque": "favori"
+    }
+  ]
+}

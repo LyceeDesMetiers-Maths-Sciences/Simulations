@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation électrochimie</title>
+  <style>
+    :root{ --bg:#f6f4ef; --ink:#24303a; --panel:#ffffff; --line:#cfd6dc; --accent:#2e78d2; --green:#3b9958; --soft:#eaf1f7; }
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);}
+    .wrap{max-width:1280px;margin:0 auto;padding:18px;} h1{margin:0 0 14px;font-size:2rem}
+    .grid{display:grid;grid-template-columns:290px 1fr;gap:16px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+    .controls label{display:block;margin:10px 0 14px;font-weight:700}
+    .controls input[type=range], .controls select{width:100%}
+    .controls select{margin-top:6px;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+    .muted{color:#546270;font-weight:400} table{width:100%;border-collapse:collapse;margin-top:10px} th,td{border:1px solid var(--line);padding:7px;text-align:left}
+    .scene{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .canvasBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
+    .canvasBox h4{margin:0 0 8px;font-size:.95rem;color:#546270}
+    .mode{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+    .mode button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+    .mode button.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+    .couples{display:flex;gap:24px;margin:8px 0 4px;justify-content:center}
+    .couple{display:flex;flex-direction:column;align-items:center;font-weight:700}
+    .couple .ox{color:var(--accent);padding:2px 10px} .couple .bar{width:52px;height:2px;background:var(--ink)} .couple .red{color:var(--green);padding:2px 10px}
+    .coupleLbl{font-size:.8rem;color:#546270;text-align:center;margin-bottom:6px}
+    .callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .callout{border-top:5px solid var(--accent);background:#fff;border-radius:10px;padding:10px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .callout.green{border-top-color:var(--green)}
+    .redoxBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+    .redoxBox h4{margin:0 0 8px} .dir{font-weight:700}
+    .row-cpl{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Simulation : piles &amp; échelle rédox</h1>
+    <div class="grid">
+      <div class="panel controls">
+        <label>Mode
+          <select id="modeSel">
+            <option value="volta" selected>Batterie (pile Volta)</option>
+            <option value="daniel">Cellule Daniell (2 béchers)</option>
+            <option value="redox">Échelle rédox (couples)</option>
+          </select>
+        </label>
+        <div class="mode" id="dcButtons">
+          <button id="dischargeBtn" class="active" type="button">Décharge</button>
+          <button id="chargeBtn" type="button">Charge</button>
+        </div>
+        <div id="ctrlMetal">
+        <label>Métal à gauche (anode/cathode)
+          <select id="leftMetal"><option value="Zn" selected>zinc Zn</option><option value="Cu">cuivre Cu</option><option value="Fe">fer Fe</option><option value="Mg">magnésium Mg</option></select>
+        </label>
+        <label>Métal à droite
+          <select id="rightMetal"><option value="Zn">zinc Zn</option><option value="Cu" selected>cuivre Cu</option><option value="Fe">fer Fe</option><option value="Mg">magnésium Mg</option></select>
+        </label>
+        <div class="coupleLbl">Couples oxydant / réducteur</div>
+        <div class="couples" id="couplesBox"></div>
+        </div>
+        <div id="ctrlVolta">
+          <label>Nombre d'éléments en série <span class="muted"><span id="nV"></span></span><input id="nCells" type="range" min="1" max="5" step="1" value="3"></label>
+          <label>Taille d'un élément (capacité) <span class="muted"><span id="sizeV"></span></span><input id="cellSize" type="range" min="1" max="5" step="1" value="3"></label>
+          <label>État de charge initial <span class="muted"><span id="socV"></span> %</span><input id="soc" type="range" min="10" max="100" step="5" value="75"></label>
+        </div>
+        <div id="ctrlDaniel" style="display:none">
+          <label>Concentration Zn²⁺ <span class="muted"><span id="cznV"></span> mol/L</span><input id="czn" type="range" min="0.01" max="2" step="0.01" value="1"></label>
+          <label>Concentration Cu²⁺ <span class="muted"><span id="ccuV"></span> mol/L</span><input id="ccu" type="range" min="0.01" max="2" step="0.01" value="1"></label>
+          <label>Taille des électrodes <span class="muted"><span id="dszV"></span></span><input id="dsz" type="range" min="1" max="5" step="1" value="3"></label>
+        </div>
+        <div id="ctrlRedox" style="display:none">
+          <div class="coupleLbl">Cliquez sur l'échelle (gauche) : 1er = oxydant, 2e = réducteur</div>
+          <div id="redoxMsg" style="font-weight:700;margin-top:4px"></div>
+        </div>
+        <table><tbody id="valBody"></tbody></table>
+      </div>
+      <div class="panel">
+        <div class="scene">
+          <div class="canvasBox" id="modelBox"><h4 id="modelTitle"></h4>
+            <div class="batteryWrap"><div class="cellInfo" id="cellInfo"></div><svg id="cellSvg" viewBox="0 0 420 200"></svg><div class="smallNote" id="socText"></div></div>
+          </div>
+          <div class="canvasBox" id="graphBox">
+            <h4 id="graphTitle">Tension U(t) — décharge</h4>
+            <div class="mode" id="graphSel" role="group" aria-label="Choix du graphique"><button class="active" data-g="U" type="button">Tension U(t)</button><button data-g="E" type="button">Énergie E(t)</button></div>
+            <svg id="graphSvg" viewBox="0 0 420 360"></svg>
+          </div>
+        </div>
+        <div class="canvasBox" id="circuitBox"><h4 id="circuitTitle"></h4><svg id="circuitSvg" viewBox="0 0 420 220"></svg></div>
+        <div id="redoxPanel" style="display:none" class="redoxBox"></div>
+        <div class="callouts" id="callouts">
+          <div class="callout"><strong>Métaux</strong><br>Deux métaux différents donnent une polarité. Inverser les métaux inverse le sens de circulation.</div>
+          <div class="callout green"><strong>Éléments en série</strong><br>Ajouter des éléments augmente la tension totale : les tensions s'additionnent.</div>
+          <div class="callout"><strong>Capacité</strong><br>La capacité fixe la durée disponible pour une intensité donnée.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+const metals = {
+  Mg:{label:"Mg",name:"magnésium",potential:-2.37,color:"#a9b3bb",ox:"Mg²⁺",red:"Mg"},
+  Zn:{label:"Zn",name:"zinc",potential:-0.76,color:"#9ea4aa",ox:"Zn²⁺",red:"Zn"},
+  Fe:{label:"Fe",name:"fer",potential:-0.44,color:"#6f7880",ox:"Fe²⁺",red:"Fe"},
+  Cu:{label:"Cu",name:"cuivre",potential:0.34,color:"#c87533",ox:"Cu²⁺",red:"Cu"}
+};
+// échelle rédox : couples avec E° (V) et demi-équation
+const couples = [
+  {id:"Mg",ox:"Mg²⁺",red:"Mg",e:0.0-2.37, half:"Mg²⁺ + 2 e⁻ → Mg", n:2},
+  {id:"Zn",ox:"Zn²⁺",red:"Zn",e:0.0-0.76, half:"Zn²⁺ + 2 e⁻ → Zn", n:2},
+  {id:"Fe",ox:"Fe²⁺",red:"Fe",e:0.0-0.44, half:"Fe²⁺ + 2 e⁻ → Fe", n:2},
+  {id:"H2",ox:"H₂O",red:"H₂",e:-0.83, half:"2 H₂O + 2 e⁻ → H₂ + 2 OH⁻", n:2},
+  {id:"Cu",ox:"Cu²⁺",red:"Cu",e:0.34, half:"Cu²⁺ + 2 e⁻ → Cu", n:2},
+  {id:"MnO4",ox:"MnO₄⁻",red:"Mn²⁺",e:1.51, half:"MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O", n:5}
+];
+const els = id=>document.getElementById(id);
+const ids = ["modeSel","leftMetal","rightMetal","nCells","cellSize","soc","czn","ccu","dsz"];
+const ctl = Object.fromEntries(ids.map(id=>[id,els(id)]));
+let appMode="volta", mode="discharge", graphKey="U", circPhase=0, danPhase=0;
+let oxid=null, redid=null;   // couple oxydant / réducteur (sélection par clic sur l'échelle : 1er = oxydant, 2e = réducteur)
+const dischargeBtn=els("dischargeBtn"), chargeBtn=els("chargeBtn");
+const GRAPH_TITLES={U:"Tension U(t)",E:"Énergie E(t)"}, GRAPH_UNITS={U:"V",E:"Wh"};
+
+function fmt(n,d=2){return Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});}
+function niceStep(raw){const mag=Math.pow(10,Math.floor(Math.log10(raw)));const norm=raw/mag;return (norm>=5?5:norm>=2?2:1)*mag;}
+function fmtAxis(v){return v>=100?String(Math.round(v)):v>=10?Number(v).toFixed(0):Number(v).toFixed(1);}
+function updateModeButtons(){dischargeBtn.classList.toggle("active",mode==="discharge");chargeBtn.classList.toggle("active",mode==="charge");}
+function drawCouples(left,right){els("couplesBox").innerHTML=`<div class="couple"><span class="ox">${left.ox}</span><span class="bar"></span><span class="red">${left.red}</span></div><div class="couple"><span class="ox">${right.ox}</span><span class="bar"></span><span class="red">${right.red}</span></div>`;}
+
+function applyModeUI(){
+  const isV=appMode==="volta", isD=appMode==="daniel", isR=appMode==="redox";
+  els("dcButtons").style.display=(isR)?"none":"";
+  els("chargeBtn").style.display=isD?"none":"";          // pas de charge pour une cellule Daniell (spontanée)
+  els("ctrlMetal").style.display=isR?"none":"";
+  els("ctrlVolta").style.display=isV?"":"none";
+  els("ctrlDaniel").style.display=isD?"":"none";
+  els("ctrlRedox").style.display=isR?"":"none";
+  els("modelBox").style.display=isR?"none":"";
+  els("graphBox").style.display=isR?"none":"";
+  els("circuitBox").style.display=isR?"none":"";
+  els("redoxPanel").style.display=isR?"":"none";
+  els("callouts").style.display=isR?"none":"";
+}
+
+// Valeurs affichées selon le mode
+function showVals(rows){els("valBody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");}
+
+function voltage(left,right){ // F.E.M du couple (sans Nernst)
+  const d=right.potential-left.potential; return Math.abs(d);
+}
+
+function update(){
+  const isV=appMode==="volta", isD=appMode==="daniel", isR=appMode==="redox";
+  const left=metals[ctl.leftMetal.value], right=metals[ctl.rightMetal.value];
+  updateModeButtons(); applyModeUI();
+  if(isR){ drawRedox(); const co=couples.find(c=>c.id===oxid), cr=couples.find(c=>c.id===redid); const s=co&&cr&&co.e>cr.e;
+    showVals(s?[["Oxydation",cr.red+" → "+cr.ox+" + "+cr.n+" e⁻"],["Réduction",co.ox+" + "+co.n+" e⁻ → "+co.red],["Spontané","oui"]]:[["Spontané",(co&&cr)?"non (mauvais choix)":"—"]]); return; }
+  const uCell=voltage(left,right);
+  let nCells=parseInt(ctl.nCells.value,10), sizeLevel=parseInt(ctl.cellSize.value,10), SOC=parseFloat(ctl.soc.value)/100;
+  let Q, M, U, E, density, tau;
+  if(isD){
+    // DANIELL : une seule cellule, Nernst ; courant seulement si les 2 métaux diffèrent
+    const czn=parseFloat(ctl.czn.value), ccu=parseFloat(ctl.ccu.value);
+    danCfg={czn,ccu,dsz:parseInt(ctl.dsz.value,10)};
+    const compat=left.potential!==right.potential;
+    const eCell=right.potential-left.potential;                  // E° cellule (peut être négatif si inversé)
+    const nernst=(0.059/2)*Math.log10(czn/ccu);                 // (0,059/n)·log Q
+    U=compat?Math.abs(eCell-nernst):0;                           // 0 si métaux identiques → pas de courant
+    Q=1.5*ctl.dsz.value; M=0.25*ctl.dsz.value;                   // capacité ~ taille électrodes
+    E=U*Q; density=E/M; tau=Q;
+    els("cznV").textContent=fmt(czn,2); els("ccuV").textContent=fmt(ccu,2); els("dszV").textContent=ctl.dsz.value+"/5";
+  } else {
+    Q=1.5*sizeLevel; M=nCells*0.25*sizeLevel; U=nCells*uCell; E=U*Q; density=E/M; tau=Q;
+    els("nV").textContent=nCells; els("sizeV").textContent=sizeLevel+"/5"; els("socV").textContent=Math.round(SOC*100);
+  }
+  drawCouples(left,right);
+  els("modelTitle").textContent=isD?"Cellule Daniell (une seule, animation)":"Pile Volta : disques Zn / Cu empilés";
+  els("cellInfo").textContent=isD? (left.potential!==right.potential ? `${left.label}/${left.ox} (anode)  ‖  ${right.ox}/${right.label} (cathode)` : "⚠ métaux identiques — pas de courant") : `${nCells} élément(s) ${left.label}/${right.label} en série`;
+  els("socText").textContent=isD? (left.potential!==right.potential ? `U = ${fmt(U,3)} V (Nernst)` : "Pas de courant — métaux identiques") : `État de charge représenté : ${Math.round(SOC*100)} %`;
+  drawCells(isD,left,right,nCells,sizeLevel);
+  drawGraph(isD,isV,U,E,tau,SOC,M);
+  drawCircuit(isD,isV,mode,U,nCells,sizeLevel);
+  if(isD) showVals([["F.E.M (Nernst)",fmt(U,3)+" V"],["Capacité (taille électrodes)",fmt(Q,1)+" Ah"],["Énergie stockée",fmt(E,1)+" Wh"]]);
+  else showVals([["Tension d'un élément",fmt(uCell,2)+" V"],["Tension totale",fmt(U,2)+" V"],["Capacité d'un élément",fmt(Q,1)+" Ah"],["Énergie stockée",fmt(E,1)+" Wh"],["Énergie par kg",fmt(density,1)+" Wh/kg"]]);
+}
+
+// ---------------- MODÈLE ----------------
+function drawCells(isD,left,right,nCells,sizeLevel){
+  const svg=els("cellSvg"), shown=nCells, topPad=46;
+  if(isD){
+    // CELLULE DANIELL (une seule) : 2 béchers réalistes + pont salin + circuit extérieur
+    const czn=danCfg.czn, ccu=danCfg.ccu, dsz=danCfg.dsz;
+    const beakW=150, beakH=132, gap=64, bxL=57, bxR=bxL+beakW+gap, cxL=bxL+beakW/2, cxR=bxR+beakW/2;
+    const beaky=100, H=300, wy=38, bulbX=(cxL+cxR)/2;
+    const anodeIsLeft=left.potential<right.potential, anodeM=anodeIsLeft?left:right, cathodeM=anodeIsLeft?right:left;
+    const anodeX=anodeIsLeft?cxL:cxR, cathodeX=anodeIsLeft?cxR:cxL;
+    // lames : taille LINÉAIRE selon dsz (PAS la concentration) ; le haut reste fixe (électrode qui dépasse), le bas bouge
+    const lw=10+dsz*4, lhBase=60+dsz*12, ani=Math.round(Math.sin(danPhase*2)*6);
+    const hA=Math.max(16, lhBase-ani), hC=Math.max(16, lhBase+ani);
+    const lameTop=beaky-10;   // sommet de la lame, au-dessus du rebord → le câble s'y attache
+    const current=left.potential!==right.potential;   // métaux différents → courant ; identiques → pas de courant
+    // couleur de solution ∝ concentration (plus concentré = plus foncé)
+    const solL=("rgba(54,128,192,"+(0.16+0.55*Math.min(1,czn/2)).toFixed(2)+")");
+    const solR=("rgba(54,128,192,"+(0.16+0.55*Math.min(1,ccu/2)).toFixed(2)+")");
+    let h=`<rect x="0" y="0" width="480" height="${H}" fill="#fff"/>`;
+    // --- circuit extérieur : câble raccordé aux SOMMETS des lames + lampe (allumée/éteinte) ---
+    h+=`<path d="M ${cxL} ${lameTop} L ${cxL} ${wy} L ${cxR} ${wy} L ${cxR} ${lameTop}" fill="none" stroke="#39424d" stroke-width="3"/>`;
+    h+=`<circle cx="${bulbX}" cy="${wy}" r="15" fill="${current?"#ffd54f":"#eceff1"}" stroke="#39424d" stroke-width="3"/>`;
+    h+=`<line x1="${bulbX-8}" y1="${wy-8}" x2="${bulbX+8}" y2="${wy+8}" stroke="#39424d" stroke-width="3"/>`;
+    h+=`<line x1="${bulbX-8}" y1="${wy+8}" x2="${bulbX+8}" y2="${wy-8}" stroke="#39424d" stroke-width="3"/>`;
+    h+=`<text x="${bulbX}" y="${wy-16}" text-anchor="middle" font-size="10" fill="#546270">${current?"e⁻ (circuit — courant)":"⚠ pas de courant (métaux identiques)"}</text>`;
+    // --- béchers réalistes (rebord + corps + bec) ---
+    const beak=(bx,fill)=>{ h+=`<path d="M ${bx} ${beaky+12} L ${bx} ${beaky} L ${bx+beakW} ${beaky} L ${bx+beakW} ${beaky+12}" fill="none" stroke="#8bb9d8" stroke-width="2"/>`;
+      h+=`<path d="M ${bx+3} ${beaky+12} L ${bx+3} ${beaky+beakH} Q ${bx+3} ${beaky+beakH+4} ${bx+9} ${beaky+beakH+4} L ${bx+beakW-9} ${beaky+beakH+4} Q ${bx+beakW-3} ${beaky+beakH+4} ${bx+beakW-3} ${beaky+beakH} L ${bx+beakW-3} ${beaky+12}" fill="none" stroke="#8bb9d8" stroke-width="2"/>`;
+      h+=`<rect x="${bx+5}" y="${beaky+14}" width="${beakW-10}" height="${beakH-22}" rx="4" fill="${fill}"/>`; };
+    beak(bxL,solL); beak(bxR,solR);
+    // étiquette ion en solution (en haut à gauche)
+    h+=`<text x="${bxL+18}" y="${beaky+34}" font-size="11" fill="#1f5d8f">${left.ox}</text>`;
+    h+=`<text x="${bxR+18}" y="${beaky+34}" font-size="11" fill="#1f5d8f">${right.ox}</text>`;
+    // ions en solution (nb ∝ concentration)
+    h+=`<g id="danSol">${solIons(bxL,bxR,beaky,beakW,beakH,czn,ccu)}</g>`;
+    // --- lames (taille ∝ dsz) : anode s'amincit, cathode s'épaissit ---
+    h+=`<rect id="lameA" x="${anodeX-lw/2}" y="${lameTop}" width="${lw}" height="${hA}" fill="${anodeM.color}" stroke="#333"/>`;
+    h+=`<rect id="lameC" x="${cathodeX-lw/2}" y="${lameTop}" width="${lw}" height="${hC}" fill="${cathodeM.color}" stroke="#333"/>`;
+    h+=`<g id="danLameE">${eDots(6)}</g>`;
+    // rôle + demi-réaction ALIGNÉS sous chaque électrode
+    if(current){
+      h+=`<text x="${anodeX}" y="${beaky+beakH+20}" text-anchor="middle" font-size="11" font-weight="700" fill="#d84343">${anodeM.label} − (anode)</text>`;
+      h+=`<text x="${cathodeX}" y="${beaky+beakH+20}" text-anchor="middle" font-size="11" font-weight="700" fill="#3b9958">${cathodeM.label} + (cathode)</text>`;
+      h+=`<text x="${anodeX}" y="${beaky+beakH+38}" text-anchor="middle" font-size="10" fill="#546270">${anodeM.label} → ${anodeM.ox} + 2 e⁻</text>`;
+      h+=`<text x="${cathodeX}" y="${beaky+beakH+38}" text-anchor="middle" font-size="10" fill="#546270">${cathodeM.ox} + 2 e⁻ → ${cathodeM.label}</text>`;
+    } else {
+      h+=`<text x="${bxL+beakW/2}" y="${beaky+beakH-2}" text-anchor="middle" font-size="10" fill="#546270">${left.label}</text>`;
+      h+=`<text x="${bxR+beakW/2}" y="${beaky+beakH-2}" text-anchor="middle" font-size="10" fill="#546270">${left.label}</text>`;
+    }
+    // --- pont salin : U-tube plongeant dans les 2 béchers + migration d'ions ---
+    const pL=cxL+42, pR=cxR-42, pDepth=beaky+beakH-16, pTop=beaky-8;
+    h+=`<path d="M ${pL} ${pDepth} L ${pL} ${pTop} Q ${pL} ${pTop-8} ${(pL+pR)/2} ${pTop-8} Q ${pR} ${pTop-8} ${pR} ${pTop} L ${pR} ${pDepth}" fill="none" stroke="#c76a9e" stroke-width="13" stroke-linecap="round"/>`;
+    h+=`<text x="${bulbX}" y="${pTop-18}" text-anchor="middle" font-size="10" fill="#c76a9e">pont salin : migration des ions</text>`;
+    h+=`<g id="danPont">${eDots(6)}</g>`;
+    h+=`<g id="danElectrons">${eDots(4)}</g>`;
+    svg.setAttribute("viewBox",`0 0 480 ${H}`); svg.innerHTML=h;
+    danMeta={cxL,cxR,wy,lameTop,anodeIsLeft,pL,pR,pTop,pDepth,lhBase,lw,beakH,anodeX,cathodeX,current};
+  } else {
+    // VOLTA : disques plates empilés
+    const EL=56, top=topPad, bot=18, H=top+shown*EL+bot; svg.setAttribute("viewBox",`0 0 420 ${H}`);
+    const cellW=150+sizeLevel*20, x0=210-cellW/2, discH=16, sep=12;
+    let h=`<rect x="0" y="0" width="420" height="${H}" fill="#fff"/>`;
+    for(let k=0;k<shown;k++){ const y=top+k*EL, cy=y+(EL-(discH*2+sep))/2;
+      h+=`<rect x="${x0+8}" y="${cy}" width="${cellW-16}" height="${discH}" rx="${discH/2}" fill="${left.color}" stroke="#39424d"/>`;
+      h+=`<rect x="${x0+18}" y="${cy+discH}" width="${cellW-36}" height="${sep}" rx="4" fill="#dedef0" stroke="#9db8d8"/>`;
+      h+=`<rect x="${x0+8}" y="${cy+discH+sep}" width="${cellW-16}" height="${discH}" rx="${discH/2}" fill="${right.color}" stroke="#39424d"/>`;
+      h+=`<text x="210" y="${cy+discH/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${left.label}</text>`;
+      h+=`<text x="210" y="${cy+discH+sep+discH/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${right.label}</text>`;
+      h+=`<text x="210" y="${cy+discH+sep/2+3}" text-anchor="middle" font-size="9" fill="#546270">électrolyte</text>`;
+    } svg.innerHTML=h;
+  }
+}
+let danMeta=null;
+let danCfg={czn:1,ccu:1,dsz:3};
+function ionDots(czn,ccu){
+  const nZn=Math.max(1,Math.round(czn*4)), nCu=Math.max(1,Math.round(ccu*4));
+  let o="";
+  for(let i=0;i<nZn;i++)o+=`<circle class="ionC" r="4" fill="#2e78d2" data-i="${i}" opacity="0"/>`;
+  for(let i=0;i<nCu;i++)o+=`<circle class="ionA" r="4" fill="#c76a9e" data-i="${i}" opacity="0"/>`;
+  return o;
+}
+function solIons(bxL,bxR,beaky,beakW,beakH,czn,ccu){
+  const nL=Math.max(1,Math.round(czn*4)), nR=Math.max(1,Math.round(ccu*4));
+  const off=[[.25,.28],[.62,.30],[.4,.5],[.3,.7],[.68,.62],[.5,.8],[.2,.42],[.74,.78]];
+  let o="";
+  for(let i=0;i<nL;i++){const p=off[i%off.length];o+=`<circle class="ion" r="3.4" fill="#2e78d2" cx="${bxL+10+(beakW-20)*p[0]}" cy="${beaky+18+(beakH-26)*p[1]}"/>`;}
+  for(let i=0;i<nR;i++){const p=off[i%off.length];o+=`<circle class="ion" r="3.4" fill="#2e78d2" cx="${bxR+10+(beakW-20)*p[0]}" cy="${beaky+18+(beakH-26)*p[1]}"/>`;}
+  return o;
+}
+function eDots(n){let o="";for(let i=0;i<n;i++)o+=`<circle class="edot" r="4" fill="#2e78d2" data-i="${i}" opacity="0"/>`;return o;}
+function animateDan(){
+  const m=danMeta; if(!m) return;
+  const on=m.current!==false, ani=on?Math.round(Math.sin(danPhase*2)*6):0, op=on?"0.9":"0";
+  // électrons sur le câble extérieur (du métal anode → cathode), raccordé au sommet des lames
+  const wire=els("danElectrons");
+  if(wire){ if(!on){wire.querySelectorAll(".edot").forEach(c=>c.setAttribute("opacity","0"));}
+    else { const sx=m.anodeIsLeft?m.cxL:m.cxR, ex=m.anodeIsLeft?m.cxR:m.cxL;
+    const pts=[[sx,m.lameTop],[sx,m.wy],[ex,m.wy],[ex,m.lameTop]], N=4; let total=0; const seg=[];
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push(L);total+=L;}
+    wire.querySelectorAll(".edot").forEach((c,i)=>{const s=((danPhase+i/N)%1);let d=s*total,k=0;while(d>seg[k]){d-=seg[k++];}const a=pts[k],b=pts[k+1],f=d/(seg[k]||1);c.setAttribute("cx",a[0]+(b[0]-a[0])*f);c.setAttribute("cy",a[1]+(b[1]-a[1])*f);c.setAttribute("opacity","0.9");}); } }
+  // ions dans le pont salin (migration anode→cathode)
+  const pont=els("danPont");
+  if(pont){ if(!on){pont.querySelectorAll(".edot").forEach(c=>c.setAttribute("opacity","0"));}
+    else { const pts=[[m.pL,m.pDepth],[m.pL,m.pTop],[m.pR,m.pTop],[m.pR,m.pDepth]], N=6; let total=0; const seg=[];
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push(L);total+=L;}
+    pont.querySelectorAll(".edot").forEach((c,i)=>{const s=((danPhase+i/N)%1);let d=s*total,k=0;while(d>seg[k]){d-=seg[k++];}const a=pts[k],b=pts[k+1],f=d/(seg[k]||1);c.setAttribute("cx",a[0]+(b[0]-a[0])*f);c.setAttribute("cy",a[1]+(b[1]-a[1])*f);c.setAttribute("opacity","0.9");}); } }
+  // électrons sur les lames (support métal) : anode libère, cathode capte
+  const lameE=els("danLameE");
+  if(lameE){ if(!on){lameE.querySelectorAll(".edot").forEach(c=>c.setAttribute("opacity","0"));}
+    else { lameE.querySelectorAll(".edot").forEach((c,i)=>{ const isA=(i%2===0), x=isA?m.anodeX:m.cathodeX;
+    c.setAttribute("cx", x+(isA?1:-1)*(m.lw/2+7)); c.setAttribute("cy", m.lameTop+20+((danPhase*22+i*6)%Math.max(24,m.lhBase))); c.setAttribute("opacity","0.85"); }); } }
+  // lames : haut fixe (câble), anode s'amincit / cathode s'épaissit (statique sans courant)
+  const la=els("lameA"), lc=els("lameC");
+  if(la&&lc){ const hA=Math.max(16,m.lhBase-ani), hC=Math.max(16,m.lhBase+ani);
+    la.setAttribute("height",hA); lc.setAttribute("height",hC); }
+}
+
+// ---------------- GRAPHE ----------------
+function drawGraph(isD,isV,U,E,tau,SOC,M){
+  const maxVal=Math.max((graphKey==="U")?U:E,1), ystep=niceStep(maxVal/5), steps=60, maxT=4*tau, tstep=maxT/4;
+  const gt=els("graphTitle"); if(gt) gt.textContent=GRAPH_TITLES[graphKey]+" — "+(mode==="charge"?"charge":"décharge");
+  els("graphSvg").setAttribute("viewBox","0 0 420 360");
+  let g=`<rect x="0" y="0" width="420" height="360" fill="#fff"/>`;
+  for(let v=0;v<=maxVal+ystep/2;v+=ystep){const yy=272-240*(v/maxVal);g+=`<line x1="48" y1="${yy}" x2="378" y2="${yy}" stroke="#d9e2ea"/><text x="44" y="${yy+4}" text-anchor="end" font-size="11" fill="#546270">${fmtAxis(v)}</text>`;}
+  for(let t=0;t<=maxT+tstep/2;t+=tstep){const xx=48+330*(t/maxT);g+=`<line x1="${xx}" y1="22" x2="${xx}" y2="272" stroke="#d9e2ea"/><text x="${xx}" y="288" text-anchor="middle" font-size="11" fill="#546270">${fmtAxis(t)}</text>`;}
+  g+=`<line x1="48" y1="272" x2="378" y2="272" stroke="#2b2f33" stroke-width="3"/><line x1="48" y1="22" x2="48" y2="272" stroke="#2b2f33" stroke-width="3"/>`;
+  g+=`<text x="14" y="150" font-size="13" fill="#2b2f33" transform="rotate(-90 14 150)" text-anchor="middle">${graphKey==="U"?"Tension U (V)":"Énergie E (Wh)"}</text>`;
+  g+=`<text x="378" y="326" text-anchor="end" font-size="13" fill="#2b2f33">t (h)</text>`;
+  g+=`<path id="curve" d="" fill="none" stroke="#2e78d2" stroke-width="4" stroke-linecap="round"/><circle id="marker" r="6" fill="#d84343"></circle>`;
+  els("graphSvg").innerHTML=g;
+  const f0=SOC; let d="";
+  for(let k=0;k<=steps;k++){const t=maxT*k/steps,ex=Math.exp(-t/tau);const s=mode==="charge"?(1-(1-f0)*ex):(f0*ex);let r=(graphKey==="E")?s*s:s;if(U<=0)r=0;const x=48+330*(t/maxT),y=272-240*r;d+=(k===0?"M":"L")+x.toFixed(1)+" "+y.toFixed(1)+" ";}
+  els("curve").setAttribute("d",d);
+  const mr=U>0?((graphKey==="E")?f0*f0:f0):0, my=272-240*mr; const mk=els("marker"); mk.setAttribute("cx","48"); mk.setAttribute("cy",my.toFixed(1));
+}
+
+// ---------------- CIRCUIT ----------------
+function drawCircuit(isD,isV,mode,U,nCells,sizeLevel){
+  const svg=els("circuitSvg"), title=els("circuitTitle");
+  const topY=60,batX=80,rightX=350,active=U>0;
+  const cells=Math.min(nCells,6), cellHc=26, botY=topY+cells*cellHc+6, H=botY+48;
+  svg.setAttribute("viewBox",`0 0 420 ${H}`);
+  title.textContent=mode==="charge"?"Schéma de circuit — charge (générateur)":"Schéma de circuit — décharge (lampe)";
+  let h=`<rect x="0" y="0" width="420" height="${H}" fill="#fff"/>`;
+  h+=`<path d="M ${batX} ${topY} L ${rightX} ${topY} L ${rightX} ${botY} L ${batX} ${botY}" fill="none" stroke="#39424d" stroke-width="3"/>`;
+  const pLong=14+sizeLevel*2, pShort=8+sizeLevel*1.5;
+  for(let e=0;e<cells;e++){const yL=topY+e*cellHc+cellHc*0.28,yS=topY+e*cellHc+cellHc*0.62;h+=`<line x1="${batX-pLong}" y1="${yL}" x2="${batX+pLong}" y2="${yL}" stroke="#39424d" stroke-width="5"/><line x1="${batX-pShort}" y1="${yS}" x2="${batX+pShort}" y2="${yS}" stroke="#39424d" stroke-width="2"/>`;}
+  h+=`<text x="${batX-32}" y="${topY-6}" font-size="16" font-weight="700" fill="#d84343">+</text><text x="${batX-32}" y="${botY+18}" font-size="16" font-weight="700" fill="#546270">−</text>`;
+  const mx=(batX+rightX)/2;
+  if(mode==="discharge"){h+=`<circle cx="${mx}" cy="${topY}" r="16" fill="#fff" stroke="#39424d" stroke-width="3"/>`;if(active)h+=`<circle cx="${mx}" cy="${topY}" r="10" fill="rgba(255,180,0,.28)"/>`;h+=`<line x1="${mx-9}" y1="${topY-9}" x2="${mx+9}" y2="${topY+9}" stroke="#39424d" stroke-width="2"/><line x1="${mx-9}" y1="${topY+9}" x2="${mx+9}" y2="${topY-9}" stroke="#39424d" stroke-width="2"/><text x="${mx}" y="${topY-26}" text-anchor="middle" font-size="12" fill="#546270">lampe</text>`;}
+  else{h+=`<rect x="${mx-12}" y="${topY-12}" width="24" height="24" fill="#fff" stroke="#39424d" stroke-width="3"/><path d="M ${mx-8} ${topY+8} L ${mx} ${topY} L ${mx+8} ${topY+8}" fill="none" stroke="#39424d" stroke-width="2"/><text x="${mx}" y="${topY-26}" text-anchor="middle" font-size="12" fill="#546270">générateur</text>`;}
+  if(active){h+=`<circle cx="${rightX-18}" cy="${topY}" r="3.5" fill="#39424d"/><circle cx="${rightX+2}" cy="${topY}" r="3.5" fill="#39424d"/><line x1="${rightX-18}" y1="${topY}" x2="${rightX+2}" y2="${topY}" stroke="#39424d" stroke-width="3"/><text x="${rightX-8}" y="${topY-14}" text-anchor="middle" font-size="12" fill="#546270">interrupteur fermé</text>`;}
+  else{h+=`<circle cx="${rightX-18}" cy="${topY}" r="3.5" fill="#39424d"/><circle cx="${rightX+2}" cy="${topY}" r="3.5" fill="#39424d"/><line x1="${rightX-18}" y1="${topY}" x2="${rightX+6}" y2="${topY-18}" stroke="#39424d" stroke-width="3"/><text x="${rightX-8}" y="${topY-14}" text-anchor="middle" font-size="12" fill="#546270">interrupteur ouvert — pas de courant</text>`;}
+  h+=`<text x="${batX-64}" y="${topY+4}" font-size="14" fill="#2e78d2" font-weight="700">${active?(mode==="charge"?"I → (sens inverse)":"I →"):"I = 0"}</text>`;
+  h+=`<g id="electronLayer">${eDots(5)}</g><text x="210" y="${botY+34}" text-anchor="middle" font-size="12" fill="#546270">${active?"U = "+fmt(U,2)+" V":"circuit ouvert : métaux identiques"}</text>`;
+  svg.innerHTML=h; circMeta={topY,botY,batX,rightX,active};
+}
+let circMeta=null;
+function animateCircuit(){const l=els("electronLayer");if(!l||!circMeta||!circMeta.active)return;const m=circMeta,N=5,pts=[[m.batX,m.botY],[m.rightX,m.botY],[m.rightX,m.topY],[m.batX,m.topY]],seg=[];let total=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push(L);total+=L;}l.querySelectorAll(".edot").forEach((c,i)=>{const s=((circPhase+i/N)%1);let d=s*total,k=0;while(d>seg[k]){d-=seg[k++];}const a=pts[k],b=pts[(k+1)%pts.length],f=d/(seg[k]||1);c.setAttribute("cx",a[0]+(b[0]-a[0])*f);c.setAttribute("cy",a[1]+(b[1]-a[1])*f);c.setAttribute("opacity","0.9");});}
+
+// ---------------- ÉCHELLE RÉDOX ----------------
+function drawRedox(){
+  const co=couples.find(c=>c.id===oxid), cr=couples.find(c=>c.id===redid);
+  const spont = co&&cr && co.e>cr.e;
+  const panel=els("redoxPanel");
+  let h=`<h4>Échelle rédox — règle du gamma</h4>`;
+  h+=`<div style="display:flex;gap:10px;flex-wrap:wrap"><svg id="redoxScale" viewBox="0 0 250 300" style="flex:1;min-width:250px"></svg><svg id="redoxGamma" viewBox="0 0 360 300" style="flex:1;min-width:320px"></svg></div>`;
+  panel.innerHTML=h;
+  const msg = !oxid ? "Cliquez sur un OXYDANT (à gauche de l'axe)."
+            : !redid ? `Oxydant : ${co.ox} — cliquez sur un RÉDUCTEUR (à droite de l'axe).`
+            : spont ? `✅ Spontané — ${cr.red} (réducteur) réduit ${co.ox} (oxydant).`
+            : "⚠ Mauvais choix — cet oxydant ne peut pas être réduit par ce réducteur.";
+  els("redoxMsg").innerHTML = msg;
+  drawRedoxScale(co,cr);
+  drawRedoxGamma(co,cr,spont);
+}
+function drawRedoxScale(co,cr){
+  const svg=els("redoxScale"); if(!svg) return;
+  const min=-2.6,max=1.7,yTop=40,yBot=266,axX=120;
+  const Y=e=> yBot-(e-min)/(max-min)*(yBot-yTop);
+  let g=`<rect x="0" y="0" width="250" height="300" fill="#fff"/>`;
+  g+=`<line x1="${axX}" y1="${yBot}" x2="${axX}" y2="${yTop-12}" stroke="#2b2f33" stroke-width="4" marker-end="url(#sUp)"/>`;
+  g+=`<text x="${axX}" y="${yTop-16}" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2f33">E° (V)</text>`;
+  for(let v=-2.5;v<=1.5;v+=0.5){const y=Y(v);g+=`<line x1="${axX-8}" y1="${y}" x2="${axX+8}" y2="${y}" stroke="#c3ccd3"/><text x="${axX-12}" y="${y+4}" text-anchor="end" font-size="9" fill="#546270">${v.toFixed(1)}</text>`;}
+  // chaque couple : oxydant À GAUCHE de l'axe, réducteur À DROITE (cliquables, le côté donne le rôle)
+  couples.forEach(c=>{const y=Y(c.e);const isO=(c.id===oxid),isR=(c.id===redid);
+    g+=`<g class="cp" data-cpl="${c.id}" data-side="ox" style="cursor:pointer">`;
+    g+=`<circle cx="${axX-10}" cy="${y}" r="${isO?8:4}" fill="#3b9958" opacity="${isO?1:0.45}"/>`;
+    g+=`<text x="${axX-52}" y="${y+4}" text-anchor="middle" font-size="${isO?12:10}" font-weight="${isO?800:400}" fill="#3b9958" opacity="${isO?1:0.7}">${c.ox}</text>`;
+    if(isO) g+=`<text x="${axX-52}" y="${y-9}" text-anchor="middle" font-size="8" font-weight="700" fill="#3b9958">oxydant</text>`;
+    g+=`</g>`;
+    g+=`<g class="cp" data-cpl="${c.id}" data-side="red" style="cursor:pointer">`;
+    g+=`<circle cx="${axX+10}" cy="${y}" r="${isR?8:4}" fill="#d84343" opacity="${isR?1:0.45}"/>`;
+    g+=`<text x="${axX+52}" y="${y+4}" text-anchor="middle" font-size="${isR?12:10}" font-weight="${isR?800:400}" fill="#d84343" opacity="${isR?1:0.7}">${c.red}</text>`;
+    if(isR) g+=`<text x="${axX+52}" y="${y-9}" text-anchor="middle" font-size="8" font-weight="700" fill="#d84343">réducteur</text>`;
+    g+=`</g>`;
+  });
+  g+=`<defs><marker id="sUp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2f33"/></marker></defs>`;
+  svg.innerHTML=g;
+  svg.querySelectorAll(".cp").forEach(g=>g.addEventListener("click",()=>{
+    const side=g.dataset.side, cpl=g.dataset.cpl;
+    if(side==="ox") oxid=(oxid===cpl?null:cpl);
+    else redid=(redid===cpl?null:cpl);
+    update();
+  }));
+}
+function drawRedoxGamma(co,cr,spont){
+  const svg=els("redoxGamma"); if(!svg) return;
+  let g=`<rect x="0" y="0" width="360" height="300" fill="#fff"/>`;
+  if(!co||!cr||!spont){ g+=`<text x="180" y="150" text-anchor="middle" font-size="15" fill="#d84343">⚠ pas de réaction<br>(mauvais choix)</text>`; svg.innerHTML=g; redoxMeta=null; return; }
+  const R_ox=cr.ox, O_red=co.red, R=cr.red, O=co.ox;
+  const pO=[85,90], pR=[275,230], pRx=[85,230], pOr=[275,90];
+  const box=(p,label,role,col,bg)=>{ g+=`<rect x="${p[0]-50}" y="${p[1]-28}" width="100" height="42" rx="7" fill="${bg}" stroke="${col}"/><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" font-size="13" font-weight="700" fill="${col}">${label}</text><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="9" fill="${col}">${role}</text>`; };
+  box(pO,O,"oxydant","#3b9958","#eaf6ff");
+  box(pR,R,"réducteur","#d84343","#eaf6ff");
+  box(pRx,R_ox,"oxydé","#546270","#f1f1f1");
+  box(pOr,O_red,"réduit","#546270","#f1f1f1");
+  g+=`<path d="M ${pO[0]} ${pO[1]} L ${pR[0]} ${pR[1]} L ${pRx[0]} ${pRx[1]} L ${pOr[0]} ${pOr[1]}" fill="none" stroke="#d84343" stroke-width="3" marker-end="url(#gArr)"/>`;
+  g+=`<g id="redoxElectrons">${eDots(6)}</g>`;
+  g+=`<text x="180" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#d84343">${R} + ${O} → ${R_ox} + ${O_red}</text>`;
+  g+=`<defs><marker id="gArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d84343"/></marker></defs>`;
+  svg.innerHTML=g;
+  redoxMeta={pts:[pO,pR,pRx,pOr]};
+}
+let redoxMeta=null, el=null;
+function elec(c){ return c.n || 2; }
+function animateRedox(){const l=els("redoxElectrons");if(!l||!redoxMeta)return;const pts=redoxMeta.pts;const seg=[];let total=0;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push(L);total+=L;}l.querySelectorAll(".edot").forEach((c,i)=>{const s=((danPhase+i/6)%1);let d=s*total,k=0;while(d>seg[k]){d-=seg[k++];}const a=pts[k],b=pts[k+1],f=d/(seg[k]||1);c.setAttribute("cx",a[0]+(b[0]-a[0])*f);c.setAttribute("cy",a[1]+(b[1]-a[1])*f);c.setAttribute("opacity","0.9");});}
+
+// ---------------- Event listeners ----------------
+ids.forEach(id=>{ctl[id].addEventListener("input",update);ctl[id].addEventListener("change",update);});
+dischargeBtn.addEventListener("click",()=>{mode="discharge";updateModeButtons();update();});
+chargeBtn.addEventListener("click",()=>{mode="charge";updateModeButtons();update();});
+document.querySelectorAll("#graphSel button").forEach(b=>{b.addEventListener("click",()=>{document.querySelectorAll("#graphSel button").forEach(x=>x.classList.remove("active"));b.classList.add("active");graphKey=b.dataset.g;update();});});
+ctl.modeSel.addEventListener("change",()=>{appMode=ctl.modeSel.value; if(appMode==="daniel"){mode="discharge";} updateModeButtons(); update();});
+
+function raf(){
+  if(appMode==="daniel"){danPhase=(danPhase+0.004)%1; animateDan();}
+  else if(appMode==="redox"){danPhase=(danPhase+0.008)%1; animateRedox();}
+  else {circPhase=(circPhase+0.004)%1; animateCircuit();}
+  requestAnimationFrame(raf);
+}
+update();
+requestAnimationFrame(raf);
+</script>
+</body>
+</html>

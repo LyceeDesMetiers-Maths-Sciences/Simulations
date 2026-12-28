@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation — Probabilités conditionnelles (Terminale BP)</title>
+<style>
+
+  :root {
+    --bg-0: #0a0e27; --bg-2: #1e2550;
+    --neon-cyan: #00f0ff; --neon-magenta: #ff2bd6; --neon-yellow: #ffe600;
+    --neon-green: #39ff14; --neon-red: #ff3860; --neon-orange: #ff8c00; --neon-purple: #bf00ff;
+    --text-0: #f0f4ff; --text-1: #a8b2d1;
+    --glass: rgba(255,255,255,0.06); --glass-border: rgba(255,255,255,0.12);
+    --radius: 16px; --shadow-neon: 0 0 20px rgba(0,240,255,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, var(--bg-2) 0%, var(--bg-0) 60%);
+    color: var(--text-0); min-height: 100vh; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
+  }
+  .app { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  .math { font-family: 'STIX Two Math', 'Cambria Math', Georgia, 'Times New Roman', serif; }
+  .math i { font-style: italic; padding: 0 1px; }
+  .math sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
+
+  .frac { display: inline-block; vertical-align: middle; text-align: center; line-height: 1.15; margin: 0 4px; }
+  .frac .top { display: block; padding: 0 6px 2px; border-bottom: 2px solid currentColor; }
+  .frac .bot { display: block; padding: 2px 6px 0; }
+
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--glass-border); }
+  .logo { font-size: 2rem; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .logo-subtitle { font-size: 0.9rem; color: var(--text-1); font-style: italic; }
+  .logo-subtitle b { color: var(--neon-yellow); }
+
+  .main-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .menu-card { background: var(--glass); border: 2px solid var(--glass-border); border-radius: var(--radius); padding: 20px; cursor: pointer; transition: all 0.3s; backdrop-filter: blur(10px); }
+  .menu-card:hover { border-color: var(--neon-cyan); transform: translateY(-4px); box-shadow: var(--shadow-neon); }
+  .menu-card .card-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .menu-card .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--neon-cyan); }
+  .menu-card .card-desc { font-size: 0.85rem; color: var(--text-1); line-height: 1.5; }
+
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border); }
+  .section-title { font-size: 1.4rem; font-weight: 800; color: var(--neon-yellow); }
+  .btn-back { background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-0); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
+  .btn-back:hover { border-color: var(--neon-cyan); }
+
+  .graph-layout, .calc-layout, .calc-layout-3 { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .graph-layout, .calc-layout, .calc-layout-3 { grid-template-columns: 1fr !important; } }
+
+  .graph-container, .info-box, .calc-main, .variation-table-container { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 16px; backdrop-filter: blur(10px); }
+  .graph-container svg { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; }
+  .graph-container svg:active { cursor: grabbing; }
+
+  .info-panel, .calc-sidebar { display: flex; flex-direction: column; gap: 14px; }
+  .info-box h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: var(--neon-yellow); }
+
+  .slope-display { font-size: 1.9rem; font-weight: 800; text-align: center; padding: 12px; border-radius: 12px; transition: all 0.3s; font-family: 'STIX Two Math', Georgia, serif; }
+  .slope-display.positive { color: var(--neon-green); background: rgba(57,255,20,0.1); }
+  .slope-display.negative { color: var(--neon-red); background: rgba(255,56,96,0.1); }
+  .slope-display.zero { color: var(--neon-yellow); background: rgba(255,230,0,0.1); }
+
+  .variation-text { font-size: 1rem; line-height: 1.6; }
+  .variation-text .up { color: var(--neon-green); }
+  .variation-text .down { color: var(--neon-red); }
+  .variation-text .flat { color: var(--neon-yellow); }
+
+  .step-box { border: 2px solid var(--neon-orange); background: rgba(255,140,0,0.08); }
+  .step-box .step-formula {
+    margin-top: 10px; padding: 10px 10px; border-radius: 10px; background: rgba(0,0,0,0.3);
+    font-family: 'STIX Two Math', Georgia, serif; font-size: 1.05rem; text-align: center; color: var(--text-1);
+  }
+  .step-box .step-formula b { color: var(--neon-orange); }
+
+  .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .drag-hint { font-size: 0.85rem; color: var(--text-1); }
+  #snapBadge { color: var(--neon-yellow); font-weight: 700; display: none; }
+
+  .variation-table-container { margin-top: 16px; overflow-x: auto; }
+  .variation-table { width: 100%; border-collapse: collapse; font-size: 1rem; font-family: 'STIX Two Math', Georgia, serif; }
+  .variation-table th, .variation-table td { border: 1px solid var(--glass-border); padding: 8px 12px; text-align: center; min-width: 60px; transition: background 0.3s; }
+  .variation-table th { background: rgba(0,0,0,0.3); color: var(--neon-cyan); font-style: italic; }
+  .variation-table td.highlight { background: rgba(255,230,0,0.18); border-color: var(--neon-yellow); }
+  .variation-table .pos { color: var(--neon-green); font-weight: 700; }
+  .variation-table .neg { color: var(--neon-red); font-weight: 700; }
+  .variation-table .zero { color: var(--neon-yellow); font-weight: 700; }
+  .variation-table .arr-up { color: var(--neon-green); font-size: 1.2rem; }
+  .variation-table .arr-down { color: var(--neon-red); font-size: 1.2rem; }
+
+  .cloud-anim { animation: drift ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+
+  /* ===== PARTIE 2 ===== */
+  .track-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .track-btn { background: var(--glass); border: 2px solid var(--glass-border); color: var(--text-0); padding: 10px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: 700; transition: all 0.2s; }
+  .track-btn.active { border-color: var(--neon-magenta); background: rgba(255,43,214,0.1); color: var(--neon-magenta); }
+  .level-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .level-btn {
+    flex: 1; min-width: 150px; background: var(--glass); border: 2px solid var(--glass-border);
+    border-radius: 12px; padding: 10px 12px; cursor: pointer; color: var(--text-0);
+    display: flex; flex-direction: column; gap: 3px; align-items: center; transition: all 0.2s;
+  }
+  .level-btn:hover { border-color: var(--neon-cyan); }
+  .level-btn.active { border-color: var(--neon-yellow); background: rgba(255,230,0,0.08); }
+  .level-btn.locked { opacity: 0.45; cursor: not-allowed; }
+  .level-btn .lv-t { font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; color: var(--neon-cyan); }
+  .level-btn .lv-n { font-size: 0.95rem; }
+  .level-btn .st { color: var(--neon-yellow); letter-spacing: 3px; font-size: 0.95rem; }
+
+  /* --- niveau « arbres » : branches à remplir par glisser-déposer --- */
+
+
+  /* les propositions du niveau prérequis ne prennent pas toute la largeur */
+  #preQ .poll { max-width: 780px; }
+  #preQ .opt { display:inline-flex; width:auto; max-width:100%; margin:6px 10px 6px 0;
+               padding:8px 14px; text-align:left; }
+
+  .eq { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:1.45rem; margin:10px 0; }
+  .eq .mini { min-width:74px; height:44px; border:1.8px dashed var(--glass-border); border-radius:8px;
+              display:inline-flex; align-items:center; justify-content:center; font-size:1.25rem; }
+  .eq .mini.over { border-color:var(--neon-yellow); background:rgba(255,230,0,.12); }
+  .eq .mini.ok { border-color:var(--neon-green); background:rgba(57,255,20,.15); }
+  .eq .mini.ko { border-color:#ff3355; }
+  .chips.small .chip { padding:6px 12px; font-size:1.15rem; }
+  .eq .frac { font-size:1em; }
+  .chips.small .frac { font-size:1em; }
+
+  .treewrap { position:relative; width:100%; max-width:520px; margin:6px auto 2px;
+              aspect-ratio: 5 / 3; }
+  .treewrap svg { position:absolute; inset:0; width:100%; height:100%; }
+  .tnode { position:absolute; transform:translate(-50%,-50%); font-weight:700;
+           font-size:.9rem; white-space:nowrap; }
+  .slot { position:absolute; transform:translate(-50%,-50%); min-width:52px; height:26px;
+          border:1.5px dashed var(--glass-border); border-radius:7px; display:flex;
+          align-items:center; justify-content:center; font-size:.8rem;
+          background:rgba(255,255,255,.04); }
+  .slot.over { border-color:var(--neon-yellow); background:rgba(255,230,0,.12); }
+  .slot.ok { border-color:var(--neon-green); background:rgba(57,255,20,.15); }
+  .slot.ko { border-color:#ff3355; background:rgba(255,51,85,.15); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px; }
+  .chip { padding:4px 10px; border:1px solid var(--glass-border); border-radius:8px;
+          background:var(--glass); cursor:grab; font-size:.85rem; user-select:none; }
+  .chip.used { opacity:.25; cursor:default; }
+
+  .stat-line { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .stat-line .stat { background: var(--glass); border: 1px solid var(--glass-border); padding: 6px 14px; border-radius: 10px; font-size: 0.9rem; }
+  .stat-line .stat b { color: var(--neon-cyan); }
+  .stat-line .stat.streak b { color: var(--neon-yellow); }
+
+  .form-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .form-btn { background: var(--glass); border: 2px solid var(--glass-border); color: var(--text-0); padding: 12px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.2s; }
+  .form-btn:hover { border-color: var(--neon-cyan); }
+  .form-btn.active { border-color: var(--neon-yellow); background: rgba(255,230,0,0.1); }
+
+  .function-display { font-size: 1.5rem; font-weight: 600; text-align: center; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 12px; margin-bottom: 16px; }
+  .function-display .fx { color: var(--neon-cyan); }
+
+  .srow { display: grid; grid-template-columns: 1.5fr 1fr; border: 1px solid var(--glass-border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; opacity: 0.3; transition: all 0.4s; }
+  .srow.active { opacity: 1; border-color: var(--neon-yellow); animation: stepIn 0.45s ease; }
+  .srow.done { opacity: 1; }
+  .srow.head { opacity: 1; }
+  @keyframes stepIn { from { transform: translateX(-14px); opacity: 0.3; } to { transform: translateX(0); opacity: 1; } }
+  .scell { padding: 10px 14px; font-size: 1.12rem; }
+  .rcell { padding: 10px 14px; background: rgba(0,0,0,0.25); border-left: 1px solid var(--glass-border); font-size: 0.98rem; color: var(--text-1); display: flex; align-items: center; }
+  .srow.head .scell, .srow.head .rcell { background: rgba(0,0,0,0.35); color: var(--neon-cyan); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; font-family: 'Segoe UI', sans-serif; }
+  .p-all { color: var(--neon-yellow); font-weight: 800; }
+  .p-sum { color: var(--neon-purple); font-weight: 800; }
+  .p-k { color: var(--neon-orange); font-weight: 800; }
+  .p-pow { color: var(--neon-cyan); font-weight: 800; }
+  .p-u { color: var(--neon-cyan); font-weight: 800; }
+  .p-v { color: var(--neon-magenta); font-weight: 800; }
+  .rule-sum { color: var(--neon-purple); }
+  .rule-k { color: var(--neon-orange); }
+  .rule-pow { color: var(--neon-cyan); }
+  .rule-uv { color: var(--neon-green); }
+  .rule-quot { color: var(--neon-magenta); }
+  .rule-comp { color: var(--neon-cyan); }
+
+  .chip { display: inline-block; min-width: 1.7em; padding: 1px 7px; border-radius: 8px; background: rgba(0,240,255,0.14); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); font-weight: 700; text-align: center; transition: transform 0.22s, background 0.22s, color 0.22s, border-color 0.22s; font-style: italic; }
+  .chip.flipping { transform: rotateX(90deg); }
+  .chip.flipped { background: rgba(57,255,20,0.15); border-color: var(--neon-green); color: var(--neon-green); font-style: normal; }
+
+  .rule-box { background: rgba(191,0,255,0.08); border: 2px solid var(--neon-purple); border-radius: 12px; padding: 14px; font-size: 1.05rem; line-height: 1.9; }
+  .rule-box h4 { font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; color: var(--neon-purple); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .rule-box .rule { font-weight: 700; border-radius: 8px; padding: 2px 8px; transition: all 0.3s; }
+  .rule-box .rule.glow { background: rgba(255,230,0,0.18); box-shadow: 0 0 14px rgba(255,230,0,0.4); }
+  .rule-box .grp { font-family: 'Segoe UI', sans-serif; font-size: 0.7rem; color: var(--text-1); text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+
+  .quiz-btn { display: block; width: 100%; margin: 8px 0; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--glass-border); background: var(--glass); color: var(--text-0); font-size: 1.15rem; cursor: pointer; font-family: 'STIX Two Math', Georgia, serif; text-align: left; transition: all 0.2s; }
+  .quiz-btn:hover { border-color: var(--neon-cyan); }
+  .quiz-btn.good { border-color: var(--neon-green); background: rgba(57,255,20,0.12); }
+  .quiz-btn.bad { border-color: var(--neon-red); background: rgba(255,56,96,0.12); }
+  .quiz-btn:disabled { cursor: default; }
+  .quiz-msg { text-align: center; font-weight: 700; margin: 10px 0; min-height: 24px; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta)); color: var(--bg-0); border: none; padding: 12px 20px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-neon); }
+  .btn.secondary { background: var(--glass); color: var(--text-0); border: 1px solid var(--glass-border); }
+  .btn.secondary:hover { border-color: var(--neon-cyan); }
+
+  .confetti { position: fixed; width: 8px; height: 8px; pointer-events: none; z-index: 999; animation: fall 1.5s ease-out forwards; }
+  @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+  /* ===== PARTIE 3 ===== */
+  .calc-body { background: linear-gradient(180deg, #343a49, #1c202b 70%); border-radius: 26px; padding: 18px 18px 22px; border: 1px solid #05070c; box-shadow: 0 14px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12); }
+  .calc-brand { display: flex; justify-content: space-between; align-items: center; color: #aab3c7; font-size: 0.78rem; letter-spacing: 3px; font-weight: 700; margin-bottom: 10px; }
+  .calc-brand .model { color: var(--neon-yellow); }
+  .lcd { background: #dfe8d8; color: #17201a; border-radius: 10px; padding: 14px 16px; font-family: 'Consolas', 'Menlo', 'Courier New', monospace; font-size: 1.02rem; line-height: 1.55; min-height: 320px; box-shadow: inset 0 3px 10px rgba(0,0,0,0.4); border: 3px solid #0c0f16; }
+  .lcd .lcd-line { white-space: pre-wrap; word-break: break-word; }
+  .lcd .lcd-line.cmd { color: #14389c; font-weight: 700; }
+  .lcd .lcd-line.ok { color: #0a6b2d; font-weight: 700; }
+  .lcd table { border-collapse: collapse; margin: 6px 0; width: 100%; }
+  .lcd th, .lcd td { border: 1.5px solid #3c4a3e; padding: 5px 8px; text-align: center; }
+  .lcd th { background: rgba(0,0,0,0.08); }
+  .lcd .pos { color: #0a6b2d; font-weight: 700; }
+  .lcd .neg { color: #b01330; font-weight: 700; }
+  .lcd .zero { color: #8a6d00; font-weight: 700; }
+  .lcd .fadein { animation: fadeIn 0.5s ease; }
+  .keypad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 16px; }
+  @media (max-width: 640px) { .keypad { grid-template-columns: repeat(4, 1fr); } }
+  .key { background: linear-gradient(#4a5163, #343a49); border-radius: 9px; padding: 12px 0; text-align: center; color: #e6ebf7; font-size: 0.85rem; font-weight: 700; box-shadow: 0 3px 0 #10131a; cursor: pointer; user-select: none; }
+  .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #10131a; }
+  .key.accent { background: linear-gradient(#ffe600, #ffb300); color: #1a1a00; }
+  .key.exe { background: linear-gradient(#00e0f0, #0090c0); color: #00222e; font-weight: 800; }
+  .keypad-caption { margin-top: 10px; font-size: 0.75rem; color: #8f97a8; text-align: center; letter-spacing: 0.5px; line-height: 1.5; }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-1); margin-top: 10px; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ===== PARTIE 4 : étude de fonction ===== */
+  .act-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .act-btn { flex: 1; min-width: 200px; background: var(--glass); border: 2px solid var(--glass-border); color: var(--text-0); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.95rem; font-weight: 700; transition: all 0.2s; }
+  .act-btn:hover { border-color: var(--neon-cyan); }
+  .act-btn.active { border-color: var(--neon-yellow); background: rgba(255,230,0,0.08); }
+  .p4-sub { font-size: 0.85rem; color: var(--text-1); font-weight: 400; display: block; margin-top: 2px; }
+  .p4-panel { display: none; }
+  .p4-panel.active { display: block; }
+  .p4-context { background: rgba(0,240,255,0.06); border: 1px solid var(--neon-cyan); border-left: 4px solid var(--neon-cyan); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.95rem; line-height: 1.7; }
+  .p4-context b { color: var(--neon-cyan); }
+
+  .p4-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .p4-band { display: flex; align-items: center; gap: 12px; background: var(--glass); border: 2px solid var(--glass-border); border-radius: 12px; padding: 12px 14px; cursor: grab; transition: all 0.2s; }
+  .p4-band:hover { border-color: var(--neon-cyan); }
+  .p4-band.sel { border-color: var(--neon-yellow); box-shadow: 0 0 16px rgba(255,230,0,0.35); }
+  .p4-band.dragging { opacity: 0.4; }
+  .p4-band.ok { border-color: var(--neon-green); background: rgba(57,255,20,0.1); }
+  .p4-band.bad { border-color: var(--neon-red); background: rgba(255,56,96,0.1); }
+  .p4-band .num { width: 30px; height: 30px; flex: none; border-radius: 50%; background: rgba(0,240,255,0.16); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .p4-band .grip { color: var(--text-1); font-size: 1.1rem; letter-spacing: 2px; }
+  .p4-band .txt { font-size: 0.98rem; font-weight: 600; }
+  .p4-band .sub { font-size: 0.82rem; color: var(--text-1); font-weight: 400; display: block; margin-top: 3px; }
+
+  .var-table { width: 100%; border-collapse: collapse; font-family: 'STIX Two Math', Georgia, serif; font-size: 1.05rem; }
+  .var-table th, .var-table td { border: 1px solid var(--glass-border); padding: 8px 6px; text-align: center; min-width: 54px; }
+  .var-table th { background: rgba(0,0,0,0.3); color: var(--neon-cyan); font-style: italic; }
+  .var-table td { min-height: 40px; }
+  .slot { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 34px; border: 2px dashed var(--glass-border); border-radius: 8px; padding: 2px 6px; color: var(--text-1); font-size: 1.05rem; transition: all 0.2s; vertical-align: middle; }
+  .slot.hover { border-color: var(--neon-yellow); background: rgba(255,230,0,0.12); }
+  .slot.filled { border-style: solid; border-color: var(--neon-cyan); background: rgba(0,240,255,0.1); }
+  .slot.ok { border-color: var(--neon-green); background: rgba(57,255,20,0.14); }
+  .slot.bad { border-color: var(--neon-red); background: rgba(255,56,96,0.14); }
+  .chipbank { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; padding: 12px; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(0,0,0,0.2); }
+  .chipbank .bank-title { width: 100%; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--neon-yellow); }
+  .dchip { background: rgba(0,240,255,0.12); border: 2px solid var(--neon-cyan); border-radius: 10px; padding: 7px 12px; color: var(--text-0); font-family: 'STIX Two Math', Georgia, serif; font-size: 1.05rem; cursor: grab; user-select: none; touch-action: none; transition: all 0.15s; }
+  .dchip:hover { box-shadow: 0 0 12px rgba(0,240,255,0.4); }
+  .dchip.sel { border-color: var(--neon-yellow); background: rgba(255,230,0,0.16); }
+  .dchip.placed { cursor: pointer; }
+  .ext-choice { display: inline-flex; gap: 6px; margin: 2px 0; }
+  .ext-btn { background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-0); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 0.85rem; }
+  .ext-btn.active { border-color: var(--neon-yellow); background: rgba(255,230,0,0.14); }
+  .ext-btn.ok { border-color: var(--neon-green); background: rgba(57,255,20,0.14); }
+  .ext-btn.bad { border-color: var(--neon-red); background: rgba(255,56,96,0.14); }
+  .p4-fb { min-height: 26px; font-weight: 700; margin: 10px 0; }
+
+  /* ===== PARTIE 5 : évaluation ===== */
+  .p5-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+  .p5-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .p5-row label { font-size: 0.85rem; color: var(--text-1); display: flex; flex-direction: column; gap: 4px; }
+  .p5-row input { background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-0); padding: 8px 10px; font-size: 0.95rem; min-width: 160px; }
+  .p5-warn { background: rgba(255,56,96,0.14); border: 1px solid var(--neon-red); color: var(--neon-red); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; display: none; }
+  .p5-stem { font-size: 1.25rem; text-align: center; padding: 14px; background: rgba(0,0,0,0.3); border-radius: 12px; margin: 12px 0; font-family: 'STIX Two Math', Georgia, serif; }
+  .p5-qmeta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-1); margin-bottom: 8px; }
+  .p5-qmeta b { color: var(--neon-cyan); }
+  .p5-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .p5-choice { background: var(--glass); border: 2px solid var(--glass-border); border-radius: 10px; padding: 14px; color: var(--text-0); cursor: pointer; font-family: 'STIX Two Math', Georgia, serif; font-size: 1.1rem; text-align: left; transition: all 0.2s; }
+  .p5-choice:hover { border-color: var(--neon-cyan); }
+  .p5-choice.good { border-color: var(--neon-green); background: rgba(57,255,20,0.12); }
+  .p5-choice.bad { border-color: var(--neon-red); background: rgba(255,56,96,0.12); }
+  .p5-lvl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .p5-lvl .level-btn { min-width: 0; }
+  .p5-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .p5-prog { flex: 1; height: 10px; background: rgba(0,0,0,0.35); border-radius: 6px; overflow: hidden; min-width: 120px; }
+  .p5-prog span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)); transition: width 0.3s; }
+  .p5-stem sup, .p5-choice sup { font-size: 0.6em; vertical-align: super; line-height: 0; }
+  .p5-stem i, .p5-choice i { font-style: italic; }
+
+/* ---- ajouts refonte Probabilités ---- */
+.host { margin-top: 8px; }
+.two { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+.two > .col { flex: 1 1 320px; min-width: 300px; }
+.info-box h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; color: var(--neon-yellow); }
+.metric { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0; }
+.metric div { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; padding: 10px 14px; }
+.metric b { display: block; color: var(--text-1); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.metric span { font-size: 1.25rem; font-weight: 800; color: var(--neon-cyan); }
+.tbl2 { border-collapse: collapse; margin: 10px 0; }
+.tbl2 th, .tbl2 td { border: 1px solid var(--glass-border); padding: 6px 12px; text-align: center; color: var(--text-0); }
+.tbl2 th { background: rgba(0,240,255,.10); color: var(--neon-cyan); }
+.poll { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px; padding: 16px; margin-top: 14px; }
+.poll .opt { display: block; width: 100%; text-align: left; margin: 7px 0; padding: 12px 14px; border-radius: 10px;
+  background: rgba(255,255,255,.04); border: 2px solid var(--glass-border); color: var(--text-0); font-size: 1rem; cursor: pointer; }
+.poll .opt:hover { border-color: var(--neon-cyan); }
+.poll .opt.pick { border-color: var(--neon-yellow); background: rgba(255,230,0,.12); }
+.qcol { flex: 1 1 300px; min-width: 280px; max-width: 560px; }
+.qcol .poll { padding: 11px 13px; margin-top: 9px; }
+.qcol .poll .opt { padding: 8px 11px; margin: 5px 0; }
+.q2col { column-count: 2; column-gap: 18px; }
+.q2col .poll { break-inside: avoid; }
+@media (max-width: 900px) { .q2col { column-count: 1; } }
+/* --- N1 : pool d'objets + tableau de rangement --- */
+.pool { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; border: 2px dashed var(--glass-border); border-radius: 12px; min-height: 100px; align-content: flex-start; }
+.obj { cursor: grab; padding: 3px; border-radius: 10px; border: 2px solid transparent; line-height: 0; }
+.obj:hover { border-color: var(--neon-cyan); }
+.obj.sel { border-color: var(--neon-yellow); background: rgba(255,230,0,.14); }
+.obj.dragging { opacity: .35; }
+.ctb { border-collapse: separate; border-spacing: 6px; }
+.ctb th { color: var(--neon-cyan); font-weight: 700; font-size: .92rem; padding: 2px 6px; }
+.ctb td { vertical-align: middle; }
+.ctb .rh { color: var(--neon-cyan); font-weight: 700; font-size: .92rem; text-align: right; padding-right: 6px; }
+.ctb .tot { font-weight: 800; color: var(--neon-yellow); text-align: center; min-width: 54px; }
+.dz { min-width: 104px; min-height: 56px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  justify-content: center; border: 2px dashed var(--glass-border); border-radius: 10px; padding: 4px; transition: all .18s; }
+.dz.over { border-color: var(--neon-yellow); background: rgba(255,230,0,.12); }
+.dz.ok { border-color: var(--neon-green); background: rgba(57,255,20,.14); }
+.dz.ko { border-color: var(--neon-red); background: rgba(255,56,96,.16); }
+/* --- N3/N4 : schéma et formules --- */
+.schema { background: #061826; border: 1px solid var(--glass-border); border-radius: 12px; max-width: 100%; }
+.formula { font-family: 'STIX Two Math', Georgia, serif; font-size: 1.05rem; text-align: center; line-height: 2; }
+.formula .cy { color: var(--neon-cyan); } .formula .mg { color: var(--neon-magenta); } .formula .yl { color: var(--neon-yellow); }
+.warnbox { background: rgba(255,230,0,.10); border: 2px solid var(--neon-yellow); border-radius: 12px; padding: 12px 14px; line-height: 1.75; font-size: .98rem; }
+/* ---- fractions empilées (équivalent dfrac) ---- */
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+  font-size: .94em; line-height: 1.08; margin: 0 4px; text-align: center; }
+.frac .n { border-bottom: 2px solid currentColor; padding: 0 7px 2px; }
+.frac .d { padding: 1px 7px 0; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div>
+      <div class="logo">🎲 PROBABILITÉS CONDITIONNELLES</div>
+      <div class="logo-subtitle"><b>Tle Bac Pro</b> — ranger, traduire, inverser</div>
+    </div>
+    <div class="logo-subtitle" id="pts" style="margin:auto 0 auto auto;font-size:1.1rem;color:var(--neon-yellow)">★ 0 pt</div>
+  </header>
+
+  <div class="main-menu" id="mainMenu">
+    <div class="menu-card" data-section="prerequis">
+      <div class="card-icon">⚠️</div>
+      <div class="card-title">Prérequis — erreurs fréquentes</div>
+      <div class="card-desc">Six confusions qui coûtent cher : <b>=</b> pris pour <b>−</b>, <b>×</b> pour <b>+</b>, le produit, l’inverse, le quotient, le complément <b>1 − p</b>. À faire avant les probabilités.</div>
+    </div>
+    <div class="menu-card" data-section="fractions">
+      <div class="card-icon">➗</div>
+      <div class="card-title">Atelier fractions — avant tout</div>
+      <div class="card-desc">Écriture décimale et pourcentage, addition (même dénominateur), complément <b>1 − p</b>, et fraction sur fraction (pour Bayes). Tout se fait en <b>glissant</b> les fractions.</div>
+    </div>
+    <div class="menu-card" data-section="niv1">
+      <div class="card-icon">🧩</div>
+      <div class="card-title">Niveau 1 — Tableau à double entrée</div>
+      <div class="card-desc">On glisse chaque objet dans le tableau à double entrée : <b>forme</b> (cercle / non cercle) × <b>couleur</b> (rouge / non rouge). Le tableau remplace le comptage à la main.</div>
+    </div>
+    <div class="menu-card" data-section="niv15">
+      <div class="card-icon">🌿</div>
+      <div class="card-title">Niveau 2 — Arbres pondérés</div>
+      <div class="card-desc">Même tableau, mais en <b>arbres</b> : les événements sont déjà placés, il reste à poser les <b>probabilités sur les branches</b> (glisser une fraction). Deux arbres : couleur puis forme, forme puis couleur.</div>
+    </div>
+    <div class="menu-card" data-section="niv2">
+      <div class="card-icon">🔤</div>
+      <div class="card-title">Niveau 3 — Du texte à la probabilité</div>
+      <div class="card-desc">Traduire une phrase en écriture mathématique. Attention à l’ordre : <b>P<sub>B</sub>(A)</b> — c’est <b>B</b>, la condition, qui se place en <b>indice</b>.</div>
+    </div>
+    <div class="menu-card" data-section="niv3">
+      <div class="card-icon">🧮</div>
+      <div class="card-title">Niveau 4 — Probabilités totales</div>
+      <div class="card-desc">Voir B se découper en deux morceaux disjoints : <b>B = (A∩B) ∪ (A∩B̄)</b> — donc P(B) = P(A∩B) + P(Ā∩B).</div>
+    </div>
+    <div class="menu-card" data-section="niv4">
+      <div class="card-icon">🌳</div>
+      <div class="card-title">Niveau 5 — Arbre et inversion (Bayes)</div>
+      <div class="card-desc">Arbre pondéré A → B, puis on <b>inverse l’arbre</b> : B → A. C’est le théorème de Bayes dans sa version simple.</div>
+    </div>
+    <div class="menu-card" data-section="eval">
+      <div class="card-icon">★</div>
+      <div class="card-title">Évaluation</div>
+      <div class="card-desc">Questions tirées au hasard dans les 4 thèmes, copie exportée en .json.</div>
+    </div>
+  </div>
+
+  <section class="section" id="prerequis">
+    <div class="section-header"><div class="section-title">⚠️ Prérequis — erreurs fréquentes</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-prerequis"></div><div class="host" id="host-prerequis"></div>
+  </section>
+  <section class="section" id="fractions">
+    <div class="section-header"><div class="section-title">➗ Atelier fractions</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-fractions"></div><div class="host" id="host-fractions"></div>
+  </section>
+  <section class="section" id="niv1">
+    <div class="section-header"><div class="section-title">🧩 Niveau 1 — Tableau à double entrée</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-niv1"></div><div class="host" id="host-niv1"></div>
+  </section>
+  <section class="section" id="niv15">
+    <div class="section-header"><div class="section-title">🌿 Niveau 2 — Arbres pondérés</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-niv15"></div><div class="host" id="host-niv15"></div>
+  </section>
+  <section class="section" id="niv2">
+    <div class="section-header"><div class="section-title">🔤 Niveau 3 — Du texte à la probabilité</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-niv2"></div><div class="host" id="host-niv2"></div>
+  </section>
+  <section class="section" id="niv3">
+    <div class="section-header"><div class="section-title">🧮 Niveau 4 — Probabilités totales</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-niv3"></div><div class="host" id="host-niv3"></div>
+  </section>
+  <section class="section" id="niv4">
+    <div class="section-header"><div class="section-title">🌳 Niveau 5 — Arbre et inversion (Bayes)</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-niv4"></div><div class="host" id="host-niv4"></div>
+  </section>
+  <section class="section" id="eval">
+    <div class="section-header"><div class="section-title">★ Évaluation</div>
+      <button class="btn btn-back" onclick="showMenu()">← Menu</button></div>
+    <div class="act-bar" id="bar-eval"></div><div class="host" id="host-eval"></div>
+  </section>
+</div>
+
+<script>
+
+window.__E=[]; window.addEventListener("error",function(e){window.__E.push(String(e.message));});
+const $=id=>document.getElementById(id);
+let PTS=0;
+const fmt=(x,d)=>Number(x).toLocaleString("fr-FR",{maximumFractionDigits:(d===undefined?2:d),minimumFractionDigits:0});
+const dec=x=>Number(x).toLocaleString("fr-FR",{maximumFractionDigits:3,minimumFractionDigits:3});
+const pctf=x=>(100*x).toLocaleString("fr-FR",{maximumFractionDigits:1,minimumFractionDigits:1})+" %";
+function addPts(n){PTS+=(n||1);$("pts").textContent="★ "+PTS+" pt"+(PTS>1?"s":"");}
+function showMenu(){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$("mainMenu").style.display="grid";window.scrollTo(0,0);}
+function openLevel(lv){
+  $("mainMenu").style.display="none";
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(lv).classList.add("active"); buildBar(lv); openAct(lv,ACTS[lv][0].id); window.scrollTo(0,0);
+}
+function buildBar(lv){
+  const b=$("bar-"+lv); b.innerHTML="";
+  ACTS[lv].forEach(a=>{const btn=document.createElement("button");btn.className="act-btn";btn.dataset.id=a.id;
+    btn.textContent=a.ico+" "+a.ttl;btn.onclick=()=>openAct(lv,a.id);b.appendChild(btn);});
+}
+function openAct(lv,id){
+  document.querySelectorAll("#bar-"+lv+" .act-btn").forEach(x=>x.classList.toggle("active",x.dataset.id===id));
+  const h=$("host-"+lv); h.innerHTML=""; ACTS[lv].find(a=>a.id===id).render(h);
+}
+/* QCM qui DONNE la réponse (vert +1 pt) */
+function qcm3(host,q,opts,ok,why){
+  // rotation des propositions : la bonne réponse change de place à chaque question
+  window.__QC=(window.__QC||0);
+  const bonne=opts[ok], autres=opts.filter(function(_,i){return i!==ok;});
+  const cible=window.__QC++ % opts.length;
+  const nouveaux=[];
+  for(let i=0;i<opts.length;i++){ nouveaux.push(i===cible?bonne:autres.shift()); }
+  opts=nouveaux; ok=cible;
+  const w=document.createElement("div"); w.className="poll";
+  w.innerHTML='<p style="font-weight:700;margin:0 0 8px">'+q+'</p>';
+  opts.forEach(function(t,i){ const b=document.createElement("button"); b.className="opt"; b.innerHTML=t;
+    b.onclick=function(){ if(w.dataset.done) return; w.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      const fb=w.querySelector(".fb"); b.classList.add("pick");
+      if(i===ok){ fb.style.color="var(--neon-green)"; fb.innerHTML="✅ "+why; addPts(1); w.dataset.done="1"; }
+      else { fb.style.color="var(--neon-red)"; fb.innerHTML="❌ La bonne réponse : "+opts[ok]; } };
+    w.appendChild(b); });
+  w.insertAdjacentHTML("beforeend",'<div class="fb" style="margin-top:8px;font-weight:700"></div>');
+  host.appendChild(w);
+}
+function frac(n,d){ return '<span class="frac"><span class="n">'+n+'</span><span class="d">'+d+'</span></span>'; }
+function PB(A,B){ return 'P<sub>'+B+'</sub>('+A+')'; }
+
+/* ===================== N1 — RANGER (drag & drop) ===================== */
+const FORME={cercle:"cercle",triangle:"triangle",carre:"carré"};
+let PALMODE="std";
+const PAL={ std:{rouge:"#ff3860",autres:["#ff8c00","#39ff14","#38bdf8"]},
+            cvd:{rouge:"#ff2d55",autres:["#4cc9f0","#b388ff","#4361ee"]} };
+function colorOf(it,autres){ return it.rouge ? PAL[PALMODE].rouge : PAL[PALMODE].autres[it.ci%3]; }
+function shapeSVG(it,sz){ const s=sz||30, col=colorOf(it);
+  const c='fill="'+col+'" stroke="#0a0e27" stroke-width="1.8"';
+  if(it.forme==="cercle") return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" '+c+'/></svg>';
+  if(it.forme==="carre")  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 30 30"><rect x="5" y="5" width="20" height="20" rx="2" '+c+'/></svg>';
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 30 30"><polygon points="15,4 26,26 4,26" '+c+'/></svg>';
+}
+function makeItems(){
+  const spec=[["cercle",true,1],["triangle",true,2],["carre",true,1],["cercle",false,4],["triangle",false,1],["carre",false,1]];
+  const it=[]; let n=0;
+  spec.forEach(function(sp){ for(let k=0;k<sp[2];k++){ it.push({id:"o"+(n),forme:sp[0],rouge:sp[1],ci:n%3}); n++; } });
+  for(let i=it.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=it[i]; it[i]=it[j]; it[j]=t; }
+  return it;
+}
+let RZ=null;
+function renderRanger(host){
+  RZ={items:makeItems(),placed:{cr:[],cn:[],nr:[],nn:[]},sel:null,done:false};
+  host.innerHTML=
+    '<div class="info-box">Range chaque objet dans la bonne case : la <b>couleur</b> (rouge / non rouge) <b>et</b> la <b>forme</b> (cercle / non cercle). Glisse-dépose l’objet dans une case, ou clique l’objet puis la case.</div>'+
+    '<div class="p5-bar"><button class="btn btn-back" id="rzPal">🎨 Contraste daltonien</button>'+
+    '<button class="btn btn-back" id="rzReset">↻ Recommencer</button>'+
+    '<span id="rzProg" style="margin-left:auto;font-weight:700;color:var(--neon-yellow)"></span></div>'+
+    '<div class="two">'+
+      '<div class="col"><div class="info-box"><h3>Les objets à ranger</h3><div class="pool" id="rzPool"></div></div></div>'+
+      '<div class="col"><div class="info-box"><h3>Tableau à double entrée</h3>'+
+        '<table class="ctb"><tr><th></th><th>Rouge</th><th>Non rouge</th><th>Total</th></tr>'+
+        '<tr><td class="rh">Cercle</td><td><div class="dz" data-k="cr"></div></td><td><div class="dz" data-k="cn"></div></td><td class="tot" id="tz-c">0</td></tr>'+
+        '<tr><td class="rh">Non cercle</td><td><div class="dz" data-k="nr"></div></td><td><div class="dz" data-k="nn"></div></td><td class="tot" id="tz-n">0</td></tr>'+
+        '<tr><td class="rh">Total</td><td class="tot" id="tz-r">0</td><td class="tot" id="tz-nr">0</td><td class="tot" id="tz-t">0</td></tr>'+
+        '</table></div></div>'+
+    '</div><div id="rzReveal"></div><div class="qcol" id="rzQ" style="max-width:none"></div>';
+  function placedIds(){ const m={}; for(const k in RZ.placed) RZ.placed[k].forEach(function(o){m[o.id]=1;}); return m; }
+  function paint(){
+    const used=placedIds();
+    const pool=host.querySelector("#rzPool"); pool.innerHTML="";
+    RZ.items.forEach(function(it){
+      if(used[it.id]) return;
+      const d=document.createElement("div"); d.className="obj"+(RZ.sel===it.id?" sel":""); d.draggable=true; d.dataset.id=it.id;
+      d.innerHTML=shapeSVG(it,34); d.title=FORME[it.forme]+(it.rouge?" rouge":" non rouge");
+      d.ondragstart=function(e){ e.dataTransfer.setData("text/plain",it.id); d.classList.add("dragging"); };
+      d.ondragend=function(){ d.classList.remove("dragging"); };
+      d.onclick=function(){ RZ.sel=(RZ.sel===it.id?null:it.id); paint(); };
+      pool.appendChild(d);
+    });
+    host.querySelectorAll(".dz").forEach(function(dz){
+      const k=dz.dataset.k; dz.innerHTML="";
+      RZ.placed[k].forEach(function(it){ dz.insertAdjacentHTML("beforeend",shapeSVG(it,26)); });
+    });
+    const n=function(k){return RZ.placed[k].length;};
+    const cr=n("cr"),cn=n("cn"),nr=n("nr"),nn=n("nn");
+    $("tz-c").textContent=cr+cn; $("tz-n").textContent=nr+nn;
+    $("tz-r").textContent=cr+nr; $("tz-nr").textContent=cn+nn;
+    $("tz-t").textContent=cr+cn+nr+nn;
+    $("rzProg").textContent="Rangés : "+(cr+cn+nr+nn)+" / "+RZ.items.length;
+  }
+  function place(id,k){
+    const it=RZ.items.find(function(x){return x.id===id;}); if(!it) return;
+    for(const kk in RZ.placed){ const i=RZ.placed[kk].findIndex(function(x){return x.id===id;}); if(i>=0) RZ.placed[kk].splice(i,1); }
+    const good=(it.forme==="cercle"?"c":"n")+(it.rouge?"r":"n");
+    const dz=host.querySelector('.dz[data-k="'+k+'"]');
+    RZ.sel=null;
+    if(good===k){ RZ.placed[k].push(it); dz.classList.add("ok"); setTimeout(function(){dz.classList.remove("ok");},700); addPts(1); paint(); check(); }
+    else { dz.classList.add("ko"); setTimeout(function(){dz.classList.remove("ko");},700); paint(); }
+  }
+  function check(){
+    const total=RZ.placed.cr.length+RZ.placed.cn.length+RZ.placed.nr.length+RZ.placed.nn.length;
+    if(total<RZ.items.length || RZ.done) return;
+    RZ.done=true; reveal();
+  }
+  function reveal(){
+    const cr=RZ.placed.cr.length,cn=RZ.placed.cn.length,nr=RZ.placed.nr.length,nn=RZ.placed.nn.length, N=cr+cn+nr+nn;
+    const rouge=cr+nr, cercle=cr+cn;
+    host.querySelector("#rzReveal").innerHTML=
+      '<div class="info-box" style="border-left-color:var(--neon-green)"><b>Rangement terminé !</b> Les 4 cases se comptent, et les marges donnent les totaux.</div>'+
+      '<table class="tbl2"><tr><th></th><th>Rouge</th><th>Non rouge</th><th>Total</th></tr>'+
+      '<tr><td><b>Cercle</b></td><td>'+cr+'</td><td>'+cn+'</td><td><b>'+cercle+'</b></td></tr>'+
+      '<tr><td><b>Non cercle</b></td><td>'+nr+'</td><td>'+nn+'</td><td><b>'+(nr+nn)+'</b></td></tr>'+
+      '<tr><td><b>Total</b></td><td><b>'+rouge+'</b></td><td><b>'+(cn+nn)+'</b></td><td><b>'+N+'</b></td></tr></table>'+
+      '<div class="info-box" style="border-left-color:var(--neon-yellow)"><b>Les probabilités, maintenant.</b> Le tableau donne les <b>effectifs</b> ; les probabilités se calculent avec eux. Réponds aux questions ci-dessous : c’est toi qui écris chaque quotient, il n’est pas affiché.</div>';
+    const q=host.querySelector("#rzQ");
+    qcm3(q,"Quelle est la probabilité qu’un objet pris au hasard soit <b>rouge</b> ? &nbsp;(écriture : <b>P(rouge)</b>)",[frac(rouge,N),frac(cr,N),frac(cercle,N)],0,
+      "P(rouge) = "+frac("nombre de rouges","nombre total")+" = "+frac(rouge,N)+" = "+dec(rouge/N)+".");
+    qcm3(q,"Probabilité que l’objet soit <b>rouge et</b> un cercle ? &nbsp;(écriture : <b>P(rouge ∩ cercle)</b>)",[frac(cr,N),frac(rouge,N),frac(cr,rouge)],0,
+      "L’intersection décrit les objets <b>à la fois</b> rouges <b>et</b> cercles : "+frac(cr,N)+" = "+dec(cr/N)+".");
+    qcm3(q,"On sait que l’objet est <b>rouge</b>. Probabilité qu’il soit un cercle ? &nbsp;(écriture : <b>"+PB("cercle","rouge")+"</b>)",[frac(cr,rouge),frac(cr,N),frac(cr,cercle)],0,
+      "On se restreint aux <b>'+rouge+' objets rouges</b> : "+frac(cr,rouge)+" = "+dec(cr/rouge)+". C’est "+PB("cercle","rouge")+".");
+    qcm3(q,"Que se passe-t-il quand on <b>conditionne</b> par « rouge » ?",
+      ["Le découpage change : le « tout » devient la ligne/colonne « rouge »","Rien ne change, c’est le même tableau","On multiplie toutes les cases par 4"],0,
+      "Conditionner, c’est <b>changer d’univers</b> : on ne regarde plus les "+N+" objets, mais seulement les "+rouge+" objets rouges.");
+  }
+  host.querySelectorAll(".dz").forEach(function(dz){
+    dz.ondragover=function(e){ e.preventDefault(); dz.classList.add("over"); };
+    dz.ondragleave=function(){ dz.classList.remove("over"); };
+    dz.ondrop=function(e){ e.preventDefault(); dz.classList.remove("over"); place(e.dataTransfer.getData("text/plain"),dz.dataset.k); };
+    dz.onclick=function(){ if(RZ.sel) place(RZ.sel,dz.dataset.k); };
+  });
+  host.querySelector("#rzPal").onclick=function(){
+    PALMODE=(PALMODE==="std")?"cvd":"std";
+    this.textContent=(PALMODE==="cvd")?"🎨 Palette rouge/vert (défaut)":"🎨 Contraste daltonien";
+    paint();
+  };
+  host.querySelector("#rzReset").onclick=function(){ renderRanger(host); };
+  paint();
+}
+
+/* ===================== N2 — TEXTE → PROBABILITÉ ===================== */
+function renderTraduire(host){
+  host.innerHTML=
+    '<div class="warnbox"><b>Attention à la notation française.</b><br>'+
+    '<b>P<sub>B</sub>(A)</b> se lit « probabilité de <b>A</b> sachant <b>B</b> » : <b>B est la condition</b>, écrite en <b>indice</b>.<br>'+
+    'Ne confonds pas les deux sens : <b>P<sub>B</sub>(A) ≠ P<sub>A</sub>(B)</b> en général — le premier se lit « A sachant B », le second « B sachant A ».</div>'+
+    (function(){const it=makeItems();
+      const cr=it.filter(i=>i.forme==="cercle"&&i.rouge).length,
+            cn=it.filter(i=>i.forme==="cercle"&&!i.rouge).length,
+            nr=it.filter(i=>i.forme!=="cercle"&&i.rouge).length,
+            nn=it.filter(i=>i.forme!=="cercle"&&!i.rouge).length;
+      return '<table class="tbl2"><tr><th></th><th>Rouge</th><th>Non rouge</th><th>Total</th></tr>'+
+        '<tr><td><b>Cercle</b></td><td>'+cr+'</td><td>'+cn+'</td><td><b>'+(cr+cn)+'</b></td></tr>'+
+        '<tr><td><b>Non cercle</b></td><td>'+nr+'</td><td>'+nn+'</td><td><b>'+(nr+nn)+'</b></td></tr>'+
+        '<tr><td><b>Total</b></td><td><b>'+(cr+nr)+'</b></td><td><b>'+(cn+nn)+'</b></td><td><b>'+(cr+cn+nr+nn)+'</b></td></tr></table>';})()+
+    '<p class="logo-subtitle">On reprend le tableau de l’activité « Ranger les objets ».</p>'+
+    '<div class="info-box"><h3>À toi : nommer les nœuds de l’arbre</h3>'+
+      'Les nœuds sont des cases vides, les feuilles restent à écrire. Glisse <b>R</b> (rouge), <b>R̄</b> (non rouge), <b>C</b> (cercle) et <b>C̄</b> (non cercle) dans les cases.'+
+      '<div class="treewrap" id="trTree" style="max-width:640px"></div>'+
+      '<div class="chips small" id="trChips"></div>'+
+      '<div id="trMsg" style="margin-top:8px;font-weight:700"></div>'+
+      '<div class="qcol q2col" id="trQ" style="max-width:none"></div></div>';
+  const q=host.querySelector("#trQ");
+  qcm3(q,"« <i>Sachant que l’objet est rouge, quelle est la probabilité que ce soit un cercle ?</i> » — quelle écriture ?",
+    [PB("cercle","rouge"),PB("rouge","cercle"),"P(rouge ∩ cercle)","P(rouge) × P(cercle)"],0,
+    "La condition annoncée est « rouge » : elle se place en indice → "+PB("cercle","rouge")+".");
+  qcm3(q,"« <i>Sachant que l’objet est un cercle, quelle est la probabilité qu’il soit rouge ?</i> » — quelle écriture ?",
+    [PB("rouge","cercle"),PB("cercle","rouge"),"P(cercle) × P(rouge)",frac("P(cercle ∩ rouge)","10")],0,
+    "Ici la condition est « cercle » → "+PB("rouge","cercle")+". L’ordre a changé, la valeur aussi !");
+  qcm3(q,"Dans l’écriture <b>P<sub>B</sub>(A)</b>, qui est la <b>condition</b> ?",
+    ["B (l’indice)","A (l’argument)","Cela dépend du contexte"],0,
+    "L’indice est toujours la condition : on se place d’abord dans B, puis on regarde A.");
+  qcm3(q,"<b>P<sub>rouge</sub>(cercle)</b> = ?",[frac(1,4)+" = "+dec(0.25),frac(1,10)+" = "+dec(0.1),frac(1,5)+" = "+dec(0.2)],0,
+    "On se restreint aux 4 objets rouges, dont 1 est un cercle : "+frac(1,4)+" = "+dec(0.25)+". Formule : "+PB("cercle","rouge")+" = "+frac("P(rouge ∩ cercle)","P(rouge)")+".");
+  qcm3(q,"Et <b>P<sub>cercle</sub>(rouge)</b> ?",[frac(1,5)+" = "+dec(0.2),frac(1,4)+" = "+dec(0.25),frac(5,4)],0,
+    "Cette fois on se restreint aux 5 cercles, dont 1 est rouge : "+frac(1,5)+" = "+dec(0.2)+". <b>Le conditionnement n’est pas symétrique.</b>");
+  qcm3(q,"Comment se lit <b>P<sub>cercle</sub>(rouge)</b> ?",
+    ["la probabilité que l’objet soit rouge, sachant qu’il est un cercle","la probabilité que l’objet soit un cercle, sachant qu’il est rouge","la probabilité que l’objet soit rouge et cercle"],0,
+    "L’indice donne la condition : on se place parmi les cercles, puis on regarde la couleur.");
+
+  // --- arbre à compléter : les événements sur les nœuds, les feuilles laissées vides
+  (function(){
+    const R=[40,150], N1=[[190,80],[190,220]], N2=[[350,40],[350,120],[350,180],[350,260]];
+    const FEU=[[470,20],[470,100],[470,160],[470,240]];
+    const pos=xy=>({left:(xy[0]/5)+"%", top:(xy[1]/3)+"%"});
+    let h='<svg viewBox="0 0 500 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">';
+    N1.forEach(function(n){ h+='<line x1="'+R[0]+'" y1="'+R[1]+'" x2="'+n[0]+'" y2="'+n[1]+'" stroke="#8ab4ff" stroke-width="2"/>'; });
+    N1.forEach(function(n,k){ [0,1].forEach(function(m){
+      const c=N2[k*2+m];
+      h+='<line x1="'+n[0]+'" y1="'+n[1]+'" x2="'+c[0]+'" y2="'+c[1]+'" stroke="#8ab4ff" stroke-width="2"/>';
+      const f=FEU[k*2+m];
+      h+='<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+f[0]+'" y2="'+f[1]+'" stroke="#8ab4ff" stroke-width="2" stroke-dasharray="4 4"/>';
+    }); });
+    h+='</svg>';
+    h+='<div class="tnode" style="left:8%;top:50%">•</div>';
+    const cells=[];
+    N1.forEach(function(n,k){ const P=pos(n); cells.push([P,'n1-'+k]); });
+    N2.forEach(function(n,k){ const P=pos(n); cells.push([P,'n2-'+k]); });
+    cells.forEach(function(c){ h+='<div class="mini" data-nd="'+c[1]+'" style="position:absolute;left:'+c[0].left+';top:'+c[0].top+';transform:translate(-50%,-50%);min-width:56px;height:34px;font-size:1.05rem;border:1.8px dashed var(--glass-border);border-radius:8px;display:flex;align-items:center;justify-content:center"></div>'; });
+    FEU.forEach(function(f,k){ const P=pos(f);
+      h+='<div class="mini" data-feuille="'+k+'" style="position:absolute;left:'+P.left+';top:'+P.top+';transform:translate(-50%,-50%);min-width:44px;height:30px;border:1.5px solid var(--glass-border);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.55">?</div>'; });
+    const tw=host.querySelector("#trTree"); tw.innerHTML=h;
+    const ATTENDU=["R","R̄","C","C̄","C","C̄"];
+    const CHIPS=["R","R̄","C","C̄","C","C̄"];
+    let SEL=null;
+    const pool=host.querySelector("#trChips");
+    CHIPS.slice().sort(function(){return Math.random()-0.5;}).forEach(function(lab){
+      const d=document.createElement("div"); d.className="chip"; d.draggable=true; d.dataset.lab=lab; d.textContent=lab;
+      d.ondragstart=function(e){ e.dataTransfer.setData("text/plain",lab); SEL=d; };
+      d.onclick=function(){ pool.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel");}); SEL=d; d.classList.add("sel"); };
+      pool.appendChild(d);
+    });
+    const cases=Array.from(tw.querySelectorAll(".mini[data-nd]"));
+    cases.forEach(function(cell,idx){
+      function pose(lab,chip){
+        if(!chip) return;
+        cell.textContent=lab;
+        if(lab===ATTENDU[idx]){ cell.classList.add("ok"); chip.classList.add("used"); chip.draggable=false; addPts(1); }
+        else { cell.classList.add("ko"); setTimeout(function(){ cell.textContent=""; cell.classList.remove("ko"); },800); }
+        if(cases.every(function(x){return x.classList.contains("ok");})){
+          const m=host.querySelector("#trMsg");
+          m.style.color="var(--neon-green)";
+          m.textContent="Arbre nommé : R et R̄ (rouge / non rouge) au premier niveau, C et C̄ (cercle / non cercle) au second. Les feuilles (en pointillés) restent à écrire : ce sont les issues.";
+        }
+      }
+      cell.ondragover=function(e){ e.preventDefault(); };
+      cell.ondrop=function(e){ e.preventDefault(); pose(e.dataTransfer.getData("text/plain"),SEL); };
+      cell.onclick=function(){ if(SEL){ pose(SEL.dataset.lab,SEL); SEL=null; } };
+    });
+  })();
+}
+
+/* ===================== N3 — PROBABILITÉS TOTALES ===================== */
+let MOD={pA:0.40,qA:0.75,qN:0.30};
+function mod(){ const pA=MOD.pA,qA=MOD.qA,qN=MOD.qN;
+  const AB=pA*qA, AnB=pA*(1-qA), nAB=(1-pA)*qN, nAnB=(1-pA)*(1-qN);
+  const pB=AB+nAB, pnB=1-pB;
+  return {pA,qA,qN,AB,AnB,nAB,nAnB,pB,pnB,pBa:pB>0?AB/pB:0,pBna:pnB>0?AnB/pnB:0}; }
+/* arbre pondéré à 4 feuilles : vertes = B, orange = B̄ ; hlt = null | 'B' | 'nB' */
+function arbreTotaux(hlt){
+  const d=mod();
+  const W=680,H=410, GRN='#39ff14', ORG='#ff8c00', CY='#00f0ff', MAG='#ff2bd6';
+  const X0=44,Y0=200, X1=170, X2=392, BW=274, BH=46;
+  const yA=104, yN=296, yBox=[44,148,232,336];
+  const fam=['B','nB','B','nB'], ySrc=[yA,yA,yN,yN];
+  const cb=function(y){ return y+BH/2; };
+  const colF=function(f){ return f==='B'?GRN:ORG; };
+  const op=function(f){ if(!hlt) return .92; if(f==='all') return 1; return (f===hlt)?1:.14; };
+  const sub=function(m,s,r){ return m+'<tspan baseline-shift="sub" font-size="9">'+s+'</tspan>'+r; };
+  const T=function(x,y,t,c,sz,a,o){ return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+(sz||12)+'" font-weight="800" text-anchor="'+(a||"middle")+'" fill-opacity="'+(o===undefined?1:o)+'">'+t+'</text>'; };
+  const L=['<rect width="'+W+'" height="'+H+'" fill="#061826"/>'];
+  /* niveau 1 : les deux branches servent à B comme à B̄ -> toujours allumées */
+  L.push('<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+yA+'" stroke="'+CY+'" stroke-width="3.4" stroke-opacity="'+op('all')+'" stroke-linecap="round"/>');
+  L.push('<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+yN+'" stroke="'+MAG+'" stroke-width="3.4" stroke-opacity="'+op('all')+'" stroke-linecap="round"/>');
+  L.push(T(96,(Y0+yA)/2-10,'P(A) = '+dec(d.pA),CY,12,'end'));
+  L.push(T(96,(Y0+yN)/2+26,'P(Ā) = '+dec(1-d.pA),MAG,12,'end'));
+  /* niveau 2 : une droite par feuille, couleur de la famille (B ou B̄) */
+  [0,1,2,3].forEach(function(i){
+    const f=fam[i];
+    L.push('<line x1="'+X1+'" y1="'+ySrc[i]+'" x2="'+X2+'" y2="'+cb(yBox[i])+'" stroke="'+colF(f)+'" stroke-width="'+(hlt===f?4.6:3)+'" stroke-opacity="'+op(f)+'" stroke-linecap="round"/>');
+  });
+  L.push('<circle cx="'+X0+'" cy="'+Y0+'" r="7" fill="#f0f4ff"/>');
+  L.push('<circle cx="'+X1+'" cy="'+yA+'" r="6" fill="'+CY+'" fill-opacity="'+op('all')+'"/>');
+  L.push('<circle cx="'+X1+'" cy="'+yN+'" r="6" fill="'+MAG+'" fill-opacity="'+op('all')+'"/>');
+  /* les evenements, ecrits sur les noeuds */
+  L.push(T(X1-14, yA+6, 'A', CY, 16, 'end'));
+  L.push(T(X1-14, yN+6, '\u0100', MAG, 16, 'end'));
+  [0,1,2,3].forEach(function(i){
+    const f=fam[i], c=colF(f), yc=cb(yBox[i]);
+    L.push('<circle cx="'+X2+'" cy="'+yc+'" r="4.5" fill="'+c+'" fill-opacity="'+op(f)+'"/>');
+    L.push(T(X2-12, yc+5, (f==='B'?'B':'B\u0304'), c, 14, 'end', op(f)));
+  });
+  /* probabilités conditionnelles, le long des branches */
+  const qL=[d.qA,1-d.qA,d.qN,1-d.qN], pL=[d.pA,d.pA,1-d.pA,1-d.pA];
+  const posY=[78,156,262,342];
+  [0,1,2,3].forEach(function(i){
+    L.push(T((X1+X2)/2, posY[i], sub('P', i<2?'A':'Ā', (i%2===0?'(B)':'(B̄)')+' = '+dec(qL[i])), colF(fam[i]), 12, 'middle', op(fam[i])));
+  });
+  /* les 4 feuilles : A∩B et Ā∩B ont LA MÊME couleur (ce sont elles qui font B) */
+  const nm=['A ∩ B','A ∩ B̄','Ā ∩ B','Ā ∩ B̄'], vl=[d.AB,d.AnB,d.nAB,d.nAnB];
+  [0,1,2,3].forEach(function(i){
+    const f=fam[i], c=colF(f), o=op(f), y=yBox[i];
+    L.push('<rect x="'+X2+'" y="'+y+'" width="'+BW+'" height="'+BH+'" rx="10" fill="'+c+'" fill-opacity="'+(o*0.16).toFixed(2)+'" stroke="'+c+'" stroke-width="'+(hlt===f?2.6:1.3)+'" stroke-opacity="'+o+'"/>');
+    L.push(T(X2+14, y+20, nm[i], c, 14, 'start', o));
+    L.push(T(X2+BW-14, y+20, dec(vl[i]), c, 15, 'end', o));
+    L.push(T(X2+14, y+38, (i<2?'P(A) × ':'P(Ā) × ')+sub('P', i<2?'A':'Ā', (i%2===0?'(B)':'(B̄)'))+' = '+fmt(pL[i],2)+' × '+fmt(qL[i],2), '#a8b2d1', 11, 'start', o));
+  });
+  /* légende */
+  L.push(T(14, 26, '🟩 les 2 feuilles vertes = B', GRN, 13, 'start'));
+  L.push(T(14, 46, '🟧 les 2 feuilles orange = B̄', ORG, 13, 'start'));
+  L.push(T(W-14, 26, '4 feuilles = tout l’univers', '#a8b2d1', 12, 'end'));
+  return '<svg class="schema" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+L.join("")+'</svg>';
+}
+function renderTotales(host){
+  let hlt=null;
+  host.innerHTML=
+    '<div class="info-box">L’arbre découpe l’univers en <b>4 feuilles</b>. Regarde les <b>couleurs</b> :<br>'+
+    'les deux feuilles <b style="color:#39ff14">vertes</b> forment ensemble l’événement <b>B</b> ; les deux feuilles <b style="color:#ff8c00">orange</b> forment <b>B̄</b>.<br>'+
+    'Donc <b>P(B)</b>, c’est <b>la somme des deux feuilles vertes</b>.</div>'+
+    '<div class="p5-bar"><button class="btn btn-back" id="toShowB">🟩 Montrer B (ses 2 feuilles)</button>'+
+      '<button class="btn btn-back" id="toShowN">🟧 Montrer B̄ (ses 2 feuilles)</button>'+
+      '<button class="btn btn-back" id="toShow0">Afficher tout</button></div>'+
+    '<div class="two">'+
+      '<div class="col">'+
+        '<div id="toTree"></div>'+
+        '<div class="p5-bar"><label>P(A) = <b id="lA" style="color:var(--neon-cyan)"></b><input type="range" id="sA" min="5" max="95" step="5" value="40" style="width:100%"></label></div>'+
+        '<div class="p5-bar"><label>P<sub>A</sub>(B) = <b id="lQA" style="color:#39ff14"></b><input type="range" id="sQA" min="0" max="100" step="5" value="75" style="width:100%"></label></div>'+
+        '<div class="p5-bar"><label>P<sub>Ā</sub>(B) = <b id="lQN" style="color:#39ff14"></b><input type="range" id="sQN" min="0" max="100" step="5" value="30" style="width:100%"></label></div>'+
+      '</div>'+
+      '<div class="col"><div id="toSum"></div></div>'+
+    '</div>'+
+    '<div class="qcol" id="toQ" style="max-width:none"></div>';
+  function sync(){
+    MOD.pA=+$("sA").value/100; MOD.qA=+$("sQA").value/100; MOD.qN=+$("sQN").value/100;
+    const d=mod();
+    $("lA").textContent=pctf(MOD.pA); $("lQA").textContent=pctf(MOD.qA); $("lQN").textContent=pctf(MOD.qN);
+    $("toTree").innerHTML=arbreTotaux(hlt);
+    $("toSum").innerHTML=
+      '<div class="info-box" style="border-left-color:#39ff14">'+
+        '<b style="color:#39ff14">P(B)</b> = <b style="color:#39ff14">P(A∩B)</b> + <b style="color:#39ff14">P(Ā∩B)</b><br>'+
+        '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= '+dec(d.AB)+' + '+dec(d.nAB)+' = <b style="color:#39ff14;font-size:1.2em">'+dec(d.pB)+'</b></div>'+
+      '<div class="info-box" style="border-left-color:#ff8c00">'+
+        '<b style="color:#ff8c00">P(B̄)</b> = <b style="color:#ff8c00">P(A∩B̄)</b> + <b style="color:#ff8c00">P(Ā∩B̄)</b><br>'+
+        '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= '+dec(d.AnB)+' + '+dec(d.nAnB)+' = <b style="color:#ff8c00;font-size:1.2em">'+dec(d.pnB)+'</b></div>'+
+      '<div class="info-box" style="border-left-color:var(--neon-cyan)">'+
+        '<b>Sur une branche, on multiplie</b> : P(A∩B) = P(A) × '+PB('B','A')+' = '+fmt(MOD.pA,2)+' × '+fmt(MOD.qA,2)+' = '+dec(d.AB)+'.<br>'+
+        '<b>Entre les feuilles, on additionne</b> : c’est la formule des <b>probabilités totales</b>.<br>'+
+        '<span style="color:#a8b2d1">Vérification : P(B) + P(B̄) = '+dec(d.pB)+' + '+dec(d.pnB)+' = 1.</span></div>';
+  }
+  ["sA","sQA","sQN"].forEach(function(id){ $(id).oninput=sync; });
+  $("toShowB").onclick=function(){ hlt=(hlt==='B')?null:'B';
+    this.style.borderColor=(hlt==='B')?'#39ff14':''; $("toShowN").style.borderColor=''; sync(); };
+  $("toShowN").onclick=function(){ hlt=(hlt==='nB')?null:'nB';
+    this.style.borderColor=(hlt==='nB')?'#ff8c00':''; $("toShowB").style.borderColor=''; sync(); };
+  $("toShow0").onclick=function(){ hlt=null; $("toShowB").style.borderColor=''; $("toShowN").style.borderColor=''; sync(); };
+  sync();
+  const q=host.querySelector("#toQ");
+  qcm3(q,"Dans l’arbre, combien de <b>feuilles</b> composent l’événement <b>B</b> ?",
+    ["2 : A∩B et Ā∩B (les feuilles vertes)","1 : A∩B","4 : toutes les feuilles"],0,
+    "B est réalisé dès que la feuille contient B : deux feuilles vertes, celle qui passe par A et celle qui passe par Ā.");
+  qcm3(q,"Comment obtient-on <b>P(B)</b> à partir de l’arbre ?",
+    ["on additionne les probabilités de ses 2 feuilles","on multiplie les probabilités de ses 2 feuilles","on prend la plus grande des 2 feuilles"],0,
+    "Les deux feuilles qui forment B ne se recouvrent pas : on <b>additionne</b>. Sur chacune, on a d’abord <b>multiplié</b> le long des branches.");
+  qcm3(q,"Si P(A) = 0,4, P<sub>A</sub>(B) = 0,75 et P<sub>Ā</sub>(B) = 0,30, alors P(B) = ?",
+    ["0,48", "0,75", "0,30"],0,
+    "Feuille verte 1 : 0,4 × 0,75 = 0,30. Feuille verte 2 : 0,6 × 0,30 = 0,18. Somme : 0,30 + 0,18 = <b>0,48</b>.");
+}
+
+/* ===================== N4 — ARBRE ET INVERSION (BAYES) ===================== */
+function treeSVG(inv){
+  const d=mod(), W=560,H=380, x0=54,x1=228,x2=440;
+  const seg=function(a,b,c,w){ return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+(w||2.4)+'" stroke-linecap="round"/>'; };
+  const lab=function(x,y,t,c,sz,an){ return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+(sz||12)+'" font-weight="700" text-anchor="'+(an||"middle")+'">'+t+'</text>'; };
+  const CY="#00f0ff", MG="#ff2bd6", YL="#ffe600", GR="#39ff14", OR="#ff8c00";
+  let s='<svg class="schema" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="#061826"/>';
+  const ym=(120+280)/2;
+  const l1=[120,280], l2=[64,168,232,336];
+  const n1=inv?["B","B̄"]:["A","Ā"];
+  const p1=inv?[d.pB,d.pnB]:[d.pA,1-d.pA];
+  const c1=inv?[CY,MG]:[CY,MG];
+  const p2=inv?[d.pBa,d.pBna,d.pnBna,d.pnBa] : [d.qA,1-d.qA,d.qN,1-d.qN];
+  const n2=inv?["A","Ā","A","Ā"]:["B","B̄","B","B̄"];
+  const leaf=inv?["B∩A","B∩Ā","B̄∩A","B̄∩Ā"]:["A∩B","A∩B̄","Ā∩B","Ā∩B̄"];
+  const val=inv?[d.AB,d.nAB,d.AnB,d.nAnB]:[d.AB,d.AnB,d.nAB,d.nAnB];
+  s+='<circle cx="'+x0+'" cy="'+ym+'" r="6" fill="#f0f4ff"/>';
+  s+=seg([x0,ym],[x1,l1[0]],c1[0],3)+seg([x0,ym],[x1,l1[1]],c1[1],3);
+  s+=lab(x1-6,l1[0]-10,n1[0]+" ("+dec(p1[0])+")",c1[0],13,"end");
+  s+=lab(x1-6,l1[1]-10,n1[1]+" ("+dec(p1[1])+")",c1[1],13,"end");
+  s+=lab(x1,l1[0],n1[0],c1[0],16)+lab(x1,l1[1],n1[1],c1[1],16);
+  s+=seg([x1,l1[0]],[x2,l2[0]],c1[0],3)+seg([x1,l1[0]],[x2,l2[1]],"#4b5563",2);
+  s+=seg([x1,l1[1]],[x2,l2[2]],c1[1],3)+seg([x1,l1[1]],[x2,l2[3]],"#4b5563",2);
+  s+=lab((x1+x2)/2,l2[0]-6,dec(p2[0]),GR,12)+lab((x1+x2)/2,l2[1]-6,dec(p2[1]),"#a8b2d1",12);
+  s+=lab((x1+x2)/2,l2[2]-6,dec(p2[2]),OR,12)+lab((x1+x2)/2,l2[3]-6,dec(p2[3]),"#a8b2d1",12);
+  for(let i=0;i<4;i++){
+    s+=lab(x2+10,l2[i],leaf[i],YL,12,"start")+lab(x2+10,l2[i]+15,dec(val[i]),CY,12,"start");
+  }
+  s+='<text x="'+(W-12)+'" y="20" fill="#a8b2d1" font-size="12" text-anchor="end">'+(inv?"arbre INVERSÉ : on part de B":"arbre naturel : on part de A")+'</text>';
+  s+='</svg>';
+  return s;
+}
+// ============================================================
+// INVERSION — test de dépistage, autonome, en 5 pavés
+// ============================================================
+// ============================================================
+// INVERSION — dépistage : consignes claires, 2 arbres, 5 pavés, 2 animations
+// ============================================================
+const DEP={pM:0.02,pTM:0.95,pTnM:0.05};
+function depVals(){
+  const pMT=DEP.pM*DEP.pTM, pMbT=(1-DEP.pM)*DEP.pTnM, pT=pMT+pMbT;
+  return {pMT:pMT,pMbT:pMbT,pT:pT,pTb:1-pT,pMT_:pMT/pT,pTMb_bis:0.95};
+}
+// -- animation « foule » : palette lisible par les daltoniens (bleu / orange / gris)
+const CB={sain:"#FFE600", malade:"#39FF14", neutre:"#9AA7B8", pos:"#E03131", neg:"#FFFFFF"};
+const FOUILLE_CSS='<style>'
+ +'.pers{position:absolute;width:12px;height:18px;transition:left 1.2s ease,top 1.2s ease,background .4s}'
+ +'.pers::before{content:"";position:absolute;left:2px;top:0;width:8px;height:8px;border-radius:50%;background:var(--c);transition:background .4s}'
+ +'.pers::after{content:"";position:absolute;left:0;top:9px;width:12px;height:9px;border-radius:5px 5px 2px 2px;background:var(--c);transition:background .4s}'
+ +'.pers.positif{box-shadow:0 0 0 2px '+CB.pos+';border-radius:50%}'
+ +'.pers.negatif{box-shadow:0 0 0 2px #fff;border-radius:50%}'
+ +'.pers.revele{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}'
+ +'.pers.revele::before{outline:2px solid #fff;outline-offset:1px}'
+ +'</style>';
+
+function foule(etapes){
+  const ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;background:rgba(3,10,20,.86);z-index:9999;display:flex;align-items:center;justify-content:center";
+  const box=document.createElement("div");
+  box.style.cssText="position:relative;width:min(960px,94vw);height:min(540px,82vh);background:#061826;border:2px solid #2E74B5;border-radius:16px;overflow:hidden";
+  const legende = etapes.mode==="test"
+    ? '<div><span style="display:inline-block;width:16px;height:9px;border-radius:3px;background:'+CB.neutre+';vertical-align:0"></span> <b>gris</b> = état inconnu</div>'
+      +'<div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid '+CB.pos+';vertical-align:-3px"></span> cercle <b>rouge</b> = positif</div>'
+      +'<div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;vertical-align:-3px"></span> cercle <b>blanc</b> = négatif</div>'
+    : '<div><span style="display:inline-block;width:16px;height:9px;border-radius:3px;background:'+CB.sain+';vertical-align:0"></span> <b>jaune</b> = pas malade</div>'
+      +'<div><span style="display:inline-block;width:16px;height:9px;border-radius:3px;background:'+CB.malade+';vertical-align:0"></span> <b>vert</b> = malade</div>'
+      +'<div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid '+CB.pos+';vertical-align:-3px"></span> cercle <b>rouge</b> = test positif</div>'
+      +'<div><span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;vertical-align:-3px"></span> cercle <b>blanc</b> = test négatif</div>';
+  box.innerHTML=FOUILLE_CSS
+   +'<div style="position:absolute;left:0;right:0;top:8px;text-align:center;font:700 15px system-ui;color:#cfe3ff">'+etapes.titre+'</div>'
+   +'<div style="position:absolute;left:58%;top:8%;bottom:8%;width:3px;background:#8ab4ff"></div>'
+   +'<div style="position:absolute;left:58%;top:3%;transform:translateX(-50%);font:800 13px system-ui;color:#8ab4ff;letter-spacing:.14em">TEST</div>'
+   +'<div style="position:absolute;left:14px;top:34px;font:700 12px system-ui;color:#cfe3ff;line-height:1.9">'+legende+'</div>'
+   +'<div id="flMsg" style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 14px system-ui;color:#39ff14"></div>';
+  const fermer=document.createElement("button");
+  fermer.textContent="✕ Fermer"; fermer.className="btn btn-back";
+  fermer.style.cssText="position:absolute;right:12px;top:10px";
+  fermer.onclick=function(){ ov.remove(); };
+  box.appendChild(fermer);
+  if(etapes.mode==="test"){
+    const rev=document.createElement("button");
+    rev.textContent="👁 Révéler les malades"; rev.className="btn btn-back";
+    rev.style.cssText="position:absolute;right:12px;top:74px";
+    rev.onclick=function(){
+      box.querySelectorAll('.pers[data-malade="1"]').forEach(function(d){
+        d.classList.add("revele"); d.style.setProperty("--c",CB.malade);
+      });
+      box.querySelector("#flMsg").innerHTML='Les malades sont entourés de <b>blanc</b> : on voit que la plupart des positifs ne sont <b>pas</b> malades.';
+    };
+    box.appendChild(rev);
+  }
+  ov.appendChild(box); document.body.appendChild(ov);
+
+  // Échantillon construit pour que les QUATRE cas soient toujours visibles :
+  // 2 malades (1 dépisté, 1 raté) et 5 faux positifs parmi les bien portants.
+  const N=100, nbMal=2, nbFN=1, nbFP=Math.round((N-nbMal)*DEP.pTnM);
+  const ordre=Array.from({length:N},function(_,i){return i;});
+  for(let i=ordre.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ordre[i];ordre[i]=ordre[j];ordre[j]=t;}
+  const setMal={}, setPos={};
+  ordre.slice(0,nbMal).forEach(function(i){setMal[i]=1;});
+  // tests : tous les malades positifs sauf nbFN ; nbFP bien portants positifs
+  const malades=ordre.slice(0,nbMal), sains=ordre.slice(nbMal);
+  malades.forEach(function(i,k){ setPos[i]=(k<nbFN)?0:1; });   // le 1er malade est un faux négatif
+  sains.slice(0,nbFP).forEach(function(i){ setPos[i]=1; });
+
+  const gens=[];
+  for(let i=0;i<N;i++){
+    const malade=!!setMal[i];
+    const d=document.createElement("div");
+    d.className="pers";
+    d.dataset.malade=malade?"1":"0";
+    d.dataset.pos=setPos[i]?"1":"0";
+    d.style.setProperty("--c", etapes.mode==="test" ? CB.neutre : (malade?CB.malade:CB.sain));
+    box.appendChild(d); gens.push(d);
+  }
+  function placer(liste,x0,y0,cols,dx,dy){
+    liste.forEach(function(d,i){
+      d.style.left=(x0+(i%cols)*dx).toFixed(2)+"%";
+      d.style.top=(y0+Math.floor(i/cols)*dy).toFixed(2)+"%";
+    });
+  }
+  placer(gens,4,21,8,2.3,6.0);
+
+  setTimeout(function(){
+    placer(gens,47.5,21,3,1.6,4.2);
+    box.querySelector("#flMsg").textContent=etapes.msg1;
+  },350);
+
+  setTimeout(function(){
+    const pos=[],neg=[]; let posMal=0;
+    gens.forEach(function(d){
+      const positif=d.dataset.pos==="1";
+      d.dataset.test=positif?"1":"0";
+      d.classList.add(positif?"positif":"negatif");
+      if(positif){ pos.push(d); if(d.dataset.malade==="1") posMal++; } else neg.push(d);
+    });
+    placer(pos,61,22,10,3.5,7.0);
+    placer(neg,61,52,10,3.5,4.4);
+    const v=depVals();
+    box.querySelector("#flMsg").innerHTML=etapes.msg2
+      +" — <b>"+pos.length+"</b> positifs · <b>"+neg.length+"</b> négatifs"
+      +(etapes.mode==="test"?"":' · P(T) = '+v.pT.toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3}))
+      +(etapes.mode==="test"?" · les cercles disent le <b>résultat du test</b>, pas l’état réel."
+        :' · les quatre cas sont représentés : dépisté, <b>raté</b>, faux positif, vrai négatif.');
+  },2000);
+}
+
+function renderInversion(host){
+  const v=depVals();
+  const d3=function(x){ return x.toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3}); };
+  const pM=DEP.pM, pTM=DEP.pTM, pTnM=DEP.pTnM, pMb=1-DEP.pM, pTMb=1-DEP.pTM, pTMb2=1-DEP.pTnM;
+  const G='#39ff14', O='#ff8c00', C='#00f0ff', M='#ff2bd6';
+
+  function tree(id,labels,slots){
+    let g='<svg viewBox="0 0 520 250" style="position:absolute;inset:0;width:100%;height:100%">';
+    g+='<line x1="30" y1="125" x2="170" y2="55" stroke="'+C+'" stroke-width="3"/>';
+    g+='<line x1="30" y1="125" x2="170" y2="195" stroke="'+M+'" stroke-width="3"/>';
+    [[170,55,330,20,G],[170,55,330,90,O],[170,195,330,160,G],[170,195,330,230,O]].forEach(function(l){
+      g+='<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" stroke="'+l[4]+'" stroke-width="3"/>';
+    });
+    g+='<circle cx="30" cy="125" r="6" fill="#f0f4ff"/>';
+    g+='<text x="188" y="60" fill="'+C+'" font-size="18" font-weight="800">'+labels[0]+'</text>';
+    g+='<text x="188" y="200" fill="'+M+'" font-size="18" font-weight="800">'+labels[1]+'</text>';
+    g+='<text x="350" y="25" fill="'+G+'" font-size="17" font-weight="800">'+labels[2]+'</text>';
+    g+='<text x="350" y="95" fill="'+O+'" font-size="17" font-weight="800">'+labels[3]+'</text>';
+    g+='<text x="350" y="165" fill="'+G+'" font-size="17" font-weight="800">'+labels[4]+'</text>';
+    g+='<text x="350" y="235" fill="'+O+'" font-size="17" font-weight="800">'+labels[5]+'</text>';
+    g+='</svg>';
+    slots.forEach(function(sp,i){
+      g+='<div class="mini dz-drop" data-t="'+id+'-'+i+'" data-exp="'+sp[2]+'" style="position:absolute;left:'+sp[0]+'%;top:'+sp[1]+'%;transform:translate(-50%,-50%);min-width:96px;height:38px;font-size:.95rem"></div>';
+    });
+    return '<div class="treewrap" id="'+id+'" style="max-width:520px;aspect-ratio:520/250">'+g+'</div>';
+  }
+  const pc=function(x,y){ return [(x/520*100).toFixed(1),(y/250*100).toFixed(1)]; };
+  const S1=[[100,80,pM],[100,170,pMb],[250,30,pTM],[250,105,pTMb],[250,185,pTnM],[250,240,pTMb2]].map(function(a){const p=pc(a[0],a[1]);return [p[0],p[1],a[2]];});
+  const S2=[[100,80,v.pT],[100,170,v.pTb],[250,30,v.pMT_],[250,105,""]].map(function(a){const p=pc(a[0],a[1]);return [p[0],p[1],a[2]];});
+
+  const J1=[["P(M) = 0,02",pM],["P<sub>M</sub>(T) = 0,95",pTM],["P<sub>M̄</sub>(T) = 0,05",pTnM],["P(T) = 0,50",0.50],["P<sub>M</sub>(M̄) = 0,60",0.60]];
+  const J2=[["P(M̄) = 0,98",pMb],["P<sub>M</sub>(T̄) = 0,05",pTMb],["P<sub>M̄</sub>(T̄) = 0,95",pTMb2],["P(M̄) = 0,20",0.20],["P<sub>M̄</sub>(T) = 0,50",0.50]];
+  const J4=[["P(T) = 0,068",v.pT],["P(T̄) = 0,932",v.pTb],["P(T) = 0,00068",0.00068]];
+  const J5=[["≈ 0,28",v.pMT_],["0,068",v.pT],["0,95",0.95]];
+
+  host.innerHTML=
+   '<div class="info-box" style="border-left-color:var(--neon-yellow)"><b>Mode d’emploi.</b> Un dépistage concerne 100 personnes : <b>2</b> sont malades. Le test est positif chez <b>95 %</b> des malades et chez <b>5 %</b> des personnes saines.'
+   +'<ol style="margin:8px 0 0 18px;line-height:1.45">'
+   +'<li><b>Arbre 1</b> : glisse les <b>3 probabilités données</b> (pavé 1) sur les branches.</li>'
+   +'<li>Complète avec les <b>contraires</b> (pavé 2) : une branche + son contraire font 1.</li>'
+   +'<li>Réponds au <b>QCM</b> (pavé 3) pour obtenir P(T).</li>'
+   +'<li>Reporte <b>P(T)</b> et <b>P(T̄)</b> dans l’<b>arbre 2</b> (pavé 4).</li>'
+   +'<li>Termine par la <b>probabilité manquante</b> (pavé 5).</li></ol>'
+   +'<span style="color:#a8b2d1">Un dépôt juste devient vert et rapporte 1 point. On peut aussi cliquer le jeton puis la case.</span></div>'
+   +'<div class="two">'
+     +'<div class="col"><div class="info-box"><h3>Arbre 1 — état puis test</h3>'+tree("t1",["M","M̄","T","T̄","T","T̄"],S1)
+       +'<div style="text-align:center;margin-top:6px"><button class="btn btn-back" id="anim1">▶ Animation : la foule passe le test</button></div></div>'
+       +'<div class="two" style="gap:14px">'
+         +'<div class="col"><div class="info-box" style="margin:0"><h3>Pavé 1 — conditionnelles</h3><div class="chips small" id="pav1"></div></div></div>'
+         +'<div class="col"><div class="info-box" style="margin:0"><h3>Pavé 2 — contraires</h3><div class="chips small" id="pav2"></div></div></div>'
+       +'</div></div>'
+     +'<div class="col"><div class="info-box"><h3>Arbre 2 — test puis état</h3>'+tree("t2",["T","T̄","M","M̄","M","M̄"],S2)
+       +'<div style="text-align:center;margin-top:6px"><button class="btn btn-back" id="anim2">▶ Animation : que devient un « ? » ?</button></div></div>'
+       +'<div class="two" style="gap:14px">'
+         +'<div class="col"><div class="info-box" style="margin:0"><h3>Pavé 4 — reporter P(T), P(T̄)</h3><div class="chips small" id="pav4"></div></div></div>'
+         +'<div class="col"><div class="info-box" style="margin:0"><h3>Pavé 5 — conditionnelle manquante</h3><div class="chips small" id="pav5"></div></div></div>'
+       +'</div></div>'
+   +'</div>'
+   +'<div class="two">'
+     +'<div class="col"><div class="info-box"><h3>Pavé 3 — probabilité totale</h3><div class="qcol" id="pav3" style="max-width:none"></div></div></div>'
+     +'<div class="col"><div class="info-box"><h3>Questions — arbre 1 : de l’image à l’écriture</h3><div class="qcol" id="qA1" style="max-width:none"></div></div></div>'
+   +'</div>'
+   +'<div class="info-box"><h3>Questions — arbre 2 : la matrice de confusion</h3><div class="qcol q2col" id="qA2" class="q2col" style="max-width:none"></div></div>'
+   +'<div id="invMsg" style="font-weight:700;margin-top:10px"></div>';
+
+  // ---------- jetons : glisser-déposer ET clic-à-clic ----------
+  let SELC=null;
+  function jetons(liste,sel){
+    const box=host.querySelector(sel);
+    liste.slice().sort(function(){return Math.random()-0.5;}).forEach(function(j){
+      const c=document.createElement("div");
+      c.className="chip"; c.draggable=true; c.innerHTML=j[0];
+      c.dataset.val=(+j[1]).toFixed(6); c.dataset.pav=sel;
+      c.ondragstart=function(e){ e.dataTransfer.setData("text/plain",j[1]); SELC=c; };
+      c.onclick=function(){ host.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel");}); c.classList.add("sel"); SELC=c; };
+      box.appendChild(c);
+    });
+  }
+  function chipValeur(val,portee){
+    const zone=portee||"#pav1";
+    const trouve=Array.from(host.querySelectorAll(zone+" .chip:not(.used)")).find(function(c){
+      return Math.abs(parseFloat(c.dataset.val)-parseFloat(val))<2e-3;
+    });
+    if(trouve) return trouve;
+    return (SELC && !SELC.classList.contains("used")) ? SELC : null;
+  }
+  function brancher(ids,portee){
+    ids.forEach(function(id){
+      const cell=host.querySelector('[data-t="'+id+'"]'); if(!cell) return;
+      function pose(val){
+        const chip=chipValeur(val,portee); if(!chip) return;
+        cell.innerHTML=chip.innerHTML;
+        if(Math.abs(parseFloat(chip.dataset.val)-parseFloat(cell.dataset.exp))<2e-3){
+          cell.classList.add("ok"); chip.classList.add("used"); chip.draggable=false; addPts(1); verifier();
+        } else {
+          cell.classList.add("ko"); setTimeout(function(){ cell.textContent=""; cell.classList.remove("ko"); },800);
+        }
+        SELC=null;
+      }
+      cell.ondragover=function(e){ e.preventDefault(); cell.style.borderColor="var(--neon-yellow)"; };
+      cell.ondragleave=function(){ cell.style.borderColor=""; };
+      cell.ondrop=function(e){ e.preventDefault(); cell.style.borderColor=""; pose(e.dataTransfer.getData("text/plain")); };
+      cell.onclick=function(){ if(SELC) pose(SELC.dataset.val); };
+    });
+  }
+  let VERROU=false;
+  function verifier(){
+    if(VERROU) return;
+    const tous=Array.from(host.querySelectorAll(".mini[data-exp]")).filter(function(c){return c.dataset.exp!=="" && c.dataset.exp!=="undefined";});
+    if(tous.length && tous.every(function(c){return c.classList.contains("ok");})){
+      VERROU=true;
+      const m=host.querySelector("#invMsg"); m.style.color="var(--neon-green)";
+      m.innerHTML="Arbres complets : <b>P(T) = "+d3(v.pT)+"</b> et <b>P<sub>T</sub>(M) = "+d3(v.pMT)+" ÷ "+d3(v.pT)+" ≈ "+d3(v.pMT_)+"</b>.";
+    }
+  }
+  jetons(J1,"#pav1"); jetons(J2,"#pav2"); jetons(J4,"#pav4"); jetons(J5,"#pav5");
+  brancher(["t1-0","t1-2","t1-4"],"#pav1");
+  brancher(["t1-1","t1-3","t1-5"],"#pav2");
+  brancher(["t2-0","t2-1"],"#pav4");
+  brancher(["t2-2"],"#pav5");
+
+  qcm3(host.querySelector("#pav3"),"D’après l’arbre 1, <b>P(T)</b> = ?",
+    ["P(M∩T) + P(M̄∩T) = 0,019 + 0,049 = 0,068","P(M) + P(T) = 0,02 + 0,95 = 0,97","P(M∩T) = 0,019"],0,
+    "On additionne les deux chemins qui arrivent à T : 0,02 × 0,95 = 0,019 et 0,98 × 0,05 = 0,049, donc P(T) = 0,068.");
+
+  const q1=host.querySelector("#qA1"), q2=host.querySelector("#qA2");
+  qcm3(q1,"Bonhomme <b>vert</b> (malade) avec un <b>cercle rouge</b> (test positif) : quelle écriture ?",
+    ["P(M ∩ T)","P<sub>T</sub>(M)","P(T)"],0,
+    "Vert = M, cercle rouge = T : l’issue est l’intersection <b>P(M ∩ T)</b> = P(M) × P<sub>M</sub>(T) = 0,02 × 0,95 = 0,019.");
+  qcm3(q1,"Bonhomme <b>vert</b> avec un <b>cercle blanc</b> : quelle écriture ?",
+    ["P(M ∩ T̄)","P(M̄ ∩ T)","P(T̄)"],0,
+    "Malade mais test négatif : c’est le <b>faux négatif</b>, P(M ∩ T̄) = 0,02 × 0,05 = 0,001.");
+  qcm3(q1,"Bonhomme <b>jaune</b> avec un <b>cercle rouge</b> : quelle écriture ?",
+    ["P(M̄ ∩ T)","P(M ∩ T)","P(M̄)"],0,
+    "Pas malade mais test positif : c’est le <b>faux positif</b>, P(M̄ ∩ T) = 0,98 × 0,05 = 0,049 — le plus nombreux ici.");
+  qcm3(q2,"Le test est <b>positif</b> alors que la personne <b>n’est pas malade</b> : c’est…",
+    ["un faux positif (M̄ ∩ T)","un faux négatif (M ∩ T̄)","un vrai positif (M ∩ T)"],0,
+    "Test positif + pas malade = <b>faux positif</b> : M̄ ∩ T, soit 0,049 ici — presque trois quarts des positifs.");
+  qcm3(q2,"Le test est <b>négatif</b> alors que la personne <b>est malade</b> : c’est…",
+    ["un faux négatif (M ∩ T̄)","un faux positif (M̄ ∩ T)","un vrai négatif (M̄ ∩ T̄)"],0,
+    "Test négatif + malade = <b>faux négatif</b> : M ∩ T̄ = 0,001. C’est le risque que redoute le patient.");
+  qcm3(q2,"Parmi les personnes <b>positives</b>, la part des vraies malades s’écrit…",
+    ["P<sub>T</sub>(M)","P(M)","P(M ∩ T)"],0,
+    "On se restreint aux positifs : P<sub>T</sub>(M) = P(M ∩ T) ÷ P(T) = 0,019 ÷ 0,068 ≈ 0,279.");
+
+  host.querySelector("#anim1").onclick=function(){
+    foule({mode:"etat",titre:"Arbre 1 — on connaît l’état de chacun",
+           msg1:"Tout le monde avance vers le mur « TEST »…",
+           msg2:"Le test se prononce"});
+  };
+  host.querySelector("#anim2").onclick=function(){
+    foule({mode:"test",titre:"Arbre 2 — la réalité : on ignore qui est malade",
+           msg1:"Tout le monde arrive au test : personne ne sait qui est malade…",
+           msg2:"Le test se prononce"});
+  };
+}
+
+const EVBANK=[
+ {q:"Une case du tableau à double entrée correspond, dans l’arbre, à…",opts:["un chemin complet (une intersection)","une branche isolée","la somme de toutes les branches"],ok:0},
+ {q:"En notation française, <b>P<sub>B</sub>(A)</b> se lit…",opts:["probabilité de A sachant B","probabilité de B sachant A","probabilité de A et B"],ok:0},
+ {q:"A-t-on toujours <b>P<sub>B</sub>(A) = P<sub>A</sub>(B)</b> ?",opts:["non, c’est faux en général","oui, toujours","oui, si les probabilités sont positives"],ok:0},
+ {q:"La somme des probabilités des branches issues d’un même nœud vaut…",opts:["1","0","la moyenne des branches"],ok:0},
+ {q:"Formule des probabilités totales :",opts:["P(B) = P(A∩B) + P(Ā∩B)","P(B) = P(A) + P<sub>A</sub>(B)","P(B) = P(A) × P(Ā)"],ok:0},
+ {q:"A et B sont indépendants si et seulement si…",opts:["P(A∩B) = P(A) × P(B)","P(A) = P(B)","P(A∩B) = 0"],ok:0},
+ {q:"Sur cet arbre, <b>combien de chemins mènent à B</b> ?"+'<svg viewBox="0 0 360 190" width="360" height="190" style="display:block;margin:8px auto">'+'<line x1="20" y1="95" x2="110" y2="45" stroke="#00f0ff" stroke-width="2.6"/>'+'<line x1="20" y1="95" x2="110" y2="145" stroke="#ff2bd6" stroke-width="2.6"/>'+'<line x1="110" y1="45" x2="300" y2="20" stroke="#39ff14" stroke-width="2.6"/>'+'<line x1="110" y1="45" x2="300" y2="70" stroke="#ff8c00" stroke-width="2.6"/>'+'<line x1="110" y1="145" x2="300" y2="120" stroke="#39ff14" stroke-width="2.6"/>'+'<line x1="110" y1="145" x2="300" y2="170" stroke="#ff8c00" stroke-width="2.6"/>'+'<circle cx="20" cy="95" r="5" fill="#f0f4ff"/>'+'<text x="96" y="51" fill="#00f0ff" font-size="15" font-weight="800" text-anchor="end">A</text>'+'<text x="96" y="151" fill="#ff2bd6" font-size="15" font-weight="800" text-anchor="end">\u0100</text>'+'<text x="312" y="24" fill="#39ff14" font-size="14" font-weight="800">B</text>'+'<text x="312" y="74" fill="#ff8c00" font-size="14" font-weight="800">B\u0304</text>'+'<text x="312" y="124" fill="#39ff14" font-size="14" font-weight="800">B</text>'+'<text x="312" y="174" fill="#ff8c00" font-size="14" font-weight="800">B\u0304</text>'+'</svg>',
+   opts:["2 chemins : A → B et Ā → B","1 seul chemin : A → B","4 chemins : toutes les feuilles"],ok:0},
+ {q:"Le théorème de Bayes, version simple :",opts:["P<sub>B</sub>(A) = "+frac("P(A∩B)","P(B)"),"P<sub>B</sub>(A) = P(A) × P(B)","P<sub>B</sub>(A) = 1 − P(A)"],ok:0},
+ {q:"Conditionner par « rouge », c’est…",opts:["changer d’univers : le « tout » devient l’ensemble des rouges","garder le même univers","ajouter une branche à l’arbre"],ok:0},
+ {q:"P(A) = 0,5, P<sub>A</sub>(B) = 0,8, P<sub>Ā</sub>(B) = 0,2. Alors P(B) = ?",opts:["0,50","0,80","0,20"],ok:0},
+ {q:"P(A) = 0,4, P(B) = 0,5, P(A∩B) = 0,2. Alors <b>P<sub>B</sub>(A)</b> = ?",opts:["0,40","0,50","0,20"],ok:0},
+ {q:"P(A∩B) = 0,3 et P(B) = 0,6. Alors P<sub>B</sub>(A) = ?",opts:["0,5","0,3","0,9"],ok:0}
+];
+let EVS={nom:"",prenom:"",classe:"",Q:[],i:0,score:0,out:0,live:false};
+
+function renderEval(host){
+  if(!EVS.nom||!EVS.prenom){
+    host.innerHTML='<div class="info-box">Renseigne ton identité : la copie sera exportée en .json.</div>'+
+      '<div class="p5-bar"><label>Prénom<input id="evP" value="'+EVS.prenom+'"></label>'+
+      '<label>Nom<input id="evN" value="'+EVS.nom+'"></label>'+
+      '<label>Classe<input id="evC" value="'+EVS.classe+'"></label></div>'+
+      '<div class="p5-bar"><button class="btn" id="evGo">Commencer</button></div>';
+    host.querySelector("#evGo").onclick=function(){
+      EVS.prenom=host.querySelector("#evP").value.trim(); EVS.nom=host.querySelector("#evN").value.trim(); EVS.classe=host.querySelector("#evC").value.trim();
+      if(!EVS.prenom||!EVS.nom){ alert("Renseigne au moins le prénom et le nom."); return; }
+      startEval(host);
+    };
+    return;
+  }
+  startEval(host);
+}
+function startEval(host){
+  const pool=EVBANK.slice();
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  EVS.Q=pool.slice(0,6); EVS.i=0; EVS.score=0; EVS.out=0; EVS.live=true; stepEval(host);
+}
+function stepEval(host){
+  if(EVS.i>=EVS.Q.length){ resultEval(host); return; }
+  const Q=EVS.Q[EVS.i];
+  host.innerHTML='<div class="info-box" style="font-size:1.02rem"><b>'+EVS.prenom+' '+EVS.nom+'</b> — question '+(EVS.i+1)+' / '+EVS.Q.length+' · score '+EVS.score+'</div>'+
+    '<div class="info-box" style="font-size:1.08rem">'+Q.q+'</div>'+
+    '<div class="poll" id="evO" style="max-width:none"></div><div id="evF" style="font-weight:700;margin-top:10px"></div>';
+  const c=host.querySelector("#evO");
+  // rotation des propositions : la bonne réponse change de place à chaque question
+  const ordre=Q.opts.map(function(_,i){return i;});
+  for(let i=ordre.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ordre[i];ordre[i]=ordre[j];ordre[j]=t;}
+  ordre.forEach(function(idx){
+    const t=Q.opts[idx], b=document.createElement("button"); b.className="opt"; b.innerHTML=t;
+    b.onclick=function(){ c.querySelectorAll(".opt").forEach(function(x){x.disabled=true;});
+      const ok=(idx===Q.ok); b.classList.add("pick"); b.style.borderColor=ok?"var(--neon-green)":"var(--neon-red)";
+      if(ok) EVS.score++;
+      const f=host.querySelector("#evF"); f.style.color=ok?"var(--neon-green)":"var(--neon-red)";
+      f.innerHTML=ok?"✅ Bonne réponse":"❌ La bonne réponse : "+Q.opts[Q.ok];
+      EVS.i++; setTimeout(function(){ stepEval(host); }, ok?600:1400); };
+    c.appendChild(b); });
+}
+function resultEval(host){
+  EVS.live=false;
+  const n=EVS.Q.length, p=Math.round(EVS.score/n*100);
+  host.innerHTML='<div class="info-box">Terminé — <b>'+EVS.prenom+' '+EVS.nom+'</b> ('+EVS.classe+') : <b>'+EVS.score+' / '+n+'</b> ('+p+' %). Sorties d’onglet : '+EVS.out+'.</div>'+
+    '<div class="p5-bar"><button class="btn" id="evExp">Exporter ma copie</button><button class="btn btn-back" id="evAgain">Refaire</button></div>';
+  host.querySelector("#evExp").onclick=function(){
+    const copie={schema:"copie-sim/1",prenom:EVS.prenom,nom:EVS.nom,classe:EVS.classe,matiere:"Maths",sequence:"Probabilites",
+      date:new Date().toISOString().slice(0,10),score:EVS.score,total:n,sorties_onglet:EVS.out};
+    const blob=new Blob([JSON.stringify(copie,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="copie-sim-proba-"+EVS.nom.toLowerCase().replace(/\s+/g,"_")+"-"+copie.date+".json";
+    document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);
+  };
+  host.querySelector("#evAgain").onclick=function(){ startEval(host); };
+}
+document.addEventListener("visibilitychange",function(){ if(EVS.live&&document.hidden){ EVS.out++; } });
+
+
+// ============================================================
+// NIVEAU 2 — arbres pondérés : probabilités toutes différentes,
+// l'événement contraire s'affiche en 1 − p
+// ============================================================
+function renderArbres(host){
+  const items=makeItems();
+  const N=items.length;
+  const cr=items.filter(i=>i.forme==="cercle"&&i.rouge).length;
+  const cn=items.filter(i=>i.forme==="cercle"&&!i.rouge).length;
+  const nr=items.filter(i=>i.forme!=="cercle"&&i.rouge).length;
+  const nn=items.filter(i=>i.forme!=="cercle"&&!i.rouge).length;
+  const rouge=cr+nr, nonrouge=cn+nn, cercle=cr+cn, noncercle=nr+nn;
+
+  // 3 nœuds par arbre : [libellé de l'événement, n, d, libellé du contraire]
+  const ARBRES=[
+    { titre:"Arbre 1 — d’abord la <b>couleur</b>, puis la <b>forme</b>",
+      l1:["Rouge","Non rouge"], l2:[["Cercle","Non cercle"],["Cercle","Non cercle"]],
+      ev:[[rouge,N],[cr,rouge],[cn,nonrouge]] },
+    { titre:"Arbre 2 — d’abord la <b>forme</b>, puis la <b>couleur</b>",
+      l1:["Cercle","Non cercle"], l2:[["Rouge","Non rouge"],["Rouge","Non rouge"]],
+      ev:[[cercle,N],[cr,cercle],[nr,noncercle]] }
+  ];
+
+  const R=[40,150], A=[190,90], B=[190,210];
+  const F=[[430,30],[430,120],[430,180],[430,270]];
+  const SLOT=[[115,120],[310,60],[310,195]];     // une case par nœud (branche « événement »)
+  const CPL=[115,180,310,105,310,240];           // positions des contraires (2 par nœud)
+  const CPL_POS=[[115,180],[310,105],[310,240]];
+  const pos=xy=>({left:(xy[0]/5)+"%", top:(xy[1]/3)+"%"});
+
+  let arbresHTML="";
+  ARBRES.forEach(function(T,ti){
+    arbresHTML+='<div class="info-box"><h3>'+T.titre+'</h3><div class="treewrap" id="tw'+ti+'">'+
+      '<svg viewBox="0 0 500 300" preserveAspectRatio="none">'+
+      '<line x1="'+R[0]+'" y1="'+R[1]+'" x2="'+A[0]+'" y2="'+A[1]+'" stroke="#8ab4ff" stroke-width="2"/>'+
+      '<line x1="'+R[0]+'" y1="'+R[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="#8ab4ff" stroke-width="2"/>'+
+      '<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+F[0][0]+'" y2="'+F[0][1]+'" stroke="#8ab4ff" stroke-width="2"/>'+
+      '<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+F[1][0]+'" y2="'+F[1][1]+'" stroke="#8ab4ff" stroke-width="2"/>'+
+      '<line x1="'+B[0]+'" y1="'+B[1]+'" x2="'+F[2][0]+'" y2="'+F[2][1]+'" stroke="#8ab4ff" stroke-width="2"/>'+
+      '<line x1="'+B[0]+'" y1="'+B[1]+'" x2="'+F[3][0]+'" y2="'+F[3][1]+'" stroke="#8ab4ff" stroke-width="2"/>'+
+      '</svg>'+
+      '<div class="tnode" style="left:8%;top:50%">•</div>'+
+      '<div class="tnode" style="left:38%;top:30%">'+T.l1[0]+'</div>'+
+      '<div class="tnode" style="left:38%;top:70%">'+T.l1[1]+'</div>'+
+      '<div class="tnode" style="left:88%;top:10%">'+T.l2[0][0]+'</div>'+
+      '<div class="tnode" style="left:88%;top:40%">'+T.l2[0][1]+'</div>'+
+      '<div class="tnode" style="left:88%;top:60%">'+T.l2[1][0]+'</div>'+
+      '<div class="tnode" style="left:88%;top:90%">'+T.l2[1][1]+'</div>';
+    SLOT.forEach(function(xy,ni){
+      const P=pos(xy);
+      arbresHTML+='<div class="slot" data-slot="'+(ti*3+ni)+'" style="left:'+P.left+';top:'+P.top+'"></div>';
+    });
+    CPL_POS.forEach(function(xy,ni){
+      const P=pos(xy);
+      arbresHTML+='<div class="slot derived" data-cpl="'+(ti*3+ni)+'" style="left:'+P.left+';top:'+P.top+'">1 − p</div>';
+    });
+    arbresHTML+='</div></div>';
+  });
+
+  // 6 jetons, tous différents
+  const chips=[];
+  ARBRES.forEach(function(T){ T.ev.forEach(function(v){ chips.push(v); }); });
+  const ordre=chips.map((c,i)=>i);
+  for(let i=ordre.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ordre[i],ordre[j]]=[ordre[j],ordre[i]]; }
+  let chipsHTML='<div class="chips" id="arbChips">';
+  ordre.forEach(function(i){
+    const c=chips[i];
+    chipsHTML+='<div class="chip" draggable="true" data-val="'+(c[0]/c[1])+'" data-txt="'+c[0]+'/'+c[1]+'">'+frac(c[0],c[1])+'</div>';
+  });
+  chipsHTML+='</div>';
+
+  host.innerHTML=
+    '<div class="info-box">Sur chaque nœud, <b>une seule branche se remplit</b> : celle de l’événement. L’autre affiche le contraire sous la forme <b>1 − p</b> : le complément se calcule, il ne se devine pas. Les six fractions sont toutes différentes.</div>'+
+    '<div class="two">'+
+      '<div class="col">'+
+        '<div class="info-box"><h3>Tableau à double entrée</h3>'+
+          '<table class="tbl2"><tr><th></th><th>Rouge</th><th>Non rouge</th><th>Total</th></tr>'+
+          '<tr><td><b>Cercle</b></td><td>'+cr+'</td><td>'+cn+'</td><td><b>'+cercle+'</b></td></tr>'+
+          '<tr><td><b>Non cercle</b></td><td>'+nr+'</td><td>'+nn+'</td><td><b>'+noncercle+'</b></td></tr>'+
+          '<tr><td><b>Total</b></td><td><b>'+rouge+'</b></td><td><b>'+nonrouge+'</b></td><td><b>'+N+'</b></td></tr>'+
+          '</table></div>'+
+        '<div class="info-box"><h3>Probabilités disponibles</h3>'+chipsHTML+
+          '<div style="margin-top:8px"><button class="btn" id="arbCheck">✓ Vérifier</button> '+
+          '<button class="btn btn-back" id="arbReset">↻ Recommencer</button>'+
+          '<div id="arbMsg" style="margin-top:6px;font-weight:700"></div></div></div>'+
+      '</div>'+
+      '<div class="col">'+arbresHTML+'</div>'+
+    '</div>'+
+    '<div class="qcol" id="arbQ" style="max-width:none"></div>';
+
+  const vals=[];
+  ARBRES.forEach(function(T){ T.ev.forEach(function(v,i){ vals.push({p:v[0]/v[1], n:v[0], d:v[1], txt:v[0]+'/'+v[1]}); }); });
+
+  let SEL=null;
+  const slots=host.querySelectorAll(".slot:not(.derived)");
+  const chipsEls=host.querySelectorAll(".chip");
+  chipsEls.forEach(function(ch){
+    ch.ondragstart=function(e){ e.dataTransfer.setData("text/plain",ch.dataset.val); SEL=ch; };
+    ch.onclick=function(){ chipsEls.forEach(x=>x.classList.remove("sel")); SEL=ch; ch.classList.add("sel"); };
+  });
+  function deposer(sl,val,chip){
+    if(!chip) return;
+    const i=+sl.dataset.slot, att=vals[i].p;
+    if(Math.abs(att-parseFloat(val))<1e-9){
+      sl.textContent=chip.dataset.txt; sl.classList.add("ok"); sl.classList.remove("ko");
+      chip.classList.add("used"); chip.draggable=false;
+      const cpl=host.querySelector('.slot[data-cpl="'+i+'"]');
+      const comp=1-att;
+      cpl.innerHTML='1 − '+frac(vals[i].n,vals[i].d)+' = '+frac(vals[i].d-vals[i].n,vals[i].d)                +' <span style="opacity:.65">('+dec(comp)+')</span>';
+      cpl.classList.add("ok"); addPts(1);
+    } else {
+      sl.classList.add("ko"); setTimeout(function(){ sl.textContent=""; sl.classList.remove("ko"); },800);
+    }
+  }
+  slots.forEach(function(sl){
+    sl.ondragover=function(e){ e.preventDefault(); sl.classList.add("over"); };
+    sl.ondragleave=function(){ sl.classList.remove("over"); };
+    sl.ondrop=function(e){ e.preventDefault(); sl.classList.remove("over"); deposer(sl,e.dataTransfer.getData("text/plain"),SEL); };
+    sl.onclick=function(){ if(SEL){ deposer(sl,SEL.dataset.val,SEL); SEL=null; } };
+  });
+  host.querySelector("#arbCheck").onclick=function(){
+    const restants=Array.from(slots).filter(x=>!x.classList.contains("ok")).length;
+    const msg=host.querySelector("#arbMsg");
+    if(restants>0){ msg.textContent="Encore "+restants+" nœud(s) à compléter."; msg.style.color="var(--neon-yellow)"; return; }
+    msg.textContent="Les six probabilités sont justes, et les contraires en découlent."; msg.style.color="var(--neon-green)";
+    const q=host.querySelector("#arbQ");
+    qcm3(q,"Sur un nœud, si une branche vaut 1/4, l’autre vaut…",["3/4","1/4","4/4"],0,
+      "Les deux branches d’un nœud somment à 1 : l’autre vaut 1 − 1/4 = 3/4.");
+
+    qcm3(q,"Sur l’arbre 1, la branche <b>racine → Rouge</b> porte <b>"+frac(rouge,N)+"</b>. Elle représente…",
+      ["P(rouge)","P<sub>rouge</sub>(cercle)","P(cercle)"],0,
+      "La branche part de la racine : c’est la probabilité de l’événement lui-même, P(rouge) = "+frac(rouge,N)+".");
+    qcm3(q,"La branche <b>Rouge → Cercle</b> porte <b>"+frac(cr,rouge)+"</b>. Elle représente…",
+      ["P<sub>rouge</sub>(cercle)","P(rouge)","P(cercle)"],0,
+      "On part de « rouge » : c’est une conditionnelle, P<sub>rouge</sub>(cercle) = "+frac(cr,rouge)+" — le dénominateur est le nombre de rouges.");
+    qcm3(q,"La branche <b>Non rouge → Cercle</b> porte <b>"+frac(cn,nonrouge)+"</b>. Elle représente…",
+      ["P<sub>non rouge</sub>(cercle)","P(cercle)","P(non rouge)"],0,
+      "La condition est « non rouge » : P<sub>non rouge</sub>(cercle) = "+frac(cn,nonrouge)+".");
+    qcm3(q,"Sur l’arbre 1, que vaut P(rouge ∩ cercle) ?",[frac(cr,N),frac(cr,rouge),frac(cr,cercle)],0,
+      "On multiplie le long du chemin : "+frac(rouge,N)+" × "+frac(cr,rouge)+" = "+frac(cr,N)+".");
+  };
+  host.querySelector("#arbReset").onclick=function(){ renderArbres(host); };
+}
+
+
+// ============================================================
+// ATELIER FRACTIONS — décimal/%, addition, complément, fraction sur fraction
+// ============================================================
+const FR_ITEMS={
+  dec:[
+    {q:"Écrire <b>7/10</b> en décimal, puis en pourcentage.",
+     slots:["0,7","70 %"], chips:["0,7","70 %","0,07","7 %"],
+     expl:"Diviser par 10 décale la virgule d’un rang : 7/10 = 0,7, et 0,7 c’est 70 centièmes, donc 70 %."},
+    {q:"Écrire <b>25/100</b> en décimal, puis en pourcentage.",
+     slots:["0,25","25 %"], chips:["0,25","25 %","2,5","250 %"],
+     expl:"Diviser par 100 décale la virgule de deux rangs : 25/100 = 0,25 = 25 %."},
+    {q:"Écrire <b>3/4</b> en décimal, puis en pourcentage.",
+     slots:["0,75","75 %"], chips:["0,75","75 %","0,34","34 %"],
+     expl:"On se ramène à des centièmes : 3/4 = 75/100 = 0,75 = 75 %."}
+  ],
+  somme:[
+    {q:"<b>4/10 + 3/10</b> : même dénominateur, on additionne les numérateurs.",
+     slots:["7/10"], chips:["7/10","7/20","4/13","1"],
+     expl:"Même dénominateur : 4 + 3 = 7 dixièmes, donc 7/10. On n’additionne jamais les dénominateurs."},
+    {q:"<b>1/4 + 3/10</b> : mettre au même dénominateur (20), puis additionner.",
+     slots:["5/20","6/20","11/20"], seps:["+","="], chips:["5/20","6/20","11/20","4/14","1/40"],
+     expl:"1/4 = 5/20 et 3/10 = 6/20 ; la somme vaut 11/20."}
+  ],
+  produit:[
+    {q:"<b>2/3 × 5/4</b> : on multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+     slots:["10/12","5/6"], chips:["10/12","5/6","7/12","10/7"],
+     expl:"2 × 5 = 10 et 3 × 4 = 12, donc 10/12, qui se simplifie en 5/6. Aucun dénominateur commun à chercher."},
+    {q:"<b>1/2 × 1/3</b>",
+     slots:["1/6"], chips:["1/6","2/5","1/5"],
+     expl:"1 × 1 = 1 et 2 × 3 = 6 : 1/6. Le 2/5 est l’erreur « produit pris pour une somme »."}
+  ],
+  inverse:[
+    {q:"L’<b>inverse</b> de <b>4/5</b> : on retourne la fraction.",
+     slots:["5/4"], chips:["5/4","4/5","1/4"],
+     expl:"L’inverse de 4/5 est 5/4. L’opposé, lui, est −4/5 : ne pas confondre."},
+    {q:"L’<b>inverse</b> de <b>3</b>",
+     slots:["1/3"], chips:["1/3","3/1","1/6"],
+     expl:"3 s’écrit 3/1 : son inverse est 1/3."},
+    {q:"<b>1 ÷ (2/3)</b>",
+     slots:["3/2"], chips:["3/2","2/3","1/6"],
+     expl:"Diviser par 2/3, c’est multiplier par son inverse 3/2."}
+  ],
+  complement:[
+    {q:"<b>1 − 4/10</b> : écrire 1 avec le dénominateur 10, puis soustraire.",
+     slots:["10/10","4/10","6/10"], seps:["−","="], chips:["10/10","4/10","6/10","1/10"],
+     expl:"1 = 10/10, donc 10/10 − 4/10 = 6/10 : on soustrait les numérateurs, le dénominateur ne change pas."},
+    {q:"<b>1 − 3/5</b>",
+     slots:["5/5","3/5","2/5"], seps:["−","="], chips:["5/5","3/5","2/5","1/2"],
+     expl:"1 = 5/5 : 5/5 − 3/5 = 2/5."}
+  ],
+  fdefraction:[
+    {q:"<b>P(rouge) = 4/10</b> et <b>P<sub>rouge</sub>(cercle) = 1/4</b> : calculer <b>P(rouge ∩ cercle)</b>, produit de deux fractions.",
+     slots:["1/10"], chips:["1/10","5/14","4/10"],
+     expl:"4/10 × 1/4 = 4/40 = 1/10 : c’est la règle du produit le long d’une branche."},
+    {q:"<b>P<sub>rouge</sub>(cercle) = P(rouge ∩ cercle) ÷ P(rouge)</b> = <b>(1/10) ÷ (4/10)</b> : fraction de fraction.",
+     slots:["1/4"], chips:["1/4","1/40","4/10"],
+     expl:"Diviser par 4/10 revient à multiplier par 10/4 : (1/10) × (10/4) = 1/4."}
+  ]
+};
+const FR_LABELS={dec:"Décimal & %",somme:"Somme",produit:"Produit",inverse:"Inverse",complement:"1 − fraction",fdefraction:"Fraction de fraction"};
+
+// une fraction s'écrit TOUJOURS avec un trait horizontal
+function frHTML(txt){
+  const m=String(txt).match(/^(\d+)\/(\d+)$/);
+  return m ? frac(m[1],m[2]) : txt;
+}
+// dans un texte, tout a/b devient une fraction empilée
+function frText(txt){
+  return String(txt).replace(/(\d+)\/(\d+)/g, function(_,n,d){ return frac(n,d); });
+}
+
+function renderFractions(host){
+  host.innerHTML='<div class="act-bar" id="frBar" style="margin-bottom:12px"></div><div id="frZone"></div>';
+  const bar=host.querySelector("#frBar");
+  Object.keys(FR_ITEMS).forEach(function(k,i){
+    const b=document.createElement("button");
+    b.className="act-btn"+(i===0?" active":""); b.textContent=FR_LABELS[k]; b.dataset.k=k;
+    b.onclick=function(){ bar.querySelectorAll(".act-btn").forEach(function(x){x.classList.remove("active");}); b.classList.add("active"); open(k); };
+    bar.appendChild(b);
+  });
+  // clé de comparaison : une fraction reste une fraction exacte (10/12 ≠ 5/6)
+  function key(v){
+    v=String(v).trim().replace(/\s/g,"").replace(",",".");
+    const m=v.match(/^(\d+)\/(\d+)$/); if(m) return "F:"+m[1]+"/"+m[2];
+    v=v.replace("%",""); const f=parseFloat(v); return isNaN(f)?"T:"+v:"N:"+f.toFixed(6);
+  }
+  function open(k){
+    const zone=host.querySelector("#frZone");
+    let html='<div class="info-box">Glisse chaque valeur dans la case qui convient. Une case ne reçoit qu’une valeur ; l’ordre est libre.</div>';
+    FR_ITEMS[k].forEach(function(it,n){
+      html+='<div class="info-box"><h3>'+(n+1)+'.</h3><div class="eq">'+it.q.replace(/(\d+)\/(\d+)/g,"<span class='frac-wrap'>$1/$2</span>")+'</div>';
+      html+='<div class="eq" id="eq-'+k+'-'+n+'">';
+      it.slots.forEach(function(sl,i){
+        html+='<div class="mini" data-sl="'+k+'-'+n+'-'+i+'" data-exp="'+key(sl)+'"></div>';
+        if(i<it.slots.length-1) html+='<span>'+(it.seps&&it.seps[i]?it.seps[i]:"=")+'</span>';
+      });
+      html+='</div><div class="chips small" id="ch-'+k+'-'+n+'"></div>'+
+            '<div class="frMsg" id="msg-'+k+'-'+n+'" style="margin-top:8px;font-size:1.05rem"></div></div>';
+    });
+    zone.innerHTML=html;
+    // les énoncés aussi : fractions empilées
+    zone.querySelectorAll(".frac-wrap").forEach(function(sp){
+      const m=sp.textContent.match(/^(\d+)\/(\d+)$/);
+      if(m) sp.outerHTML=frac(m[1],m[2]);
+    });
+    FR_ITEMS[k].forEach(function(it,n){
+      const pool=zone.querySelector("#ch-"+k+"-"+n);
+      let SELc=null;
+      it.chips.slice().sort(function(){return Math.random()-0.5;}).forEach(function(c){
+        const d=document.createElement("div");
+        d.className="chip"; d.draggable=true; d.dataset.val=key(c); d.innerHTML=frHTML(c);
+        d.ondragstart=function(e){ e.dataTransfer.setData("text/plain",d.dataset.val); SELc=d; };
+        d.onclick=function(){ if(d.classList.contains("used")) return; pool.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel");}); SELc=d; d.classList.add("sel"); };
+        pool.appendChild(d);
+      });
+      zone.querySelectorAll('.mini[data-sl^="'+k+'-'+n+'-"]').forEach(function(cell){
+        function pose(val,chip){
+          if(!chip || chip.classList.contains("used")) return;
+          cell.innerHTML=chip.innerHTML;
+          if(val===cell.dataset.exp){
+            cell.classList.remove("ko"); cell.classList.add("ok"); chip.classList.add("used"); chip.draggable=false; addPts(1);
+          } else {
+            cell.classList.add("ko"); setTimeout(function(){ cell.innerHTML=""; cell.classList.remove("ko"); },800);
+          }
+          const cells=Array.from(zone.querySelectorAll('.mini[data-sl^="'+k+'-'+n+'-"]'));
+          const msg=zone.querySelector("#msg-"+k+"-"+n);
+          if(cells.every(function(x){return x.classList.contains("ok");})){
+            msg.innerHTML='<span style="color:var(--neon-green);font-weight:700">Juste.</span> '+frText(it.expl);
+          }
+        }
+        cell.ondragover=function(e){ e.preventDefault(); cell.classList.add("over"); };
+        cell.ondragleave=function(){ cell.classList.remove("over"); };
+        cell.ondrop=function(e){ e.preventDefault(); cell.classList.remove("over"); pose(e.dataTransfer.getData("text/plain"),SELc); };
+        cell.onclick=function(){ if(SELc){ pose(SELc.dataset.val,SELc); SELc=null; } };
+      });
+    });
+  }
+  open("dec");
+}
+
+
+// ============================================================
+// PRÉREQUIS — les six erreurs fréquentes, avec la liste à revoir
+// ============================================================
+const ERR_LISTE=[
+ ["=  pris pour  −", "« 1 − 3/5 » n’est pas « 1 = 3/5 ». Le signe = dit « c’est égal », il ne calcule rien."],
+ ["×  pris pour  +", "1/2 × 1/3 = 1/6 (on multiplie les numérateurs entre eux) ; 1/2 + 1/3 = 5/6."],
+ ["Le produit", "a/b × c/d = (a×c)/(b×d) : on multiplie en haut et en bas, sans dénominateur commun."],
+ ["L’inverse", "L’inverse de 4/5 est 5/4 (on retourne). L’opposé, lui, est −4/5."],
+ ["Le quotient", "a/b ÷ c/d = a/b × d/c : diviser, c’est multiplier par l’inverse."],
+ ["Le complément 1 − p", "1 = b/b : 1 − 3/5 = 5/5 − 3/5 = 2/5. On met 1 au même dénominateur avant de soustraire."]
+];
+function renderPrerequis(host){
+  host.innerHTML='<div class="info-box">Chaque question isole <b>une</b> erreur fréquente. Réponds, lis la correction, puis garde la liste en bas de page : c’est elle qu’il faut revoir avant de commencer les probabilités.</div>'+
+                 '<div class="qcol" id="preQ" style="max-width:none"></div>'+
+                 '<div class="info-box" id="preListe" style="border-left-color:var(--neon-yellow)"></div>';
+  const q=host.querySelector("#preQ");
+  qcm3(q,"Pour calculer « <b>1 moins trois cinquièmes</b> », quelle écriture est correcte ?",
+    ["1 − 3/5",
+     "1 = 3/5",
+     "1 × 3/5"],
+    0,"Le signe − indique la soustraction : 1 − 3/5 = 5/5 − 3/5 = 2/5. « 1 = 3/5 » n’est pas un calcul, c’est une égalité fausse.");
+  qcm3(q,"<b>1/2 × 1/3</b> = ?",
+    [frac(1,6),frac(2,5),frac(1,5)],
+    0,"On multiplie les numérateurs entre eux et les dénominateurs entre eux : 1×1 = 1 et 2×3 = 6. Le 2/5 est l’erreur « × pris pour + ».");
+  qcm3(q,"<b>1/2 + 1/3</b> = ?",
+    [frac(5,6),frac(1,6),frac(2,5)],
+    0,"On met au même dénominateur (6) : 3/6 + 2/6 = 5/6. Additionner les numérateurs et les dénominateurs donne 2/5 : c’est faux.");
+  qcm3(q,"L’<b>inverse</b> de <b>4/5</b> est…",
+    [frac(5,4),frac(4,5),"-"+frac(4,5)],
+    0,"Inverse = on retourne la fraction : 5/4. L’opposé serait −4/5, ce n’est pas la même chose.");
+  qcm3(q,"<b>(2/3) ÷ (4/5)</b> = ?",
+    [frac(5,6),frac(8,15),frac(2,5)],
+    0,"Diviser, c’est multiplier par l’inverse : (2/3)×(5/4) = 10/12 = 5/6. Multiplier directement donne 8/15 : c’est l’erreur « quotient pris pour un produit ».");
+  qcm3(q,"<b>1 − 3/5</b> = ?",
+    [frac(2,5),frac(3,5),frac(1,5)],
+    0,"On écrit 1 = 5/5 : 5/5 − 3/5 = 2/5. Laisser 3/5, c’est oublier que 1 doit prendre le même dénominateur.");
+  // fractions empilées dans les énoncés et les propositions
+  host.querySelectorAll('#preQ p, #preQ .opt').forEach(function(el){ el.innerHTML=frText(el.innerHTML); });
+  let html='<h3 style="margin-top:0">La liste à revoir</h3><table class="tbl2" style="font-size:1rem"><tr><th>Erreur</th><th>Ce qu’il faut retenir</th></tr>';
+  ERR_LISTE.forEach(function(e){ html+='<tr><td><b>'+e[0]+'</b></td><td>'+e[1]+'</td></tr>'; });
+  html+='</table>';
+  host.querySelector("#preListe").innerHTML=frText(html);
+}
+
+const ACTS={
+  prerequis:[{id:"err",ico:"⚠️",ttl:"Erreurs fréquentes",render:renderPrerequis}],
+  fractions:[{id:"fr",ico:"➗",ttl:"Atelier fractions",render:renderFractions}],
+  niv1:[{id:"ranger",ico:"🧩",ttl:"Ranger les objets",render:renderRanger}],
+  niv15:[{id:"arbres",ico:"🌿",ttl:"Remplir les arbres",render:renderArbres}],
+  niv2:[{id:"traduire",ico:"🔤",ttl:"Du texte à la probabilité",render:renderTraduire}],
+  niv3:[{id:"totales",ico:"🧮",ttl:"Probabilités totales",render:renderTotales}],
+  niv4:[{id:"bayes",ico:"🌳",ttl:"Arbre et inversion",render:renderInversion}],
+  eval:[{id:"eval",ico:"★",ttl:"Évaluation",render:renderEval}]
+};
+document.querySelectorAll(".menu-card").forEach(function(card){ card.onclick=function(){ openLevel(card.dataset.section); }; });
+showMenu();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace enseignant · Parcours — Maths &amp; Sciences</title>
+  <meta name="description" content="Faire passer un diagnostic, récupérer les bilans, les importer dans Analyse_Evaluations : mode d'emploi, limites de la Phase 1 et repères RGPD.">
+  <meta name="author" content="SMS — SimMathsSciences">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f0e2">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Parcours — Maths &amp; Sciences">
+  <meta property="og:title" content="Espace enseignant · Parcours — Maths &amp; Sciences">
+  <meta property="og:description" content="Diagnostic → fichiers JSON et clé .txt → import dans Analyse_Evaluations : le circuit complet, sans compte ni serveur.">
+  <meta property="og:url" content="https://lyceedesmetiers-maths-sciences.github.io/Simulations/enseignant/index.html">
+  <meta property="og:image" content="https://lyceedesmetiers-maths-sciences.github.io/Simulations/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parcours — Maths &amp; Sciences, CAP · Bac Pro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Espace enseignant · Parcours — Maths &amp; Sciences">
+  <meta name="twitter:description" content="Diagnostic → fichiers JSON et clé .txt → import dans Analyse_Evaluations : le circuit complet, sans compte ni serveur.">
+  <meta name="twitter:image" content="https://lyceedesmetiers-maths-sciences.github.io/Simulations/assets/og-image.png">
+  <link rel="canonical" href="https://lyceedesmetiers-maths-sciences.github.io/Simulations/enseignant/index.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../assets/portail.css">
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Espace enseignant","url":"https://lyceedesmetiers-maths-sciences.github.io/Simulations/enseignant/index.html","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"Parcours — Maths & Sciences","url":"https://lyceedesmetiers-maths-sciences.github.io/Simulations/"}}</script>
+</head>
+<body class="page-enseignant" data-page="enseignant">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete" id="haut">
+  <div class="entete__filet" aria-hidden="true"></div>
+  <div class="conteneur entete__interieur">
+    <a class="marque" href="../index.html">
+      <img class="marque__logo" src="../assets/marque.svg" alt="" width="46" height="46">
+      <span class="marque__texte">
+        <span class="marque__nom">Parcours</span>
+        <span class="marque__sous"><span class="mot-maths">Maths</span> <span class="mot-et">&amp;</span> <span class="mot-sciences">Sciences</span></span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__lien" href="../index.html#parcours">Parcours</a>
+      <a class="nav__lien" href="../activites.html">Activités</a>
+      <a class="nav__lien" href="../index.html#diagnostics">Diagnostics</a>
+      <a class="nav__lien nav__lien--actif" href="index.html" aria-current="page">Espace enseignant</a>
+      <a class="nav__lien nav__lien--github" href="https://github.com/LyceeDesMetiers-Maths-Sciences/Simulations" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <div class="conteneur conteneur--enseignant">
+    <nav class="fil" aria-label="Fil d'Ariane">
+      <ol class="fil__liste">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><span aria-current="page">Espace enseignant</span></li>
+      </ol>
+    </nav>
+
+    <header class="enseignant-entete">
+      <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Espace enseignant · Phase 1</p>
+      <h1 class="enseignant-entete__titre">De la copie au bilan,<br><em>sans compte.</em></h1>
+      <p class="enseignant-entete__intro">Un diagnostic, un fichier téléchargé, une analyse : le circuit est volontairement simple et entièrement local. Voici comment préparer une séance, récupérer les bilans et les exploiter dans <strong>Analyse_Evaluations</strong>.</p>
+      <div class="enseignant-entete__actions">
+        <a class="btn btn--principal btn--grand" href="analyse-evaluations.html">Ouvrir Analyse_Evaluations<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--secondaire btn--grand" href="../index.html#diagnostics">Voir les diagnostics</a>
+      </div>
+      <ul class="enseignant-entete__meta" aria-label="Principes de la Phase 1">
+        <li>Sans compte</li>
+        <li>Sans serveur</li>
+        <li>Données locales</li>
+        <li>Assistant LLM désactivé par défaut</li>
+      </ul>
+    </header>
+
+    <section class="enseignant-section" aria-labelledby="titre-circuit">
+      <header class="bloc__entete">
+        <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Le circuit</p>
+        <h2 class="bloc__titre" id="titre-circuit">Quatre étapes, de la classe au bilan</h2>
+        <p class="bloc__intro">Le diagnostic se fait dans le navigateur de l'élève ; l'analyse se fait dans le vôtre. Aucun compte n'est créé, aucune donnée ne transite par le site.</p>
+      </header>
+      <ol class="circuit">
+        <li class="circuit__etape">
+          <span class="circuit__num" aria-hidden="true">1</span>
+          <div class="circuit__corps">
+            <h3 class="circuit__titre">Faire passer un diagnostic</h3>
+            <p>Chaque élève ouvre un diagnostic sur son appareil, saisit un nom ou un code et sa classe, puis répond aux questions. Le test dure 10 à 15 minutes, une question à la fois ; les réponses restent dans le navigateur.</p>
+            <ul class="circuit__liens">
+              <li><a href="../diagnostics/passage-a-lalgebre.html">Passage à l'algèbre</a><span>24 questions · 15 min</span></li>
+              <li><a href="../diagnostics/automatismes-x10.html">Automatismes ×10, ×100, ×1 000</a><span>20 questions · 10 min</span></li>
+              <li><a href="../diagnostics/grandeurs-unites-conversions.html">Grandeurs, unités et conversions</a><span>24 questions · 15 min</span></li>
+            </ul>
+          </div>
+        </li>
+        <li class="circuit__etape">
+          <span class="circuit__num" aria-hidden="true">2</span>
+          <div class="circuit__corps">
+            <h3 class="circuit__titre">Récupérer les bilans</h3>
+            <p>À la fin du test, l'élève télécharge son bilan au format <code>.json</code> (schéma <code>copie-sim/1</code>) et, s'il le souhaite, la clé de contrôle <code>.txt</code>. Transmettez-les par l'ENT, une clé USB ou un dossier partagé de l'établissement.</p>
+            <p class="circuit__note">Le nom du fichier contient l'élève, le diagnostic et une empreinte de la copie ; les doublons sont ignorés automatiquement à l'import.</p>
+          </div>
+        </li>
+        <li class="circuit__etape">
+          <span class="circuit__num" aria-hidden="true">3</span>
+          <div class="circuit__corps">
+            <h3 class="circuit__titre">Importer dans Analyse_Evaluations</h3>
+            <p>Ouvrez l'application depuis cet espace, puis importez les fichiers <code>.json</code>. Les clés <code>.txt</code> peuvent être importées en même temps pour activer le mode paranoïaque. Chaque copie est recalculée et vérifiée : elle apparaît « validée » si les empreintes concordent.</p>
+            <p><a class="btn btn--secondaire" href="analyse-evaluations.html">Ouvrir l'application<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+          </div>
+        </li>
+        <li class="circuit__etape">
+          <span class="circuit__num" aria-hidden="true">4</span>
+          <div class="circuit__corps">
+            <h3 class="circuit__titre">Analyser et différencier</h3>
+            <p>L'application calcule le profil par compétence, le positionnement et l'évolution. L'assistant LLM est optionnel et <strong>désactivé par défaut</strong> : aucune donnée n'est envoyée tant que vous ne l'activez pas vous-même. Les pistes de travail du bilan renvoient aux activités du site.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="enseignant-grille">
+      <section class="enseignant-carte" aria-labelledby="titre-app">
+        <h2 class="enseignant-carte__titre" id="titre-app">L'application Analyse_Evaluations</h2>
+        <p>Une copie de l'outil existant est servie avec le site, dans le dossier <code>enseignant/</code>. Elle fonctionne sans installation et stocke ses données uniquement dans le stockage local de votre navigateur.</p>
+        <ul class="liste-check">
+          <li>Import des copies <code>copie-sim/1</code> (JSON) et des clés <code>.txt</code></li>
+          <li>Vérification des empreintes et mode paranoïaque</li>
+          <li>Profil par compétence, positionnement, évolution</li>
+          <li>Assistant LLM optionnel (fournisseur et clé à saisir)</li>
+          <li>Export et impression des bilans</li>
+        </ul>
+        <p><a class="btn btn--principal" href="analyse-evaluations.html">Ouvrir Analyse_Evaluations<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </section>
+      <section class="enseignant-carte enseignant-carte--limites" aria-labelledby="titre-limites">
+        <h2 class="enseignant-carte__titre" id="titre-limites">Limites de la Phase 1</h2>
+        <ul class="liste-check liste-check--alerte">
+          <li><strong>Pas de compte ni de connexion</strong> : rien n'est rattaché à un utilisateur.</li>
+          <li><strong>Pas de collecte automatique</strong> : les bilans doivent être téléchargés puis importés.</li>
+          <li><strong>Pas de progression enregistrée sur le site</strong> : chaque diagnostic repart de zéro.</li>
+          <li><strong>Pas de serveur ni de base de données</strong> : aucune donnée n'est envoyée.</li>
+          <li><strong>Version pilote</strong> : les banques d'items sont à valider par l'enseignant avant usage.</li>
+          <li><strong>Conservation</strong> : les fichiers téléchargés restent sous votre responsabilité.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="enseignant-carte enseignant-carte--rgpd" aria-labelledby="titre-rgpd">
+      <h2 class="enseignant-carte__titre" id="titre-rgpd">Données des élèves et RGPD</h2>
+      <p>Le site ne collecte rien : ni cookie de mesure, ni traceur, ni requête vers un serveur. Les seules données sont celles saisies dans le navigateur de l'élève et les fichiers qu'il télécharge. Quelques repères pour un usage tranquille :</p>
+      <div class="enseignant-grille2">
+        <div>
+          <h3 class="enseignant-sous-titre">À faire</h3>
+          <ul class="liste-check">
+            <li>Utiliser un code élève plutôt qu'un nom complet.</li>
+            <li>Informer les élèves de l'usage du bilan et de sa durée de conservation.</li>
+            <li>Conserver les fichiers dans l'espace de l'établissement, avec un accès limité.</li>
+            <li>Supprimer les fichiers après exploitation.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="enseignant-sous-titre">À éviter</h3>
+          <ul class="liste-check liste-check--alerte">
+            <li>Déposer des copies ou des données d'élèves dans le dépôt GitHub.</li>
+            <li>Transmettre des fichiers à des services tiers non validés.</li>
+            <li>Activer l'assistant LLM avec des données nominatives sans vérifier le cadre applicable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="enseignant-section" aria-labelledby="titre-faq">
+      <header class="bloc__entete">
+        <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Questions fréquentes</p>
+        <h2 class="bloc__titre" id="titre-faq">Avant la séance</h2>
+      </header>
+      <div class="faq">
+        <details class="faq__item">
+          <summary>Faut-il créer un compte pour utiliser les diagnostics ?</summary>
+          <div class="faq__reponse"><p>Non. Le site n'a ni compte ni base de données. L'élève saisit un nom ou un code et sa classe au moment du test ; ces informations ne servent qu'à identifier le fichier téléchargé.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Un élève peut-il refaire le diagnostic ?</summary>
+          <div class="faq__reponse"><p>Oui. Le bouton « Refaire » du bilan relance le test avec la même identité. Le résultat précédent n'est pas conservé sur le site : un nouveau fichier est téléchargé à la fin.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Où sont stockées les données ?</summary>
+          <div class="faq__reponse"><p>Dans le navigateur de l'élève pendant le test, puis dans les fichiers <code>.json</code> et <code>.txt</code> téléchargés. Dans Analyse_Evaluations, les copies importées restent dans le stockage local du navigateur de l'enseignant.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>L'assistant LLM est-il activé par défaut ?</summary>
+          <div class="faq__reponse"><p>Non. Il est désactivé et n'envoie rien tant que vous ne saisissez pas vous-même un fournisseur et une clé. Pour un usage avec des données d'élèves, préférez des données pseudonymisées et vérifiez le cadre applicable dans votre établissement.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Quel navigateur faut-il ?</summary>
+          <div class="faq__reponse"><p>Un navigateur récent (Chrome, Firefox, Edge, Safari). Les pages sont utilisables sur ordinateur, tablette et téléphone ; les simulations les plus riches sont plus confortables sur grand écran.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary>Comment ajouter un chapitre ou une activité ?</summary>
+          <div class="faq__reponse"><p>Le site est généré à partir de <code>outils/catalogue.json</code>, <code>outils/parcours.json</code> et <code>outils/diagnostics/</code>. Après modification, relancez <code>python3 outils/build_site.py</code> puis publiez : la procédure complète figure dans le README du dépôt.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <aside class="enseignant-cta" aria-label="Raccourcis">
+      <div>
+        <p class="enseignant-cta__titre">Prêt pour la première séance ?</p>
+        <p class="enseignant-cta__texte">Ouvrez un diagnostic pour tester le parcours de bout en bout, puis importez le bilan dans l'application.</p>
+      </div>
+      <div class="enseignant-cta__actions">
+        <a class="btn btn--or" href="../index.html#diagnostics">Choisir un diagnostic</a>
+        <a class="btn btn--secondaire" href="analyse-evaluations.html">Ouvrir l'application</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied" aria-label="Pied de page">
+  <div class="conteneur pied__grille">
+    <div class="pied__marque">
+      <a class="marque marque--pied" href="../index.html">
+        <img class="marque__logo" src="../assets/marque.svg" alt="" width="46" height="46">
+        <span class="marque__texte">
+          <span class="marque__nom">Parcours</span>
+          <span class="marque__sous"><span class="mot-maths">Maths</span> <span class="mot-et">&amp;</span> <span class="mot-sciences">Sciences</span></span>
+        </span>
+      </a>
+      <p class="pied__accroche">Comprendre en manipulant, chapitre par chapitre.</p>
+      <p class="pied__etab">Lycée des Métiers — Maths &amp; Sciences · CAP · Bac Pro</p>
+    </div>
+    <nav class="pied__col" aria-label="Explorer le site">
+      <p class="pied__titre">Explorer</p>
+      <ul class="pied__liens">
+        <li><a href="../index.html#parcours">Parcours par classe</a></li>
+        <li><a href="../activites.html">Toutes les activités</a></li>
+        <li><a href="../index.html#diagnostics">Diagnostics de prérequis</a></li>
+        <li><a href="index.html">Espace enseignant</a></li>
+        <li><a href="../index.html#comment">Comment ça marche</a></li>
+      </ul>
+    </nav>
+    <div class="pied__col">
+      <p class="pied__titre">Informations</p>
+      <ul class="pied__liens">
+        <li>Crédit : <strong>SMS — SimMathsSciences</strong></li>
+        <li>Licence : <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener">CC BY-NC 4.0<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li>Dépôt : <a href="https://github.com/LyceeDesMetiers-Maths-Sciences/Simulations" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li>Mise à jour : <time datetime="2026-12-28">28 décembre 2026</time></li>
+        <li>Année scolaire : 2026-2027</li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied__bas">
+    <p>Outil pédagogique — aucune donnée envoyée à un serveur. Aucun cookie de mesure, aucun traceur.</p>
+    <a class="pied__haut" href="#haut">Retour en haut <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<script src="../assets/portail.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse des évaluations — local, tous chapitres</title>
+<style>
+  :root{
+    --bg:#f4f6f7; --card:#fff; --text:#212f3d; --muted:#5d6d7e; --border:#d5dbdb;
+    --primary:#1f618d; --accent:#b7950b; --success:#1e8449; --danger:#c0392b; --soft:#f8f9f9;
+    --ok:#e8f6ef; --ko:#fdecea; --warn:#fef5e7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--text);line-height:1.45}
+  header{background:linear-gradient(135deg,#17202a,#212f3d);color:#fff;padding:16px 20px;border-bottom:4px solid var(--accent)}
+  header h1{margin:0 0 4px;font-size:1.55rem}
+  header p{margin:0;font-style:italic;opacity:.9;font-size:.92rem}
+  .rgpd{margin-top:10px;font-size:.82rem;background:rgba(255,255,255,.08);border-left:3px solid var(--accent);padding:7px 10px;border-radius:5px}
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;padding:11px 16px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+  .tab-btn{font-family:inherit;font-size:.9rem;padding:8px 13px;border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:8px;cursor:pointer}
+  .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  main{padding:16px;max-width:1650px;margin:0 auto}
+  .tab{display:none}.tab.active{display:block}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  h2{margin-top:0;color:var(--primary);border-bottom:2px solid var(--accent);padding-bottom:7px;font-size:1.22rem}
+  h3{margin:16px 0 7px;color:#2c3e50;font-size:1.02rem}
+  button.action{font-family:inherit;font-size:.9rem;padding:8px 13px;border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:8px;cursor:pointer;margin:3px 5px 3px 0}
+  button.action.secondary{background:#fff;color:var(--primary)}
+  button.action.danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+  button.action:disabled{opacity:.45;cursor:not-allowed}
+  input[type=file],input[type=text],input[type=number],input[type=password],select,textarea{font-family:inherit;font-size:.9rem;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:#fff;max-width:100%}
+  textarea{min-height:80px;resize:vertical;width:100%}
+  table{border-collapse:collapse;width:100%;background:#fff}
+  th,td{border:1px solid var(--border);padding:6px 8px;vertical-align:top;font-size:.88rem;text-align:left}
+  th{background:#eef2f7}
+  .scroll{overflow:auto;max-height:620px;border:1px solid var(--border);border-radius:8px}
+  .muted{color:var(--muted)}
+  .small{font-size:.85rem}
+  .ok{color:var(--success);font-weight:bold}
+  .ko{color:var(--danger);font-weight:bold}
+  .warn{color:var(--accent);font-weight:bold}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:11px;margin:11px 0}
+  .box{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:11px}
+  .box .v{font-size:1.3rem;font-weight:bold;color:var(--primary)}
+  .controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:11px 0}
+  .controls label{font-weight:bold;font-size:.88rem}
+  .row-ok{background:var(--ok)}
+  .row-ko{background:var(--ko)}
+  .row-warn{background:var(--warn)}
+  svg.chart{width:100%;max-width:620px;height:auto;display:block;margin:10px auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+  #printarea{display:none}
+  @media print{
+    body>*:not(#printarea){display:none !important}
+    #printarea{display:block !important;color:#000;font-family:system-ui,sans-serif}
+    #printarea h1{font-size:16px;margin:0 0 6px}
+    #printarea table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+    #printarea th,#printarea td{border:1px solid #999;padding:3px 5px;text-align:left}
+    @page{margin:12mm}
+  }
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:7px 0;font-size:.86rem}
+  .sw{width:13px;height:13px;border-radius:3px;display:inline-block;margin-right:5px}
+  pre.json{background:#17202a;color:#d5dbdb;padding:12px;border-radius:10px;overflow:auto;max-height:380px;font-size:.83rem}
+  .bar{height:16px;background:#eef2f7;border-radius:8px;overflow:hidden;min-width:90px;display:inline-block;vertical-align:middle}
+  .bar span{display:block;height:100%;background:var(--primary)}
+  .heat td{padding:0;width:24px;min-width:24px;height:22px}
+  .heat th{font-size:.72rem;writing-mode:vertical-rl;text-orientation:mixed;max-width:32px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.78rem;border:1px solid var(--border);background:var(--soft)}
+  @media(max-width:900px){.controls{align-items:stretch;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 Analyse des évaluations</h1>
+  <p>Vérification des copies, score, profil, positionnement, analyses multivariées, suivi de l'évolution.</p>
+  <div class="rgpd">
+    🔒 <b>100 % local.</b> Aucune donnée n'est transmise. Tout reste dans ce navigateur (mémoire + <code>localStorage</code> de ce poste).
+    Le seul appel réseau possible est l'<b>assistant LLM</b> (onglet dédié) : il est <b>désactivé par défaut</b>, exige une clé fournie par vous,
+    et n'envoie qu'un <b>résumé pseudonymisé</b> après confirmation explicite. Aucun nom d'élève n'y est transmis.
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="t-donnees">📥 Données</button>
+  <button class="tab-btn" data-tab="t-reglages">⚙️ Réglages</button>
+  <button class="tab-btn" data-tab="t-comp">🎯 Compétences &amp; notes</button>
+  <button class="tab-btn" data-tab="t-verif">🔑 Vérification &amp; scores</button>
+  <button class="tab-btn" data-tab="t-profil">👤 Profil &amp; positionnement</button>
+  <button class="tab-btn" data-tab="t-copie">🗂️ Copie détaillée</button>
+  <button class="tab-btn" data-tab="t-analyse">🧮 Analyses multivariées</button>
+  <button class="tab-btn" data-tab="t-evolution">📈 Évolution</button>
+  <button class="tab-btn" data-tab="t-papier">📄 Copies papier</button>
+  <button class="tab-btn" data-tab="t-llm">🤖 Assistant LLM</button>
+  <button class="tab-btn" data-tab="t-aide">ℹ️ Aide &amp; RGPD</button>
+</nav>
+
+<main>
+
+<!-- ============ DONNÉES ============ -->
+<section id="t-donnees" class="tab active">
+  <div class="card">
+    <h2>1 · Import des copies</h2>
+    <p class="small">Format accepté : le JSON exporté par n'importe quelle simulation d'évaluation du dépôt
+      (<code>chapitre, eleve, classe, horodatage, score, total, cle_hash, questions[]</code>).
+      Trois variantes sont gérées automatiquement (<code>reponse</code> ou <code>reponse_choisie</code>,
+      <code>total</code> ou <code>bareme</code>, <code>correct</code> booléen ou 0/1) — et le format
+      <code>metadata</code>+<code>responses</code> de <b>Mission Fractions</b>, dont le verdict est recalculé
+      en re-solvant chaque énoncé (les rédactions restent « à corriger à la main »).
+      Les exports en double sont ignorés.
+      Vous pouvez aussi importer les <b>fichiers de clé</b> <code>.txt</code> exportés avec les copies :
+      l'app vérifie alors la clé d'origine (voir <b>mode paranoïaque</b>).</p>
+    <div class="controls">
+      <input type="file" id="fSim" multiple accept=".json,.txt,application/json,text/plain">
+      <button class="action secondary" id="bDemo">Charger un jeu de démonstration</button>
+      <button class="action danger" id="bPurge">🗑️ Tout effacer</button>
+    </div>
+    <div class="controls">
+      <label style="display:flex;align-items:center;gap:7px;cursor:pointer">
+        <input type="checkbox" id="cbParanoid" style="width:auto">
+        🔒 Mode paranoïaque : exiger la clé <code>.txt</code> de chaque copie (sinon « à contrôler »)</label>
+    </div>
+    <div id="mImport" class="muted small"></div>
+    <div id="mKey" class="muted small"></div>
+    <h3>Rapports PDF</h3>
+    <div class="controls">
+      <button class="action secondary" id="bPdfGlobalProf">🖨️ PDF global — nominatif (prof)</button>
+      <button class="action secondary" id="bPdfGlobalAnon">🖨️ PDF global — anonyme (public)</button>
+    </div>
+    <p class="small muted">Le PDF nominatif est destiné au professeur ; le PDF anonyme (élèves « Élève 1, 2… ») peut être diffusé.</p>
+    <h3>Copies en mémoire</h3>
+    <div class="scroll"><table id="tRec"><thead><tr>
+      <th>Élève</th><th>Classe</th><th>Chapitre</th><th>Date</th><th>Source</th>
+      <th>Score</th><th>Clé</th><th>Durée</th><th>Onglets</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>2 · Sauvegarde</h2>
+    <p class="small">La sauvegarde navigateur reste sur ce poste. L'export produit un fichier que vous seul détenez.</p>
+    <div class="controls">
+      <button class="action" id="bSave">🗃️ Sauvegarder (navigateur)</button>
+      <button class="action secondary" id="bLoad">♻️ Restaurer</button>
+      <button class="action secondary" id="bExpJson">💾 Exporter les données (.json)</button>
+      <button class="action secondary" id="bExpCsv">📄 Exporter la matrice (.csv)</button>
+    </div>
+    <div id="mSave" class="muted small"></div>
+  </div>
+</section>
+
+<!-- ============ RÉGLAGES ============ -->
+<section id="t-reglages" class="tab">
+  <div class="card">
+    <h2>Classes et listes d'élèves</h2>
+    <p class="small">Définir une classe et sa liste permet de repérer les <b>copies manquantes</b> (absents, non-rendus)
+      et les <b>noms inconnus</b> (fautes de frappe). L'app reste utilisable sans liste.</p>
+    <div class="controls">
+      <input type="text" id="cNom" placeholder="Nom de la classe (ex. Term BP)" style="width:200px">
+      <input type="text" id="cNiveau" placeholder="Niveau (ex. Terminale)" style="width:170px">
+      <button class="action" id="bAddClasse">➕ Créer la classe</button>
+      <button class="action secondary" id="bClasseDemo">Exemple</button>
+    </div>
+    <div id="mClasse" class="muted small"></div>
+    <h3>Import d'une liste (export Pronote, CSV, un nom par ligne)</h3>
+    <pre class="json">Nom;Prenom;Classe
+DUPONT;Marie;Term BP
+MARTIN;Luc;Term BP</pre>
+    <p class="small muted">Colonnes reconnues automatiquement : <code>nom</code>, <code>prenom</code>, <code>eleve</code>, <code>classe</code>.
+      Un simple fichier avec un nom par ligne fonctionne aussi. L'ordre nom/prénom est sans importance pour la reconnaissance.</p>
+    <div class="controls">
+      <label for="sClasseImport">Classe de destination :</label><select id="sClasseImport"></select>
+      <input type="file" id="fRoster" accept=".csv,.txt">
+    </div>
+    <div id="mRoster" class="muted small"></div>
+    <h3>Saisie manuelle</h3>
+    <div class="controls">
+      <input type="text" id="eNom" placeholder="Nom de l'élève" style="width:230px">
+      <select id="sClasseAdd"></select>
+      <button class="action" id="bAddEleve">➕ Ajouter l'élève</button>
+    </div>
+    <div id="oClasses"></div>
+  </div>
+  <div class="card">
+    <h2>Appariement des copies avec les listes</h2>
+    <div class="controls">
+      <label for="sMatchChap">Chapitre :</label><select id="sMatchChap"></select>
+      <button class="action" id="bMatch">🔗 Apparier</button>
+      <button class="action secondary" id="bReclass">🔀 Reclasser les copies selon les listes</button>
+    </div>
+    <div id="oMatch" class="muted">Lancez l'appariement.</div>
+  </div>
+  <div class="card">
+    <h2>Barème et échelle de note</h2>
+    <div class="controls">
+      <label for="iNoteMax">Note maximale :</label><input type="number" id="iNoteMax" value="20" min="1" max="100" style="width:80px">
+      <label for="iSeuil1">Seuil « fragile » :</label><input type="number" id="iSeuil1" value="50" min="0" max="100" style="width:70px">%
+      <label for="iSeuil2">Seuil « satisfaisant » :</label><input type="number" id="iSeuil2" value="70" min="0" max="100" style="width:70px">%
+      <label for="iSeuil3">Seuil « très bon » :</label><input type="number" id="iSeuil3" value="85" min="0" max="100" style="width:70px">%
+      <button class="action secondary" id="bEchelle">Appliquer</button>
+    </div>
+    <p class="small muted">Ces seuils définissent les 4 niveaux de maîtrise utilisés dans les profils de compétences.</p>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="t-comp" class="tab">
+  <div class="card">
+    <h2>Grille de compétences</h2>
+    <p class="small">Les 5 compétences du référentiel Bac Pro. Chaque <b>étape</b> (ou notion) est rattachée à une compétence :
+      la copie ne donne alors plus une seule note, mais un <b>profil de compétences</b>. La grille est propre au chapitre et modifiable.</p>
+    <div class="controls">
+      <label for="sCompChap">Chapitre :</label><select id="sCompChap"></select>
+      <button class="action secondary" id="bCompAuto">🤖 Proposer automatiquement</button>
+      <button class="action" id="bCompSave">💾 Enregistrer la grille</button>
+    </div>
+    <div id="oCompMap"></div>
+  </div>
+  <div class="card">
+    <h2>Notes et profils de compétences</h2>
+    <div class="controls">
+      <label for="sCompClasse">Classe :</label><select id="sCompClasse"></select>
+      <label for="sCompChap2">Chapitre :</label><select id="sCompChap2"></select>
+      <button class="action" id="bCompSynth">📊 Synthèse</button>
+    </div>
+    <div id="oCompSynth" class="muted">Choisissez une classe et un chapitre.</div>
+    <h3>Profil d'un élève</h3>
+    <div class="controls">
+      <label for="sCompEleve">Élève :</label><select id="sCompEleve"></select>
+      <button class="action" id="bCompEleve">🎯 Profil</button>
+    </div>
+    <div id="oCompEleve" class="muted">—</div>
+  </div>
+</section>
+
+<!-- ============ VÉRIFICATION ============ -->
+<section id="t-verif" class="tab">
+  <div class="card">
+    <h2>Vérification de la clé et recalcul du score</h2>
+    <p class="small">Pour chaque copie issue d'une simulation :
+      <b>clé copie</b> (identité + questions) et <b>clé réponses</b> (réponses + verdict) sont <b>recalculées</b> puis comparées à celles du fichier.
+      Le score est recalculé à partir des réponses, sans faire confiance au champ <code>score</code>.</p>
+    <div class="controls">
+      <button class="action" id="bVerif">🔑 Vérifier toutes les copies</button>
+      <span class="muted small">Copies papier : non concernées (pas de clé), marquées « papier ».</span>
+    </div>
+    <div class="grid" id="gVerif"></div>
+    <div class="scroll"><table id="tVerif"><thead><tr>
+      <th>Élève</th><th>Chapitre</th><th>Clé copie</th><th>Clé réponses</th><th>Clé .txt</th><th>Score déclaré</th><th>Score recalculé</th><th>Verdict</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ PROFIL ============ -->
+<section id="t-profil" class="tab">
+  <div class="card">
+    <h2>Profil d'une copie et positionnement</h2>
+    <div class="controls">
+      <label for="sProfil">Copie :</label>
+      <select id="sProfil"></select>
+      <button class="action" id="bProfil">Analyser</button>
+    </div>
+    <div id="oProfil" class="muted">Sélectionnez une copie.</div>
+  </div>
+</section>
+
+<!-- ============ ANALYSES ============ -->
+<section id="t-analyse" class="tab">
+  <div class="card">
+    <h2>Analyses multivariées de la population</h2>
+    <div class="controls">
+      <label for="aSource">Base :</label>
+      <select id="aSource">
+        <option value="etapes">Maîtrise par étape</option>
+        <option value="questions">Scores par question</option>
+        <option value="erreurs">Taux d'échec par question</option>
+      </select>
+      <label for="aKR">Clusters lignes :</label><input type="number" id="aKR" value="3" min="1" max="12" style="width:70px">
+      <label for="aKC">Clusters colonnes :</label><input type="number" id="aKC" value="3" min="1" max="12" style="width:70px">
+      <label for="aGrp">Groupes LDA :</label>
+      <select id="aGrp"><option value="classe">Classe</option><option value="chapitre">Chapitre</option><option value="niveau">Banc</option><option value="ward">Clusters Ward lignes</option></select>
+    </div>
+    <div class="controls">
+      <button class="action" id="bPCA">📈 PCA / biplot</button>
+      <button class="action" id="bWardR">🧑‍🤝‍🧑 Ward lignes</button>
+      <button class="action" id="bWardC">📚 Ward colonnes</button>
+      <button class="action" id="bDouble">🔥 Double Ward (heatmap)</button>
+      <button class="action" id="bLDA">🎯 LDA exploratoire</button>
+    </div>
+    <div id="mAna" class="muted small"></div>
+    <h3>🕸️ Araignée par question (réussite)</h3>
+    <div class="controls">
+      <label for="rqClasse">Classe :</label><select id="rqClasse"></select>
+      <label for="rqChap">Chapitre :</label><select id="rqChap"></select>
+      <button class="action" id="bRq">🕸️ Tracer</button>
+    </div>
+    <div id="oRq" class="muted">Choisissez une classe et un chapitre : un axe par question/étape, un polygone par élève, la courbe noire = moyenne.</div>
+    <h3>Résumé</h3><div id="oSum" class="muted">Aucune analyse lancée.</div>
+    <h3>PCA / biplot</h3><div id="oPCA"></div>
+    <h3>LDA</h3><div id="oLDA"></div>
+    <h3>Heatmap double clustering</h3><div id="oHeat" class="scroll"></div>
+  </div>
+</section>
+
+<!-- ============ ÉVOLUTION ============ -->
+<section id="t-evolution" class="tab">
+  <div class="card">
+    <h2>Suivi de l'évolution des élèves</h2>
+    <p class="small">Chaque élève est suivi par <b>nom + classe</b>, quel que soit le chapitre. Le graphique superpose
+      la courbe de l'élève sélectionné, la moyenne de sa classe et la moyenne générale.</p>
+    <div class="controls">
+      <label for="sEvo">Élève :</label><select id="sEvo"></select>
+      <button class="action" id="bEvo">📈 Tracer</button>
+    </div>
+    <div id="oEvo" class="muted">Sélectionnez un élève.</div>
+    <div class="scroll" style="margin-top:12px"><table id="tEvo"></table></div>
+  </div>
+</section>
+
+<!-- ============ PAPIER ============ -->
+<section id="t-papier" class="tab">
+  <div class="card">
+    <h2>Intégration des copies papier</h2>
+    <p class="small">Deux entrées possibles. Les copies papier rejoignent le même jeu de données et comptent
+      dans les analyses et le suivi, sans clé de vérification.</p>
+    <h3>a) Import CSV (format long)</h3>
+    <pre class="json">eleve;classe;chapitre;date;question;etape;points;bareme
+DUPONT Marie;1CAP AS;Fractions;2026-10-05;Que vaut 3/5 + 2/5 ?;Addition;1;1
+DUPONT Marie;1CAP AS;Fractions;2026-10-05;Simplifiez 4/36;Réduction;0;1</pre>
+    <div class="controls">
+      <input type="file" id="fCsv" accept=".csv,.txt">
+      <button class="action secondary" id="bCsvDemo">Exemple CSV</button>
+    </div>
+    <div id="mCsv" class="muted small"></div>
+    <h3>b) Saisie manuelle</h3>
+    <div class="controls">
+      <input type="text" id="pEleve" placeholder="Élève" style="width:170px">
+      <input type="text" id="pClasse" placeholder="Classe" style="width:110px">
+      <input type="text" id="pChap" placeholder="Chapitre" style="width:130px">
+      <input type="date" id="pDate">
+      <input type="number" id="pPts" placeholder="Points" style="width:90px" step="0.5">
+      <input type="number" id="pBar" placeholder="Barème" style="width:90px" step="0.5" value="1">
+      <input type="text" id="pEtape" placeholder="Étape / notion" style="width:170px">
+      <button class="action" id="bPapier">➕ Ajouter</button>
+    </div>
+    <div id="mPapier" class="muted small"></div>
+  </div>
+</section>
+
+<!-- ============ LLM ============ -->
+<section id="t-llm" class="tab">
+  <div class="card">
+    <h2>Assistant LLM — optionnel, désactivé par défaut</h2>
+    <p class="small">
+      ⚠️ <b>Point de vulnérabilité assumé :</b> l'app a besoin d'une clé API pour interroger un modèle.
+      Un navigateur <b>ne peut pas lire un chemin arbitraire</b> du disque (bac à sable) : on vous demande donc de
+      <b>désigner le fichier</b> qui contient la clé. La clé est lue <b>localement</b>, gardée <b>en mémoire seulement</b>
+      (jamais écrite dans <code>localStorage</code>), effacée au rechargement de la page, et n'est envoyée qu'au
+      fournisseur que <b>vous</b> choisissez. Ne désignez jamais un fichier de clés partagé.
+    </p>
+    <div class="controls">
+      <label for="sProv">Fournisseur :</label>
+      <select id="sProv">
+        <option value="openrouter|https://openrouter.ai/api/v1/chat/completions|">OpenRouter</option>
+        <option value="openai|https://api.openai.com/v1/chat/completions|gpt-4o-mini">OpenAI</option>
+        <option value="deepseek|https://api.deepseek.com/chat/completions|deepseek-chat">DeepSeek</option>
+        <option value="mistral|https://api.mistral.ai/v1/chat/completions|mistral-small-latest">Mistral</option>
+        <option value="ollama|http://localhost:11434/v1/chat/completions|llama3.1">Ollama (local, sans clé)</option>
+        <option value="custom||">Autre (OpenAI-compatible)</option>
+      </select>
+      <input type="text" id="iUrl" placeholder="URL de l'API" style="width:320px">
+      <input type="text" id="iModel" placeholder="Modèle" style="width:180px">
+    </div>
+    <div class="controls">
+      <label for="fKey">Fichier contenant la clé :</label>
+      <input type="file" id="fKey" accept=".txt,.key,.env,*">
+      <button class="action secondary" id="bKeyClear">🗑️ Effacer la clé de la mémoire</button>
+      <span id="sKey" class="muted small">Aucune clé chargée.</span>
+    </div>
+    <div class="controls">
+      <label><input type="checkbox" id="cConsent"> J'ai compris et j'autorise l'envoi du résumé pseudonymisé à ce fournisseur</label>
+    </div>
+    <div class="controls">
+      <label for="sLlmScope">Contenu :</label>
+      <select id="sLlmScope">
+        <option value="classe">Synthèse de la classe</option>
+        <option value="eleve">Profil d'un élève (pseudonymisé)</option>
+      </select>
+      <select id="sLlmEleve"></select>
+      <button class="action" id="bLlm">🤖 Demander une lecture pédagogique</button>
+      <button class="action secondary" id="bPromptCopy">📋 Copier le prompt (IA en ligne)</button>
+      <button class="action secondary" id="bPromptMd">💾 Exporter le prompt (.md)</button>
+    </div>
+    <p class="small muted">Sans clé API : « Copier le prompt » ou « Exporter (.md) » produit un texte prêt à coller dans
+      n'importe quelle IA en ligne. Il contient les <b>données des graphiques</b> (inertie et contributions des axes de
+      l'ACP, clusters, centroïdes) — l'IA peut donc les <b>interpréter</b>, pas seulement les décrire.</p>
+    <div id="mLlm" class="muted small"></div>
+    <h3>Résumé qui sera envoyé (relisez-le)</h3>
+    <pre class="json" id="oPrompt">—</pre>
+    <h3>Réponse du modèle</h3>
+    <div id="oLlm" class="muted">—</div>
+  </div>
+</section>
+
+<!-- ============ COPIE DÉTAILLÉE ============ -->
+<section id="t-copie" class="tab">
+  <div class="card">
+    <h2>Copie d'un élève — question par question</h2>
+    <p class="small muted">Navigation <b>classe → élève → copie</b> (une copie = un chapitre/une date pour un élève).</p>
+    <div class="controls">
+      <label for="sCopieClasse">Classe :</label><select id="sCopieClasse"></select>
+      <label for="sCopieEleve">Élève :</label><select id="sCopieEleve"></select>
+      <label for="sCopieChap">Copie :</label><select id="sCopieChap"></select>
+      <button class="action" id="bCopie">📄 Afficher la copie</button>
+      <button class="action secondary" id="bPdfCopieProf">🖨️ PDF prof (nominatif)</button>
+      <button class="action secondary" id="bPdfCopieAnon">🖨️ PDF public (anonyme)</button>
+    </div>
+    <div id="oCopie" class="muted">Choisissez une classe, un élève, puis une copie.</div>
+  </div>
+</section>
+
+<!-- ============ AIDE ============ -->
+<section id="t-aide" class="tab">
+  <div class="card">
+    <h2>Aide, modèle de données et RGPD</h2>
+    <h3>Chaîne de traitement</h3>
+    <ol class="small">
+      <li>La simulation d'évaluation exporte un <b>JSON de copie</b> : identité, horodatage, questions, réponses, verdicts, <b>clés</b>.</li>
+      <li>Cette app <b>recalcule</b> les clés et le score : un fichier modifié à la main est détecté.</li>
+      <li>Les <b>fichiers de clé</b> <code>.txt</code> exportés avec les copies peuvent être importés en même temps : la clé d'origine est alors confrontée à la copie (<b>mode paranoïaque</b>).</li>
+      <li>Les copies papier sont saisies ou importées (CSV) et rejoignent le même jeu de données.</li>
+      <li>Les analyses (profil, positionnement, PCA, Ward, LDA) tournent <b>dans le navigateur</b>.</li>
+      <li>L'évolution est suivie par élève, tous chapitres confondus.</li>
+    </ol>
+    <h3>Clés et intégrité</h3>
+    <table class="small">
+      <tr><th>Clé copie</th><td><code>hash(concat(empreintes des questions) + élève + classe + horodatage)</code> — garantit que les questions et l'identité n'ont pas été modifiées.</td></tr>
+      <tr><th>Clé réponses</th><td><code>hash(concat(empreintes de réponses) + élève + classe + horodatage)</code> — garantit que les réponses et les verdicts n'ont pas été modifiés.</td></tr>
+      <tr><th>Clé fichier (.txt)</th><td>la clé <code>hash</code> exportée <b>séparément</b> avec la copie. Importée dans l'app, elle est confrontée à la copie (identité + clé).</td></tr>
+      <tr><th>Empreinte de question</th><td>calculée par la simulation sur l'énoncé, les choix et la bonne réponse.</td></tr>
+    </table>
+    <p class="small muted">Une copie sans clé de réponses (anciens exports) est acceptée mais marquée « clé réponses absente » : le score est alors recalculé sans preuve d'intégrité.</p>
+    <p class="small muted"><b>Trois formats de copie</b> sont acceptés sans réglage : <code>reponse_choisie</code>+<code>bonne_reponse</code>+<code>total</code> (Dérivation), <code>reponse</code>+<code>bareme</code>+<code>correct</code> 0/1 (1CAP Automatismes) et <code>metadata</code>+<code>responses</code> (Mission Fractions : le verdict est recalculé en re-solvant l'énoncé, les rédactions passent en « à corriger »). Les exports en double sont ignorés automatiquement. <b>Mode paranoïaque</b> : si activé, chaque copie doit avoir sa clé <code>.txt</code> importée, sinon elle est « à contrôler ».</p>
+    <h3>RGPD</h3>
+    <ul class="small">
+      <li><b>Finalité</b> : évaluation pédagogique des élèves. <b>Base légale</b> : mission d'enseignement (intérêt public).</li>
+      <li><b>Minimisation</b> : ne sont conservés que le nom, la classe, les réponses et les scores — rien de plus.</li>
+      <li><b>Localisation</b> : tout reste sur le poste. Aucun serveur, aucun envoi automatique.</li>
+      <li><b>Durée</b> : à votre main — « Tout effacer » supprime mémoire et sauvegarde navigateur.</li>
+      <li><b>Droits</b> : export et suppression immédiats depuis l'onglet Données.</li>
+      <li><b>Sous-traitant</b> : le seul transfert possible est l'appel LLM, explicite, pseudonymisé et désactivable.</li>
+    </ul>
+    <h3>Format CSV papier</h3>
+    <p class="small"><code>eleve;classe;chapitre;date;question;etape;points;bareme</code> — une ligne par question. <code>etape</code> est libre (elle sert au profil).</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* ============================================================
+   ÉTAT
+============================================================ */
+const App = {
+  records: [],          // copies normalisées (sim + papier)
+  keys: {},             // fichiers de clé .txt importés : cle_hash → { eleve, classe, date, score, total, niveau, fichier }
+  paranoid: false,      // mode paranoïaque : exige une clé .txt pour chaque copie de simulation
+  analysis: null,
+  key: null,            // clé API en mémoire uniquement
+  nextId: 1
+};
+window.App = App;
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const norm = s => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const fmt = x => (x===null||x===undefined||Number.isNaN(x)) ? '' : (Number.isInteger(x)?String(x):String(Number(x.toFixed(2))));
+const pct = x => fmt(Math.round(x*1000)/10) + ' %';
+
+/* Même fonction d'empreinte que les simulations (djb2). */
+function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0');}
+App.hashStr = hashStr;
+
+/* ============================================================
+   NORMALISATION DES COPIES DE SIMULATION
+============================================================ */
+/* ============================================================
+   ADAPTATEUR « MISSION FRACTIONS »
+   Schéma : { metadata:{application, level, student_name, student_class,
+              evaluation_started_at, exported_at, total_questions,
+              unanswered_count},
+              responses:[{question_number, type, question_text, student_answer}] }
+   Ce format n'exporte NI la bonne réponse NI le verdict (evalQCM retire le
+   corrigé et mélange les options). L'app les recalcule en re-solvant l'énoncé
+   imprimé. Les questions « textarea » (rédaction) ne sont pas corrigeables :
+   elles entrent avec un barème 0 (donc « non évaluées ») et un drapeau aCorriger.
+============================================================ */
+function msGCD(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=b; b=a%b; a=t; } return a||1; }
+function msFrac(n,d){ if(!d) return '?'; const g=msGCD(n,d); n/=g; d/=g; return d===1 ? String(n) : `${n}/${d}`; }
+function msLCM(a,b){ return a*b/msGCD(a,b); }
+function msNorm(s){ return String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[.'’]+$/,''); }
+function msVal(x){ const m=String(x).match(/^(-?\d+)\/(-?\d+)$/);
+  if(m){ const d=Number(m[2]); return d ? Number(m[1])/d : null; }
+  const v=parseFloat(x); return Number.isNaN(v) ? null : v; }
+function msEq(ans, formes){
+  const a = msNorm(ans); if (!a) return false;                       // non répondu
+  const F = formes.map(msNorm);
+  if (F.includes(a)) return true;
+  const va = msVal(a);
+  if (va !== null) for (const f of F){ const vf = msVal(f); if (vf !== null && Math.abs(va-vf) < 1e-9) return true; }
+  const m = a.match(/^(-?\d+)(sixiemes?)$/);                        // « 1 sixième » = 1
+  if (m && F.includes(m[1])) return true;
+  return false;
+}
+/* Re-résout une question imprimée. Renvoie {f:[formes acceptées], e:étape} ou null. */
+function msSolve(txt){
+  const t = String(txt||'').replace(/[’`]/g, "'");
+  let m;
+  if ((m = t.match(/Que vaut (\d+)\/(\d+) \+ (\d+)\/(\d+)/)))
+    return { f:[msFrac(+m[1]+ +m[3], +m[2])], e:'Addition de fractions' };
+  if ((m = t.match(/Que vaut (\d+) × (\d+)/)))
+    return { f:[String(+m[1]* +m[2])], e:'Multiplication' };
+  if ((m = t.match(/Que vaut (\d+) ÷ (\d+)/)))
+    return { f:[(+m[1] % +m[2] === 0) ? String(+m[1]/+m[2]) : msFrac(+m[1],+m[2])], e:'Division' };
+  if ((m = t.match(/Simplifiez la fraction (\d+)\/(\d+)/)))
+    return { f:[msFrac(+m[1],+m[2])], e:'Simplification' };
+  if ((m = t.match(/Quel est l'inverse du nombre (\d+)/)))
+    return { f:[`1/${m[1]}`], e:'Inverse' };
+  if ((m = t.match(/Quel est l'inverse de la fraction (\d+)\/(\d+)/)))
+    return { f:[`${m[2]}/${m[1]}`], e:'Inverse' };
+  if ((m = t.match(/Sur une droite graduée de 0 à 1, où se situe (\d+)\/(\d+)/))){
+    const g = msGCD(+m[1], +m[2]);
+    return { f:[`Au même endroit que 1/${+m[2]/g}`], e:'Droite graduée' };
+  }
+  if ((m = t.match(/Complétez : (\d+)\/(\d+) = …\/(\d+)/)))
+    return { f:[String(+m[1]*(+m[3]/+m[2]))], e:'Fraction équivalente' };
+  if ((m = t.match(/Quel est le PPCM de (\d+) et (\d+)/)))
+    return { f:[String(msLCM(+m[1],+m[2]))], e:'PPCM' };
+  if ((m = t.match(/Combien de sixièmes contient 1\/(\d+)/)))
+    return { f:[msFrac(6,+m[1])], e:'Sixièmes' };
+  if ((m = t.match(/Comparez les nombres décimaux suivants : ([\d,]+) et ([\d,]+)/))){
+    const a = parseFloat(m[1].replace(',','.')), b = parseFloat(m[2].replace(',','.'));
+    return { f:[`${m[1]} ${a>b?'>':'<'} ${m[2]}`], e:'Comparaison de décimaux' };
+  }
+  if ((m = t.match(/Quel est le signe d[ue] (?:la )?(produit|somme) (.+?)\s*\?/))){
+    const num = s => Number(String(s).replace(/[()]/g,'').replace(',','.'));
+    let v = null;
+    const mp = m[2].match(/(-?\d+|\(-\d+\))\s*×\s*(-?\d+|\(-\d+\))/);
+    const ms = m[2].match(/(-?\d+|\(-\d+\))\s*\+\s*(-?\d+|\(-\d+\))/);
+    if (mp) v = num(mp[1]) * num(mp[2]);
+    else if (ms) v = num(ms[1]) + num(ms[2]);
+    if (v !== null) return { f:[v>0 ? 'positif' : v<0 ? 'négatif' : 'nul'], e:'Signe' };
+  }
+  if ((m = t.match(/Convertissez le nombre mixte (\d+) (\d+)\/(\d+)/)))
+    return { f:[msFrac(+m[1]*+m[3] + +m[2], +m[3])], e:'Nombre mixte' };
+  if ((m = t.match(/Calculez : (\d+)\/(\d+) × (\d+)\/(\d+)/)))
+    return { f:[String(+m[1]*+m[3])], e:'Produit de fractions' };
+  if ((m = t.match(/Résolvez : x\/(\d+) \+ (\d+)\/(\d+) = (\d+)\/(\d+)/))){
+    const d=+m[1], n2=+m[2], d2=+m[3], T=+m[4], L=+m[5];
+    return { f:[String(Math.round(d*(T/L - n2/d2)))], e:'Équation' };
+  }
+  return null;
+}
+/* Une copie au format « Mission Fractions » ? */
+function isMissionCopy(o){
+  return !!(o && typeof o === 'object' && o.metadata && Array.isArray(o.responses));
+}
+function normMissionCopy(o, fileName){
+  const md = o.metadata || {};
+  const level = md.level || '';
+  const questions = (o.responses || []).map((q, i) => {
+    const n = q.question_number || i + 1;
+    const enonce = q.question_text || '';
+    const reponse = (q.student_answer ?? '').toString();
+    if (q.type === 'textarea')                       // rédaction : hors barème automatique
+      return { n, etape:'Rédaction', module:'', enonce, reponse, attendu:'', correct:false,
+               points:0, bareme:0, duree_s:null, hash:null, hash_reponse:null, aCorriger:true };
+    const sol = msSolve(enonce);
+    if (!sol)                                        // énoncé non reconnu : signalé, hors barème
+      return { n, etape:'Énoncé non reconnu', module:'', enonce, reponse, attendu:'', correct:false,
+               points:0, bareme:0, duree_s:null, hash:null, hash_reponse:null, aCorriger:true };
+    const ok = msEq(reponse, sol.f);
+    return { n, etape:sol.e, module:'', enonce, reponse, attendu:sol.f.join(' | '), correct:ok,
+             points: ok ? 1 : 0, bareme:1, duree_s:null, hash:null, hash_reponse:null };
+  });
+  const eleve = md.student_name || 'Anonyme';
+  const debut = md.evaluation_started_at || '';
+  return {
+    id: App.nextId++,
+    source: 'sim',
+    origin: 'mission-fractions',
+    fichier: fileName || '',
+    chapitre: level ? `Mission Fractions (${level})` : 'Mission Fractions',
+    eleve,
+    classe: md.student_class || '',
+    classeDeclaree: md.student_class || '',
+    niveau: level,
+    horodatage: debut || null,
+    date: debut.slice(0,10),
+    scoreDeclare: null,                              // l'export ne contient aucun score
+    totalDeclare: questions.filter(q => q.bareme > 0).length,
+    dureeTotale: null,
+    onglets: 0,
+    statut: '',
+    cle_hash: null,                                  // ce format n'exporte aucune clé
+    cle_reponses: null,
+    questions,
+    verif: null
+  };
+}
+
+/* Empreinte de dédoublonnage : mêmes réponses = même copie (exports en double). */
+function copySignature(r){
+  return [norm(r.eleve), r.chapitre, r.date,
+          r.questions.map(q => norm(q.enonce) + '=' + norm(q.reponse)).join(';')].join('|');
+}
+
+function normSimCopy(o, fileName){
+  const qs = Array.isArray(o.questions) ? o.questions : [];
+  const asBool = v => v === true || v === 1 || v === '1';   // correct : booléen OU 0/1 (deux familles de sims)
+  const questions = qs.map(q => {
+    const ok = asBool(q.correct);
+    return {
+      n: q.n,
+      etape: q.etape || q.module || '—',
+      module: q.module || '',
+      enonce: q.enonce || '',
+      reponse: q.reponse_choisie ?? q.reponse ?? '',      // « reponse_choisie » (Dérivation) | « reponse » (1CAP)
+      attendu: q.bonne_reponse ?? q.attendu ?? '',
+      correct: ok,
+      points: ok ? 1 : 0,
+      bareme: 1,
+      duree_s: typeof q.duree_s === 'number' ? q.duree_s : null,
+      hash: q.hash || null,
+      hash_reponse: q.hash_reponse || null
+    };
+  });
+  const eleve = o.eleve || [o.prenom, o.nom].filter(Boolean).join(' ') || 'Anonyme';
+  return {
+    id: App.nextId++,
+    source: 'sim',
+    fichier: fileName || '',
+    chapitre: o.chapitre || 'Chapitre',
+    eleve,
+    classe: o.classe || '',
+    classeDeclaree: o.classe || '',            // classe inscrite par l'élève : sert au calcul des clés (jamais mutée)
+    niveau: o.niveau ?? '',
+    horodatage: o.horodatage || null,
+    date: o.date || (o.horodatage ? String(o.horodatage).slice(0,10) : ''),
+    scoreDeclare: typeof o.score === 'number' ? o.score : null,
+    totalDeclare: typeof o.total === 'number' ? o.total : (typeof o.bareme === 'number' ? o.bareme : null),  // total | bareme
+    dureeTotale: o.duree_totale_s ?? null,
+    onglets: o.sorties_onglet ?? o.infractions ?? 0,        // sorties_onglet | infractions
+    statut: o.statut || '',
+    cle_hash: o.cle_hash || null,
+    cle_reponses: o.cle_reponses || null,
+    questions,
+    verif: null
+  };
+}
+
+/* ============================================================
+   VÉRIFICATION
+============================================================ */
+function verifyRecord(r){
+  if (r.source !== 'sim') return { statut:'papier', cleCopie:'n/a', cleRep:'n/a', cleFichier:'n/a', scoreRecalcule:sumPoints(r), totalRecalcule:sumBareme(r), message:'Copie papier : pas de clé.' };
+
+  const qHashes = r.questions.map(q => q.hash || '');
+  const cl = r.classeDeclaree || r.classe;   // les clés intègrent la classe inscrite par l'élève (pas la classe reclassée)
+  const recCopie = hashStr(qHashes.join('') + r.eleve + cl + r.horodatage);
+  // Un export qui ne porte aucune clé (ex. Mission Fractions) : « n/a », jamais « altérée ».
+  const cleCopie = !r.cle_hash ? 'n/a' : ((r.cle_hash === recCopie) ? 'ok' : 'ko');
+
+  let cleRep = r.cle_hash ? 'absente' : 'n/a', recRep = null;
+  if (r.cle_reponses) {
+    if (r.questions.some(q => !q.hash_reponse)) { cleRep = 'incomplete'; }
+    else {
+      const rh = r.questions.map(q => hashStr(q.hash + '|' + q.reponse + '|' + (q.correct ? '1' : '0')));
+      recRep = hashStr(rh.join('') + r.eleve + cl + r.horodatage);
+      cleRep = (r.cle_reponses === recRep) ? 'ok' : 'ko';
+    }
+  }
+
+  // Clé .txt du fichier exporté (mode paranoïaque) : la copie porte-t-elle la clé d'origine ?
+  const nbKeys = Object.keys(App.keys).length;
+  let cleFichier = 'non fournie';
+  if (nbKeys) {
+    const kf = App.keys[r.cle_hash];
+    if (!kf) cleFichier = 'absente';
+    else cleFichier = (norm(kf.eleve) === norm(r.eleve) && norm(kf.classe) === norm(cl)) ? 'ok' : 'ko';
+  }
+
+  const scoreRecalcule = sumPoints(r);
+  const totalRecalcule = sumBareme(r);
+  const scoreOk = (r.scoreDeclare === null) ? 'inconnu' : (Math.abs(r.scoreDeclare - scoreRecalcule) < 1e-9 ? 'ok' : 'ko');
+
+  let statut = 'valide';
+  if (cleCopie === 'ko' || cleRep === 'ko' || scoreOk === 'ko' || cleFichier === 'ko') statut = 'alerte';
+  else if (App.paranoid && cleFichier !== 'ok') statut = 'alerte';                   // mode paranoïaque : clé exigée
+  else if (cleRep === 'absente' || cleRep === 'incomplete') statut = 'partiel';
+
+  return { statut, cleCopie, cleRep, cleFichier, recCopie, recRep, scoreRecalcule, totalRecalcule, scoreOk };
+}
+const sumPoints = r => r.questions.reduce((a,q) => a + (typeof q.points === 'number' ? q.points : 0), 0);
+const sumBareme = r => r.questions.reduce((a,q) => a + (typeof q.bareme === 'number' ? q.bareme : 1), 0);
+const taux = r => { const b = sumBareme(r); return b ? sumPoints(r)/b : 0; };
+App.verifyRecord = verifyRecord;
+App.taux = taux;
+
+function verifyAll(){
+  App.records.forEach(r => { r.verif = verifyRecord(r); });
+  return App.records.map(r => ({ eleve:r.eleve, chapitre:r.chapitre, ...r.verif }));
+}
+
+/* ============================================================
+   PROFIL ET POSITIONNEMENT
+============================================================ */
+function profilParEtape(r){
+  const m = new Map();
+  r.questions.forEach(q => {
+    const k = q.etape || '—';
+    if (!m.has(k)) m.set(k, { etape:k, points:0, bareme:0, n:0 });
+    const e = m.get(k);
+    e.points += (q.points||0); e.bareme += (typeof q.bareme === 'number' ? q.bareme : 1); e.n++;
+  });
+  return [...m.values()].map(e => ({ ...e, taux: e.bareme ? e.points/e.bareme : 0 }));
+}
+
+function profil(recordId){
+  const r = App.records.find(x => x.id === recordId);
+  if (!r) return null;
+  const t = taux(r);
+  // population comparable : même chapitre
+  const pop = App.records.filter(x => x.chapitre === r.chapitre);
+  const tauxPop = pop.map(taux).sort((a,b) => a-b);
+  const below = tauxPop.filter(v => v < t - 1e-12).length;
+  const rang = tauxPop.length ? Math.round(100 * below / tauxPop.length) : 0;
+  const moy = tauxPop.length ? tauxPop.reduce((a,b)=>a+b,0)/tauxPop.length : 0;
+  const varp = tauxPop.length > 1 ? tauxPop.reduce((a,b)=>a+(b-moy)**2,0)/(tauxPop.length-1) : 0;
+  const sd = Math.sqrt(varp);
+  const z = sd > 1e-9 ? (t - moy)/sd : 0;
+  const etapes = profilParEtape(r);
+  const classEtapes = new Map();
+  pop.forEach(p => profilParEtape(p).forEach(e => {
+    if (!classEtapes.has(e.etape)) classEtapes.set(e.etape, { points:0, bareme:0 });
+    const c = classEtapes.get(e.etape); c.points += e.points; c.bareme += e.bareme;
+  }));
+  const etapesComp = etapes.map(e => {
+    const c = classEtapes.get(e.etape);
+    const cm = c && c.bareme ? c.points/c.bareme : 0;
+    return { ...e, moyenneClasse: cm, ecart: e.taux - cm };
+  }).sort((a,b) => a.ecart - b.ecart);
+  return { record:r, taux:t, rang, moyenne: moy, sd, z, taillePop: pop.length, etapes: etapesComp };
+}
+App.profil = profil;
+
+/* ============================================================
+   OUTILS MATRICIELS
+============================================================ */
+function zeros(n,m){return Array.from({length:n},()=>Array(m).fill(0));}
+function transpose(A){return A.length?A[0].map((_,j)=>A.map(r=>r[j])):[];}
+function matMul(A,B){const n=A.length,m=B[0]?.length??0,k=B.length,C=zeros(n,m);
+  for(let i=0;i<n;i++)for(let kk=0;kk<k;kk++){const a=A[i][kk];if(!a)continue;for(let j=0;j<m;j++)C[i][j]+=a*B[kk][j];}return C;}
+function standardize(M){
+  if(!M.length)return[];const n=M.length,p=M[0].length,means=Array(p).fill(0),stds=Array(p).fill(0);
+  for(let j=0;j<p;j++){let s=0;for(let i=0;i<n;i++)s+=M[i][j];means[j]=s/n;}
+  for(let j=0;j<p;j++){let s=0;for(let i=0;i<n;i++){const d=M[i][j]-means[j];s+=d*d;}stds[j]=Math.sqrt(s/Math.max(1,n-1));}
+  return M.map(row=>row.map((v,j)=>stds[j]>1e-12?(v-means[j])/stds[j]:0));
+}
+function jacobiEigen(A,maxSweeps=100){
+  const n=A.length,M=A.map(r=>r.slice()),V=zeros(n,n);
+  for(let i=0;i<n;i++)V[i][i]=1;
+  for(let sw=0;sw<maxSweeps;sw++){
+    let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=Math.abs(M[p][q]);
+    if(off<1e-12)break;
+    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+      if(Math.abs(M[p][q])<1e-15)continue;
+      const theta=(M[q][q]-M[p][p])/(2*M[p][q]);
+      const t=theta===0?1:Math.sign(theta)/(Math.abs(theta)+Math.sqrt(theta*theta+1));
+      const c=1/Math.sqrt(t*t+1),s=t*c,tau=s/(1+c),old=M[p][q];
+      M[p][q]=0;M[p][p]-=t*old;M[q][q]+=t*old;
+      for(let k=0;k<n;k++){if(k===p||k===q)continue;const apk=M[k][p],aqk=M[k][q];
+        M[k][p]=M[p][k]=apk-s*(aqk+tau*apk);M[k][q]=M[q][k]=aqk+s*(apk-tau*aqk);}
+      for(let i=0;i<n;i++){const vip=V[i][p],viq=V[i][q];
+        V[i][p]=vip-s*(viq+tau*vip);V[i][q]=viq+s*(vip-tau*viq);}
+    }
+  }
+  const values=Array.from({length:n},(_,i)=>M[i][i]);
+  const idx=values.map((v,i)=>i).sort((a,b)=>values[b]-values[a]);
+  const sortedVectors=zeros(n,n);
+  for(let col=0;col<n;col++){const oc=idx[col];for(let row=0;row<n;row++)sortedVectors[row][col]=V[row][oc];}
+  return {values:idx.map(i=>values[i]),vectors:sortedVectors};
+}
+function computePCA(matrix){
+  const X=standardize(matrix),n=X.length,p=X[0]?.length??0;
+  if(n<2||p<2)return null;
+  const cov=zeros(p,p);
+  for(let i=0;i<n;i++)for(let a=0;a<p;a++)for(let b=0;b<p;b++)cov[a][b]+=X[i][a]*X[i][b];
+  for(let a=0;a<p;a++)for(let b=0;b<p;b++)cov[a][b]/=Math.max(1,n-1);
+  const eig=jacobiEigen(cov),k=Math.min(2,eig.values.length);
+  const scores=X.map(row=>{const o=[];for(let c=0;c<k;c++){let s=0;for(let j=0;j<p;j++)s+=row[j]*eig.vectors[j][c];o.push(s);}return o;});
+  const loadings=[];
+  for(let j=0;j<p;j++){const row=[];for(let c=0;c<k;c++)row.push(eig.vectors[j][c]*Math.sqrt(Math.max(0,eig.values[c])));loadings.push(row);}
+  const tot=eig.values.reduce((a,b)=>a+Math.max(0,b),0)||1;
+  const explained=eig.values.slice(0,k).reduce((a,b)=>a+Math.max(0,b),0)/tot;
+  return {scores,loadings,eigenvalues:eig.values.slice(0,k),explained};
+}
+function squaredEuclidean(a,b){let s=0;for(let i=0;i<a.length;i++){const d=a[i]-b[i];s+=d*d;}return s;}
+function wardCluster(matrix,k){
+  const n=matrix.length;if(!n)return{labels:[],order:[],clusterCount:0};
+  k=Math.max(1,Math.min(k,n));
+  let cl=matrix.map((row,i)=>({indices:[i],centroid:row.slice(),size:1}));
+  while(cl.length>k){
+    let best={i:0,j:1,d:Infinity};
+    for(let i=0;i<cl.length;i++)for(let j=i+1;j<cl.length;j++){
+      const f=(cl[i].size*cl[j].size)/(cl[i].size+cl[j].size);
+      const d=f*squaredEuclidean(cl[i].centroid,cl[j].centroid);
+      if(d<best.d)best={i,j,d};
+    }
+    const a=cl[best.i],b=cl[best.j],size=a.size+b.size;
+    const centroid=a.centroid.map((v,idx)=>(v*a.size+b.centroid[idx]*b.size)/size);
+    cl.splice(best.j,1);cl.splice(best.i,1,{indices:[...a.indices,...b.indices],centroid,size});
+  }
+  const labels=Array(n).fill(0),order=[];
+  cl.forEach((c,ci)=>{c.indices.forEach(i=>{labels[i]=ci;order.push(i);});});
+  return {labels,order,clusterCount:cl.length};
+}
+function computeLDA(matrix,groups){
+  const X=standardize(matrix),n=X.length,p=X[0]?.length??0;
+  if(n<3||p<2)return null;
+  const names=[...new Set(groups)];if(names.length<2)return null;
+  const gm=Array(p).fill(0);
+  for(let i=0;i<n;i++)for(let j=0;j<p;j++)gm[j]+=X[i][j];
+  for(let j=0;j<p;j++)gm[j]/=n;
+  const cm=new Map(),cc=new Map();
+  names.forEach(c=>{cm.set(c,Array(p).fill(0));cc.set(c,0);});
+  groups.forEach((g,i)=>{cc.set(g,cc.get(g)+1);const m=cm.get(g);for(let j=0;j<p;j++)m[j]+=X[i][j];});
+  names.forEach(c=>{const m=cm.get(c),k=Math.max(1,cc.get(c));for(let j=0;j<p;j++)m[j]/=k;});
+  const Sw=zeros(p,p),Sb=zeros(p,p);
+  for(let i=0;i<n;i++){const m=cm.get(groups[i]);for(let a=0;a<p;a++)for(let b=0;b<p;b++)Sw[a][b]+=(X[i][a]-m[a])*(X[i][b]-m[b]);}
+  names.forEach(c=>{const m=cm.get(c),k=cc.get(c);for(let a=0;a<p;a++)for(let b=0;b<p;b++)Sb[a][b]+=k*(m[a]-gm[a])*(m[b]-gm[b]);});
+  for(let j=0;j<p;j++)Sw[j][j]+=1e-3;
+  const eigSw=jacobiEigen(Sw),kept=[];
+  for(let j=0;j<p;j++)if(eigSw.values[j]>1e-8)kept.push(j);
+  if(!kept.length)return null;
+  const W=zeros(p,kept.length);
+  kept.forEach((col,r)=>{const den=Math.sqrt(Math.max(1e-12,eigSw.values[col]));for(let i=0;i<p;i++)W[i][r]=eigSw.vectors[i][col]/den;});
+  const Sbw=matMul(transpose(W),matMul(Sb,W)),eigSb=jacobiEigen(Sbw);
+  const maxComp=Math.min(2,names.length-1,kept.length);
+  const U=zeros(kept.length,maxComp);
+  for(let c=0;c<maxComp;c++)for(let r=0;r<kept.length;r++)U[r][c]=eigSb.vectors[r][c];
+  const dir=matMul(W,U);
+  for(let c=0;c<maxComp;c++){let no=0;for(let i=0;i<p;i++)no+=dir[i][c]**2;no=Math.sqrt(no)||1;for(let i=0;i<p;i++)dir[i][c]/=no;}
+  const scores=matMul(X,dir);
+  const centroids=names.map(c=>{
+    const idx=groups.map((g,i)=>g===c?i:-1).filter(i=>i>=0);
+    const out=Array(maxComp).fill(0);
+    idx.forEach(i=>{for(let j=0;j<maxComp;j++)out[j]+=scores[i][j];});
+    if(idx.length)for(let j=0;j<maxComp;j++)out[j]/=idx.length;
+    return out;
+  });
+  return {scores,classNames:names,centroids,components:maxComp};
+}
+
+/* ============================================================
+   MATRICES MÉTIER
+============================================================ */
+function getAnalysisData(source){
+  const recs = App.records;
+  if (source === 'etapes') {
+    const etapes = [...new Set(recs.flatMap(r => r.questions.map(q => q.etape || '—')))].sort();
+    if (!recs.length || !etapes.length) return {rowKeys:[],rowLabels:[],colLabels:[],matrix:[],source};
+    const rowKeys = recs.map(r => r.id);
+    const rowLabels = recs.map(r => `${r.eleve}${r.classe?' ('+r.classe+')':''} — ${r.chapitre}`);
+    const matrix = recs.map(r => {
+      const m = new Map(profilParEtape(r).map(e => [e.etape, e.taux]));
+      return etapes.map(e => m.has(e) ? m.get(e) : 0);
+    });
+    return {rowKeys,rowLabels,colLabels:etapes,matrix,source};
+  }
+  if (source === 'questions') {
+    const cols = [];
+    recs.forEach(r => r.questions.forEach(q => {
+      const key = `${r.chapitre}::${q.n}`;
+      if (!cols.some(c => c.key === key)) cols.push({ key, label: `${r.chapitre} Q${q.n} — ${q.etape || ''}` });
+    }));
+    if (!recs.length || !cols.length) return {rowKeys:[],rowLabels:[],colLabels:[],matrix:[],source};
+    const rowKeys = recs.map(r => r.id);
+    const rowLabels = recs.map(r => `${r.eleve}${r.classe?' ('+r.classe+')':''} — ${r.chapitre}`);
+    const matrix = recs.map(r => {
+      const m = new Map(r.questions.map(q => [`${r.chapitre}::${q.n}`, q.bareme ? (q.points||0)/q.bareme : 0]));
+      return cols.map(c => m.has(c.key) ? m.get(c.key) : 0);
+    });
+    return {rowKeys,rowLabels,colLabels:cols.map(c=>c.label),matrix,source};
+  }
+  // erreurs : taux d'échec par étape
+  const etapes = [...new Set(recs.flatMap(r => r.questions.map(q => q.etape || '—')))].sort();
+  const rowKeys = recs.map(r => r.id);
+  const rowLabels = recs.map(r => `${r.eleve}${r.classe?' ('+r.classe+')':''} — ${r.chapitre}`);
+  const matrix = recs.map(r => etapes.map(e => {
+    const qs = r.questions.filter(q => (q.etape||'—') === e);
+    if (!qs.length) return 0;
+    return qs.filter(q => (q.points||0) <= 0).length / qs.length;
+  }));
+  return {rowKeys,rowLabels,colLabels:etapes,matrix,source};
+}
+App.getAnalysisData = getAnalysisData;
+
+function getGroups(rowKeys, key){
+  if (key === 'ward') {
+    const w = App.analysis && App.analysis.wardRows;
+    if (w && w.rowKeys.length === rowKeys.length && w.rowKeys.every((k,i)=>k===rowKeys[i])) return w.labels.map(String);
+    return null;
+  }
+  return rowKeys.map(k => {
+    const r = App.records.find(x => x.id === k);
+    if (!r) return 'NA';
+    if (key === 'classe') return r.classe || 'NA';
+    if (key === 'chapitre') return r.chapitre || 'NA';
+    if (key === 'niveau') return String(r.niveau ?? 'NA');
+    return 'NA';
+  });
+}
+
+/* ============================================================
+   RENDU : TABLEAUX
+============================================================ */
+function renderRecords(){
+  const tb = $('tRec').querySelector('tbody');
+  if (!App.records.length) { tb.innerHTML = '<tr><td colspan="10" class="muted">Aucune copie importée.</td></tr>'; return; }
+  tb.innerHTML = App.records.map(r => {
+    const cls = r.verif ? (r.verif.statut==='alerte'?'row-ko':(r.verif.statut==='partiel'?'row-warn':'row-ok')) : '';
+    return `<tr class="${cls}">
+      <td>${esc(r.eleve)}</td><td>${esc(r.classe)}</td><td>${esc(r.chapitre)}</td><td>${esc(r.date)}</td>
+      <td><span class="pill">${r.source}</span></td>
+      <td>${fmt(sumPoints(r))}/${fmt(sumBareme(r))} <span class="muted">(${pct(taux(r))})</span></td>
+      <td class="small">${r.cle_hash ? '<code>'+esc(r.cle_hash)+'</code>' : '—'}</td>
+      <td>${r.dureeTotale!=null?fmt(r.dureeTotale)+' s':'—'}</td>
+      <td>${r.onglets||0}</td>
+      <td><button class="action secondary" onclick="App.removeRecord(${r.id})">Suppr.</button></td>
+    </tr>`;
+  }).join('');
+}
+function renderVerif(){
+  const tb = $('tVerif').querySelector('tbody');
+  if (!App.records.length) { tb.innerHTML = '<tr><td colspan="8" class="muted">Aucune copie.</td></tr>'; $('gVerif').innerHTML=''; return; }
+  const badge = s => s==='ok' ? '<span class="ok">✔ conforme</span>' : s==='ko' ? '<span class="ko">✘ altéré</span>' : s==='absente' ? '<span class="warn">absente</span>' : s==='incomplete' ? '<span class="warn">incomplète</span>' : esc(s);
+  const badgeF = s => s==='ok' ? '<span class="ok">✔ ok</span>' : s==='ko' ? '<span class="ko">✘ discordante</span>' : s==='absente' ? '<span class="warn">absente</span>' : s==='non fournie' ? '<span class="muted">non fournie</span>' : esc(s);
+  tb.innerHTML = App.records.map(r => {
+    const v = r.verif || verifyRecord(r);
+    const cls = v.statut==='alerte'?'row-ko':(v.statut==='partiel'?'row-warn':(v.statut==='papier'?'':'row-ok'));
+    const verdict = v.statut==='alerte' ? '<span class="ko">⚠ à contrôler</span>' : v.statut==='partiel' ? '<span class="warn">partiel</span>' : v.statut==='papier' ? '<span class="pill">papier</span>' : '<span class="ok">validée</span>';
+    return `<tr class="${cls}">
+      <td>${esc(r.eleve)}</td><td>${esc(r.chapitre)}</td>
+      <td>${v.cleCopie==='ok'?'<span class="ok">✔</span>':v.cleCopie==='ko'?'<span class="ko">✘</span>':esc(v.cleCopie)}</td>
+      <td>${badge(v.cleRep)}</td>
+      <td>${badgeF(v.cleFichier)}</td>
+      <td>${r.scoreDeclare!==null?fmt(r.scoreDeclare)+'/'+fmt(r.totalDeclare):'—'}</td>
+      <td>${fmt(v.scoreRecalcule)}/${fmt(v.totalRecalcule)}</td>
+      <td>${verdict}</td>
+    </tr>`;
+  }).join('');
+  const n = App.records.length;
+  const alertes = App.records.filter(r => (r.verif||{}).statut === 'alerte').length;
+  const partiels = App.records.filter(r => (r.verif||{}).statut === 'partiel').length;
+  const papier = App.records.filter(r => r.source === 'papier').length;
+  const nKeys = Object.keys(App.keys).length;
+  $('gVerif').innerHTML = `
+    <div class="box"><div>Copies</div><div class="v">${n}</div></div>
+    <div class="box"><div>Validées</div><div class="v">${n-alertes-partiels-papier}</div></div>
+    <div class="box"><div>À contrôler</div><div class="v">${alertes}</div></div>
+    <div class="box"><div>Partielles</div><div class="v">${partiels}</div></div>
+    <div class="box"><div>Papier</div><div class="v">${papier}</div></div>
+    <div class="box"><div>Clés .txt</div><div class="v">${nKeys}</div></div>`;
+}
+
+function barre(t){ return `<span class="bar"><span style="width:${Math.max(0,Math.min(1,t))*100}%"></span></span>`; }
+
+function renderProfil(){
+  const sel = $('sProfil');
+  sel.innerHTML = App.records.map(r => `<option value="${r.id}">${esc(r.eleve)} — ${esc(r.chapitre)} — ${esc(r.date)}</option>`).join('');
+  const p = profil(Number(sel.value));
+  const o = $('oProfil');
+  if (!p) { o.innerHTML = '<span class="muted">Sélectionnez une copie.</span>'; return; }
+  const r = p.record;
+  const lignes = p.etapes.map(e => `<tr>
+      <td>${esc(e.etape)}</td><td>${fmt(e.points)}/${fmt(e.bareme)}</td>
+      <td>${barre(e.taux)} ${pct(e.taux)}</td>
+      <td>${pct(e.moyenneClasse)}</td>
+      <td class="${e.ecart>=0?'ok':'ko'}">${e.ecart>=0?'+':''}${pct(e.ecart)}</td></tr>`).join('');
+  o.innerHTML = `
+    <div class="grid">
+      <div class="box"><div>Score</div><div class="v">${fmt(sumPoints(r))}/${fmt(sumBareme(r))}</div><div class="muted small">${pct(p.taux)}</div></div>
+      <div class="box"><div>Rang dans le chapitre</div><div class="v">${p.rang}<sup>e</sup></div><div class="muted small">centile (${p.taillePop} copies)</div></div>
+      <div class="box"><div>Moyenne du chapitre</div><div class="v">${pct(p.moyenne)}</div></div>
+      <div class="box"><div>Écart réduit (z)</div><div class="v">${p.z>=0?'+':''}${fmt(p.z)}</div><div class="muted small">σ = ${fmt(p.sd)}</div></div>
+      <div class="box"><div>Durée</div><div class="v">${r.dureeTotale!=null?fmt(r.dureeTotale)+' s':'—'}</div></div>
+      <div class="box"><div>Sorties d'onglet</div><div class="v">${r.onglets||0}</div></div>
+    </div>
+    <h3>Maîtrise par étape, comparée au chapitre</h3>
+    <table><thead><tr><th>Étape</th><th>Points</th><th>Élève</th><th>Moyenne chapitre</th><th>Écart</th></tr></thead>
+    <tbody>${lignes || '<tr><td colspan="5" class="muted">Pas d\'étapes renseignées (copie papier ?).</td></tr>'}</tbody></table>
+    <p class="small muted">Trié par écart croissant : les premières lignes sont les points faibles de cette copie.</p>`;
+}
+App.renderProfil = renderProfil;
+
+/* ============================================================
+   COPIE D'UN ÉLÈVE — drill-down classe → élève → copie
+============================================================ */
+function fillCopieSelects(){
+  const sc = $('sCopieClasse'), se = $('sCopieEleve'), sp = $('sCopieChap');
+  if (!sc) return;
+  const keep = (el, list) => { const old = el.value; el.innerHTML = list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); if (list.includes(old)) el.value = old; };
+  keep(sc, [...new Set(App.records.map(r => r.classe).filter(Boolean))].sort());
+  keep(se, [...new Set(App.records.filter(r => r.classe === sc.value).map(r => r.eleve))].sort());
+  const rs = App.records.filter(r => r.classe === sc.value && r.eleve === se.value);
+  sp.innerHTML = rs.map(r => `<option value="${r.id}">${esc(r.chapitre)} — ${esc(r.date || '')}</option>`).join("");
+}
+function renderCopie(){
+  const o = $('oCopie'), id = Number($('sCopieChap').value);
+  const r = App.records.find(x => x.id === id);
+  if (!r) { o.innerHTML = '<span class="muted">Aucune copie sélectionnée.</span>'; return; }
+  const v = r.verif || verifyRecord(r);
+  const note = Math.round(taux(r) * App.echelle.noteMax * 10) / 10;
+  const statut = v.statut === 'alerte' ? '<span class="ko">⚠ à contrôler</span>' : v.statut === 'partiel' ? '<span class="warn">partiel</span>' : v.statut === 'papier' ? '<span class="pill">papier</span>' : '<span class="ok">validée</span>';
+  const lignes = r.questions.map(q => `<tr>
+      <td>${esc(q.n)}</td>
+      <td>${esc(q.etape || '—')}${q.module ? ` <span class="muted">· ${esc(q.module)}</span>` : ''}</td>
+      <td class="small">${esc(q.enonce || '')}</td>
+      <td>${q.reponse ? esc(q.reponse) : '<span class="muted">—</span>'}</td>
+      <td>${q.aCorriger ? '<span class="warn">à corriger à la main</span>' : (q.attendu ? esc(q.attendu) : '<span class="muted">—</span>')}</td>
+      <td style="text-align:center">${q.aCorriger ? '<span class="muted">—</span>' : (q.correct ? '<span class="ok">✓</span>' : '<span class="ko">✗</span>')}</td>
+      <td>${q.duree_s != null ? fmt(q.duree_s) + ' s' : '—'}</td></tr>`).join('');
+  o.innerHTML = `
+    <div class="grid">
+      <div class="box"><div>Élève</div><div class="v">${esc(r.eleve)}</div><div class="muted small">${esc(r.classe)}${r.classeDeclaree && r.classeDeclaree !== r.classe ? ' (déclarée ' + esc(r.classeDeclaree) + ')' : ''}</div></div>
+      <div class="box"><div>Chapitre</div><div class="v">${esc(r.chapitre)}</div><div class="muted small">${esc(r.date || '')}</div></div>
+      <div class="box"><div>Note</div><div class="v">${fmt(note)} / ${fmt(App.echelle.noteMax)}</div><div class="muted small">${pct(taux(r))}</div></div>
+      <div class="box"><div>Score</div><div class="v">${fmt(sumPoints(r))}/${fmt(sumBareme(r))}</div><div class="muted small">${statut}</div></div>
+      <div class="box"><div>Durée</div><div class="v">${r.dureeTotale != null ? fmt(r.dureeTotale) + ' s' : '—'}</div></div>
+      <div class="box"><div>Sorties onglet</div><div class="v">${r.onglets || 0}</div><div class="muted small">${r.cle_hash ? '<code>' + esc(r.cle_hash) + '</code> ' : ''}${v.cleRep === 'ok' ? '✔ clés' : v.cleRep === 'n/a' ? '<span class="muted">sans clé (format sans empreinte)</span>' : '✘ clés'}</div></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Étape</th><th>Énoncé</th><th>Réponse donnée</th><th>Réponse attendue</th><th>OK</th><th>Durée</th></tr></thead>
+    <tbody>${lignes || '<tr><td colspan="7" class="muted">Aucune question.</td></tr>'}</tbody></table></div>`;
+}
+App.fillCopieSelects = fillCopieSelects; App.renderCopie = renderCopie;
+
+function renderEvo(){
+  const sel = $('sEvo');
+  const keys = [...new Set(App.records.map(r => r.eleve + '|' + r.classe))];
+  sel.innerHTML = keys.map(k => { const [n,c]=k.split('|'); return `<option value="${esc(k)}">${esc(n)}${c?' ('+esc(c)+')':''}</option>`; }).join('');
+  const k = sel.value;
+  const o = $('oEvo');
+  if (!k) { o.innerHTML = '<span class="muted">Aucun élève.</span>'; $('tEvo').innerHTML=''; return; }
+  const mine = App.records.filter(r => r.eleve + '|' + r.classe === k).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+  const classe = mine.length ? mine[0].classe : '';
+  const pop = App.records.filter(r => r.classe === classe).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+  const dates = [...new Set(pop.map(r => r.date))].sort();
+  const W=920,H=380,M=48;
+  const sx = i => dates.length>1 ? M + (i/(dates.length-1))*(W-2*M) : W/2;
+  const sy = v => H-M - v*(H-2*M);
+  const serieMoy = dates.map(d => { const rs = pop.filter(r => r.date===d); return rs.length ? rs.reduce((a,r)=>a+taux(r),0)/rs.length : null; });
+  const serieAll = dates.map(d => { const rs = App.records.filter(r => r.date===d); return rs.length ? rs.reduce((a,r)=>a+taux(r),0)/rs.length : null; });
+  const serieMoi = dates.map(d => { const rs = mine.filter(r => r.date===d); return rs.length ? rs.reduce((a,r)=>a+taux(r),0)/rs.length : null; });
+  const path = s => s.map((v,i)=>v===null?null:`${sx(i)},${sy(v)}`).filter(Boolean).join(' ');
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  for (const g of [0,.25,.5,.75,1]) { svg += `<line x1="${M}" y1="${sy(g)}" x2="${W-M}" y2="${sy(g)}" stroke="#eef2f7"/><text x="${M-8}" y="${sy(g)+4}" font-size="11" text-anchor="end">${Math.round(g*100)}%</text>`; }
+  dates.forEach((d,i)=>{ svg += `<text x="${sx(i)}" y="${H-M+18}" font-size="10" text-anchor="middle">${esc(d)}</text>`; });
+  svg += `<polyline fill="none" stroke="#95a5a6" stroke-width="1.6" points="${path(serieAll)}"/>`;
+  svg += `<polyline fill="none" stroke="#b7950b" stroke-width="2" points="${path(serieMoy)}"/>`;
+  svg += `<polyline fill="none" stroke="#1f618d" stroke-width="2.6" points="${path(serieMoi)}"/>`;
+  serieMoi.forEach((v,i)=>{ if(v!==null) svg += `<circle cx="${sx(i)}" cy="${sy(v)}" r="4" fill="#1f618d"><title>${esc(dates[i])} : ${pct(v)}</title></circle>`; });
+  svg += `</svg>`;
+  o.innerHTML = `<div class="legend">
+      <span><span class="sw" style="background:#1f618d"></span>Élève</span>
+      <span><span class="sw" style="background:#b7950b"></span>Moyenne ${esc(classe||'classe')}</span>
+      <span><span class="sw" style="background:#95a5a6"></span>Toutes classes</span></div>${svg}`;
+  $('tEvo').innerHTML = `<thead><tr><th>Date</th><th>Chapitre</th><th>Source</th><th>Score</th><th>Taux</th><th>Durée</th></tr></thead><tbody>` +
+    mine.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.chapitre)}</td><td>${r.source}</td><td>${fmt(sumPoints(r))}/${fmt(sumBareme(r))}</td><td>${pct(taux(r))}</td><td>${r.dureeTotale!=null?fmt(r.dureeTotale)+' s':'—'}</td></tr>`).join('') +
+    `</tbody>`;
+}
+App.renderEvo = renderEvo;
+
+/* ---------- graphiques d'analyse ---------- */
+function renderBiplot(pca,rowLabels,colLabels,highlightId){
+  const c = $('oPCA');
+  if(!pca){c.innerHTML='<div class="ko">Données insuffisantes pour la PCA (au moins 2 lignes et 2 colonnes).</div>';return;}
+  const W=920,H=520,M=45;
+  const ms=Math.max(1e-6,...pca.scores.map(s=>Math.max(Math.abs(s[0]||0),Math.abs(s[1]||0))));
+  const ml=Math.max(1e-6,...pca.loadings.map(l=>Math.max(Math.abs(l[0]||0),Math.abs(l[1]||0))));
+  const sx=x=>M+((x+1)/2)*(W-2*M), sy=y=>H-M-((y+1)/2)*(H-2*M);
+  let svg=`<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  svg+=`<line x1="${M}" y1="${sy(0)}" x2="${W-M}" y2="${sy(0)}" stroke="#d5dbdb"/><line x1="${sx(0)}" y1="${M}" x2="${sx(0)}" y2="${H-M}" stroke="#d5dbdb"/>`;
+  pca.loadings.forEach((l,i)=>{
+    const x=((l[0]||0)/ml)*0.88, y=((l[1]||0)/ml)*0.88;
+    svg+=`<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(x)}" y2="${sy(y)}" stroke="#b7950b" stroke-width="1.5" opacity="0.7"/>`;
+    svg+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="3" fill="#b7950b"/>`;
+    svg+=`<text x="${sx(x)+5}" y="${sy(y)-4}" font-size="10" fill="#7d6608">${esc(String(colLabels[i]||'').slice(0,34))}</text>`;
+  });
+  pca.scores.forEach((s,i)=>{
+    const hi = highlightId!==undefined && String(App.records[i]&&App.records[i].id)===String(highlightId);
+    svg+=`<circle cx="${sx((s[0]||0)/ms)}" cy="${sy((s[1]||0)/ms)}" r="${hi?8:4.5}" fill="${hi?'#c0392b':'#1f618d'}" opacity="${hi?1:0.85}" ${hi?'stroke="#fff" stroke-width="2"':''}><title>${esc(rowLabels[i])}</title></circle>`;
+  });
+  svg+=`<text x="${W/2}" y="${H-8}" font-size="12" text-anchor="middle">PC1 — ${pct((pca.eigenvalues[0]||0))}</text>`;
+  svg+=`<text x="14" y="${H/2}" font-size="12" text-anchor="middle" transform="rotate(-90 14 ${H/2})">PC2 — ${pct((pca.eigenvalues[1]||0))}</text></svg>`;
+  c.innerHTML=svg+`<div class="muted small">Inertie des 2 premiers axes : ${pct(pca.explained)}.</div>`;
+}
+function renderLDA(lda,rowLabels,groups){
+  const c=$('oLDA');
+  if(!lda){c.innerHTML='<div class="ko">LDA impossible : au moins deux groupes distincts et assez de données.</div>';return;}
+  const W=920,H=470,M=45;
+  const pal=['#1f618d','#c0392b','#1e8449','#b7950b','#7d3c98','#2874a6','#a93226','#145a32'];
+  const cm=new Map(lda.classNames.map((x,i)=>[x,pal[i%pal.length]]));
+  const xs=lda.scores.map(s=>s[0]||0),ys=lda.scores.map(s=>s[1]||0);
+  const minX=Math.min(...xs,-1),maxX=Math.max(...xs,1),minY=Math.min(...ys,-1),maxY=Math.max(...ys,1);
+  const sx=x=>M+((x-minX)/(maxX-minX||1))*(W-2*M), sy=y=>H-M-((y-minY)/(maxY-minY||1))*(H-2*M);
+  let svg=`<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  lda.scores.forEach((s,i)=>{svg+=`<circle cx="${sx(s[0]||0)}" cy="${sy(s[1]||0)}" r="5" fill="${cm.get(groups[i])||'#7f8c8d'}" opacity="0.8"><title>${esc(rowLabels[i])} — ${esc(String(groups[i]))}</title></circle>`;});
+  lda.centroids.forEach((cc,i)=>{svg+=`<rect x="${sx(cc[0]||0)-5}" y="${sy(cc[1]||0)-5}" width="10" height="10" fill="#fff" stroke="${cm.get(lda.classNames[i])}" stroke-width="3"><title>Centroïde ${esc(String(lda.classNames[i]))}</title></rect>`;});
+  svg+=`</svg>`;
+  c.innerHTML=`<div class="legend">${lda.classNames.map(x=>`<span><span class="sw" style="background:${cm.get(x)}"></span>${esc(String(x))}</span>`).join('')}</div>`+svg;
+}
+function heatColor(v,min,max){ if(max===min)return '#fff'; const t=Math.max(0,Math.min(1,(v-min)/(max-min)));
+  return `rgb(${Math.round(255-t*224)},${Math.round(255-t*158)},${Math.round(255-t*114)})`; }
+function renderDoubleWard(data,kR,kC){
+  const c=$('oHeat');
+  if(!data.matrix.length||!data.matrix[0].length){c.innerHTML='<div class="ko">Matrice vide.</div>';return null;}
+  const rc=wardCluster(data.matrix,kR), cc=wardCluster(transpose(data.matrix),kC);
+  const all=data.matrix.flat(), min=Math.min(...all), max=Math.max(...all);
+  let html=`<table class="heat"><thead><tr><th></th>`;
+  cc.order.forEach(ci=>{html+=`<th title="${esc(data.colLabels[ci])}">${esc(String(data.colLabels[ci]).slice(0,16))}</th>`;});
+  html+=`</tr></thead><tbody>`;
+  rc.order.forEach(ri=>{
+    html+=`<tr><th title="${esc(data.rowLabels[ri])}">${esc(String(data.rowLabels[ri]).slice(0,26))}</th>`;
+    cc.order.forEach(ci=>{const v=data.matrix[ri][ci];html+=`<td style="background:${heatColor(v,min,max)}" title="${esc(data.rowLabels[ri])} / ${esc(data.colLabels[ci])} : ${fmt(v)}"></td>`;});
+    html+=`</tr>`;
+  });
+  c.innerHTML=html+`</tbody></table>`;
+  return {rc,cc};
+}
+
+
+/* ============================================================
+   RENDU : RÉGLAGES ET COMPÉTENCES
+============================================================ */
+function fillSelects(){
+  const classes = App.classes.map(c => c.nom);
+  const fill = (id, list, keep) => {
+    const el = $(id); if (!el) return;
+    const old = el.value;
+    el.innerHTML = list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    if (keep && list.includes(old)) el.value = old;
+  };
+  const chaps = [...new Set(App.records.map(r => r.chapitre))];
+  fill('sClasseImport', classes, true); fill('sClasseAdd', classes, true); fill('sCompClasse', classes, true);
+  fill('sMatchChap', chaps, true); fill('sCompChap', chaps, true); fill('sCompChap2', chaps, true);
+  const sEl = $('sCompEleve');
+  if (sEl) {
+    const old = sEl.value;
+    const eleves = [...new Set(App.records.map(r => r.eleve + '|' + r.classe))];
+    sEl.innerHTML = eleves.map(k => { const [n,c] = k.split('|'); return `<option value="${esc(k)}">${esc(n)}${c?' ('+esc(c)+')':''}</option>`; }).join('');
+    if (eleves.includes(old)) sEl.value = old;
+  }
+}
+
+function renderReglages(){
+  const o = $('oClasses');
+  if (!App.classes.length) { o.innerHTML = '<p class="muted small">Aucune classe définie.</p>'; return; }
+  o.innerHTML = App.classes.map((c, ci) => `
+    <h3>${esc(c.nom)}${c.niveau ? ' <span class="muted small">— '+esc(c.niveau)+'</span>' : ''}
+      <span class="pill">${c.eleves.length} élève(s)</span>
+      <button class="action secondary" onclick="App.delClasse(${ci})">Supprimer la classe</button></h3>
+    <div class="scroll" style="max-height:220px"><table><thead><tr><th>Élève</th><th>Copies</th><th>Note moy.</th><th></th></tr></thead><tbody>
+    ${c.eleves.map((e, ei) => {
+      const recs = App.records.filter(r => normName(r.eleve) === normName(e.nom));
+      const moy = recs.length ? recs.reduce((a,r) => a + taux(r), 0) / recs.length : null;
+      return `<tr><td>${esc(e.nom)}</td><td>${recs.length}</td>
+        <td>${moy === null ? '<span class="muted">—</span>' : fmt(App.echelle.noteMax*moy)+' / '+fmt(App.echelle.noteMax)}</td>
+        <td><button class="action secondary" onclick="App.delEleve(${ci},${ei})">Suppr.</button></td></tr>`;
+    }).join('') || '<tr><td colspan="4" class="muted">Liste vide.</td></tr>'}
+    </tbody></table></div>`).join('');
+}
+App.renderReglages = renderReglages;
+App.delClasse = i => { App.classes.splice(i,1); refreshAll(); };
+App.delEleve = (i,j) => { App.classes[i].eleves.splice(j,1); refreshAll(); };
+
+function renderMatch(){
+  const ch = $('sMatchChap').value;
+  const m = matchRoster(ch);
+  const list = (arr, vide) => arr.length ? arr.map(esc).join(' · ') : `<span class="muted">${vide}</span>`;
+  $('oMatch').innerHTML = `
+    <div class="grid">
+      <div class="box"><div>Copies (${esc(ch||'tous chapitres')})</div><div class="v">${m.copies}</div></div>
+      <div class="box"><div>Copies absentes de la liste</div><div class="v ${m.inconnus.length?'ko':''}">${m.inconnus.length}</div></div>
+      <div class="box"><div>Élèves sans copie</div><div class="v ${m.absents.length?'warn':''}">${m.absents.length}</div></div>
+    </div>
+    <h3>Élèves de la liste sans copie pour ce chapitre</h3><p class="small">${list(m.absents,'aucun — tout le monde a rendu')}</p>
+    <h3>Copies dont l'élève n'est dans aucune liste</h3><p class="small">${list(m.inconnus,'aucune — tous les noms sont reconnus')}</p>
+    <h3>Copies rendues par un élève absent de sa propre classe</h3><p class="small">${list(m.nonDeclares,'aucune')}</p>`;
+}
+
+function renderCompMap(){
+  const ch = $('sCompChap').value;
+  const etapes = etapesDuChapitre(ch);
+  if (!etapes.length) { $('oCompMap').innerHTML = '<p class="muted small">Aucune copie pour ce chapitre.</p>'; return; }
+  const opt = (sel) => `<option value="">— non affectée —</option>` +
+    COMP.map(c => `<option value="${esc(c)}"${c === sel ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  $('oCompMap').innerHTML = `<div class="scroll"><table><thead><tr><th>Étape / notion</th><th>Compétence</th><th>Questions</th></tr></thead><tbody>
+    ${etapes.map(e => {
+      const nb = App.records.filter(r => r.chapitre === ch).flatMap(r => r.questions).filter(q => (q.etape||'—') === e).length;
+      return `<tr><td>${esc(e)}</td>
+        <td><select onchange="App.setComp(${JSON.stringify(ch)}, ${JSON.stringify(e)}, this.value)">${opt(compOf(ch, e))}</select></td>
+        <td>${nb}</td></tr>`;
+    }).join('')}
+  </tbody></table></div>`;
+}
+App.renderCompMap = renderCompMap;
+App.setComp = (ch, et, v) => { if (v) App.compMap[compKey(ch, et)] = v; else delete App.compMap[compKey(ch, et)]; };
+App.saveComp = () => { fillSelects(); renderCompMap(); renderCompSynth(); $('oCompMap').scrollIntoView({ behavior:'smooth' }); };
+App.autoCompAll = () => {
+  const ch = $('sCompChap').value;
+  etapesDuChapitre(ch).forEach(e => { const c = autoComp(e); if (c) App.compMap[compKey(ch, e)] = c; });
+  renderCompMap();
+};
+
+function compMoyenne(recs){
+  const m = new Map();
+  recs.forEach(r => compParCopie(r).forEach(e => {
+    if (!m.has(e.comp)) m.set(e.comp, { points:0, bareme:0 });
+    const x = m.get(e.comp); x.points += e.points; x.bareme += e.bareme;
+  }));
+  return COMP.map(c => { const x = m.get(c); return { comp:c, taux: x && x.bareme ? x.points/x.bareme : 0, bareme: x ? x.bareme : 0 }; });
+}
+
+function renderCompSynth(){
+  const cl = $('sCompClasse').value, ch = $('sCompChap2').value;
+  const recs = App.records.filter(r => (!cl || r.classe === cl) && (!ch || r.chapitre === ch));
+  if (!recs.length) { $('oCompSynth').innerHTML = '<p class="muted small">Aucune copie pour cette sélection.</p>'; return; }
+  const moy = compMoyenne(recs);
+  const lignes = recs.slice().sort((a,b) => taux(b) - taux(a)).map(r => {
+    const cp = compParCopie(r);
+    const cell = c => { const e = cp.find(x => x.comp === c); const n = niveau(e ? e.taux : 0, e ? e.bareme : 0);
+      return e && e.bareme ? `<span class="${n.cls}">${n.label}</span>` : '<span class="muted">—</span>'; };
+    return `<tr><td>${esc(r.eleve)}</td><td>${esc(r.classe)}</td><td>${esc(r.chapitre)}</td>
+      <td><b>${fmt(noteSur(r))}</b> / ${fmt(App.echelle.noteMax)}</td><td>${pct(taux(r))}</td>
+      ${COMP.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`;
+  }).join('');
+  $('oCompSynth').innerHTML = `
+    <div class="grid">
+      <div class="box"><div>Copies</div><div class="v">${recs.length}</div></div>
+      <div class="box"><div>Note moyenne</div><div class="v">${fmt(recs.reduce((a,r)=>a+noteSur(r),0)/recs.length)} / ${fmt(App.echelle.noteMax)}</div></div>
+      <div class="box"><div>Taux moyen</div><div class="v">${pct(recs.reduce((a,r)=>a+taux(r),0)/recs.length)}</div></div>
+    </div>
+    ${radar(moy.map(m=>m.taux), COMP, null)}
+    <div class="scroll"><table><thead><tr><th>Élève</th><th>Classe</th><th>Chapitre</th><th>Note</th><th>Taux</th>
+      ${COMP.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${lignes}</tbody></table></div>
+    <p class="small muted">Compétences non évaluées dans ce chapitre : ${moy.filter(m=>!m.bareme).map(m=>esc(m.comp)).join(', ') || 'aucune'}.</p>`;
+}
+App.renderCompSynth = renderCompSynth;
+
+function renderCompEleve(){
+  const key = $('sCompEleve').value;
+  const [eleve, classe] = key.split('|');
+  const recs = App.records.filter(r => r.eleve === eleve && r.classe === classe);
+  if (!recs.length) { $('oCompEleve').innerHTML = '<p class="muted small">Aucune copie.</p>'; return; }
+  const tous = App.records.filter(r => r.classe === classe);
+  const mien = compMoyenne(recs), cls = compMoyenne(tous);
+  const r0 = recs[recs.length-1];
+  const lignes = COMP.map((c,i) => {
+    const n = niveau(mien[i].taux, mien[i].bareme);
+    return `<tr><td>${esc(c)}</td><td>${mien[i].bareme ? pct(mien[i].taux) : '—'}</td>
+      <td>${mien[i].bareme ? `<span class="${n.cls}">${n.label}</span>` : '<span class="muted">non évaluée</span>'}</td>
+      <td>${cls[i].bareme ? pct(cls[i].taux) : '—'}</td></tr>`;
+  }).join('');
+  $('oCompEleve').innerHTML = `
+    <div class="grid">
+      <div class="box"><div>Note (dernière copie)</div><div class="v">${fmt(noteSur(r0))} / ${fmt(App.echelle.noteMax)}</div></div>
+      <div class="box"><div>Copies suivies</div><div class="v">${recs.length}</div></div>
+      <div class="box"><div>Taux moyen</div><div class="v">${pct(recs.reduce((a,r)=>a+taux(r),0)/recs.length)}</div></div>
+    </div>
+    ${radar(mien.map(m=>m.taux), COMP, cls.map(m=>m.taux))}
+    <div class="legend"><span><span class="sw" style="background:#1f618d"></span>Élève</span>
+      <span><span class="sw" style="background:#b7950b"></span>Moyenne ${esc(classe||'classe')}</span></div>
+    <table><thead><tr><th>Compétence</th><th>Élève</th><th>Niveau</th><th>Classe</th></tr></thead><tbody>${lignes}</tbody></table>`;
+}
+App.renderCompEleve = renderCompEleve;
+
+/* ============================================================
+   ASSISTANT LLM
+============================================================ */
+/* Lecture compacte des graphiques pour le LLM : inertie et contributions de l'ACP,
+   clusters Ward (effectif + profil), centroïdes LDA. */
+function analysePourLlm(){
+  const d = getAnalysisData('etapes');
+  if (!d.matrix.length || d.matrix[0].length < 2) return null;
+  const out = { base: 'maîtrise par étape', copies: d.rowLabels.length, variables: d.colLabels };
+  const pca = computePCA(d.matrix);
+  if (pca) {
+    out.pca = {
+      inertie_axe1_pct: Math.round(pca.eigenvalues[0]*1000)/10,
+      inertie_axe2_pct: Math.round((pca.eigenvalues[1]||0)*1000)/10,
+      inertie_2_axes_pct: Math.round(pca.explained*1000)/10,
+      contributions_axe1: d.colLabels.map((l,j) => ({ variable:l, poids: Math.round(pca.loadings[j][0]*1000)/1000 }))
+        .sort((a,b)=>Math.abs(b.poids)-Math.abs(a.poids)).slice(0,6),
+      contributions_axe2: d.colLabels.map((l,j) => ({ variable:l, poids: Math.round(pca.loadings[j][1]*1000)/1000 }))
+        .sort((a,b)=>Math.abs(b.poids)-Math.abs(a.poids)).slice(0,6)
+    };
+  }
+  const k = Math.max(2, Math.min(3, Math.floor(d.rowLabels.length/2) || 2));
+  const wr = wardCluster(d.matrix, k);
+  out.clusters = [...new Set(wr.labels)].map(c => {
+    const idx = wr.labels.map((l,i)=>l===c?i:-1).filter(i=>i>=0);
+    return { cluster:c+1, effectif:idx.length, copies:idx.map(i=>'copie '+(i+1)),   // pseudonymisé : jamais de nom
+      maitrise_moyenne_par_etape: d.colLabels.map((_,j) => Math.round(1000*idx.reduce((a,i)=>a+d.matrix[i][j],0)/idx.length)/1000) };
+  });
+  const groupes = d.rowKeys.map(k2 => { const r = App.records.find(x=>x.id===k2); return r ? (r.chapitre||'NA') : 'NA'; });
+  if (new Set(groupes).size >= 2) {
+    const lda = computeLDA(d.matrix, groupes);
+    if (lda) out.lda = { groupes: lda.classNames, centroides: lda.centroids.map((c,i)=>({ groupe: lda.classNames[i], coordonnees: c.map(v=>Math.round(v*1000)/1000) })) };
+  }
+  return out;
+}
+App.analysePourLlm = analysePourLlm;
+
+function buildLlmSummary(scope, eleveKey){
+  const p = App.profil ? null : null;
+  if (scope === 'eleve') {
+    const r = App.records.find(x => (x.eleve+'|'+x.classe) === eleveKey);
+    if (!r) return null;
+    const prof = profil(r.id);
+    return {
+      contexte: "Profil d'une copie d'évaluation (données pseudonymisées, aucun nom réel).",
+      chapitre: r.chapitre, classe: r.classe, niveau: r.niveau,
+      score: { points: sumPoints(r), bareme: sumBareme(r), taux: Math.round(taux(r)*1000)/10 },
+      duree_s: r.dureeTotale, sorties_onglet: r.onglets,
+      rang_centile: prof ? prof.rang : null, ecart_reduit: prof ? Math.round(prof.z*100)/100 : null,
+      maitrise_par_etape: (prof ? prof.etapes : []).map(e => ({
+        etape: e.etape, eleve: Math.round(e.taux*1000)/10, classe: Math.round(e.moyenneClasse*1000)/10
+      })),
+      note_sur: Math.round(noteSur(r)*100)/100, note_max: App.echelle.noteMax,
+      competences: compParCopie(r).map(e => ({ competence:e.comp, taux:Math.round(e.taux*1000)/10, niveau:niveau(e.taux,e.bareme).label })),
+      erreurs: r.questions.filter(q => (q.points||0) <= 0 && (q.bareme||1) > 0).map(q => ({ etape: q.etape, reponse: q.reponse, attendu: q.attendu })),
+      analyse_multivariee: analysePourLlm()
+    };
+  }
+  const parChap = {};
+  App.records.forEach(r => {
+    const k = r.chapitre;
+    if (!parChap[k]) parChap[k] = { n:0, somme:0 };
+    parChap[k].n++; parChap[k].somme += taux(r);
+  });
+  const etapes = {};
+  App.records.forEach(r => profilParEtape(r).forEach(e => {
+    if (!etapes[e.etape]) etapes[e.etape] = { points:0, bareme:0 };
+    etapes[e.etape].points += e.points; etapes[e.etape].bareme += e.bareme;
+  }));
+  return {
+    contexte: "Synthèse d'une population d'élèves (données agrégées, aucune identité).",
+    nombre_copies: App.records.length,
+    chapitres: Object.entries(parChap).map(([c,v]) => ({ chapitre:c, copies:v.n, taux_moyen: Math.round(1000*v.somme/v.n)/10 })),
+    maitrise_par_etape: Object.entries(etapes).map(([e,v]) => ({ etape:e, taux: v.bareme ? Math.round(1000*v.points/v.bareme)/10 : 0 })),
+    notes: { moyenne_sur: Math.round(100*App.records.reduce((a,r)=>a+noteSur(r),0)/App.records.length)/100, note_max: App.echelle.noteMax },
+    competences: compMoyenne(App.records).filter(c=>c.bareme).map(c => ({ competence:c.comp, taux:Math.round(c.taux*1000)/10, niveau:niveau(c.taux,c.bareme).label })),
+    analyse_multivariee: analysePourLlm()
+  };
+}
+
+/* Prompt complet : sert à l'appel API ET à l'export vers une IA en ligne. */
+function buildLlmPrompt(scope, eleveKey){
+  const data = buildLlmSummary(scope, eleveKey);
+  if (!data) return null;
+  const consigne = scope === 'eleve'
+    ? "Tu es professeur de mathématiques en lycée professionnel. Analyse le profil de cet élève : points forts, points faibles par compétence du référentiel Bac Pro (S'approprier, Analyser, Réaliser, Valider, Communiquer), causes probables des erreurs, remédiations concrètes et différenciation. Appuie-toi explicitement sur l'analyse multivariée fournie (position sur les axes, clusters, séparation des groupes)."
+    : "Tu es professeur de mathématiques en lycée professionnel. Analyse ces résultats de classe : interprète les axes de l'ACP d'après leurs contributions, lis chaque cluster (profil du groupe et remédiation adaptée), lis la séparation des groupes, puis dégage des priorités d'enseignement.";
+  return [
+    "# Interprétation d'une évaluation — analyse multivariée",
+    "",
+    consigne,
+    "",
+    "Réponds en français, en moins de 500 mots, structuré en titres courts. N'invente aucune donnée absente.",
+    "",
+    "## Données (pseudonymisées : aucun nom réel)",
+    "",
+    "```json",
+    JSON.stringify(data, null, 2),
+    "```"
+  ].join("\n");
+}
+App.buildLlmPrompt = buildLlmPrompt;
+App.buildLlmSummary = buildLlmSummary;
+
+async function askLlm(){
+  const m = $('mLlm');
+  if (!$('cConsent').checked) { m.innerHTML = '<span class="ko">Cochez la case de consentement.</span>'; return; }
+  const url = $('iUrl').value.trim();
+  const model = $('iModel').value.trim();
+  if (!url || !model) { m.innerHTML = '<span class="ko">URL ou modèle manquant.</span>'; return; }
+  const scope = $('sLlmScope').value;
+  const eleveKey = $('sLlmEleve').value;
+  const prompt = buildLlmPrompt(scope, eleveKey);
+  if (!prompt) { m.innerHTML = '<span class="ko">Résumé impossible (données manquantes).</span>'; return; }
+  $('oPrompt').textContent = prompt;
+
+  const headers = { 'Content-Type': 'application/json' };
+  if (App.key) headers['Authorization'] = 'Bearer ' + App.key;
+
+  m.innerHTML = '<span class="muted">Requête en cours…</span>';
+  try {
+    const body = {
+      model,
+      messages: [
+        { role: 'system', content: "Tu réponds uniquement à partir des données fournies, en français, de façon concise et opérationnelle pour un enseignant." },
+        { role: 'user', content: prompt }
+      ],
+      temperature: 0.2
+    };
+    const res = await fetch(url, { method:'POST', headers, body: JSON.stringify(body) });
+    const txt = await res.text();
+    if (!res.ok) { m.innerHTML = `<span class="ko">Erreur ${res.status}.</span>`; $('oLlm').textContent = txt.slice(0,1200); return; }
+    let out;
+    try { const j = JSON.parse(txt); out = j.choices?.[0]?.message?.content || JSON.stringify(j).slice(0,4000); }
+    catch { out = txt.slice(0,4000); }
+    $('oLlm').innerHTML = `<pre class="json" style="max-height:520px">${esc(out)}</pre>`;
+    m.innerHTML = '<span class="ok">Réponse reçue. Elle n\'est pas enregistrée.</span>';
+  } catch (e) {
+    m.innerHTML = `<span class="ko">Appel impossible : ${esc(e.message)}. Causes fréquentes : fournisseur qui refuse les appels depuis un navigateur (CORS), URL erronée, ou service local non démarré.</span>`;
+  }
+}
+
+
+/* ============================================================
+   CLASSES, LISTES D'ÉLÈVES, APPARIEMENT
+============================================================ */
+App.classes = [];          // [{ nom, niveau, eleves:[{nom}] }]
+App.compMap = {};          // "chapitre||étape" → compétence
+App.echelle = { noteMax: 20, seuils: [0.50, 0.70, 0.85] };
+const COMP = ["S'approprier", "Analyser", "Réaliser", "Valider", "Communiquer"];
+
+/* Clé de comparaison de noms : insensible à l'ordre, aux accents, à la casse. */
+function normName(s){
+  return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+}
+App.normName = normName;
+
+function getClasse(nom){ return App.classes.find(c => c.nom === nom); }
+function addClasse(nom, niveau){
+  nom = String(nom || '').trim();
+  if (!nom) return null;
+  let c = getClasse(nom);
+  if (!c) { c = { nom, niveau: String(niveau || '').trim(), eleves: [] }; App.classes.push(c); }
+  else if (niveau) c.niveau = String(niveau).trim();
+  return c;
+}
+function addEleve(classeNom, nom){
+  const c = getClasse(classeNom); if (!c || !String(nom || '').trim()) return false;
+  if (c.eleves.some(e => normName(e.nom) === normName(nom))) return false;
+  c.eleves.push({ nom: String(nom).trim() });
+  return true;
+}
+App.addClasse = addClasse; App.addEleve = addEleve;
+
+/* Import d'une liste : CSV (Pronote ou autre) ou un nom par ligne. */
+function importRoster(text, classeNom){
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return 0;
+  const sep = (lines[0].match(/;/g)||[]).length >= (lines[0].match(/,/g)||[]).length ? ';' : ',';
+  const head = lines[0].split(sep).map(h => norm(h));
+  const has = k => head.indexOf(k);
+  const iPre = has('prenom'), iCl = has('classe');
+  // Colonne du nom : « eleve », « nom », ou toute en-tête la contenant (« Nom élève » de Pronote)
+  let iEl = has('eleve'); if (iEl < 0) iEl = has('nom');
+  if (iEl < 0) iEl = head.findIndex(h => /nom|eleve/.test(h));
+  const structured = iEl >= 0;
+  let n = 0;
+  const start = structured ? 1 : 0;
+  for (let i = start; i < lines.length; i++) {
+    let nom = '', cls = classeNom;
+    if (structured) {
+      const c = lines[i].split(sep);
+      nom = iEl >= 0 ? (c[iEl] || '').trim() : '';
+      if (iPre >= 0 && (c[iPre] || '').trim()) nom = (nom + ' ' + c[iPre].trim()).trim();
+      if (iCl >= 0 && (c[iCl] || '').trim()) cls = c[iCl].trim();
+    } else {
+      nom = lines[i].trim();
+    }
+    if (!nom) continue;
+    addClasse(cls, '');
+    if (addEleve(cls, nom)) n++;
+  }
+  return n;
+}
+App.importRoster = importRoster;
+
+/* Appariement copies ↔ listes */
+function matchRoster(chapitre){
+  const recs = App.records.filter(r => !chapitre || r.chapitre === chapitre);
+  const connus = new Set(App.classes.flatMap(c => c.eleves.map(e => normName(e.nom))));
+  const vus = new Set();
+  const inconnus = [], nonDeclares = [];
+  recs.forEach(r => {
+    const k = normName(r.eleve);
+    vus.add(k);
+    if (!connus.has(k)) inconnus.push(r.eleve + (r.classe ? ' (' + r.classe + ')' : ''));
+    const c = getClasse(r.classe);
+    if (c && !c.eleves.some(e => normName(e.nom) === k)) nonDeclares.push(r.eleve);
+  });
+  const absents = [];
+  App.classes.forEach(c => {
+    if (chapitre && recs.length && !recs.some(r => r.classe === c.nom)) return;
+    c.eleves.forEach(e => { if (!vus.has(normName(e.nom))) absents.push(e.nom + ' (' + c.nom + ')'); });
+  });
+  return { copies: recs.length, inconnus, nonDeclares, absents };
+}
+App.matchRoster = matchRoster;
+
+/* Reclassement : la copie peut déclarer une classe large (« TASSP1 ») alors que la liste est
+   éclatée en groupes (« TASSP1_G1/G2 »). On rattache chaque copie à la classe de liste qui
+   contient son nom (la classe déclarée d'origine est conservée dans classeDeclaree). */
+function reclassFromRoster(){
+  let n = 0;
+  App.records.forEach(r => {
+    const k = normName(r.eleve);
+    const c = App.classes.find(c => c.eleves.some(e => normName(e.nom) === k));
+    if (c && c.nom !== r.classe) { r.classeDeclaree = r.classeDeclaree || r.classe; r.classe = c.nom; n++; }
+  });
+  verifyAll(); refreshAll();
+  return n;
+}
+App.reclassFromRoster = reclassFromRoster;
+
+/* ============================================================
+   COMPÉTENCES
+============================================================ */
+function etapesDuChapitre(chapitre){
+  return [...new Set(App.records.filter(r => r.chapitre === chapitre).flatMap(r => r.questions.map(q => q.etape || '—')))];
+}
+App.etapesDuChapitre = etapesDuChapitre;
+
+function compKey(chapitre, etape){ return chapitre + '||' + etape; }
+function compOf(chapitre, etape){ return App.compMap[compKey(chapitre, etape)] || ''; }
+
+/* Proposition automatique à partir de mots-clés (générique, tous chapitres). */
+function autoComp(etape){
+  const e = norm(etape);
+  if (/communiqu|expliqu|argument|justifi|redig|present/.test(e)) return 'Communiquer';
+  if (/valid|verif|extremum|variation|conclu|coher|controle/.test(e)) return 'Valider';
+  if (/modelis|appropri|situation|inform|comprendre|contexte/.test(e)) return "S'approprier";
+  if (/analys|interpret|predire|signe|estimer|comparer|lire|choisir/.test(e)) return 'Analyser';
+  if (/deriv|resoudre|calcul|realis|trac|represent|mesur|constru/.test(e)) return 'Réaliser';
+  return '';
+}
+App.autoComp = autoComp;
+
+function compParCopie(r){
+  const m = new Map();
+  r.questions.forEach(q => {
+    const c = compOf(r.chapitre, q.etape || '—') || 'Non affectée';
+    if (!m.has(c)) m.set(c, { comp: c, points: 0, bareme: 0, n: 0 });
+    const e = m.get(c);
+    e.points += (q.points || 0); e.bareme += (typeof q.bareme === 'number' ? q.bareme : 1); e.n++;
+  });
+  return [...m.values()].map(e => ({ ...e, taux: e.bareme ? e.points / e.bareme : 0 }));
+}
+App.compParCopie = compParCopie;
+
+/* 4 niveaux de maîtrise à partir des seuils */
+function niveau(taux, bareme){
+  if (!bareme) return { label: 'non évaluée', cls: 'muted', i: -1 };
+  const [s1, s2, s3] = App.echelle.seuils;
+  if (taux < s1) return { label: 'insuffisant', cls: 'ko', i: 0 };
+  if (taux < s2) return { label: 'fragile', cls: 'warn', i: 1 };
+  if (taux < s3) return { label: 'satisfaisant', cls: '', i: 2 };
+  return { label: 'très bon', cls: 'ok', i: 3 };
+}
+App.niveau = niveau;
+const noteSur = r => { const b = sumBareme(r); return b ? (sumPoints(r) / b) * App.echelle.noteMax : 0; };
+App.noteSur = noteSur;
+
+/* Radar 5 axes */
+function radar(values, labels, compare){
+  const W = 420, H = 360, cx = W / 2, cy = H / 2 + 8, R = 118, n = labels.length;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; };
+  const poly = vals => vals.map((v, i) => pt(i, Math.max(0, Math.min(1, v ?? 0))).map(x => x.toFixed(1)).join(',')).join(' ');
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" style="max-width:460px">`;
+  [0.25, 0.5, 0.75, 1].forEach(g => {
+    svg += `<polygon points="${poly(labels.map(() => g))}" fill="none" stroke="#e5e9ee"/>`;
+  });
+  labels.forEach((l, i) => {
+    const [x, y] = pt(i, 1.19);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="#e5e9ee"/>`;
+    svg += `<text x="${x}" y="${y}" font-size="10" text-anchor="middle" fill="#5d6d7e">${esc(l)}</text>`;
+  });
+  if (compare) svg += `<polygon points="${poly(compare)}" fill="none" stroke="#b7950b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  svg += `<polygon points="${poly(values)}" fill="rgba(31,97,141,.18)" stroke="#1f618d" stroke-width="2.5"/>`;
+  values.forEach((v, i) => { const [x, y] = pt(i, Math.max(0, Math.min(1, v ?? 0))); svg += `<circle cx="${x}" cy="${y}" r="3.5" fill="#1f618d"/>`; });
+  svg += `</svg>`;
+  return svg;
+}
+App.radar = radar;
+
+/* Radar multi-séries (araignée) : un polygone par élève + moyenne. */
+const RADAR_PAL = ['#1f618d','#c0392b','#1e8449','#b7950b','#7d3c98','#2874a6','#a93226','#145a32','#633974','#117864','#935116','#2e4053','#7b241c','#d35400'];
+function radarMulti(series, labels){
+  const W = 440, H = 380, cx = W / 2, cy = H / 2 + 6, R = 122, n = labels.length;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; };
+  const poly = vals => vals.map((v, i) => pt(i, Math.max(0, Math.min(1, v ?? 0))).map(z => z.toFixed(1)).join(",")).join(" ");
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
+  [0.25, 0.5, 0.75, 1].forEach(g => { svg += `<polygon points="${poly(labels.map(() => g))}" fill="none" stroke="#e5e9ee"/>`; });
+  labels.forEach((l, i) => { svg += `<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="#e5e9ee"/>`; const [x,y] = pt(i, 1.15); svg += `<text x="${x}" y="${y}" font-size="9" text-anchor="middle" fill="#5d6d7e">${esc(l)}</text>`; });
+  series.forEach(s => { svg += `<polygon points="${poly(s.values)}" fill="${s.fill || 'none'}" stroke="${s.color}" stroke-width="${s.weight || 1.2}" opacity="${s.opacity ?? 1}"/>`; });
+  return svg + `</svg>`;
+}
+function renderRadarQuestions(){
+  const o = $('oRq'); if (!o) return;
+  const cl = $('rqClasse').value, ch = $('rqChap').value;
+  const recs = App.records.filter(r => (!cl || r.classe === cl) && (!ch || r.chapitre === ch));
+  if (!recs.length) { o.innerHTML = '<span class="muted">Aucune copie pour cette sélection.</span>'; return; }
+  const lists = recs.map(r => [...new Set(r.questions.map(q => q.etape || '—'))]);
+  let etapes = lists[0].filter(e => lists.every(l => l.includes(e)));       // questions/étapes communes
+  if (!etapes.length) etapes = [...new Set(lists.flat())];
+  etapes = etapes.slice(0, 14);
+  const valOf = (r, e) => { const qs = r.questions.filter(q => (q.etape || '—') === e); if (!qs.length) return 0; const b = qs.reduce((a,q)=>a+(q.bareme||1),0); return b ? qs.reduce((a,q)=>a+(q.points||0),0)/b : 0; };
+  const labels = etapes.map((e, i) => 'Q' + (i + 1));
+  const series = recs.map((r, i) => ({ values: etapes.map(e => valOf(r, e)), color: RADAR_PAL[i % RADAR_PAL.length], weight: 1.1, opacity: 0.7 }));
+  series.push({ values: etapes.map(e => recs.reduce((a, r) => a + valOf(r, e), 0) / recs.length), color: '#111', weight: 3, fill: 'rgba(17,17,17,.08)', opacity: 1 });
+  const legend = recs.map((r, i) => `<span><span class="sw" style="background:${RADAR_PAL[i % RADAR_PAL.length]}"></span>${esc(r.eleve)}</span>`).join('') + `<span><span class="sw" style="background:#111"></span>Moyenne</span>`;
+  const map = etapes.map((e, i) => `Q${i + 1}=${esc(e)}`).join(' · ');
+  o.innerHTML = radarMulti(series, labels) + `<div class="legend">${legend}</div>
+    <p class="small muted"><b>${etapes.length}</b> question(s)/étape(s) communes — ${map}. Rayon = taux de réussite ; la courbe noire (moyenne) montre les questions les mieux/moins réussies.</p>`;
+}
+function fillRqSelects(){
+  const cl = $('rqClasse'), ch = $('rqChap'); if (!cl) return;
+  const keep = (el, list) => { const old = el.value; el.innerHTML = list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); if (list.includes(old)) el.value = old; };
+  keep(cl, [...new Set(App.records.map(r => r.classe).filter(Boolean))].sort());
+  keep(ch, [...new Set(App.records.map(r => r.chapitre).filter(Boolean))]);
+}
+
+/* ---------- Rapports PDF (impression) ---------- */
+function anonymMap(recs){
+  const m = new Map();
+  [...new Set(recs.map(r => r.eleve + '|' + r.classe))].sort().forEach((k, i) => m.set(k, 'Élève ' + (i + 1)));
+  return m;
+}
+function reportCopie(r, anon){
+  const v = r.verif || verifyRecord(r), note = Math.round(taux(r) * App.echelle.noteMax * 10) / 10;
+  const pseud = 'Élève ' + hashStr(r.eleve + '|' + r.classe).slice(0, 4);
+  const lignes = r.questions.map(q => `<tr><td>${esc(q.n)}</td><td>${esc(q.etape || '')}${q.module ? ' · ' + esc(q.module) : ''}</td><td>${esc(q.enonce || '')}</td><td>${esc(q.reponse || '—')}</td><td>${q.correct ? 'oui' : 'non'}</td></tr>`).join('');
+  return `<h1>Copie — ${esc(r.chapitre)}${anon ? ' (anonyme)' : ''}</h1>
+    <p>${anon ? pseud : esc(r.eleve)} · ${esc(r.classe)} · ${esc(r.date || '')} — <b>${fmt(note)}/${fmt(App.echelle.noteMax)}</b> (${pct(taux(r))}) · ${v.statut || ''}${anon ? '' : ' · clé ' + esc(r.cle_hash || '—')}</p>
+    <table><thead><tr><th>#</th><th>Étape</th><th>Énoncé</th><th>Réponse</th><th>Juste</th></tr></thead><tbody>${lignes}</tbody></table>`;
+}
+function reportGlobal(recs, anon){
+  const am = anon ? anonymMap(recs) : null;
+  const rows = recs.map(r => { const note = Math.round(taux(r) * App.echelle.noteMax * 10) / 10; const v = r.verif || {};
+    return `<tr><td>${anon ? am.get(r.eleve + '|' + r.classe) : esc(r.eleve)}</td><td>${esc(r.classe)}</td><td>${esc(r.chapitre)}</td><td>${esc(r.date || '')}</td><td>${fmt(note)}</td><td>${pct(taux(r))}</td><td>${esc(v.statut || '')}</td></tr>`; }).join('');
+  const moy = recs.length ? Math.round(recs.reduce((a, r) => a + taux(r), 0) / recs.length * App.echelle.noteMax * 10) / 10 : 0;
+  return `<h1>Bilan global des évaluations${anon ? ' (anonyme)' : ''}</h1>
+    <p>${recs.length} copie(s) — note moyenne <b>${fmt(moy)}/${fmt(App.echelle.noteMax)}</b>${anon ? ' · diffusion anonyme' : ' · usage professeur (nominatif)'}</p>
+    <table><thead><tr><th>Élève</th><th>Classe</th><th>Chapitre</th><th>Date</th><th>Note</th><th>Taux</th><th>Vérif</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function printReport(html, title){
+  $('printarea').innerHTML = html;
+  const old = document.title; if (title) document.title = title;
+  window.print();
+  setTimeout(() => { document.title = old; $('printarea').innerHTML = ''; }, 800);
+}
+App.printReport = printReport;
+
+/* ============================================================
+   IMPORT / EXPORT
+============================================================ */
+/* Fichier de clé .txt exporté par les sims (mode paranoïaque) :
+   « Élève : …  Classe : …  Date : …  Clé (hash) : …  Score : n / m  Niveau : k » */
+function parseKeyFile(text, fileName){
+  const g = re => { const m = re.exec(text); return m ? m[1].trim() : ''; };
+  const cle = (g(/Cl[ée]\s*\(hash\)\s*:\s*([0-9a-fA-F]{6,})/i) || (/([0-9a-fA-F]{8})[-_]/.exec(fileName || '') || [])[1] || '').toLowerCase();
+  if (!cle) return null;
+  const sc = /Score\s*:\s*(\d+)\s*\/\s*(\d+)/i.exec(text);
+  return { cle_hash: cle, eleve: g(/[ÉE]l[èe]ve\s*:\s*(.+)/i), classe: g(/Classe\s*:\s*(.+)/i),
+    date: g(/Date\s*:\s*(.+)/i), niveau: g(/Niveau\s*:\s*(\S+)/i),
+    score: sc ? Number(sc[1]) : null, total: sc ? Number(sc[2]) : null, fichier: fileName || '' };
+}
+async function handleSimFiles(files){
+  const m = $('mImport');
+  let n = 0, nk = 0, ndup = 0, errs = [];
+  const seen = new Set(App.records.map(copySignature));
+  const add = (rec) => {                       // dédoublonnage : mêmes réponses = une seule copie
+    const sig = copySignature(rec);
+    if (seen.has(sig)) { ndup++; return; }
+    seen.add(sig); App.records.push(rec); n++;
+  };
+  for (const f of files) {
+    try {
+      const txt = await f.text();
+      const head = txt.trimStart().charAt(0);
+      if (head === '{' || head === '[') {                 // copie de simulation (JSON)
+        const o = JSON.parse(txt);
+        if (Array.isArray(o)) o.forEach(x => add(isMissionCopy(x) ? normMissionCopy(x, f.name) : normSimCopy(x, f.name)));
+        else add(isMissionCopy(o) ? normMissionCopy(o, f.name) : normSimCopy(o, f.name));
+      } else {                                            // fichier de clé .txt
+        const k = parseKeyFile(txt, f.name);
+        if (k) { App.keys[k.cle_hash] = k; nk++; }
+        else errs.push(`${f.name} : clé illisible`);
+      }
+    } catch (e) { errs.push(`${f.name} : ${e.message}`); }
+  }
+  verifyAll();
+  refreshAll();
+  m.innerHTML = `<span class="ok">${n} copie(s) importée(s).</span>`
+    + (ndup ? ` <span class="muted">${ndup} doublon(s) ignoré(s).</span>` : '')
+    + (errs.length ? ` <span class="ko">${esc(errs.join(' | '))}</span>` : '');
+  const totKeys = Object.keys(App.keys).length;
+  $('mKey').innerHTML = (nk || totKeys) ? `<span class="ok">${nk} clé(s) .txt importée(s)</span> — ${totKeys} clé(s) en mémoire${App.paranoid ? ' · <b>mode paranoïaque ACTIF</b>' : ''}.` : '';
+}
+App.handleSimFiles = handleSimFiles;
+App.parseKeyFile = parseKeyFile;
+
+function parseCsvLine(line, sep){
+  const out = []; let cur = '', q = false;
+  for (let i=0;i<line.length;i++){
+    const c = line[i];
+    if (q) { if (c === '"') { if (line[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === sep) { out.push(cur); cur = ''; }
+    else cur += c;
+  }
+  out.push(cur); return out.map(s => s.trim());
+}
+function importPaperCsv(text){
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return 0;
+  const sep = (lines[0].match(/;/g)||[]).length >= (lines[0].match(/,/g)||[]).length ? ';' : ',';
+  const head = parseCsvLine(lines[0], sep).map(h => norm(h));
+  const idx = name => head.indexOf(name);
+  const iE=idx('eleve'), iC=idx('classe'), iCh=idx('chapitre'), iD=idx('date'), iQ=idx('question'), iEt=idx('etape'), iP=idx('points'), iB=idx('bareme');
+  if ([iE,iC,iCh,iQ,iP].some(i => i < 0)) return -1;
+  const groups = new Map();
+  for (let i=1;i<lines.length;i++){
+    const c = parseCsvLine(lines[i], sep);
+    if (!c[iE]) continue;
+    const key = [c[iE], c[iC], c[iCh], iD>=0?c[iD]:''].join('|');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({
+      n: groups.get(key).length + 1,
+      etape: iEt >= 0 && c[iEt] ? c[iEt] : '—',
+      enonce: c[iQ] || '',
+      reponse: '',
+      attendu: '',
+      correct: Number(c[iP]) > 0,
+      points: Number(c[iP]) || 0,
+      bareme: iB >= 0 && c[iB] ? Number(c[iB]) : 1,
+      duree_s: null
+    });
+  }
+  let n = 0;
+  groups.forEach((qs, key) => {
+    const [eleve, classe, chapitre, date] = key.split('|');
+    App.records.push({
+      id: App.nextId++, source:'papier', fichier:'(csv)', chapitre, eleve, classe, niveau:'',
+      horodatage:null, date: date || '', scoreDeclare:null, totalDeclare:null, dureeTotale:null,
+      onglets:0, cle_hash:null, cle_reponses:null, questions: qs, verif:null
+    });
+    n++;
+  });
+  verifyAll(); refreshAll();
+  return n;
+}
+App.importPaperCsv = importPaperCsv;
+
+function exportJson(){
+  const data = {
+    metadata:{ application:'Analyse des évaluations', exported_at:new Date().toISOString(), copies:App.records.length },
+    records: App.records.map(r => ({ ...r, verif: undefined })),
+    analysis: App.analysis, keys: App.keys, paranoid: App.paranoid,
+    classes: App.classes, compMap: App.compMap, echelle: App.echelle
+  };
+  download(`analyses-evaluations-${Date.now()}.json`, JSON.stringify(data, null, 2), 'application/json');
+}
+function exportCsv(){
+  const d = App.getAnalysisData('etapes');
+  if (!d.matrix.length) { $('mSave').innerHTML = '<span class="ko">Rien à exporter.</span>'; return; }
+  const sep=';';
+  const rows=[['Eleve','Classe','Chapitre','Date','Source','Points','Bareme','Taux',...d.colLabels,'Verif cle']];
+  App.records.forEach((r,i) => rows.push([
+    r.eleve, r.classe, r.chapitre, r.date, r.source, sumPoints(r), sumBareme(r),
+    (Math.round(taux(r)*1000)/10)+'%', ...d.matrix[i].map(v => Math.round(v*1000)/1000),
+    (r.verif ? r.verif.statut : '')
+  ]));
+  const csv='\ufeff'+rows.map(l=>l.map(x=>`"${String(x).replaceAll('"','""')}"`).join(sep)).join('\r\n');
+  download(`matrice-evaluations-${Date.now()}.csv`, csv, 'text/csv;charset=utf-8');
+}
+function download(filename, text, mime){
+  const b=new Blob([text],{type:mime}), u=URL.createObjectURL(b), a=document.createElement('a');
+  a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
+}
+function saveLocal(){
+  const payload = { savedAt:new Date().toISOString(), nextId:App.nextId, records:App.records, analysis:App.analysis,
+    keys:App.keys, paranoid:App.paranoid, classes:App.classes, compMap:App.compMap, echelle:App.echelle };
+  localStorage.setItem('analyse-evaluations', JSON.stringify(payload));
+  $('mSave').innerHTML = '<span class="ok">Sauvegardé dans ce navigateur.</span>';
+}
+function loadLocal(){
+  const raw = localStorage.getItem('analyse-evaluations');
+  if (!raw) { $('mSave').innerHTML = '<span class="ko">Aucune sauvegarde.</span>'; return; }
+  try {
+    const p = JSON.parse(raw);
+    App.records = p.records || []; App.analysis = p.analysis || null; App.nextId = p.nextId || (App.records.length+1);
+    App.keys = p.keys || {}; App.paranoid = !!p.paranoid; if ($('cbParanoid')) $('cbParanoid').checked = App.paranoid;
+    App.classes = p.classes || []; App.compMap = p.compMap || {}; App.echelle = p.echelle || App.echelle;
+    $('iNoteMax').value = App.echelle.noteMax;
+    $('iSeuil1').value = Math.round(App.echelle.seuils[0]*100);
+    $('iSeuil2').value = Math.round(App.echelle.seuils[1]*100);
+    $('iSeuil3').value = Math.round(App.echelle.seuils[2]*100);
+    verifyAll(); refreshAll();
+    $('mSave').innerHTML = '<span class="ok">Sauvegarde restaurée.</span>';
+  } catch { $('mSave').innerHTML = '<span class="ko">Sauvegarde illisible.</span>'; }
+}
+function purge(){
+  if (!confirm('Effacer toutes les copies de la mémoire ET la sauvegarde navigateur ? Cette action est irréversible.')) return;
+  App.records = []; App.analysis = null; App.nextId = 1; App.keys = {}; App.paranoid = false;
+  if ($('cbParanoid')) $('cbParanoid').checked = false;
+  localStorage.removeItem('analyse-evaluations');
+  refreshAll(); $('mImport').innerHTML = '<span class="ok">Données effacées.</span>'; $('mKey').innerHTML = '';
+}
+App.removeRecord = id => { App.records = App.records.filter(r => r.id !== id); refreshAll(); };
+App.purge = purge;
+App.exportJson = exportJson;
+
+/* ============================================================
+   RAFRAÎCHISSEMENT
+============================================================ */
+function refreshAll(){
+  renderRecords(); renderVerif(); renderProfil(); renderEvo(); fillCopieSelects(); fillRqSelects();
+  fillSelects(); renderReglages(); renderCompMap(); renderCompSynth(); renderCompEleve();
+  const keys=[...new Set(App.records.map(r=>r.eleve+'|'+r.classe))];
+  $('sLlmEleve').innerHTML = keys.map(k=>{const [n,c]=k.split('|');return `<option value="${esc(k)}">${esc(n)}${c?' ('+esc(c)+')':''}</option>`;}).join('');
+}
+App.refreshAll = refreshAll;
+
+/* ============================================================
+   ÉVÉNEMENTS
+============================================================ */
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); $(b.dataset.tab).classList.add('active');
+  if (b.dataset.tab === 't-copie') { fillCopieSelects(); renderCopie(); }
+}));
+$('fSim').addEventListener('change', async e => { await handleSimFiles(e.target.files); e.target.value=''; });
+$('cbParanoid').addEventListener('change', e => { App.paranoid = e.target.checked; verifyAll(); refreshAll(); });
+$('bReclass').addEventListener('click', () => { const n = App.reclassFromRoster(); $('oMatch').innerHTML = `<span class="ok">${n} copie(s) reclassée(s) selon les listes.</span>`; });
+$('bVerif').addEventListener('click', () => { verifyAll(); renderRecords(); renderVerif(); });
+$('bProfil').addEventListener('click', renderProfil);
+$('sProfil').addEventListener('change', renderProfil);
+$('sCopieClasse').addEventListener('change', () => { fillCopieSelects(); renderCopie(); });
+$('sCopieEleve').addEventListener('change', () => { fillCopieSelects(); renderCopie(); });
+$('sCopieChap').addEventListener('change', renderCopie);
+$('bCopie').addEventListener('click', renderCopie);
+$('bRq').addEventListener('click', renderRadarQuestions);
+$('rqClasse').addEventListener('change', renderRadarQuestions);
+$('rqChap').addEventListener('change', renderRadarQuestions);
+$('bPdfCopieProf').addEventListener('click', () => { const r = App.records.find(x => x.id === Number($('sCopieChap').value)); if (r) printReport(reportCopie(r, false), 'Copie ' + r.eleve); });
+$('bPdfCopieAnon').addEventListener('click', () => { const r = App.records.find(x => x.id === Number($('sCopieChap').value)); if (r) printReport(reportCopie(r, true), 'Copie anonyme'); });
+$('bPdfGlobalProf').addEventListener('click', () => printReport(reportGlobal(App.records, false), 'Bilan global'));
+$('bPdfGlobalAnon').addEventListener('click', () => printReport(reportGlobal(App.records, true), 'Bilan anonyme'));
+$('bEvo').addEventListener('click', renderEvo);
+$('sEvo').addEventListener('change', renderEvo);
+$('bSave').addEventListener('click', saveLocal);
+$('bLoad').addEventListener('click', loadLocal);
+$('bPurge').addEventListener('click', purge);
+$('bExpJson').addEventListener('click', exportJson);
+$('bExpCsv').addEventListener('click', exportCsv);
+$('bPapier').addEventListener('click', () => {
+  const eleve=$('pEleve').value.trim(), classe=$('pClasse').value.trim(), chap=$('pChap').value.trim();
+  const pts=Number($('pPts').value), bar=Number($('pBar').value)||1;
+  if (!eleve || !chap || Number.isNaN(pts)) { $('mPapier').innerHTML='<span class="ko">Élève, chapitre et points sont requis.</span>'; return; }
+  const date=$('pDate').value || new Date().toISOString().slice(0,10);
+  const etape=$('pEtape').value.trim() || '—';
+  let rec = App.records.find(r => r.source==='papier' && r.eleve===eleve && r.classe===classe && r.chapitre===chap && r.date===date);
+  if (!rec) {
+    rec = { id:App.nextId++, source:'papier', fichier:'(saisie)', chapitre:chap, eleve, classe, niveau:'',
+            horodatage:null, date, scoreDeclare:null, totalDeclare:null, dureeTotale:null, onglets:0,
+            cle_hash:null, cle_reponses:null, questions:[], verif:null };
+    App.records.push(rec);
+  }
+  rec.questions.push({ n:rec.questions.length+1, etape, enonce:'', reponse:'', attendu:'', correct:pts>0, points:pts, bareme:bar, duree_s:null });
+  verifyAll(); refreshAll();
+  $('mPapier').innerHTML = `<span class="ok">Question ajoutée à ${esc(eleve)} (${esc(chap)}).</span>`;
+});
+$('fCsv').addEventListener('change', async e => {
+  const f=e.target.files[0]; if(!f)return;
+  const n=importPaperCsv(await f.text());
+  $('mCsv').innerHTML = n<0 ? '<span class="ko">Colonnes attendues : eleve;classe;chapitre;date;question;etape;points;bareme</span>'
+    : `<span class="ok">${n} copie(s) papier importée(s).</span>`;
+  e.target.value='';
+});
+$('bCsvDemo').addEventListener('click', () => {
+  const csv = `eleve;classe;chapitre;date;question;etape;points;bareme
+DUPONT Marie;1CAP AS;Fractions;2026-10-05;Que vaut 3/5 + 2/5 ?;Addition;1;1
+DUPONT Marie;1CAP AS;Fractions;2026-10-05;Simplifiez 4/36;Reduction;0;1
+MARTIN Luc;1CAP AS;Fractions;2026-10-05;Que vaut 3/5 + 2/5 ?;Addition;0;1
+MARTIN Luc;1CAP AS;Fractions;2026-10-05;Simplifiez 4/36;Reduction;1;1`;
+  const n = importPaperCsv(csv);
+  $('mCsv').innerHTML = `<span class="ok">Exemple importé (${n} copies).</span>`;
+});
+$('sProv').addEventListener('change', () => {
+  const [name,url,model] = $('sProv').value.split('|');
+  $('iUrl').value = url || $('iUrl').value;
+  $('iModel').value = model || $('iModel').value;
+});
+$('fKey').addEventListener('change', async e => {
+  const f=e.target.files[0]; if(!f)return;
+  App.key = (await f.text()).trim();
+  $('sKey').innerHTML = `<span class="ok">Clé chargée (${App.key.length} caractères, en mémoire seulement).</span>`;
+  e.target.value='';
+});
+$('bKeyClear').addEventListener('click', () => { App.key=null; $('sKey').innerHTML='<span class="ok">Clé effacée.</span>'; });
+$('sLlmScope').addEventListener('change', () => { $('sLlmEleve').style.display = $('sLlmScope').value==='eleve' ? '' : 'none'; });
+$('bLlm').addEventListener('click', askLlm);
+$('bPromptCopy').addEventListener('click', async () => {
+  const prompt = buildLlmPrompt($('sLlmScope').value, $('sLlmEleve').value);
+  if (!prompt) { $('mLlm').innerHTML = '<span class="ko">Rien à exporter.</span>'; return; }
+  $('oPrompt').textContent = prompt;
+  try { await navigator.clipboard.writeText(prompt); $('mLlm').innerHTML = '<span class="ok">Prompt copié — collez-le dans votre IA en ligne.</span>'; }
+  catch { $('mLlm').innerHTML = '<span class="warn">Copie automatique refusée par le navigateur : le prompt est affiché ci-dessous, sélectionnez-le et copiez-le.</span>'; }
+});
+$('bPromptMd').addEventListener('click', () => {
+  const prompt = buildLlmPrompt($('sLlmScope').value, $('sLlmEleve').value);
+  if (!prompt) { $('mLlm').innerHTML = '<span class="ko">Rien à exporter.</span>'; return; }
+  download(`prompt-analyse-${Date.now()}.md`, prompt, 'text/markdown;charset=utf-8');
+  $('mLlm').innerHTML = '<span class="ok">Prompt exporté (.md).</span>';
+});
+
+/* Réglages */
+$('bAddClasse').addEventListener('click', () => {
+  const c = addClasse($('cNom').value, $('cNiveau').value);
+  $('mClasse').innerHTML = c ? `<span class="ok">Classe « ${esc(c.nom)} » prête.</span>` : '<span class="ko">Nom de classe requis.</span>';
+  $('cNom').value = ''; refreshAll();
+});
+$('bAddEleve').addEventListener('click', () => {
+  const ok = addEleve($('sClasseAdd').value, $('eNom').value);
+  $('mRoster').innerHTML = ok ? '<span class="ok">Élève ajouté.</span>' : '<span class="ko">Élève déjà présent ou nom/classe manquant.</span>';
+  $('eNom').value = ''; refreshAll();
+});
+$('fRoster').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const n = importRoster(await f.text(), $('sClasseImport').value);
+  $('mRoster').innerHTML = `<span class="ok">${n} élève(s) importé(s).</span>`;
+  e.target.value = ''; refreshAll();
+});
+$('bClasseDemo').addEventListener('click', () => {
+  addClasse('1CAP AS', 'CAP'); ['DUPONT Marie','MARTIN Luc','NGUYEN Linh'].forEach(n => addEleve('1CAP AS', n));
+  $('mClasse').innerHTML = '<span class="ok">Classe « 1CAP AS » créée avec 3 élèves.</span>'; refreshAll();
+});
+$('bMatch').addEventListener('click', renderMatch);
+$('bEchelle').addEventListener('click', () => {
+  App.echelle.noteMax = Math.max(1, Number($('iNoteMax').value) || 20);
+  App.echelle.seuils = [Number($('iSeuil1').value)/100, Number($('iSeuil2').value)/100, Number($('iSeuil3').value)/100];
+  refreshAll();
+});
+/* Compétences */
+$('sCompChap').addEventListener('change', renderCompMap);
+$('sCompChap2').addEventListener('change', renderCompSynth);
+$('sCompClasse').addEventListener('change', renderCompSynth);
+$('sCompEleve').addEventListener('change', renderCompEleve);
+$('bCompAuto').addEventListener('click', () => { App.autoCompAll(); renderCompSynth(); });
+$('bCompSave').addEventListener('click', () => { App.saveComp(); saveLocal(); });
+$('bCompSynth').addEventListener('click', renderCompSynth);
+$('bCompEleve').addEventListener('click', renderCompEleve);
+
+/* Analyses */
+$('bPCA').addEventListener('click', () => {
+  const data=getAnalysisData($('aSource').value);
+  const pca=computePCA(data.matrix);
+  renderBiplot(pca,data.rowLabels,data.colLabels);
+  App.analysis={...(App.analysis||{}),source:$('aSource').value,pca:pca?{eigenvalues:pca.eigenvalues,explained:pca.explained,rowLabels:data.rowLabels,colLabels:data.colLabels,scores:pca.scores,loadings:pca.loadings}:null};
+  $('oSum').textContent = `PCA sur « ${$('aSource').value} » : ${data.rowLabels.length} copies × ${data.colLabels.length} variables.`;
+  $('mAna').innerHTML='<span class="ok">PCA calculée.</span>';
+});
+$('bWardR').addEventListener('click', () => {
+  const data=getAnalysisData($('aSource').value);
+  if(!data.matrix.length){$('mAna').innerHTML='<span class="ko">Aucune ligne.</span>';return;}
+  const res=wardCluster(data.matrix,Number($('aKR').value)||3);
+  App.analysis={...(App.analysis||{}),wardRows:{k:res.clusterCount,rowKeys:data.rowKeys,rowLabels:data.rowLabels,labels:res.labels,order:res.order}};
+  const by=new Map();res.labels.forEach((l,i)=>{if(!by.has(l))by.set(l,[]);by.get(l).push(data.rowLabels[i]);});
+  $('oSum').innerHTML=`<b>Ward lignes</b> : ${res.clusterCount} clusters.<br>`+[...by.entries()].map(([l,n])=>`Cluster ${l+1} : ${esc(n.join(' ; '))}`).join('<br>');
+  $('mAna').innerHTML='<span class="ok">Ward lignes calculé.</span>';
+});
+$('bWardC').addEventListener('click', () => {
+  const data=getAnalysisData($('aSource').value);
+  if(!data.matrix.length){$('mAna').innerHTML='<span class="ko">Aucune colonne.</span>';return;}
+  const res=wardCluster(transpose(data.matrix),Number($('aKC').value)||3);
+  App.analysis={...(App.analysis||{}),wardCols:{k:res.clusterCount,colLabels:data.colLabels,labels:res.labels,order:res.order}};
+  const by=new Map();res.labels.forEach((l,i)=>{if(!by.has(l))by.set(l,[]);by.get(l).push(data.colLabels[i]);});
+  $('oSum').innerHTML=`<b>Ward colonnes</b> : ${res.clusterCount} clusters.<br>`+[...by.entries()].map(([l,n])=>`Cluster ${l+1} : ${esc(n.join(' ; '))}`).join('<br>');
+  $('mAna').innerHTML='<span class="ok">Ward colonnes calculé.</span>';
+});
+$('bDouble').addEventListener('click', () => {
+  const data=getAnalysisData($('aSource').value);
+  const res=renderDoubleWard(data,Number($('aKR').value)||3,Number($('aKC').value)||3);
+  if(res) App.analysis={...(App.analysis||{}),doubleWard:{kRows:res.rc.clusterCount,kCols:res.cc.clusterCount,rowLabels:data.rowLabels,colLabels:data.colLabels,matrix:data.matrix}};
+  $('mAna').innerHTML='<span class="ok">Heatmap générée.</span>';
+});
+$('bLDA').addEventListener('click', () => {
+  const data=getAnalysisData($('aSource').value);
+  if(!data.matrix.length){$('mAna').innerHTML='<span class="ko">Données insuffisantes.</span>';return;}
+  const groups=getGroups(data.rowKeys,$('aGrp').value);
+  if(!groups){$('mAna').innerHTML='<span class="ko">Lancez d\'abord « Ward lignes » pour utiliser les clusters comme groupes.</span>';return;}
+  const lda=computeLDA(data.matrix,groups);
+  renderLDA(lda,data.rowLabels,groups);
+  if(lda){App.analysis={...(App.analysis||{}),lda:{groupKey:$('aGrp').value,classNames:lda.classNames,scores:lda.scores,groups}};$('mAna').innerHTML='<span class="ok">LDA calculée.</span>';}
+  else $('mAna').innerHTML='<span class="ko">LDA impossible (groupes insuffisants).</span>';
+});
+
+/* ============================================================
+   DÉMONSTRATION
+============================================================ */
+function demo(){
+  const mk = (eleve,classe,chap,date,notes,onglets,altere) => {
+    const etapes=['Pourquoi modéliser','Prédire une valeur','Prédire un antécédent','Dériver (degré 2)','Dériver (degré 3)',
+      'Résoudre f′=0 (à la main)','Résoudre f′=0 (calculatrice)','Signe de f′','Variations et extremum'];
+    const questions = etapes.map((et, i) => {
+      const correct = notes[i];
+      const hash = hashStr(et + '|' + eleve + '|' + i);
+      return { n:i+1, etape:et, enonce:`[${chap}] ${et}`, hash, reponse_choisie: correct?'bonne':'mauvaise',
+               bonne_reponse:'bonne', correct, duree_s: 5+i };
+    });
+    const hRep = questions.map(q => hashStr(q.hash + '|' + q.reponse_choisie + '|' + (q.correct ? '1' : '0')));
+    const scoreOrig = questions.filter(q => q.correct).length;
+    const cleCopie = hashStr(questions.map(q=>q.hash).join('') + eleve + classe + date + 'T10:00:00.000Z');
+    const cleRep = hashStr(hRep.join('') + eleve + classe + date + 'T10:00:00.000Z');
+    if (altere) { questions[0].correct = true; }         // triche APRÈS le calcul des clés : doit être détectée
+    const rec = {
+      chapitre:chap, eleve, classe, niveau:1, horodatage:date+'T10:00:00.000Z', duree_totale_s:60,
+      score: altere ? questions.length : scoreOrig, total:questions.length, sorties_onglet:onglets, date,
+      cle_hash: cleCopie, cle_reponses: cleRep,
+      questions: questions.map((q, i) => ({ n:q.n, etape:q.etape, enonce:q.enonce, hash:q.hash,
+        hash_reponse: hRep[i], choix:['bonne','mauvaise'], reponse_choisie:q.reponse_choisie,
+        bonne_reponse:'bonne', correct:q.correct, duree_s:q.duree_s }))
+    };
+    return rec;
+  };
+  const A=[1,1,1,1,1,1,1,1,1], B=[1,1,0,1,0,0,1,0,1], C=[1,0,1,0,1,1,1,1,0], D=[0,0,0,1,1,0,0,0,1], E=[1,1,1,1,1,0,1,1,1];
+  [
+    mk('DUPONT Marie','Term BP','Dérivation','2026-09-15',A,0,false),
+    mk('MARTIN Luc','Term BP','Dérivation','2026-09-15',B,0,false),
+    mk('BERNARD Zoé','Term BP','Dérivation','2026-09-15',C,1,false),
+    mk('PETIT Hugo','Term BP','Dérivation','2026-09-15',D,0,false),
+    mk('DUPONT Marie','Term BP','Suites','2026-10-20',C,0,false),
+    mk('MARTIN Luc','Term BP','Suites','2026-10-20',E,0,false),
+    mk('BERNARD Zoé','Term BP','Suites','2026-10-20',A,0,false),
+    mk('FALSIFIE Copie','Term BP','Dérivation','2026-09-15',D,0,true)
+  ].forEach(o => App.records.push(normSimCopy(o,'(demo).json')));
+  App.classes = []; App.compMap = {};
+  addClasse('Term BP', 'Terminale');
+  ['DUPONT Marie','MARTIN Luc','BERNARD Zoé','PETIT Hugo','ABSENT Kevin'].forEach(n => addEleve('Term BP', n));
+  etapesDuChapitre('Dérivation').forEach(e => { const c = autoComp(e); if (c) App.compMap[compKey('Dérivation', e)] = c; });
+  etapesDuChapitre('Suites').forEach(e => { const c = autoComp(e); if (c) App.compMap[compKey('Suites', e)] = c; });
+  verifyAll(); refreshAll();
+  $('mImport').innerHTML = '<span class="ok">Démo : 7 copies valides + 1 falsifiée (à détecter) + 1 élève sans copie (« ABSENT Kevin ») + grille de compétences pré-remplie.</span>';
+}
+$('bDemo').addEventListener('click', demo);
+App.demo = demo;
+
+$('iUrl').value = 'https://openrouter.ai/api/v1/chat/completions';
+$('iModel').value = 'openai/gpt-4o-mini';
+$('sLlmEleve').style.display = 'none';
+refreshAll();
+</script>
+<div id="printarea"></div>
+</body>
+</html>

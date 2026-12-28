@@ -1,103 +1,147 @@
-# Simulations — Maths & Sciences
+# Parcours — Maths & Sciences
 
 **Site en ligne : [lyceedesmetiers-maths-sciences.github.io/Simulations](https://lyceedesmetiers-maths-sciences.github.io/Simulations/)**
 
-Portail des simulations interactives de mathématiques et de sciences pour le CAP et le Bac Pro (CAP 1re et 2e année, 2nde Bac Pro, Terminale Bac Pro). Une page unique pour chercher, filtrer et lancer les simulations directement dans le navigateur : en classe, sur l'ordinateur de la salle, sur tablette ou à la maison.
+Un site pour organiser les simulations et les parcours de mathématiques et de sciences du CAP au Bac Pro : choisir sa classe et sa matière, entrer dans un chapitre, **tester ses prérequis**, suivre les **niveaux**, ouvrir les simulations et télécharger ses bilans.
 
-Ce dépôt remplace la première tentative, [LyceeDesMetiers-Maths-Sciences/SimMathsSciences](https://github.com/LyceeDesMetiers-Maths-Sciences/SimMathsSciences), qui n'offrait pas de site et ne permettait pas d'utiliser les simulations en ligne (Pages désactivé, aucun index, fichiers à télécharger un par un). L'ancien dépôt est conservé tel quel.
+Ce dépôt est la **Phase 1** du projet (site statique, sans compte ni serveur). Les phases suivantes — suivi personnalisé avec login, monitoring IA, produit commercial — sont cadrées dans la feuille de route ci-dessous et ne sont pas encore implémentées.
 
-## Le site en un coup d'œil
+Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.com/LyceeDesMetiers-Maths-Sciences/SimMathsSciences), qui ne proposait pas de site et ne permettait pas d'utiliser les simulations en ligne. L'ancien dépôt est conservé tel quel.
 
-- **17 simulations** publiées, réparties en 4 niveaux (CAP 1re, CAP 2e, 2nde Bac Pro, Terminale Bac Pro) et 2 matières (Maths, Sciences).
-- **Recherche** insensible aux accents et aux majuscules, filtres par niveau, matière, type (simulation / évaluation) et **sélection de l'enseignant** (★, 9 simulations).
-- **Ouverture en un clic** dans un nouvel onglet, ou **téléchargement** du fichier HTML pour travailler hors connexion.
-- **Aucune installation, aucun compte, aucune dépendance** : le portail et les simulations sont des fichiers statiques.
-- **Accessible et responsive** : utilisable au clavier, sur téléphone, tablette et ordinateur ; le catalogue reste consultable sans JavaScript.
+## Ce que propose le site
 
-## Contenu du dépôt
+- **Par classe et par matière** : CAP 1re année, CAP 2e année, 2nde Bac Pro, Terminale Bac Pro ; Maths et Sciences.
+- **15 chapitres** et **53 niveaux** progressifs (par exemple : ÉquaQuest Niveaux 1 à 4 ; Probabilités conditionnelles Niveaux 1 à 5 ; Suites Niveaux 1 à 5 ; Fonctions 2nde BP en deux niveaux).
+- **Prérequis** : chaque chapitre indique les diagnostics à passer avant de commencer.
+- **3 diagnostics de prérequis** interactifs, avec profil par compétence et niveau de maîtrise :
+  - D1 « Passage à l'algèbre » : priorités de calcul, relatifs, fractions, substitution, égalités et équations, mise en équation ;
+  - D2 « Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000 » : décalage de virgule, ordres de grandeur, puissances de 10, applications aux unités et à la chimie ;
+  - D3 « Grandeurs, unités et conversions » : distinguer grandeur, unité et valeur ; symboles et unités usuelles ; préfixes ; conversions simples et composées ; cohérence et ordre de grandeur.
+- **17 activités interactives** (15 simulations et 2 évaluations) de la sélection, dont Fonctions Partie 1 dans sa version la plus récente (v11GLM53). Chaque simulation s'ouvre dans un nouvel onglet et fonctionne en ligne ; elle peut aussi être téléchargée pour travailler hors connexion.
+- **Espace enseignant sans login** : l'application locale [Analyse des évaluations](enseignant/analyse-evaluations.html) est déployée sur le site ; les diagnostics exportent le format de copie qu'elle sait analyser (profil, positionnement, évolution, assistant LLM optionnel).
 
-    index.html                 portail du catalogue (généré par outils/build_site.py)
-    simulations/*.html         les 17 simulations publiées, copiées à l'identique
-    data/simulations.json      manifeste du site : métadonnées, tailles, empreintes SHA-256, dates
-    assets/portail.css         styles du portail
-    assets/portail.js          recherche, filtres, état d'URL
-    assets/favicon.svg         icône du site
-    assets/vignettes/*.webp    captures 16:10 des simulations (facultatives ; visuel de repli sinon)
-    outils/build_site.py       générateur du site (Python 3, bibliothèque standard uniquement)
-    outils/catalogue.json      métadonnées éditoriales : titres, thèmes, descriptions, tags, marques
-    README.md, LICENSE         ce fichier et la licence
+### Limites assumées de la Phase 1
 
-Le dossier **tests/** (recette locale Playwright, captures, rapports) n'est pas versionné.
+- **Pas de compte ni de suivi persistants** : la progression affichée est une progression pédagogique (ordre conseillé, niveaux, prérequis), pas un tableau de bord élève. Les résultats d'un diagnostic restent dans le navigateur et dans le fichier téléchargé.
+- **Pas d'IA en production**, pas de collecte de données d'élèves, pas de base de données.
+- **Diagnostics en version « pilote »** : les banques d'items sont originales, fondées sur les programmes et les documents de remédiation de l'enseignant ; elles doivent être validées par l'enseignant avant un usage officiel.
+- Les simulations ne sont pas modifiées : leurs niveaux internes sont affichés et consignés dans les parcours, mais l'élève choisit le niveau dans la simulation.
+- **Limite cosmétique connue** : les simulations et l'application Analyse des évaluations ne déclarent pas d'icône ; le navigateur demande alors <code>/favicon.ico</code> à la racine du domaine, hors de ce dépôt (404 sans conséquence dans la console). Le portail, lui, déclare ses icônes et n'a pas ce 404.
 
 ## Utiliser le site
 
-1. Ouvrir [le portail](https://lyceedesmetiers-maths-sciences.github.io/Simulations/).
-2. Choisir un niveau ou taper un mot-clé (par exemple « fractions », « proba », « pH »). Les filtres se combinent ; l'adresse de la page reflète la sélection, elle peut donc être partagée telle quelle.
-3. Cliquer sur **Ouvrir la simulation** : elle s'ouvre dans un nouvel onglet et fonctionne immédiatement. Le bouton **Télécharger** enregistre le fichier HTML, à ouvrir ensuite sans connexion.
+### Élève
 
-Les simulations sont des fichiers HTML autonomes (CSS et JavaScript inclus). Trois d'entre elles — « D'une situation à une courbe », « Simulations de chute » et « ÉquaQuest — Jeu & Balance » (2nde Bac Pro) — chargent en plus des polices Google Fonts, de façon facultative : si le réseau les bloque, elles s'affichent avec les polices système.
+1. Ouvrir le [site](https://lyceedesmetiers-maths-sciences.github.io/Simulations/), choisir sa classe et sa matière.
+2. Entrer dans un chapitre : lire les prérequis, faire le diagnostic conseillé (renseigner son nom **ou** son code élève et sa classe), consulter son profil par compétence.
+3. Télécharger son bilan (.json et clé .txt) et/ou l'imprimer.
+4. Suivre les niveaux du chapitre : ouvrir la simulation, choisir le niveau indiqué, revenir au parcours pour le niveau suivant.
+
+Aucune donnée n'est envoyée à un serveur : le site n'utilise ni cookie de suivi, ni traceur, ni requête externe. Un diagnostic fonctionne hors ligne (données et corrigé sont dans la page, version formative, pas un examen sécurisé).
+
+### Enseignant
+
+1. Consulter l'**espace enseignant** du site : il explique le parcours diagnostic → export → analyse.
+2. Les élèves exportent leurs copies (.json, éventuellement accompagnées du fichier de clé .txt) et les transmettent (dossier partagé, ENT, etc.).
+3. Importer ces fichiers dans **Analyse des évaluations** : le statut d'intégrité, le profil par compétence, le positionnement et l'évolution sont calculés ; les listes de classes s'importent depuis un export Pronote/CSV (voir l'aide intégrée de l'application). L'assistant LLM est désactivé par défaut, optionnel, et ne reçoit qu'un résumé pseudonymisé.
+4. Les résultats restent dans le navigateur du poste enseignant (mémoire + localStorage) ; ne pas mettre de données d'élèves dans le dépôt.
+
+## Structure du dépôt
+
+    index.html                         accueil : classes, matières, chapitres, diagnostics
+    activites.html                     toutes les simulations (recherche, filtres, favoris)
+    chapitres/<id>.html                page d'un chapitre : prérequis, niveaux, activités, compétences
+    diagnostics/<slug>.html            page d'un diagnostic : test, résultats, export
+    simulations/*.html                 les 17 simulations (noms canoniques, non modifiées)
+    enseignant/index.html              espace enseignant (mode d'emploi)
+    enseignant/analyse-evaluations.html  application Analyse des évaluations (copie de WebApp)
+    data/simulations.json              manifeste des simulations (tailles, empreintes, sources, vignettes)
+    data/parcours.json                 manifeste des parcours (sans les réponses des diagnostics)
+    assets/portail.css, portail.js     styles et interactions du portail
+    assets/diagnostic.css, diagnostic.js  styles et moteur des diagnostics
+    assets/favicon.svg, marque.svg, vignettes/*.webp, og-image.png
+    outils/build_site.py               générateur du site (Python 3, bibliothèque standard)
+    outils/veille.py                   veille : versions plus récentes et autres HTML
+    outils/catalogue.json              activités : titres, descriptions, tags, marques, sources
+    outils/parcours.json               classes, matières, chapitres, niveaux, prérequis
+    outils/diagnostics/*.json          banques d'items des diagnostics
+    README.md, LICENSE, .nojekyll, .gitignore, favicon.ico (racine)
+
+Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'est pas versionné.
 
 ## Mettre à jour le site
 
-La **source de vérité** est le dossier :
+### Sources des simulations
 
-    /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
+- La **sélection publiée** = les 17 fichiers HTML à la racine de :
+  /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
+  Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
+- Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom canonique.
+- Les autres HTML trouvés dans l'arbre (versions de travail, CANDIDATES, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation.
 
-Seuls les fichiers **.html placés à la racine** de ce dossier sont publiés. Les sous-dossiers bad/ (écartées) et Retravailler/ (à refaire) ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet des séquences (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier pour savoir ce qui est publié.
+### Procédure
 
-Prérequis : Python 3, sans dépendance à installer.
+Prérequis : Python 3, sans dépendance à installer. Les commandes se lancent depuis la racine du dépôt.
 
-1. Mettre à jour (ou déposer) la simulation dans la racine du dossier source, en respectant le motif Niveau_Matiere_Sequence_Livrable[_Sujet].html (Niveaux : 1CAP, 2CAP, 1BP, 2BP, TermBP ; Matières : Ma, Sc, Trans ; Livrables : Sim, Eval, Cours, TP, Ex, FC, ExQCM).
-2. Pour une **nouvelle** simulation, ajouter une entrée dans outils/catalogue.json : fichier, titre, theme, description, tags et marque (voir les 17 entrées existantes). Le build refuse de publier un fichier sans entrée : c'est volontaire, pour que chaque simulation ait un titre et une description relus.
-3. Reconstruire le site :
+1. Mettre à jour la simulation dans la source (ou ajouter un champ <code>source</code> dans <code>outils/catalogue.json</code> pour une version de travail).
+2. Pour une nouvelle simulation ou un nouveau chapitre : compléter <code>outils/catalogue.json</code> (titre, thème, description, tags, marque, source éventuelle) et <code>outils/parcours.json</code> (chapitre, niveaux, activités, prérequis). Pour un diagnostic : compléter <code>outils/diagnostics/&lt;id&gt;.json</code>.
+3. Reconstruire :
 
-       python3 outils/build_site.py --source "/home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB" --sync-marques
+       python3 outils/build_site.py --source "/home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB" --lycee-root "/home/jeanpat/Documents/LycéePro/2026-2027" --sync-marques
 
-   Options : --source DOSSIER (autre dossier de même structure), --sync-marques (relit marques.txt et favoris.txt de la source), --date AAAA-MM-JJ (date de génération, par défaut aujourd'hui). Sans --source, le script utilise le dossier ci-dessus.
-   Le build copie les simulations dans simulations/, retire celles qui ne sont plus dans la source, calcule tailles, dates et SHA-256, régénère data/simulations.json et index.html, puis affiche le récapitulatif.
-4. Vérifier localement :
+   Options : <code>--source</code> (dossier de publication), <code>--lycee-root</code> (racine pour résoudre les champs source), <code>--date AAAA-MM-JJ</code>, <code>--sync-marques</code> (relit marques.txt et favoris.txt de la source pour mettre à jour le catalogue). Le build valide les contrats, copie les simulations dans <code>simulations/</code>, régénère les pages et les manifestes, et échoue explicitement en cas d'incohérence (fichier sans entrée, chapitre vide, activité inconnue, question mal formée…).
+4. Vérifier en local :
 
        python3 -m http.server 8000
 
-   puis ouvrir http://localhost:8000/ (et tester les simulations).
-5. Committer et pousser sur main : GitHub Pages redéploie le site automatiquement (quelques dizaines de secondes).
+   puis ouvrir http://localhost:8000/ (accueil, chapitres, diagnostics, activités, espace enseignant).
+5. Committer et pousser sur <code>main</code> : GitHub Pages redéploie le site automatiquement (quelques dizaines de secondes).
+
+### Veille des versions
+
+    python3 outils/veille.py
+
+Compare les sources retenues aux autres HTML de l'arbre LycéePro (dossiers simulation, simulation reviewer, Tmp ; Archives, DEBUG, bak et superseded exclus), signale tout fichier plus récent que la source retenue et recense les HTML hors sélection (CANDIDATES, BAD récents, brouillons). Rapport : <code>tests/veille.md</code> et <code>tests/veille.json</code>. La veille ne publie rien automatiquement.
 
 ### Marques de l'enseignant
 
-Les marques viennent de la source : **marques.txt** fait foi ; **favoris.txt** complète les fichiers qui n'y figurent pas. Quatre valeurs : favori, important, urgent, ou « - » (aucune).
-
-- **favori** : sélection de l'enseignant, affichée sur le site (étoile ★ et filtre « Sélection »).
-- **important** (« à vérifier ») et **urgent** (« à corriger en priorité ») : contrôle qualité interne. Ces marques sont conservées dans data/simulations.json (champ marque) mais **ne sont pas affichées** sur le site public.
-
-L'option --sync-marques reporte les marques de la source dans outils/catalogue.json avant de construire. Sans elle, le build utilise les marques déjà présentes dans le catalogue.
+<code>marques.txt</code> fait foi ; <code>favoris.txt</code> complète les fichiers absents. Valeurs : favori, important, urgent, ou « - ». Seul **favori** est affiché sur le site (étoile ★ et filtre « Sélection ») ; **important** (« à vérifier ») et **urgent** (« à corriger en priorité ») restent dans <code>data/simulations.json</code> et ne sont jamais montrés publiquement.
 
 ### Vignettes
 
-Les vignettes sont facultatives : si assets/vignettes/<id>.webp existe (id = nom du fichier sans .html), la carte l'affiche ; sinon un visuel de repli coloré prend le relais. Pour en ajouter ou en refaire : capturer la simulation (format 16:10, 720×450 environ), enregistrer en WebP, relancer le build.
+Les vignettes sont facultatives : si <code>assets/vignettes/&lt;id&gt;.webp</code> existe, la carte l'affiche ; sinon un visuel de repli prend le relais. Format conseillé : 16:10, 720×450, WebP, moins de 60 Ko. Après un changement de version d'une simulation, refaire sa vignette.
 
-## Ajouter une simulation : résumé
+### Application Analyse des évaluations
 
-1. La placer dans la racine du dossier source avec le bon nom.
-2. Ajouter son entrée dans outils/catalogue.json (titre, thème, description, tags, marque).
-3. Lancer build_site.py --source … --sync-marques.
-4. Relire le site en local, puis pousser sur main.
+Le build copie <code>WebApp/Analyse_Evaluations/index.html</code> (LycéePro) vers <code>enseignant/analyse-evaluations.html</code> s'il est accessible ; sinon la copie versionnée est conservée. Pour mettre à jour l'application sur le site : mettre à jour la source dans LycéePro puis relancer le build (ou copier le fichier manuellement).
 
-Une simulation retirée de la racine disparaît du site au build suivant ; son entrée de catalogue est ignorée avec un avertissement et peut être supprimée.
+## Diagnostics : format, calcul et export
 
-## Fonctionnement technique
+- Banques d'items : <code>outils/diagnostics/*.json</code> (schéma dans la spécification de travail ; questions QCM, vrai/faux, numérique ou texte court, compétences, explications, remédiations).
+- Pour chaque compétence : score = bonnes réponses / questions, pourcentage, niveau de maîtrise parmi MI (maîtrise insuffisante), MF (fragile), MS1, MS2, MS3, TBM (très bonne maîtrise), seuils 40 / 60 / 75 / 88 / 96 % (modifiables dans le fichier du diagnostic).
+- Export d'une copie : format <code>copie-sim/1</code> compatible avec Analyse des évaluations (champs <code>eleve</code>, <code>classe</code>, <code>chapitre</code>, <code>questions[]</code> avec <code>reponse_choisie</code>, <code>bonne_reponse</code>, <code>correct</code>, <code>hash</code>, <code>hash_reponse</code>, clés <code>cle_hash</code> et <code>cle_reponses</code>), plus un fichier de clé .txt optionnel. Le calcul reprend celui des simulations d'évaluation existantes (djb2) ; l'import dans l'application est vérifié par la recette (statut « validé »).
+- Les réponses et explications sont présentes dans la page (test formatif, non sécurisé) ; elles ne figurent pas dans les manifestes publics.
+- **Validation** : les diagnostics sont marqués « pilote » ; faire relire les énoncés, réponses et barèmes par l'enseignant avant usage officiel. Les items sont originaux et ne recopient pas les fiches de remédiation AP.
+- **Données** : un diagnostic ne demande qu'un « nom ou code élève » et une classe, utilisés uniquement dans le fichier exporté ; aucune donnée n'est transmise. Pour la Phase 2 (login), le principe retenu est un code personnel par élève généré à partir des listes de classes, sans e-mail ni mot de passe pour les élèves.
 
-- **Site 100 % statique**, sans framework ni build Node : HTML généré une fois, CSS et JavaScript locaux. Aucune requête externe, aucun traceur, aucune requête réseau au chargement (les données de filtrage sont dans le HTML). Le portail fonctionne hors ligne et même ouvert en file://.
-- **Sans JavaScript**, toutes les cartes et tous les liens restent disponibles ; la barre de recherche et de filtres est simplement masquée.
-- **Recherche** normalisée (minuscules, sans accents), multi-mots et par préfixe ; **filtres** combinables ; **état d'URL** partageable (?q=…&niveau=…&matiere=…&type=…&selection=1).
-- **Cartes** : vignette ou repli, badges niveau/matière/type, étoile pour la sélection, titre, thème, description, tags, lien « Ouvrir la simulation » (nouvel onglet) et lien « Télécharger ».
-- **Accessibilité** : structure sémantique, lien d'évitement, focus visible, contrastes AA, aria-pressed et aria-live pour les filtres et le compteur, respect de prefers-reduced-motion, feuille de style d'impression.
-- **data/simulations.json** : version, date de génération, site, niveaux, matières, livrables, total (nombre, octets), et pour chaque simulation : id, fichier, href, titre, theme, description, tags, niveau, niveau_libelle, matiere, matiere_libelle, livrable, livrable_libelle, marque, favori, octets, sha256, mtime, vignette (null si absente).
-- **GitHub Pages** : Settings → Pages → Deploy from a branch → main / (root). Le fichier .nojekyll évite le traitement Jekyll. Aucun workflow n'est nécessaire.
+## Évolution prévue (hors Phase 1)
+
+- **Phase 2 — login et suivi** : codes classe + code personnel, compte enseignant par lien magique, backend (Supabase UE ou hébergeur français, ou comptes Chamilo/ENT), progression persistante, tableau de bord, exports ; conformité RGPD/AIPD pour mineurs ; pilote dans une classe. Décision d'hébergement et de politique de données requise avant mise en œuvre.
+- **Phase 3 — monitoring IA** : d'abord un socle déterministe (maîtrise par compétence, prérequis, recommandations, alertes) et un assistant enseignant pseudonymisé (fournisseur UE ou modèle local) ; plus tard, aides et parcours adaptatifs côté élève, avec garde-fous (pas de décision automatisée à fort impact, transparence, RGPD, AI Act). L'application Analyse des évaluations et son assistant LLM optionnel sont le point de départ.
+- **Phase 4 — produit commercial** : à envisager seulement après validation de l'usage en classe ; piste la plus crédible : outil B2B pour lycées professionnels (diagnostic + remédiation + suivi) plutôt qu'un clone généraliste de Brilliant. Prérequis : licence commerciale (le contenu actuel est en CC BY-NC 4.0), droits sur les ressources AP Sillac, conformité, paiements et support.
+
+## Données, vie privée, accessibilité
+
+- Aucun cookie de suivi, aucun traceur, aucune requête réseau tierce sur le site ; pas de données d'élèves stockées sur un serveur en Phase 1.
+- Les exports de diagnostic sont des fichiers locaux ; l'application Analyse des évaluations stocke ses données dans le navigateur du poste enseignant. Ne pas versionner de copies d'élèves dans ce dépôt.
+- Accessibilité : structure sémantique, navigation clavier, focus visibles, contrastes AA, filtres aria-pressed, compteurs aria-live, respect de prefers-reduced-motion, feuille de style d'impression. Signaler tout problème d'accessibilité via une issue.
 
 ## Licence et crédits
 
-Les simulations et les textes de ce dépôt sont diffusés sous licence **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr)** : utilisation, modification et partage libres à des fins non commerciales (enseignement, formation), avec attribution.
+Sauf mention contraire, les contenus de ce dépôt (site, parcours, diagnostics, textes) sont diffusés sous licence **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr)** : utilisation, modification et partage libres à des fins **non commerciales** (enseignement, formation), avec attribution. Toute utilisation commerciale nécessite une licence spécifique.
 
 Attribution : **SMS — SimMathsSciences** · Lycée des Métiers — Maths & Sciences, 2026-2027.
 
-Ce dépôt est le successeur de [SimMathsSciences](https://github.com/LyceeDesMetiers-Maths-Sciences/SimMathsSciences). Pour signaler une erreur ou proposer une amélioration : ouvrir une *issue* dans l'onglet Issues.
+Les simulations sont l'œuvre de leur auteur ; les diagnostics et parcours ont été rédigés pour ce projet à partir des programmes officiels et des documents pédagogiques de l'enseignant. Les ressources de remédiation AP (dispositif Sillac) sont citées comme inspiration mais ne sont pas republiées. Les marques et noms tiers appartiennent à leurs propriétaires.
+
+Pour signaler une erreur ou proposer une amélioration : ouvrir une *issue* dans l'onglet Issues du dépôt.
