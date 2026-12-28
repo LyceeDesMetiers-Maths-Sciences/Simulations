@@ -1807,7 +1807,7 @@ def construire_activites(ctx: dict, donnees: dict) -> str:
   <div class="conteneur">
     <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Catalogue</p>
     <h1 class="hero-activites__titre" id="titre-activites">Toutes les activités</h1>
-    <p class="hero-activites__intro">{e("Les 17 simulations et évaluations du parcours, à lancer en un clic. Cherchez par mot-clé, ou filtrez par niveau, matière et type.") if total == 17 else e(f"Les {total} simulations et évaluations du parcours, à lancer en un clic. Cherchez par mot-clé, ou filtrez par niveau, matière et type.")}</p>
+    <p class="hero-activites__intro">{e(f"Les {total} simulations et évaluations du parcours, à lancer en un clic. Cherchez par mot-clé, ou filtrez par niveau, matière et type.")}</p>
     <form class="recherche-activites" id="form-recherche" role="search">
       <label class="sr-only" for="recherche">Rechercher une activité</label>
       <button type="submit" class="recherche-activites__loupe" aria-label="Rechercher">{icone("loupe", "ico ico--grand")}</button>
@@ -1895,7 +1895,7 @@ def construire_activites(ctx: dict, donnees: dict) -> str:
     catalogue = f'''<section class="catalogue" id="catalogue" aria-label="Catalogue des activités">
   <div class="conteneur">
     {outils}
-    <noscript><p class="note-noscript">La recherche et les filtres nécessitent JavaScript ; les 17 activités sont toutes affichées ci-dessous.</p></noscript>
+    <noscript><p class="note-noscript">La recherche et les filtres nécessitent JavaScript ; les {total} activités sont toutes affichées ci-dessous.</p></noscript>
     <div class="catalogue__liste">{"".join(blocs)}</div>
     <div class="vide" id="vide" hidden>
       <p class="vide__dessin" aria-hidden="true">?</p>
@@ -2101,7 +2101,10 @@ def construire_chapitre(ctx: dict, ch: dict) -> str:
         "teaches": ch["competences"],
     }
     titre_page = f"{ch['titre']} — {ch['classe_court']} {ch['matiere_libelle']} · {site['nom']}"
-    description = f"{ch['resume']} Chapitre {ch['classe_court']} {ch['matiere_libelle']} : {nb_niveaux} {pluriel(nb_niveaux, 'niveau', 'niveaux')}, {nb_activites} {pluriel(nb_activites, 'activité')}."
+    suffixe_meta = f" Chapitre {ch['classe_court']} {ch['matiere_libelle']} : {nb_niveaux} {pluriel(nb_niveaux, 'niveau', 'niveaux')}, {nb_activites} {pluriel(nb_activites, 'activité')}."
+    # La meta est tronquée à 175 caractères par coquille : on réserve la place du suffixe
+    # « n niveaux, n activités » pour qu'il ne soit jamais coupé.
+    description = tronquer(ch["resume"], 175 - len(suffixe_meta)) + suffixe_meta
     return coquille(ctx, ch["href"], page="chapitre", titre_page=titre_page,
                     description=description, contenu=contenu, jsonld=jsonld)
 
