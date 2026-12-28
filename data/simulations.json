@@ -62,7 +62,7 @@
   ],
   "total": {
     "simulations": 17,
-    "octets": 3702493
+    "octets": 3704491
   },
   "simulations": [
     {
@@ -210,9 +210,9 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 60564,
-      "sha256": "45734b37d2730b5a209be23953453892a9c17275eb47c4e4577597a73541f470",
-      "mtime": "2026-10-04",
+      "octets": 61563,
+      "sha256": "abcccfd5724c51f31ecc1fd5f007225849865e5578a8bfd0e41c97053aefc2d3",
+      "mtime": "2026-12-28",
       "vignette": "assets/vignettes/2CAP_Ma_Automatismes_Sim.webp",
       "source": "_2CAP/Maths/Automatismes/simulation/2CAP_Ma_Automatismes_CalculMental_Sim.html",
       "version": null
@@ -240,11 +240,11 @@
       "livrable_libelle": "Évaluation",
       "marque": "urgent",
       "favori": false,
-      "octets": 79658,
-      "sha256": "7b67c01df4337306c60d50d2fd654a0529197ed0a7903e375a13f1b16018cab9",
-      "mtime": "2026-11-29",
+      "octets": 80657,
+      "sha256": "3ca715d015329f075e6738b9796b53c661542799a8a49ca6d9ad81ebad0de67e",
+      "mtime": "2026-12-28",
       "vignette": "assets/vignettes/2CAP_Ma_Automatismes_Eval.webp",
-      "source": "Simulations/PUBLICATION_GITHUB/2CAP_Ma_Automatismes_Eval.html",
+      "source": "_2CAP/Maths/Automatismes/simulation/2CAP_Ma_Automatismes_Eval.html",
       "version": null
     },
     {

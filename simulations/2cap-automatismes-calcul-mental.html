@@ -1048,14 +1048,26 @@ function HOR(r){
   function genLire(){
     total++;
     let hour=rand(0,23), minute=Math.floor(rand(0,11))*5;
-    let correct = hour+':'+pad2(minute);
-    let h2 = (hour+pick([1,-1,12]))%24; if(h2<0) h2+=24;
-    let wrong1 = h2+':'+pad2(minute);
-    let wm = (minute+pick([5,10,-5]))%60; if(wm<0) wm+=60;
-    let wrong2 = hour+':'+pad2(wm);
-    let opts = [correct,wrong1,wrong2];
-    let picks = []; while(opts.length){picks.push(opts.splice(Math.floor(Math.random()*opts.length),1)[0]);}
-    return {h:hour,min:minute,opts:picks,correct:correct};
+    // Cadran 12 h : 13:15 se lit aussi 1:15. La bonne réponse est la lecture 24 h
+    // et le jumeau ±12 n'est jamais proposé (ni bonne réponse, ni distracteur).
+    let h12=hour%12; if(h12===0) h12=12;
+    let c24=hour+':'+pad2(minute), c12=h12+':'+pad2(minute);
+    let valid=(c24===c12)?[c24]:[c24,c12];
+    let wrongs=[];
+    let a1=((hour+pick([1,2,3]))%24)+':'+pad2(minute);
+    if(a1!==c24 && a1!==c12 && wrongs.indexOf(a1)<0) wrongs.push(a1);
+    let a2=hour+':'+pad2((minute+pick([5,10,15]))%60);
+    if(a2!==c24 && a2!==c12 && wrongs.indexOf(a2)<0) wrongs.push(a2);
+    let essais=0;
+    while(wrongs.length<2 && essais<30){
+      essais++;
+      let hh=(hour+pick([1,2,3,4]))%24, mm=(minute+pick([5,10,15,20]))%60;
+      let cand=hh+':'+pad2(mm);
+      if(cand!==c24 && cand!==c12 && wrongs.indexOf(cand)<0) wrongs.push(cand);
+    }
+    let opts=[c24].concat(wrongs.slice(0,2));
+    let picks=[]; while(opts.length){picks.push(opts.splice(Math.floor(Math.random()*opts.length),1)[0]);}
+    return {h:hour,min:minute,opts:picks,correct:c24,valid:valid,alt:(c24===c12?null:c12)};
   }
 
   function renderLire(body){
@@ -1071,8 +1083,9 @@ function HOR(r){
     q.opts.forEach(opt => {
       let b = document.createElement('button'); b.className='btn warn'; b.textContent=opt;
       b.onclick = () => {
-        if(opt===q.correct){ score++; addPoints(1); fbOk('Bravo ! Il est <b>'+q.correct+'</b>.'); }
-        else{ fbKo('Non, il est <b>'+q.correct+'</b>. Observe bien la position de l\'aiguille des heures.'); }
+        let equiv = q.alt ? ' (ou '+q.alt+' sur un cadran 12 h)' : '';
+        if(q.valid.indexOf(opt)>=0){ score++; addPoints(1); fbOk('Bravo ! Il est <b>'+q.correct+'</b>'+equiv+'.'); }
+        else{ fbKo('Non, il est <b>'+q.correct+'</b>'+equiv+'. Observe bien la position de l\'aiguille des heures.'); }
         setTimeout(renderLire, 2000, body);
       };
       w.appendChild(b);
@@ -1135,21 +1148,20 @@ function HOR(r){
 
   function genDurees(){
     total++;
-    let h1=rand(6,20), m1=pick([0,10,15,20,30,40,45,50]);
-    let dmin=pick([15,30,45,60,90,120,150,180]);
+    let h1=rand(7,21), m1=Math.floor(rand(0,11))*5;
+    let dmin=pick([40,50,55,65,70,80,85,95,100,110,115,125,130,140,145,155,160,170,175,185]);
     let start=h1*60+m1, end=start+dmin;
-    if(end>=1440) end=1430;
+    if(end>=1440){ end=1430; dmin=end-start; }
     let h2=Math.floor(end/60), m2=end%60;
     let real=end-start;
     let correct = fmtDur(real);
-    let opts = [
-      correct,
-      fmtDur(real + pick([15,30,-15,45])),
-      fmtDur(real + pick([60,-60,20,-20])),
-      fmtDur(real + pick([10,25,35,-10]))
-    ];
+    // Distracteurs toujours positifs : +15 min, +30 min, -20 min (ou +45 min si -20 min < 15 min).
+    let alt1=real+15, alt2=real+30, alt3=real-20;
+    if(alt3<15) alt3=real+45;
+    let opts = [correct, fmtDur(alt1), fmtDur(alt2), fmtDur(alt3)];
     let seen={}, uniq=[]; opts.forEach(o=>{if(!seen[o]){seen[o]=true;uniq.push(o);}});
-    while(uniq.length<4) uniq.push(fmtDur(real+pick([10,20,35])));
+    let ajouts=[5,10,25,35,40,50], k=0;
+    while(uniq.length<4 && k<ajouts.length){ let cand=fmtDur(real+ajouts[k]); k++; if(!seen[cand]){seen[cand]=true;uniq.push(cand);} }
     let fixed = uniq.slice(0,4);
     let shuffled = fixed.slice(); let idx = shuffled.indexOf(correct); shuffled.splice(idx,1);
     let out = []; while(shuffled.length){out.push(shuffled.splice(Math.floor(Math.random()*shuffled.length),1)[0]);}
