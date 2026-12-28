@@ -1106,11 +1106,11 @@ def html_repli(rec: dict) -> str:
         flacon = (
             '<svg class="repli__flacon" viewBox="0 0 200 200" aria-hidden="true" focusable="false">'
             '<path d="M84 18h32M90 18v50L43 160a14 14 0 0 0 12 21h90a14 14 0 0 0 12-21L100 68V18" '
-            'fill="none" stroke="#fffdf7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
-            '<path d="M57 126 47 152a11 11 0 0 0 9 16h88a11 11 0 0 0 9-16l-10-26c-20 9-42 9-62 4-8-2-16-2-24-4z" fill="#e6b64a"/>'
-            '<circle cx="76" cy="100" r="6" fill="#fffdf7" opacity=".65"/>'
-            '<circle cx="120" cy="84" r="4" fill="#fffdf7" opacity=".55"/>'
-            '<circle cx="132" cy="100" r="2.6" fill="#fffdf7" opacity=".5"/>'
+            'fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+            '<path d="M57 126 47 152a11 11 0 0 0 9 16h88a11 11 0 0 0 9-16l-10-26c-20 9-42 9-62 4-8-2-16-2-24-4z" fill="#ff5a36"/>'
+            '<circle cx="76" cy="100" r="6" fill="#ffffff" opacity=".65"/>'
+            '<circle cx="120" cy="84" r="4" fill="#ffffff" opacity=".55"/>'
+            '<circle cx="132" cy="100" r="2.6" fill="#ffffff" opacity=".5"/>'
             '</svg>'
         )
         return (
@@ -1120,34 +1120,34 @@ def html_repli(rec: dict) -> str:
         )
     if motif == 0:
         trace = (
-            '<path d="M56 170C104 164 132 126 176 96s84-44 118-52" fill="none" stroke="#fffdf7" stroke-width="4.5" stroke-linecap="round"/>'
-            '<circle cx="98" cy="154" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
-            '<circle cx="176" cy="96" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
-            '<circle cx="256" cy="56" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
+            '<path d="M56 170C104 164 132 126 176 96s84-44 118-52" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>'
+            '<circle cx="98" cy="154" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
+            '<circle cx="176" cy="96" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
+            '<circle cx="256" cy="56" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
         )
     elif motif == 1:
         trace = (
-            '<path d="M56 54C104 58 130 114 176 138s84 30 118 32" fill="none" stroke="#fffdf7" stroke-width="4.5" stroke-linecap="round"/>'
-            '<circle cx="100" cy="64" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
-            '<circle cx="176" cy="138" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
-            '<circle cx="250" cy="162" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
+            '<path d="M56 54C104 58 130 114 176 138s84 30 118 32" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>'
+            '<circle cx="100" cy="64" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
+            '<circle cx="176" cy="138" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
+            '<circle cx="250" cy="162" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
         )
     else:
         trace = (
-            '<path d="M56 118C90 48 128 48 162 120s72 74 106 4 46-62 66-58" fill="none" stroke="#fffdf7" stroke-width="4.5" stroke-linecap="round"/>'
-            '<circle cx="100" cy="74" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
-            '<circle cx="188" cy="146" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
-            '<circle cx="274" cy="72" r="6" fill="#e6b64a" stroke="#fffdf7" stroke-width="2"/>'
+            '<path d="M56 118C90 48 128 48 162 120s72 74 106 4 46-62 66-58" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>'
+            '<circle cx="100" cy="74" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
+            '<circle cx="188" cy="146" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
+            '<circle cx="274" cy="72" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/>'
         )
     return (
         '<div class="repli repli--ma" aria-hidden="true">'
         f'<span class="repli__matiere">{e(rec["_matiere"]["etiquette"])}</span>'
         '<span class="repli__glyphe">∑</span>'
         '<svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
-        '<g fill="none" stroke="#fffdf7" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round">'
+        '<g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round">'
         '<path d="M44 178H312M66 196V40"/></g>'
         f'{trace}'
-        '<text x="288" y="170" fill="#fffdf7" fill-opacity=".72" font-family="Georgia, serif" font-style="italic" font-size="17">f(x)</text>'
+        '<text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text>'
         '</svg>'
         '<span class="repli__formule">x ↦ f(x)</span>'
         '</div>'
@@ -1384,7 +1384,7 @@ def coquille(ctx: dict, chemin: str, *, page: str, titre_page: str, description:
         f'<meta name="description" content="{e(description)}">',
         f'<meta name="author" content="{e(site["credit"])}">',
         '<meta name="color-scheme" content="light">',
-        '<meta name="theme-color" content="#f6f0e2">',
+        '<meta name="theme-color" content="#ffffff">',
         f'<link rel="canonical" href="{e(canonique)}">',
         f'<meta property="og:type" content="{e(og_type)}">',
         '<meta property="og:locale" content="fr_FR">',
@@ -1477,20 +1477,20 @@ def hero_deco_html(ctx: dict, nb_chapitres: int) -> str:
       <svg class="deco__graphe" viewBox="0 0 320 130" focusable="false">
         <defs>
           <pattern id="deco-grille" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M20 0H0V20" fill="none" stroke="#1c4f96" stroke-opacity=".15" stroke-width="1"/>
+            <path d="M20 0H0V20" fill="none" stroke="#1f4bff" stroke-opacity=".15" stroke-width="1"/>
           </pattern>
         </defs>
-        <rect x="10" y="8" width="300" height="114" rx="4" fill="#f2ecdc"/>
+        <rect x="10" y="8" width="300" height="114" rx="4" fill="#f1f1f1"/>
         <rect x="10" y="8" width="300" height="114" rx="4" fill="url(#deco-grille)"/>
-        <g fill="none" stroke="#17233b" stroke-width="2" stroke-linecap="round">
+        <g fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round">
           <path d="M42 110H302M42 110V20"/>
         </g>
-        <path d="M50 46C104 54 132 86 172 94s82 8 122 10" fill="none" stroke="#1c4f96" stroke-width="3.6" stroke-linecap="round"/>
-        <g fill="#e6b64a" stroke="#17233b" stroke-width="1.6">
+        <path d="M50 46C104 54 132 86 172 94s82 8 122 10" fill="none" stroke="#1f4bff" stroke-width="3.6" stroke-linecap="round"/>
+        <g fill="#ff5a36" stroke="#111111" stroke-width="1.6">
           <circle cx="86" cy="56" r="5"/><circle cx="172" cy="94" r="5"/><circle cx="252" cy="101" r="5"/>
         </g>
-        <text x="266" y="30" fill="#17233b" font-family="Georgia, serif" font-style="italic" font-size="15">f(x)</text>
-        <text x="288" y="124" fill="#17233b" font-family="Georgia, serif" font-style="italic" font-size="14">x</text>
+        <text x="266" y="30" fill="#111111" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="15">f(x)</text>
+        <text x="288" y="124" fill="#111111" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="14">x</text>
       </svg>
       <p class="deco__fiche-theme">Fonctions</p>
       <p class="deco__fiche-titre">D'une situation<br>à une courbe</p>
@@ -2539,41 +2539,41 @@ def svg_motif_ressource(motif: str) -> str:
                 x = 12 + colonne * 24
                 y = 12 + ligne * 24
                 if (ligne, colonne) in vivantes:
-                    cases.append(f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="#fffdf7" stroke="#17233b" stroke-width="2.5"/>')
+                    cases.append(f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>')
                 else:
-                    cases.append(f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="none" stroke="#fffdf7" stroke-opacity=".38" stroke-width="1.5"/>')
+                    cases.append(f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.5"/>')
         return ('<svg class="repli__motif repli__motif--cellules" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
                 + "".join(cases) + "</svg>")
     if motif == "boulier":
         morceaux = [
-            '<rect x="17" y="16" width="132" height="114" rx="12" fill="#17233b" opacity=".5"/>',
-            '<rect x="10" y="8" width="132" height="114" rx="12" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>',
+            '<rect x="17" y="16" width="132" height="114" rx="12" fill="#111111" opacity=".5"/>',
+            '<rect x="10" y="8" width="132" height="114" rx="12" fill="#ffffff" stroke="#111111" stroke-width="4"/>',
         ]
         for x in (46, 72, 98, 124):
-            morceaux.append(f'<path d="M{x} 22V108" fill="none" stroke="#17233b" stroke-width="3"/>')
+            morceaux.append(f'<path d="M{x} 22V108" fill="none" stroke="#111111" stroke-width="3"/>')
         for i, x in enumerate((46, 72, 98, 124)):
             for j, y in enumerate((38, 60, 82, 102)):
-                couleur = "#e6b64a" if (i + j) % 2 == 0 else "#17233b"
-                morceaux.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{couleur}" stroke="#17233b" stroke-width="2.5"/>')
+                couleur = "#ff5a36" if (i + j) % 2 == 0 else "#111111"
+                morceaux.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{couleur}" stroke="#111111" stroke-width="2.5"/>')
         return ('<svg class="repli__motif repli__motif--boulier" viewBox="0 0 160 140" aria-hidden="true" focusable="false">'
                 + "".join(morceaux) + "</svg>")
     if motif == "regle":
         morceaux = [
-            '<rect x="18" y="38" width="276" height="46" rx="8" fill="#17233b" opacity=".5"/>',
-            '<rect x="10" y="28" width="276" height="46" rx="8" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>',
+            '<rect x="18" y="38" width="276" height="46" rx="8" fill="#111111" opacity=".5"/>',
+            '<rect x="10" y="28" width="276" height="46" rx="8" fill="#ffffff" stroke="#111111" stroke-width="4"/>',
         ]
         traits = []
         for k, x in enumerate(range(26, 280, 14)):
             longueur = 16 if k % 3 == 0 else 9
-            traits.append(f'<path d="M{x} 30v{longueur}" stroke="#17233b" stroke-width="2.6" stroke-linecap="round"/>')
+            traits.append(f'<path d="M{x} 30v{longueur}" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>')
         morceaux.append("<g>" + "".join(traits) + "</g>")
-        morceaux.append('<rect x="196" y="20" width="18" height="62" rx="5" fill="#e6b64a" stroke="#17233b" stroke-width="3"/>')
+        morceaux.append('<rect x="196" y="20" width="18" height="62" rx="5" fill="#ff5a36" stroke="#111111" stroke-width="3"/>')
         return ('<svg class="repli__motif repli__motif--regle" viewBox="0 0 300 100" aria-hidden="true" focusable="false">'
                 + "".join(morceaux) + "</svg>")
     return ('<svg class="repli__motif repli__motif--de" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
-            '<rect x="34" y="36" width="82" height="82" rx="16" fill="#17233b" opacity=".55"/>'
-            '<rect x="22" y="22" width="82" height="82" rx="16" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>'
-            '<g fill="#17233b"><circle cx="43" cy="43" r="6"/><circle cx="83" cy="43" r="6"/><circle cx="63" cy="63" r="6"/><circle cx="43" cy="83" r="6"/><circle cx="83" cy="83" r="6"/></g>'
+            '<rect x="34" y="36" width="82" height="82" rx="16" fill="#111111" opacity=".55"/>'
+            '<rect x="22" y="22" width="82" height="82" rx="16" fill="#ffffff" stroke="#111111" stroke-width="4"/>'
+            '<g fill="#111111"><circle cx="43" cy="43" r="6"/><circle cx="83" cy="43" r="6"/><circle cx="63" cy="63" r="6"/><circle cx="43" cy="83" r="6"/><circle cx="83" cy="83" r="6"/></g>'
             "</svg>")
 
 
@@ -2624,18 +2624,18 @@ def svg_mini_ressource(motif: str) -> str:
     """Petit motif pour les fiches du teaser d'accueil."""
     if motif == "regle":
         traits = "".join(
-            f'<path d="M{x} 34v{14 if k % 3 == 0 else 8}" stroke="#17233b" stroke-width="2.6" stroke-linecap="round"/>'
+            f'<path d="M{x} 34v{14 if k % 3 == 0 else 8}" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>'
             for k, x in enumerate(range(26, 280, 16))
         )
         return ('<svg class="mini-ressource__motif" viewBox="0 0 300 100" aria-hidden="true" focusable="false">'
-                '<rect x="14" y="34" width="276" height="46" rx="8" fill="#17233b" opacity=".45"/>'
-                '<rect x="6" y="24" width="276" height="46" rx="8" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>'
+                '<rect x="14" y="34" width="276" height="46" rx="8" fill="#111111" opacity=".45"/>'
+                '<rect x="6" y="24" width="276" height="46" rx="8" fill="#ffffff" stroke="#111111" stroke-width="4"/>'
                 + traits +
-                '<rect x="196" y="16" width="18" height="62" rx="5" fill="#e6b64a" stroke="#17233b" stroke-width="3"/></svg>')
+                '<rect x="196" y="16" width="18" height="62" rx="5" fill="#ff5a36" stroke="#111111" stroke-width="3"/></svg>')
     return ('<svg class="mini-ressource__motif" viewBox="0 0 140 140" aria-hidden="true" focusable="false">'
-            '<rect x="34" y="36" width="82" height="82" rx="16" fill="#17233b" opacity=".45"/>'
-            '<rect x="22" y="22" width="82" height="82" rx="16" fill="#fffdf7" stroke="#17233b" stroke-width="4"/>'
-            '<g fill="#17233b"><circle cx="43" cy="43" r="6"/><circle cx="83" cy="43" r="6"/><circle cx="63" cy="63" r="6"/><circle cx="43" cy="83" r="6"/><circle cx="83" cy="83" r="6"/></g>'
+            '<rect x="34" y="36" width="82" height="82" rx="16" fill="#111111" opacity=".45"/>'
+            '<rect x="22" y="22" width="82" height="82" rx="16" fill="#ffffff" stroke="#111111" stroke-width="4"/>'
+            '<g fill="#111111"><circle cx="43" cy="43" r="6"/><circle cx="83" cy="43" r="6"/><circle cx="63" cy="63" r="6"/><circle cx="43" cy="83" r="6"/><circle cx="83" cy="83" r="6"/></g>'
             "</svg>")
 
 
@@ -2875,13 +2875,13 @@ PAGE_APP_INDISPONIBLE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analyse_Evaluations — application non disponible</title>
 <style>
-  body {{ margin:0; min-height:100vh; display:grid; place-items:center; background:#f6f0e2; color:#17233b;
-         font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding:24px; }}
-  main {{ max-width:620px; background:#fffdf7; border:2px solid #17233b; border-radius:14px;
-         box-shadow:6px 6px 0 #17233b; padding:28px 30px; }}
-  h1 {{ font-family: Georgia, serif; font-size:1.7rem; margin:0 0 12px; }}
-  a {{ color:#1c4f96; font-weight:600; }}
-  code {{ background:#f2ecdc; padding:2px 6px; border-radius:4px; }}
+  body {{ margin:0; min-height:100vh; display:grid; place-items:center; background:#ffffff; color:#111111;
+         font:16px/1.6 "Fira Sans", "Segoe UI", system-ui, sans-serif; padding:24px; }}
+  main {{ max-width:620px; background:#ffffff; border:2px solid #111111; padding:28px 30px; }}
+  h1 {{ font-family:"Fira Sans Condensed", "Fira Sans", "Segoe UI", sans-serif; font-weight:800;
+        letter-spacing:-.02em; font-size:1.7rem; margin:0 0 12px; }}
+  a {{ color:#111111; font-weight:700; text-decoration-color:#b62d15; }}
+  code {{ background:#f1f1f1; padding:2px 6px; font-family:"JetBrains Mono","DejaVu Sans Mono",monospace; }}
 </style>
 </head>
 <body>

@@ -64,8 +64,9 @@ Le portail et les diagnostics n'utilisent ni cookie de suivi, ni traceur, ni req
     data/simulations.json              manifeste des simulations (noms source et public, tailles, empreintes, vignettes)
     data/parcours.json                 manifeste des parcours (sans les réponses des diagnostics)
     data/ressources.json               manifeste des ressources générales
-    assets/portail.css, portail.js     styles et interactions du portail
+    assets/portail.css, portail.js     styles et interactions du portail (thème « Affiche éditoriale »)
     assets/diagnostic.css, diagnostic.js  styles et moteur des diagnostics
+    assets/fonts/*.woff2, OFL-*.txt, LISEZMOI.md  polices locales Fira Sans, Fira Sans Condensed, JetBrains Mono
     assets/favicon.svg, marque.svg, vignettes/*.webp, vignettes/ressources/*.webp, og-image.png
     assets/vendor/tailwind-play.js     Tailwind local pour la ressource Douane bayésienne
     outils/build_site.py               générateur du site (Python 3, bibliothèque standard)
@@ -187,5 +188,7 @@ Sauf mention contraire, les contenus de ce dépôt (site, parcours, diagnostics,
 Attribution : **SMS — SimMathsSciences** · Lycée des Métiers — Maths & Sciences, 2026-2027.
 
 Les simulations sont l'œuvre de leur auteur ; les diagnostics et parcours ont été rédigés pour ce projet à partir des programmes officiels et des documents pédagogiques de l'enseignant. Les ressources générales (jeux, révisions, outils) proviennent des supports de l'enseignant et sont publiées avec son accord ; les polices Google Fonts et Tailwind restent soumises à leurs licences respectives. Les fiches de remédiation AP issues d'un dossier de formation (2023) ont servi d'inspiration pour les diagnostics ; elles ne sont pas republiées. Les marques et noms tiers appartiennent à leurs propriétaires.
+
+Le portail embarque localement **Fira Sans**, **Fira Sans Condensed** (© The Mozilla Foundation, Telefonica S.A., Carrois Corporate GbR et bBox Type GmbH) et **JetBrains Mono** (© The JetBrains Mono Project Authors), sous licence SIL Open Font License 1.1 ; les licences complètes et les notes de sous-ensemble sont dans assets/fonts/.
 
 Pour signaler une erreur ou proposer une amélioration : ouvrir une *issue* dans l'onglet Issues du dépôt.
