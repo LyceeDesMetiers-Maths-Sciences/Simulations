@@ -1072,7 +1072,7 @@
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
       "titre": "Automatismes",
-      "resume": "S'entraîner sur six modules d'automatismes en contexte professionnel : ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées.",
+      "resume": "Six modules d'entraînement : ordonner, plus/moins, ×10/÷10, multiplier, fractions, horloge et durées.",
       "ordre": 50,
       "prerequis": [
         {
