@@ -2060,7 +2060,7 @@ def construire_chapitre(ctx: dict, ch: dict) -> str:
         "teaches": ch["competences"],
     }
     titre_page = f"{ch['titre']} — {ch['classe_court']} {ch['matiere_libelle']} · {site['nom']}"
-    description = f"{ch['resume']} Chapitre {ch['classe_court']} {ch['matiere_libelle']} : {nb_niveaux} niveaux, {nb_activites} activités."
+    description = f"{ch['resume']} Chapitre {ch['classe_court']} {ch['matiere_libelle']} : {nb_niveaux} {pluriel(nb_niveaux, 'niveau', 'niveaux')}, {nb_activites} {pluriel(nb_activites, 'activité')}."
     return coquille(ctx, ch["href"], page="chapitre", titre_page=titre_page,
                     description=description, contenu=contenu, jsonld=jsonld)
 
@@ -2246,7 +2246,7 @@ def construire_diagnostic(ctx: dict, d: dict, donnees: dict) -> str:
         "about": d["_matiere_etiquette"],
     }
     titre_page = f"{d['titre']} — Diagnostic · {site['nom']}"
-    description = f"{d['description']} {d['_nb_questions']} questions, {duree} min environ. Bilan par compétence à télécharger."
+    description = f"{d['description']} {d['_nb_questions']} {pluriel(d['_nb_questions'], 'question')}, {duree} min environ. Bilan par compétence à télécharger."
     return coquille(ctx, d["_href"], page="diagnostic", titre_page=titre_page,
                     description=description, contenu=contenu, jsonld=jsonld,
                     scripts=["assets/diagnostic.js"], css=["assets/diagnostic.css"])
