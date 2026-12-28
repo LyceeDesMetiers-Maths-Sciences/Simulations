@@ -17,7 +17,7 @@
       "code": "2BP",
       "libelle": "2nde Bac Pro",
       "court": "2nde BP",
-      "accroche": "Seconde Bac Pro : découvrir les fonctions, les équations et les fluctuations d'échantillonnage."
+      "accroche": "Seconde Bac Pro : découvrir les fonctions, les équations, les statistiques et les fluctuations d'échantillonnage."
     },
     {
       "code": "TermBP",
@@ -436,11 +436,56 @@
       ]
     },
     {
+      "id": "2bp-ma-statistique",
+      "classe": "2BP",
+      "matiere": "Ma",
+      "titre": "Statistique à une variable",
+      "resume": "Décrire une série statistique : tri des données, indicateurs de position et de dispersion, quartiles et boîtes à moustaches, comparaison de deux séries.",
+      "ordre": 85,
+      "prerequis": [],
+      "competences": [
+        "Recueillir et organiser des données statistiques",
+        "Calculer et interpréter des indicateurs de position et de dispersion",
+        "Déterminer les quartiles et construire un diagramme en boîte à moustaches",
+        "Comparer et interpréter deux séries statistiques",
+        "Trier des données et automatiser un algorithme"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Décrire une série statistique",
+          "objectif": "Lire des données brutes, calculer les indicateurs de position et de dispersion et comparer deux séries.",
+          "consigne": "Ouvrir l'onglet « Étude statistique », choisir une série, observer les données et vérifier les paramètres statistiques et les représentations.",
+          "activites": [
+            "2BP_Ma_StatistiqueVariable_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Trier des données",
+          "objectif": "Trier une série et suivre les étapes d'un algorithme de tri.",
+          "consigne": "Ouvrir l'onglet « Tri des données », lancer le tri, comparer les séries et observer l'algorithme de tri par sélection.",
+          "activites": [
+            "2BP_Ma_StatistiqueVariable_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Quartiles et boîtes à moustaches",
+          "objectif": "Déterminer les quartiles, construire une boîte à moustaches et interpréter la comparaison de deux séries.",
+          "consigne": "Ouvrir l'onglet « Méthode des quartiles », suivre les étapes de calcul et comparer les diagrammes en boîte à moustaches.",
+          "activites": [
+            "2BP_Ma_StatistiqueVariable_Sim"
+          ]
+        }
+      ]
+    },
+    {
       "id": "2bp-ma-fluctuations-echantillonnage",
       "classe": "2BP",
       "matiere": "Ma",
       "titre": "Fluctuations d'échantillonnage",
-      "resume": "Expérimenter, simuler puis calculer la probabilité que deux anniversaires tombent le même jour.",
+      "resume": "Expérimenter et simuler trois situations de probabilité : les anniversaires, le jeu des 3 portes (Monty Hall) et le pari du Chevalier de Méré ; observer la convergence des fréquences et comparer intuition et probabilité.",
       "ordre": 90,
       "prerequis": [
         "diag-x10"
@@ -450,7 +495,9 @@
         "Estimer une fréquence et observer sa fluctuation",
         "Comparer fréquence observée et probabilité",
         "Calculer une probabilité par l'événement contraire",
-        "Lire un programme Python de simulation"
+        "Lire un programme Python de simulation",
+        "Comparer intuition et probabilité (Monty Hall)",
+        "Interpréter un pari historique par la convergence des fréquences"
       ],
       "niveaux": [
         {
@@ -478,6 +525,24 @@
           "consigne": "Ouvrir l'onglet « Probabiliste » : animer le calcul, comparer le résultat exact à la théorie (2,7 % pour 5 personnes) et lire le code Python du calcul.",
           "activites": [
             "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Le jeu des 3 portes (Monty Hall)",
+          "objectif": "Expérimenter le jeu des 3 portes, comparer les stratégies \"garder\" et \"changer\" et interpréter l'écart entre intuition et probabilité.",
+          "consigne": "Ouvrir la simulation Monty Hall, jouer plusieurs parties en gardant puis en changeant de porte, observer les fréquences de gain et lire l'apport théorique.",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_MontyHall"
+          ]
+        },
+        {
+          "id": "n5",
+          "titre": "Niveau 5 — Le pari du Chevalier de Méré",
+          "objectif": "Simuler les paris du Chevalier de Méré, observer la convergence des fréquences et comparer les probabilités de gain.",
+          "consigne": "Ouvrir la simulation, lancer des séries de paris, suivre la convergence des fréquences et lire l'apport théorique.",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_ChevalierMere"
           ]
         }
       ]

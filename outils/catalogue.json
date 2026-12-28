@@ -232,6 +232,54 @@
       "fichier_public": "2bp-equaquest-jeu-et-balance.html"
     },
     {
+      "fichier": "2BP_Ma_FluctuationsFrequence_Sim_MontyHall.html",
+      "titre": "Le jeu des 3 portes (Monty Hall)",
+      "theme": "Probabilités",
+      "description": "Le jeu des 3 portes : une voiture, deux chèvres, et Monty qui ouvre toujours une porte à chèvre. Jouez plusieurs parties en gardant ou en changeant de porte, observez les fréquences de gain et comparez votre intuition à la probabilité théorique.",
+      "tags": [
+        "Monty Hall",
+        "Fréquences",
+        "Stratégie",
+        "Intuition",
+        "Probabilités"
+      ],
+      "marque": "",
+      "source": "_Seconde BP/Maths/Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_MontyHall.html",
+      "fichier_public": "2bp-monty-hall.html"
+    },
+    {
+      "fichier": "2BP_Ma_FluctuationsFrequence_Sim_ChevalierMere.html",
+      "titre": "Le pari du Chevalier de Méré",
+      "theme": "Probabilités",
+      "description": "Deux paris historiques : obtenir un 6 en 4 lancers, ou un double-6 en 24 lancers. Simulez des séries de paris, suivez la convergence des fréquences de gain et découvrez pourquoi le Chevalier de Méré les croyait à tort équiprobables.",
+      "tags": [
+        "Chevalier de Méré",
+        "Paris",
+        "Fréquences",
+        "Convergence",
+        "Hasard"
+      ],
+      "marque": "",
+      "source": "_Seconde BP/Maths/Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_ChevalierMere.html",
+      "fichier_public": "2bp-chevalier-de-mere.html"
+    },
+    {
+      "fichier": "2BP_Ma_StatistiqueVariable_Sim.html",
+      "titre": "Statistique à une variable",
+      "theme": "Statistique",
+      "description": "Étudier une série statistique : tri des données, moyenne, médiane, quartiles, écart interquartile, écart-type, boîtes à moustaches et comparaison de deux séries, avec un espace dédié au tri par sélection.",
+      "tags": [
+        "Statistiques",
+        "Série",
+        "Quartiles",
+        "Boîte à moustaches",
+        "Tri"
+      ],
+      "marque": "",
+      "source": "_Seconde BP/Maths/Statistique_a_une_variable/simulation/2BP_Ma_StatistiqueVariable_Sim.html",
+      "fichier_public": "2bp-statistique-a-une-variable.html"
+    },
+    {
       "fichier": "TermBP_Ma_DerivationNbreDerive_Sim.html",
       "titre": "Dérivation — de la montagne aux formules",
       "theme": "Dérivation",
