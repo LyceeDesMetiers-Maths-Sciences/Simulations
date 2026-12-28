@@ -57,6 +57,7 @@ Le portail et les diagnostics n'utilisent ni cookie de suivi, ni traceur, ni req
     chapitres/<id>.html                page d'un chapitre : prérequis, niveaux, activités, compétences
     diagnostics/<slug>.html            page d'un diagnostic : test, résultats, export
     simulations/*.html                 les 17 simulations publiées sous noms propres (sources non modifiées)
+    simulations/pictos/*.svg           9 pictogrammes GHS utilisés par la simulation Chimie CAP
     ressources/*.html                  les 9 ressources générales (copies des sources, remplacements locaux)
     enseignant/index.html              espace enseignant (mode d'emploi)
     enseignant/analyse-evaluations.html  application Analyse des évaluations (copie de WebApp)
@@ -86,6 +87,7 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
   Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
 - Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom public propre <code>2bp-fonctions-lecture-graphique.html</code>.
 - Les autres HTML trouvés dans l'arbre (versions de travail, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation. Les 6 activités de <code>CANDIDATES Novembre 2026</code> et 3 outils de <code>GOOD</code> sont publiés séparément comme **ressources générales** (voir ci-dessous).
+- La simulation **Chimie CAP** référence des pictogrammes GHS (<code>pictos/GHS-pictogram-*.svg</code>) ; les 9 SVG sont versionnés dans <code>simulations/pictos/</code>, copiés depuis <code>Simulations/GOOD/CAP_Chimie-A/pictos/</code> (LycéePro). Si le dossier <code>simulations/</code> est recréé de zéro, les recopier depuis cette source.
 
 ### Noms de fichiers publics
 
