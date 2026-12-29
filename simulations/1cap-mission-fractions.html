@@ -194,7 +194,7 @@
   }
 
   .feedback { min-height: 24px; font-weight: bold; }
-  .feedback.success { color: var(--success); background: #eafaf1; }
+  .feedback.success { color: #16733d; background: #eafaf1; }
   .feedback.error { color: var(--danger); background: #fdedec; }
 
   .tutorial-step, .question {
@@ -2778,7 +2778,7 @@ print(coefficients(43, 15))   # [2, 1, 6, 2]</pre>
 <div class="tutorial-step">
   <h3>⚙️ La machine à divisions</h3>
   <p>Choisis une fraction, puis clique sur « Étape suivante » pour voir chaque tour de la boucle.</p>
-  <select id="cfSelect" onchange="cfSelectPreset()">
+  <select id="cfSelect" aria-label="Choisir une fraction" onchange="cfSelectPreset()">
     <option value="0">7/3</option>
     <option value="1">43/15</option>
     <option value="2">17/12</option>
@@ -2793,7 +2793,7 @@ print(coefficients(43, 15))   # [2, 1, 6, 2]</pre>
 <div class="tutorial-step">
   <h3>🪜 Le pliage de l’escalier, du bas vers le haut</h3>
   <p>Pour calculer une fraction continue <code>[a0 ; a1, …, am]</code>, on part du coefficient du bas (am), puis on remonte : à chaque marche on calcule <code>a + 1/(valeur)</code>. L’escalier se plie de bas en haut — l’inverse de la machine à divisions.</p>
-  <select id="cfStairSelect" onchange="cfStairReset()">
+  <select id="cfStairSelect" aria-label="Choisir une fraction pour le pliage de l’escalier" onchange="cfStairReset()">
     <option value="0">7/3</option>
     <option value="1" selected>43/15</option>
     <option value="2">17/12</option>
