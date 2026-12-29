@@ -62,7 +62,7 @@
   ],
   "total": {
     "simulations": 24,
-    "octets": 4747087
+    "octets": 4748695
   },
   "simulations": [
     {
@@ -119,8 +119,8 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 266585,
-      "sha256": "7e858651161607e5171177b04135d7bfef32cc2324366326625338ff7e7a4a11",
+      "octets": 268193,
+      "sha256": "9a75e2b81bdbf007a8f78bc3052ef25a8d820ab65dffa8f0cf5332bf8370ba30",
       "mtime": "2026-12-29",
       "vignette": "assets/vignettes/1CAP_Ma_Fractions_Sim.webp",
       "source": "Simulations/PUBLICATION_GITHUB/1CAP_Ma_Fractions_Sim.html",
