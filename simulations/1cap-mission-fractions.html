@@ -234,6 +234,9 @@
     transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
   }
 
+  /* Une option contenant des fractions empilées peut se replier sur plusieurs lignes. */
+  .options label:has(.dfrac) { flex-wrap: wrap; }
+
   .options label:hover { border-color: var(--accent); background: #fbfdfe; }
   .options label:has(input:checked) {
     border-color: var(--secondary);
@@ -3293,7 +3296,7 @@ print(n)       # 10    (après 10 étapes, le reste est 1/1024)</pre>
       code: 'c = 0\nt = Fraction(1, 1)\nwhile t >= Fraction(1, 16):\n    t = t / 2\n    c = c + 1\nprint(c)',
       correct: repeatedOnes(5),
       wrongs: [repeatedOnes(4), repeatedOnes(6), repeatedOnes(7)],
-      hint: 't part de 1 et est divisé par 2 tant que t >= 1/16. c augmente de 1 à chaque tour : compte les tours, puis écris l’addition correspondante.' },
+      hint: 't part de 1 et est divisé par 2 tant que t reste supérieur ou égal à 1/16. c augmente de 1 à chaque tour : compte les tours, puis écris l’addition correspondante.' },
     { q: 'Quelle somme la boucle calcule-t-elle ?',
       code: 'p = Fraction(1, 1)\nwhile p < Fraction(2, 1):\n    p = p + Fraction(1, 2)\nprint(p)',
       correct: '1 + 1/2 + 1/2',
