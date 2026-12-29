@@ -143,46 +143,95 @@
       ]
     },
     {
+      "id": "1cap-ma-proportionnalite",
+      "classe": "1CAP",
+      "matiere": "Ma",
+      "titre": "Proportionnalité et pourcentages",
+      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles ; modéliser un déplacement à vitesse constante avec le drone de ronde.",
+      "ordre": 25,
+      "prerequis": [
+        "diag-unites",
+        "diag-x10"
+      ],
+      "competences": [
+        "Reconnaître que deux suites de nombres sont proportionnelles et distinguer une situation non proportionnelle",
+        "Calculer un coefficient de proportionnalité et une quatrième proportionnelle",
+        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur)",
+        "Modéliser un déplacement à vitesse constante (v = d ÷ t ; d = v × t ; t = d ÷ v)",
+        "Lire des coordonnées sur un repère quadrillé et fermer un contour",
+        "Modifier un programme Codablock (coordonnées, durées) et vérifier le résultat"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Reconnaître et calculer",
+          "objectif": "Reconnaître deux suites proportionnelles, trouver le coefficient de proportionnalité et calculer une quatrième proportionnelle pour compléter un tableau.",
+          "consigne": "Dans la simulation Proportionnalité et pourcentages, Mission 1 « Tableaux et coefficient » : reconnaître les tableaux proportionnels, repérer le coefficient, compléter les valeurs manquantes par coefficient ou produit en croix, puis vérifier ; repérer aussi un tableau non proportionnel.",
+          "activites": [
+            "1CAP_Ma_Proportionnalite_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Pourcentages, échelles et non-proportionnalité",
+          "objectif": "Traiter un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur) et reconnaître une situation non proportionnelle.",
+          "consigne": "Dans la simulation Proportionnalité et pourcentages, Missions 2 « Pourcentages et échelles » et 3 « Non-proportionnalité » : calculer une valeur finale, un pourcentage, une échelle (dont conversion plan/terrain, pixels ↔ mètres) ou un coefficient multiplicateur ; reconnaître et justifier une situation non proportionnelle.",
+          "activites": [
+            "1CAP_Ma_Proportionnalite_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Le drone de ronde : coordonnées, vitesse constante et temps",
+          "objectif": "Lire des coordonnées sur un repère quadrillé, corriger un programme Codablock pour fermer un contour, régler les durées pour obtenir une vitesse constante et calculer le temps total de la ronde.",
+          "consigne": "Ouvrir Le drone de ronde. Mission 1 : lire les coordonnées et corriger les blocs pour faire A → B → … → A. Mission 2 : à l'échelle du plan (30 px = 5 m), calculer chaque durée avec t = d ÷ v pour une vitesse constante de 20 px/s, puis le temps total. Le Défi « 5 m/s et aire » est un prolongement facultatif : l'aire relève de la Géométrie et n'est pas évaluée dans ce chapitre.",
+          "activites": [
+            "1CAP_Ma_DroneRonde_Sim"
+          ]
+        }
+      ]
+    },
+    {
       "id": "1cap-ma-resolution-premier-degre",
       "classe": "1CAP",
       "matiere": "Ma",
       "titre": "Résolution d'un problème du premier degré",
-      "resume": "Isoler l'inconnue x avec une balance, du niveau guidé jusqu'à la mise en équation.",
+      "resume": "Isoler l'inconnue avec une balance : x+b=d, ax=d, ax+b=c puis ax+b=cx+d ; traduire un problème ou une figure par une équation et vérifier la solution.",
       "ordre": 30,
       "prerequis": [
         "diag-algebre"
       ],
       "competences": [
         "Appliquer la même opération aux deux membres d'une équation",
-        "Isoler l'inconnue dans une équation du premier degré",
-        "Traduire une situation ou une figure par une équation",
+        "Résoudre une équation des types x+b=d, ax=d, ax+b=c et ax+b=cx+d",
+        "Modéliser un problème par une équation du premier degré et le résoudre",
         "Vérifier une solution",
         "Présenter ses essais et sa démarche"
       ],
       "niveaux": [
         {
           "id": "n1",
-          "titre": "Niveau 1 — Balance algébrique",
-          "objectif": "Découvrir la règle d'or de l'algèbre : toute opération faite d'un côté doit l'être aussi de l'autre.",
-          "consigne": "Ouvrir l'onglet « Balance algébrique » pour manipuler les deux plateaux, puis jouer le niveau 1 dans le « Défi ÉquaQuest ».",
+          "titre": "Niveau 1 — Balance algébrique : x+b=d et ax=d",
+          "objectif": "Découvrir la règle d'or de l'algèbre et isoler x dans des équations du type x+b=d ou ax=d en manipulant les deux plateaux.",
+          "consigne": "Ouvrir l'onglet « Balance algébrique » : manipuler les plateaux pour isoler x (x+b=d, ax=d), en appliquant la même opération des deux côtés.",
           "activites": [
             "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
           ]
         },
         {
           "id": "n2",
-          "titre": "Niveau 2 — Défi ÉquaQuest",
-          "objectif": "Résoudre les équations du niveau 2 en choisissant ses opérations et en notant ses essais.",
-          "consigne": "Jouer le niveau 2 du « Défi ÉquaQuest » ; l'aide en une étape et le bouton « Réinitialiser » sont disponibles.",
+          "titre": "Niveau 2 — Défi ÉquaQuest : x+b=d, ax=d, ax+b=d, ax+b=cx+d",
+          "objectif": "Résoudre les quatre formes du Défi ÉquaQuest en choisissant ses opérations et en notant ses essais.",
+          "consigne": "Jouer les niveaux 1 à 4 du « Défi ÉquaQuest » ; rester sur des nombres simples (pas de calculs compliqués).",
           "activites": [
             "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
           ]
         },
         {
           "id": "n3",
-          "titre": "Niveau 3 — Mise en équation",
-          "objectif": "Traduire une situation ou une figure géométrique par une équation du premier degré.",
-          "consigne": "Jouer le niveau 3, puis ouvrir l'onglet « Mise en équation » : méthode par induction ou construction de l'équation à partir d'une figure.",
+          "titre": "Niveau 3 — Mise en équation : problèmes et figures",
+          "objectif": "Traduire une situation ou une figure par une équation du premier degré, la résoudre et vérifier la solution (formes ax+b=c et ax+b=cx+d).",
+          "consigne": "Ouvrir l'onglet « Mise en équation » : situations algébriques et figures ; rédiger la mise en équation, résoudre et vérifier la solution.",
           "activites": [
             "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
           ]
@@ -190,8 +239,8 @@
         {
           "id": "n4",
           "titre": "Niveau 4 — Évaluation",
-          "objectif": "Jouer le niveau 4, passer l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
-          "consigne": "Terminer par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard, avec bronze, argent ou or à la clé.",
+          "objectif": "Réaliser l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
+          "consigne": "Terminer par l'onglet « Évaluation » : 6 questions tirées au hasard.",
           "activites": [
             "1CAP_Ma_ResolutionProblemePremierDegre_Sim"
           ]
@@ -337,6 +386,101 @@
           "consigne": "Terminer par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard, avec bronze, argent ou or à la clé.",
           "activites": [
             "2CAP_Ma_ResolutionProblemePremierDegre_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-ma-fonctions",
+      "classe": "2CAP",
+      "matiere": "Ma",
+      "titre": "Fonctions",
+      "resume": "Lire une courbe (image, antécédent, tableau de valeurs) et décrire les variations.",
+      "ordre": 65,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Obtenir l'image d'un nombre par une fonction et un antécédent éventuel",
+        "Construire et exploiter un tableau de valeurs ; placer un point dans un repère orthogonal",
+        "Décrire les variations d'une fonction et compléter un tableau de variations",
+        "Passer d'un mode de représentation à l'autre"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Lire une image, un antécédent, un tableau",
+          "objectif": "Obtenir l'image d'un nombre par une fonction, un antécédent éventuel et un tableau de valeurs à partir d'une courbe ou d'un tableau.",
+          "consigne": "Dans l'activité de lecture graphique 2CAP, choisir une situation proposée, lire image et antécédent, compléter le tableau de valeurs.",
+          "activites": [
+            "2CAP_Ma_Fonctions_LectureGraphique_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Décrire les variations",
+          "objectif": "Décrire les variations d'une fonction avec le vocabulaire adapté et compléter un tableau de variations sur un intervalle donné.",
+          "consigne": "À partir de la courbe, compléter le tableau de variations (axes et intervalle donnés) ; ne pas exiger de tableau dressé seul.",
+          "activites": [
+            "2CAP_Ma_Fonctions_LectureGraphique_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-ma-probabilites",
+      "classe": "2CAP",
+      "matiere": "Ma",
+      "titre": "Probabilités",
+      "resume": "Observer la fluctuation d'une fréquence et sa stabilisation vers la probabilité ; calculer des probabilités simples ; enquêter sur les vols contrôlés au départ de Paris (données réelles Eurostat 2024, contexte douanier DIPA 2024, contrôles modélisés au hasard) avec un tableur simplifié et Codablock.",
+      "ordre": 68,
+      "prerequis": [
+        "diag-x10"
+      ],
+      "competences": [
+        "Expérimenter ou simuler pour mettre en évidence la fluctuation des fréquences",
+        "Observer et interpréter la stabilisation des fréquences vers la probabilité",
+        "Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d'obtenir au moins un succès sur deux épreuves indépendantes",
+        "Exploiter un tableau de données, un arbre de dénombrement, un tableur simplifié et Codablock",
+        "Comparer une fréquence observée à une probabilité théorique et porter un regard critique sur un résultat"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Fluctuation et stabilisation",
+          "objectif": "Expérimenter ou simuler et observer la fluctuation puis la stabilisation d'une fréquence vers la probabilité.",
+          "consigne": "Dans l'activité Le paradoxe des anniversaires, utiliser uniquement les modes Expérimentale et Fréquentiste (pas le mode Probabiliste) : faire varier le nombre de personnes et le nombre d'essais, puis observer la fréquence des collisions se stabiliser quand le nombre d'essais augmente.",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Contrôle douanier : vols sous contrôle",
+          "objectif": "Exploiter des données réelles de trafic aérien (Eurostat 2024, 7 destinations au départ de Paris) et un contexte douanier (DIPA Paris-Aéroports 2024) pour modéliser des contrôles tirés au hasard, comparer parts vols/passagers, simuler avec un tableur simplifié et Codablock, comparer fréquence et probabilité et observer la stabilisation.",
+          "consigne": "Ouvrir l'activité Douane — vols sous contrôle. Étape 1 : lire les données réelles Eurostat 2024 (7 destinations au départ de Paris : États-Unis, Maroc, Algérie, Tunisie, Turquie, Chine, Brésil) et le contexte douanier DIPA Paris-Aéroports 2024. Étape 2 : dans le tableur simplifié, comparer la part des vols et la part des passagers et calculer les passagers par vol. Étape 3 : dans Codablock, modifier l'unité (vol ou passager), la destination et le nombre de tirages N (20, 100, 1 000, 5 000), exécuter puis comparer la fréquence observée à la probabilité théorique (part réelle de la destination) et observer la stabilisation. Les contrôles sont modélisés par un tirage au hasard avec remise (chaque vol ou passager a la même chance d'être tiré) : aucune fréquence réelle de contrôle par destination n'est utilisée ; le trafic et le contexte douanier, eux, sont réels. Répondre enfin à la question du journaliste (50 % de vols vers les États-Unis sur 20 contrôles) et justifier.",
+          "activites": [
+            "2CAP_Ma_Probabilites_Douane_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — Probabilités simples et événements",
+          "objectif": "Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d'obtenir au moins un succès sur deux épreuves indépendantes ; observer la fréquence d'un événement « au moins un ».",
+          "consigne": "À partir des parts réelles du tableau douanier (ou de la probabilité théorique affichée par Codablock), calcule la probabilité qu'un vol tiré au hasard parte vers une destination choisie, la probabilité de l'événement contraire, et repère un événement impossible et un événement certain. Pour deux tirages indépendants avec remise, calcule la probabilité d'obtenir au moins une fois cette destination : P = 1 − (1 − p)², où p est la part (probabilité) de cette destination. Dans l'activité Le paradoxe des anniversaires, reste en modes Expérimentale/Fréquentiste pour observer la fréquence d'un événement « au moins une collision » ; n'utilise pas le mode Probabiliste ni de calcul conditionnel.",
+          "activites": [
+            "2CAP_Ma_Probabilites_Douane_Sim",
+            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Pour aller plus loin : jeux et convergence",
+          "objectif": "Observer la convergence des fréquences dans le jeu des 3 portes (Monty Hall) et le pari du Chevalier de Méré ; comparer intuition et fréquence.",
+          "consigne": "Dans les activités Le jeu des 3 portes (Monty Hall) et Le pari du Chevalier de Méré, joue de nombreuses parties et compare les fréquences. Utilise uniquement l'observation des fréquences et des lancers : le calcul de probabilité conditionnelle (arbre conditionnel, Bayes, P(A|B)) est hors programme.",
+          "activites": [
+            "2BP_Ma_FluctuationsFrequence_Sim_MontyHall",
+            "2BP_Ma_FluctuationsFrequence_Sim_ChevalierMere"
           ]
         }
       ]

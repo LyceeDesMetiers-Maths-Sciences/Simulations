@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probabilités — CAP 2e Maths · Parcours — Maths &amp; Sciences</title>
+  <meta name="description" content="Observer la fluctuation d&#x27;une fréquence et sa stabilisation vers la probabilité ; calculer des probabilités simples … Chapitre CAP 2e Maths : 4 niveaux, 4 activités.">
+  <meta name="author" content="SMS — SimMathsSciences">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://lyceedesmetiers-maths-sciences.github.io/Simulations/chapitres/2cap-ma-probabilites.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Parcours — Maths &amp; Sciences">
+  <meta property="og:title" content="Probabilités — CAP 2e Maths · Parcours — Maths &amp; Sciences">
+  <meta property="og:description" content="Observer la fluctuation d&#x27;une fréquence et sa stabilisation vers la probabilité ; calculer des probabilités simples … Chapitre CAP 2e Maths : 4 niveaux, 4 activités.">
+  <meta property="og:url" content="https://lyceedesmetiers-maths-sciences.github.io/Simulations/chapitres/2cap-ma-probabilites.html">
+  <meta property="og:image" content="https://lyceedesmetiers-maths-sciences.github.io/Simulations/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parcours — Maths &amp; Sciences — CAP · Bac Pro">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Probabilités — CAP 2e Maths · Parcours — Maths &amp; Sciences">
+  <meta name="twitter:description" content="Observer la fluctuation d&#x27;une fréquence et sa stabilisation vers la probabilité ; calculer des probabilités simples … Chapitre CAP 2e Maths : 4 niveaux, 4 activités.">
+  <meta name="twitter:image" content="https://lyceedesmetiers-maths-sciences.github.io/Simulations/assets/og-image.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../assets/portail.css">
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Probabilités",
+  "description": "Observer la fluctuation d'une fréquence et sa stabilisation vers la probabilité ; calculer des probabilités simples ; enquêter sur les vols contrôlés au départ de Paris (données réelles Eurostat 2024, contexte douanier DIPA 2024, contrôles modélisés au hasard) avec un tableur simplifié et Codablock.",
+  "url": "https://lyceedesmetiers-maths-sciences.github.io/Simulations/chapitres/2cap-ma-probabilites.html",
+  "inLanguage": "fr",
+  "educationalLevel": "CAP 2e année",
+  "about": "Mathématiques",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Parcours — Maths & Sciences",
+    "url": "https://lyceedesmetiers-maths-sciences.github.io/Simulations/"
+  },
+  "teaches": [
+    "Expérimenter ou simuler pour mettre en évidence la fluctuation des fréquences",
+    "Observer et interpréter la stabilisation des fréquences vers la probabilité",
+    "Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d'obtenir au moins un succès sur deux épreuves indépendantes",
+    "Exploiter un tableau de données, un arbre de dénombrement, un tableur simplifié et Codablock",
+    "Comparer une fréquence observée à une probabilité théorique et porter un regard critique sur un résultat"
+  ]
+}</script>
+</head>
+<body class="page-chapitre" data-page="chapitre">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete" id="haut">
+  <div class="entete__filet" aria-hidden="true"></div>
+  <div class="conteneur entete__interieur">
+    <a class="marque" href="../index.html">
+      <img class="marque__logo" src="../assets/marque.svg" alt="" width="46" height="46">
+      <span class="marque__texte">
+        <span class="marque__nom">Parcours</span>
+        <span class="marque__sous"><span class="mot-maths">Maths</span> <span class="mot-et">&amp;</span> <span class="mot-sciences">Sciences</span></span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav__lien nav__lien--actif" href="../index.html#parcours" aria-current="true">Parcours</a><a class="nav__lien" href="../activites.html">Activités</a><a class="nav__lien" href="../index.html#diagnostics">Diagnostics</a><a class="nav__lien" href="../ressources.html">Ressources générales</a><a class="nav__lien" href="../enseignant/index.html">Espace enseignant</a><a class="nav__lien nav__lien--github" href="https://github.com/LyceeDesMetiers-Maths-Sciences/Simulations" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+<div class="conteneur conteneur--chapitre">
+  <nav class="fil" aria-label="Fil d'Ariane">
+  <ol class="fil__liste">
+    <li><a href="../index.html">Accueil</a></li>
+    <li><a href="../index.html?classe=2CAP#parcours">CAP 2e année</a></li>
+    <li><a href="../index.html?classe=2CAP&amp;matiere=Ma#parcours">Mathématiques</a></li>
+    <li><span aria-current="page">Probabilités</span></li>
+  </ol>
+</nav>
+  <header class="chapitre-entete">
+  <div class="chapitre-entete__texte">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Parcours · Chapitre 04</p>
+    <div class="chapitre-entete__badges">
+      <span class="badge badge--niveau">CAP 2e</span><span class="badge badge--matiere badge--ma">Maths</span>
+      
+    </div>
+    <h1 class="chapitre-entete__titre">Probabilités<span class="sr-only"> — CAP 2e année, Mathématiques</span></h1>
+    <p class="chapitre-entete__resume">Observer la fluctuation d&#x27;une fréquence et sa stabilisation vers la probabilité ; calculer des probabilités simples ; enquêter sur les vols contrôlés au départ de Paris (données réelles Eurostat 2024, contexte douanier DIPA 2024, contrôles modélisés au hasard) avec un tableur simplifié et Codablock.</p>
+    <ul class="chapitre-entete__meta" aria-label="Repères du chapitre">
+      <li><strong>4</strong> niveaux</li>
+      <li><strong>4</strong> activités</li>
+      <li><strong>1</strong> diagnostic requis</li>
+    </ul>
+  </div>
+  <aside class="chapitre-fiche" aria-label="Fiche de route du chapitre">
+    <p class="chapitre-fiche__titre">Fiche de route</p>
+    <dl class="chapitre-fiche__liste">
+      <div><dt>Classe</dt><dd>CAP 2e</dd></div>
+      <div><dt>Matière</dt><dd>Maths</dd></div>
+      <div><dt>Niveaux</dt><dd>4</dd></div>
+      <div><dt>Activités</dt><dd>4</dd></div>
+      <div><dt>Diagnostics</dt><dd>1</dd></div>
+      <div><dt>Compétences</dt><dd>5</dd></div>
+    </dl>
+    <p class="chapitre-fiche__note">À faire dans l'ordre, à son rythme.</p>
+  </aside>
+</header>
+  <section class="bloc bloc--prerequis" id="prerequis" aria-labelledby="titre-prerequis">
+  <header class="bloc__entete">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Avant de commencer</p>
+    <h2 class="bloc__titre" id="titre-prerequis">Prérequis</h2>
+    <p class="bloc__intro">Ces diagnostics vérifient les notions utiles pour aborder le chapitre sereinement. Ils s'ouvrent avec votre classe préremplie et ne comptent pas pour une note.</p>
+  </header>
+  <div class="grille grille--prerequis"><article class="prereq-carte diag-carte--ma" data-id="diag-x10">
+  <div class="prereq-carte__haut">
+    <span class="badge badge--pilote">Diagnostic</span><span class="badge badge--matiere badge--ma">Maths</span>
+    <span class="prereq-carte__duree"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 10 min</span>
+  </div>
+  <h3 class="prereq-carte__titre">Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000</h3>
+  <p class="prereq-carte__sous">Décaler la virgule, estimer, convertir</p>
+  <p class="prereq-carte__description">Entraînez-vous à décaler la virgule pour multiplier ou diviser par 10, 100 et 1 000, à estimer un ordre de grandeur et à appliquer ces automatismes aux unités et à la chimie. Utilisable en maths comme en sciences, dans toutes les classes ; les applications à la chimie visent particulièrement la Terminale.</p>
+  <p class="prereq-carte__etiquette">Compétences vérifiées</p>
+  <ul class="prereq-carte__competences"><li>Multiplier par 10, 100, 1 000</li><li>Diviser par 10, 100, 1 000</li><li>Puissances de 10 et notation scientifique</li><li>Ordre de grandeur</li></ul>
+  <p class="prereq-carte__actions">
+    <a class="btn btn--secondaire btn--petit" href="../diagnostics/automatismes-x10.html?classe=2CAP&amp;chapitre=2cap-ma-probabilites">Faire le diagnostic<span class="sr-only"> : Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </p>
+</article></div>
+</section>
+  <section class="bloc bloc--parcours" id="parcours-chapitre" aria-labelledby="titre-parcours-chapitre">
+  <header class="bloc__entete">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Étape par étape</p>
+    <h2 class="bloc__titre" id="titre-parcours-chapitre">Le parcours</h2>
+    <p class="bloc__intro">Suivez les niveaux dans l'ordre. Chaque niveau précise l'objectif, la consigne et l'activité à ouvrir.</p>
+  </header>
+  <ol class="etapes"><li class="etape">
+  <div class="etape__repere" aria-hidden="true"><span class="etape__num">1</span></div>
+  <div class="etape__corps">
+    <h3 class="etape__titre"><span class="etape__niveau-mot">Niveau 1</span> Fluctuation et stabilisation</h3>
+    <p class="etape__objectif">Expérimenter ou simuler et observer la fluctuation puis la stabilisation d&#x27;une fréquence vers la probabilité.</p>
+    <div class="etape__consigne"><p class="etape__consigne-label"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.4 4h.2M2.4 8h.2M2.4 12h.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Consigne</p><p class="etape__consigne-texte">Dans l&#x27;activité Le paradoxe des anniversaires, utiliser uniquement les modes Expérimentale et Fréquentiste (pas le mode Probabiliste) : faire varier le nombre de personnes et le nombre d&#x27;essais, puis observer la fréquence des collisions se stabiliser quand le nombre d&#x27;essais augmente.</p></div>
+    <div class="etape__activites"><article class="activite" data-favori="false">
+  <div class="carte__media"><div class="repli repli--ma" aria-hidden="true"><span class="repli__matiere">Mathématiques</span><span class="repli__glyphe">∑</span><svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M44 178H312M66 196V40"/></g><path d="M56 54C104 58 130 114 176 138s84 30 118 32" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="64" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="176" cy="138" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="250" cy="162" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text></svg><span class="repli__formule">x ↦ f(x)</span></div><img class="carte__vignette" src="../assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
+  <div class="activite__corps">
+    <p class="badges"><span class="badge badge--type badge--type-sim">Simulation</span><span class="badge badge--matiere badge--ma">Maths</span></p>
+    <h4 class="activite__titre">Le paradoxe des anniversaires</h4>
+    <p class="activite__description">Expérimenter le paradoxe des anniversaires : simuler des dates de naissance, observer la fréquence des collisions et la fluctuation d&#x27;échantillonnage, puis calculer la probabilité exacte par l&#x27;événement contraire, avec des scripts Python.</p>
+    <div class="activite__actions">
+      <a class="btn btn--principal btn--petit activite__lien" href="../simulations/2bp-paradoxe-des-anniversaires.html" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : Le paradoxe des anniversaires (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="../simulations/2bp-paradoxe-des-anniversaires.html" download="2bp-paradoxe-des-anniversaires.html">Télécharger<span class="sr-only"> : Le paradoxe des anniversaires (fichier HTML, 39 Ko)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2.2v8m0 0 3-3m-3 3-3-3M2.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</li><li class="etape">
+  <div class="etape__repere" aria-hidden="true"><span class="etape__num">2</span></div>
+  <div class="etape__corps">
+    <h3 class="etape__titre"><span class="etape__niveau-mot">Niveau 2</span> Contrôle douanier : vols sous contrôle</h3>
+    <p class="etape__objectif">Exploiter des données réelles de trafic aérien (Eurostat 2024, 7 destinations au départ de Paris) et un contexte douanier (DIPA Paris-Aéroports 2024) pour modéliser des contrôles tirés au hasard, comparer parts vols/passagers, simuler avec un tableur simplifié et Codablock, comparer fréquence et probabilité et observer la stabilisation.</p>
+    <div class="etape__consigne"><p class="etape__consigne-label"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.4 4h.2M2.4 8h.2M2.4 12h.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Consigne</p><p class="etape__consigne-texte">Ouvrir l&#x27;activité Douane — vols sous contrôle. Étape 1 : lire les données réelles Eurostat 2024 (7 destinations au départ de Paris : États-Unis, Maroc, Algérie, Tunisie, Turquie, Chine, Brésil) et le contexte douanier DIPA Paris-Aéroports 2024. Étape 2 : dans le tableur simplifié, comparer la part des vols et la part des passagers et calculer les passagers par vol. Étape 3 : dans Codablock, modifier l&#x27;unité (vol ou passager), la destination et le nombre de tirages N (20, 100, 1 000, 5 000), exécuter puis comparer la fréquence observée à la probabilité théorique (part réelle de la destination) et observer la stabilisation. Les contrôles sont modélisés par un tirage au hasard avec remise (chaque vol ou passager a la même chance d&#x27;être tiré) : aucune fréquence réelle de contrôle par destination n&#x27;est utilisée ; le trafic et le contexte douanier, eux, sont réels. Répondre enfin à la question du journaliste (50 % de vols vers les États-Unis sur 20 contrôles) et justifier.</p></div>
+    <div class="etape__activites"><article class="activite" data-favori="false">
+  <div class="carte__media"><div class="repli repli--ma" aria-hidden="true"><span class="repli__matiere">Mathématiques</span><span class="repli__glyphe">∑</span><svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M44 178H312M66 196V40"/></g><path d="M56 170C104 164 132 126 176 96s84-44 118-52" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><circle cx="98" cy="154" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="176" cy="96" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="256" cy="56" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text></svg><span class="repli__formule">x ↦ f(x)</span></div><img class="carte__vignette" src="../assets/vignettes/2CAP_Ma_Probabilites_Douane_Sim.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
+  <div class="activite__corps">
+    <p class="badges"><span class="badge badge--type badge--type-sim">Simulation</span><span class="badge badge--matiere badge--ma">Maths</span></p>
+    <h4 class="activite__titre">Douane — vols sous contrôle</h4>
+    <p class="activite__description">À partir du trafic réel des départs de Paris vers sept destinations (Eurostat 2024) et du contexte douanier (DIPA 2024), comparer parts de vols et de passagers dans un tableur, simuler des contrôles avec Codablock et observer la fluctuation des fréquences. Les contrôles sont modélisés par un tirage au hasard, pas des taux réels.</p>
+    <div class="activite__actions">
+      <a class="btn btn--principal btn--petit activite__lien" href="../simulations/2cap-douane-vols-sous-controle.html" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : Douane — vols sous contrôle (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="../simulations/2cap-douane-vols-sous-controle.html" download="2cap-douane-vols-sous-controle.html">Télécharger<span class="sr-only"> : Douane — vols sous contrôle (fichier HTML, 197 Ko)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2.2v8m0 0 3-3m-3 3-3-3M2.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</li><li class="etape">
+  <div class="etape__repere" aria-hidden="true"><span class="etape__num">3</span></div>
+  <div class="etape__corps">
+    <h3 class="etape__titre"><span class="etape__niveau-mot">Niveau 3</span> Probabilités simples et événements</h3>
+    <p class="etape__objectif">Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d&#x27;obtenir au moins un succès sur deux épreuves indépendantes ; observer la fréquence d&#x27;un événement « au moins un ».</p>
+    <div class="etape__consigne"><p class="etape__consigne-label"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.4 4h.2M2.4 8h.2M2.4 12h.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Consigne</p><p class="etape__consigne-texte">À partir des parts réelles du tableau douanier (ou de la probabilité théorique affichée par Codablock), calcule la probabilité qu&#x27;un vol tiré au hasard parte vers une destination choisie, la probabilité de l&#x27;événement contraire, et repère un événement impossible et un événement certain. Pour deux tirages indépendants avec remise, calcule la probabilité d&#x27;obtenir au moins une fois cette destination : P = 1 − (1 − p)², où p est la part (probabilité) de cette destination. Dans l&#x27;activité Le paradoxe des anniversaires, reste en modes Expérimentale/Fréquentiste pour observer la fréquence d&#x27;un événement « au moins une collision » ; n&#x27;utilise pas le mode Probabiliste ni de calcul conditionnel.</p></div>
+    <div class="etape__activites"><article class="activite" data-favori="false">
+  <div class="carte__media"><div class="repli repli--ma" aria-hidden="true"><span class="repli__matiere">Mathématiques</span><span class="repli__glyphe">∑</span><svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M44 178H312M66 196V40"/></g><path d="M56 170C104 164 132 126 176 96s84-44 118-52" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><circle cx="98" cy="154" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="176" cy="96" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="256" cy="56" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text></svg><span class="repli__formule">x ↦ f(x)</span></div><img class="carte__vignette" src="../assets/vignettes/2CAP_Ma_Probabilites_Douane_Sim.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
+  <div class="activite__corps">
+    <p class="badges"><span class="badge badge--type badge--type-sim">Simulation</span><span class="badge badge--matiere badge--ma">Maths</span></p>
+    <h4 class="activite__titre">Douane — vols sous contrôle</h4>
+    <p class="activite__description">À partir du trafic réel des départs de Paris vers sept destinations (Eurostat 2024) et du contexte douanier (DIPA 2024), comparer parts de vols et de passagers dans un tableur, simuler des contrôles avec Codablock et observer la fluctuation des fréquences. Les contrôles sont modélisés par un tirage au hasard, pas des taux réels.</p>
+    <div class="activite__actions">
+      <a class="btn btn--principal btn--petit activite__lien" href="../simulations/2cap-douane-vols-sous-controle.html" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : Douane — vols sous contrôle (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="../simulations/2cap-douane-vols-sous-controle.html" download="2cap-douane-vols-sous-controle.html">Télécharger<span class="sr-only"> : Douane — vols sous contrôle (fichier HTML, 197 Ko)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2.2v8m0 0 3-3m-3 3-3-3M2.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</article><article class="activite" data-favori="false">
+  <div class="carte__media"><div class="repli repli--ma" aria-hidden="true"><span class="repli__matiere">Mathématiques</span><span class="repli__glyphe">∑</span><svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M44 178H312M66 196V40"/></g><path d="M56 54C104 58 130 114 176 138s84 30 118 32" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="64" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="176" cy="138" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="250" cy="162" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text></svg><span class="repli__formule">x ↦ f(x)</span></div><img class="carte__vignette" src="../assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
+  <div class="activite__corps">
+    <p class="badges"><span class="badge badge--type badge--type-sim">Simulation</span><span class="badge badge--matiere badge--ma">Maths</span></p>
+    <h4 class="activite__titre">Le paradoxe des anniversaires</h4>
+    <p class="activite__description">Expérimenter le paradoxe des anniversaires : simuler des dates de naissance, observer la fréquence des collisions et la fluctuation d&#x27;échantillonnage, puis calculer la probabilité exacte par l&#x27;événement contraire, avec des scripts Python.</p>
+    <div class="activite__actions">
+      <a class="btn btn--principal btn--petit activite__lien" href="../simulations/2bp-paradoxe-des-anniversaires.html" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : Le paradoxe des anniversaires (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="../simulations/2bp-paradoxe-des-anniversaires.html" download="2bp-paradoxe-des-anniversaires.html">Télécharger<span class="sr-only"> : Le paradoxe des anniversaires (fichier HTML, 39 Ko)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2.2v8m0 0 3-3m-3 3-3-3M2.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</li><li class="etape">
+  <div class="etape__repere" aria-hidden="true"><span class="etape__num">4</span></div>
+  <div class="etape__corps">
+    <h3 class="etape__titre"><span class="etape__niveau-mot">Niveau 4</span> Pour aller plus loin : jeux et convergence</h3>
+    <p class="etape__objectif">Observer la convergence des fréquences dans le jeu des 3 portes (Monty Hall) et le pari du Chevalier de Méré ; comparer intuition et fréquence.</p>
+    <div class="etape__consigne"><p class="etape__consigne-label"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.4 4h.2M2.4 8h.2M2.4 12h.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Consigne</p><p class="etape__consigne-texte">Dans les activités Le jeu des 3 portes (Monty Hall) et Le pari du Chevalier de Méré, joue de nombreuses parties et compare les fréquences. Utilise uniquement l&#x27;observation des fréquences et des lancers : le calcul de probabilité conditionnelle (arbre conditionnel, Bayes, P(A|B)) est hors programme.</p></div>
+    <div class="etape__activites"><article class="activite" data-favori="false">
+  <div class="carte__media"><div class="repli repli--ma" aria-hidden="true"><span class="repli__matiere">Mathématiques</span><span class="repli__glyphe">∑</span><svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M44 178H312M66 196V40"/></g><path d="M56 54C104 58 130 114 176 138s84 30 118 32" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="64" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="176" cy="138" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="250" cy="162" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text></svg><span class="repli__formule">x ↦ f(x)</span></div><img class="carte__vignette" src="../assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_MontyHall.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
+  <div class="activite__corps">
+    <p class="badges"><span class="badge badge--type badge--type-sim">Simulation</span><span class="badge badge--matiere badge--ma">Maths</span></p>
+    <h4 class="activite__titre">Le jeu des 3 portes (Monty Hall)</h4>
+    <p class="activite__description">Le jeu des 3 portes : une voiture, deux chèvres, et Monty qui ouvre toujours une porte à chèvre. Jouez plusieurs parties en gardant ou en changeant de porte, observez les fréquences de gain et comparez votre intuition à la probabilité théorique.</p>
+    <div class="activite__actions">
+      <a class="btn btn--principal btn--petit activite__lien" href="../simulations/2bp-monty-hall.html" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : Le jeu des 3 portes (Monty Hall) (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="../simulations/2bp-monty-hall.html" download="2bp-monty-hall.html">Télécharger<span class="sr-only"> : Le jeu des 3 portes (Monty Hall) (fichier HTML, 45 Ko)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2.2v8m0 0 3-3m-3 3-3-3M2.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</article><article class="activite" data-favori="false">
+  <div class="carte__media"><div class="repli repli--ma" aria-hidden="true"><span class="repli__matiere">Mathématiques</span><span class="repli__glyphe">∑</span><svg class="repli__trace" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M44 178H312M66 196V40"/></g><path d="M56 118C90 48 128 48 162 120s72 74 106 4 46-62 66-58" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="74" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="188" cy="146" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><circle cx="274" cy="72" r="6" fill="#ff5a36" stroke="#ffffff" stroke-width="2"/><text x="288" y="170" fill="#ffffff" fill-opacity=".72" font-family="Fira Sans, Arial, sans-serif" font-style="italic" font-size="17">f(x)</text></svg><span class="repli__formule">x ↦ f(x)</span></div><img class="carte__vignette" src="../assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_ChevalierMere.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></div>
+  <div class="activite__corps">
+    <p class="badges"><span class="badge badge--type badge--type-sim">Simulation</span><span class="badge badge--matiere badge--ma">Maths</span></p>
+    <h4 class="activite__titre">Le pari du Chevalier de Méré</h4>
+    <p class="activite__description">Deux paris historiques : obtenir un 6 en 4 lancers, ou un double-6 en 24 lancers. Simulez des séries de paris, suivez la convergence des fréquences de gain et découvrez pourquoi le Chevalier de Méré les croyait à tort équiprobables.</p>
+    <div class="activite__actions">
+      <a class="btn btn--principal btn--petit activite__lien" href="../simulations/2bp-chevalier-de-mere.html" target="_blank" rel="noopener">Ouvrir<span class="sr-only"> : Le pari du Chevalier de Méré (nouvel onglet)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--secondaire btn--petit activite__dl" href="../simulations/2bp-chevalier-de-mere.html" download="2bp-chevalier-de-mere.html">Télécharger<span class="sr-only"> : Le pari du Chevalier de Méré (fichier HTML, 46 Ko)</span><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 2.2v8m0 0 3-3m-3 3-3-3M2.5 12.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</li></ol>
+</section>
+  <section class="bloc bloc--competences" id="competences" aria-labelledby="titre-competences">
+  <header class="bloc__entete">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Ce que l'on vise</p>
+    <h2 class="bloc__titre" id="titre-competences">Compétences travaillées</h2>
+  </header>
+  <ul class="competences"><li><span class="competences__puce" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.6 8.4 6.3 12l7.1-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Expérimenter ou simuler pour mettre en évidence la fluctuation des fréquences</span></li><li><span class="competences__puce" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.6 8.4 6.3 12l7.1-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Observer et interpréter la stabilisation des fréquences vers la probabilité</span></li><li><span class="competences__puce" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.6 8.4 6.3 12l7.1-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d&#x27;obtenir au moins un succès sur deux épreuves indépendantes</span></li><li><span class="competences__puce" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.6 8.4 6.3 12l7.1-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Exploiter un tableau de données, un arbre de dénombrement, un tableur simplifié et Codablock</span></li><li><span class="competences__puce" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.6 8.4 6.3 12l7.1-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Comparer une fréquence observée à une probabilité théorique et porter un regard critique sur un résultat</span></li></ul>
+</section>
+  <nav class="chapitre-nav" aria-label="Navigation entre les chapitres">
+  <div class="chapitre-nav__grille">
+    <a class="chapitre-nav__carte chapitre-nav__carte--prec" href="../chapitres/2cap-ma-fonctions.html"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="chapitre-nav__texte"><span class="chapitre-nav__label">Chapitre précédent</span><span class="chapitre-nav__titre">Fonctions</span><span class="chapitre-nav__meta">CAP 2e · Maths</span></span></a>
+    <span class="chapitre-nav__vide" aria-hidden="true"></span>
+  </div>
+  <p class="chapitre-nav__liens">
+    <a class="lien-fleche" href="../index.html#parcours"><svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Tous les parcours</a>
+    <a class="lien-fleche" href="../activites.html">Toutes les activités<svg class="ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </p>
+</nav>
+</div>
+</main>
+<footer class="pied" aria-label="Pied de page">
+  <div class="conteneur pied__grille">
+    <div class="pied__marque">
+      <a class="marque marque--pied" href="../index.html">
+        <img class="marque__logo" src="../assets/marque.svg" alt="" width="46" height="46">
+        <span class="marque__texte">
+          <span class="marque__nom">Parcours</span>
+          <span class="marque__sous"><span class="mot-maths">Maths</span> <span class="mot-et">&amp;</span> <span class="mot-sciences">Sciences</span></span>
+        </span>
+      </a>
+      <p class="pied__accroche">Comprendre en manipulant, chapitre par chapitre.</p>
+      <p class="pied__etab">Lycée des Métiers — Maths &amp; Sciences · CAP · Bac Pro</p>
+    </div>
+    <nav class="pied__col" aria-label="Explorer le site">
+      <p class="pied__titre">Explorer</p>
+      <ul class="pied__liens">
+        <li><a href="../index.html#parcours">Parcours par classe</a></li>
+        <li><a href="../activites.html">Toutes les activités</a></li>
+        <li><a href="../index.html#diagnostics">Diagnostics de prérequis</a></li>
+        <li><a href="../ressources.html">Ressources générales</a></li>
+        <li><a href="../enseignant/index.html">Espace enseignant</a></li>
+        <li><a href="../index.html#comment">Comment ça marche</a></li>
+      </ul>
+    </nav>
+    <div class="pied__col">
+      <p class="pied__titre">Informations</p>
+      <ul class="pied__liens">
+        <li>Crédit : <strong>SMS — SimMathsSciences</strong></li>
+        <li>Licence : <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener">CC BY-NC 4.0<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li>Dépôt : <a href="https://github.com/LyceeDesMetiers-Maths-Sciences/Simulations" target="_blank" rel="noopener">GitHub<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li>Mise à jour : <time datetime="2026-12-29">29 décembre 2026</time></li>
+        <li>Année scolaire : 2026-2027</li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied__bas">
+    <p>Outil pédagogique — aucune donnée envoyée à un serveur. Aucun cookie de mesure, aucun traceur.</p>
+    <a class="pied__haut" href="#haut">Retour en haut <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<script src="../assets/portail.js" defer></script>
+</body>
+</html>

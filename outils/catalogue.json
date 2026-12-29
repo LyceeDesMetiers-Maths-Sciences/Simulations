@@ -122,6 +122,40 @@
       "fichier_public": "1cap-chimie-exploration-interactive.html"
     },
     {
+      "fichier": "1CAP_Ma_Proportionnalite_Sim.html",
+      "titre": "Proportionnalité et pourcentages",
+      "theme": "Proportionnalité",
+      "description": "Reconnaître une situation de proportionnalité, calculer un coefficient ou une quatrième proportionnelle, traiter pourcentages et échelles, repérer ce qui n'est pas proportionnel : 14 situations concrètes pour l'agent de sécurité, réparties en trois missions.",
+      "tags": [
+        "Proportionnalité",
+        "Coefficient",
+        "Quatrième proportionnelle",
+        "Pourcentages",
+        "Échelles",
+        "Non-proportionnalité"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_Proportionnalite_Sim_v2.html",
+      "fichier_public": "1cap-proportionnalite-pourcentages.html"
+    },
+    {
+      "fichier": "1CAP_Ma_DroneRonde_Sim.html",
+      "titre": "Le drone de ronde",
+      "theme": "Proportionnalité",
+      "description": "Lire les coordonnées d'un contour fermé, corriger un programme Codablock pour fermer la ronde, régler les durées pour garder une vitesse constante et calculer le temps total ; un défi ajoute 5 m/s et l'aire du domaine.",
+      "tags": [
+        "Coordonnées",
+        "Vitesse constante",
+        "Codablock",
+        "Contour fermé",
+        "Proportionnalité",
+        "Algorithmique"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_DroneRonde_Sim.html",
+      "fichier_public": "1cap-drone-de-ronde.html"
+    },
+    {
       "fichier": "2CAP_Ma_Automatismes_Sim.html",
       "titre": "Automatismes Maths — Entraînement",
       "theme": "Automatismes",
@@ -167,6 +201,40 @@
       ],
       "marque": "important",
       "fichier_public": "2cap-equaquest-jeu-et-balance.html"
+    },
+    {
+      "fichier": "2CAP_Ma_Fonctions_LectureGraphique_Sim.html",
+      "titre": "Lire une courbe, pas à pas",
+      "theme": "Fonctions",
+      "description": "Deux situations pour lire une représentation graphique : le berger et ses cailloux (proportionnalité, fonction linéaire), puis des degrés Celsius aux degrés Fahrenheit (fonction affine, complément non certificatif). Observer, compléter un tableau de valeurs, placer des points, lire image et antécédent, décrire les variations.",
+      "tags": [
+        "Lecture graphique",
+        "Image",
+        "Antécédent",
+        "Variations",
+        "Fonction linéaire",
+        "Fonction affine"
+      ],
+      "marque": "",
+      "source": "_2CAP/Maths/Fonctions/simulation/2CAP_Ma_Fonctions_LectureGraphique_Sim.html",
+      "fichier_public": "2cap-fonctions-lecture-graphique.html"
+    },
+    {
+      "fichier": "2CAP_Ma_Probabilites_Douane_Sim.html",
+      "titre": "Douane — vols sous contrôle",
+      "theme": "Probabilités",
+      "description": "À partir du trafic réel des départs de Paris vers sept destinations (Eurostat 2024) et du contexte douanier (DIPA 2024), comparer parts de vols et de passagers dans un tableur, simuler des contrôles avec Codablock et observer la fluctuation des fréquences. Les contrôles sont modélisés par un tirage au hasard, pas des taux réels.",
+      "tags": [
+        "Fluctuation",
+        "Fréquence",
+        "Échantillonnage",
+        "Probabilités",
+        "Tableur",
+        "Codablock"
+      ],
+      "marque": "",
+      "source": "_2CAP/Maths/Probabilites/simulation/2CAP_Ma_Probabilites_Douane_Sim.html",
+      "fichier_public": "2cap-douane-vols-sous-controle.html"
     },
     {
       "fichier": "2BP_Ma_FonctionsPartie1LectureGraphique_Sim.html",
