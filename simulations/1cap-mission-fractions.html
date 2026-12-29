@@ -494,7 +494,12 @@
   }
   .flash-domain { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .06em; color: #566573; margin-bottom: 8px; }
   .flash-recto { font-size: 1.35rem; font-weight: bold; color: var(--primary); line-height: 1.4; }
-  .flash-verso { font-size: 1.1rem; color: var(--success); margin-top: 16px; font-weight: bold; line-height: 1.45; }
+  .flash-verso { margin-top: 16px; line-height: 1.45; }
+  .flash-answer, .flash-why { display: block; }
+  .flash-tag { display: block; font-size: 0.7rem; font-weight: bold; letter-spacing: 0.06em; text-transform: uppercase; color: #566573; margin-bottom: 2px; }
+  .flash-answer-text { display: block; font-size: 1.35rem; font-weight: bold; color: var(--success); line-height: 1.3; }
+  .flash-why { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(30, 132, 73, 0.25); }
+  .flash-why-text { display: block; font-size: 1rem; font-weight: normal; color: var(--primary); line-height: 1.45; }
   .flash-controls { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .flash-progress { margin-top: 12px; color: #566573; }
   /* Sauvegarde */
@@ -1832,7 +1837,7 @@
         q: `Quel est le signe du produit ${formatRelatif(a)} × ${formatRelatif(b)} ?`,
         options: makeOptions(correct, wrongs, 3),
         correct,
-        hint: `Le produit de deux nombres de même signe est positif ; le produit de deux nombres de signes contraires est négatif.`
+        hint: `Regarde le signe de chaque facteur, puis applique la règle des signes du produit.`
       };
     }
 
@@ -1861,7 +1866,7 @@
       q: `Quel est le signe du produit ${formatRelatif(a)} × ${formatRelatif(b)} × ${formatRelatif(c)} ?`,
       options: makeOptions(correct, wrongs, 3),
       correct,
-      hint: `Comptez les facteurs négatifs : un nombre pair donne un produit positif, un nombre impair donne un produit négatif.`
+      hint: `Compte les facteurs négatifs, puis déduis le signe du produit.`
     };
   }
 
@@ -1891,7 +1896,7 @@
       q: `Quel est le signe de la fraction ${n}/${d} ?`,
       options: makeOptions(correct, wrongs, 3),
       correct,
-      hint: `Le quotient de deux nombres de même signe est positif, de signes contraires est négatif.`
+      hint: `Regarde le signe du numérateur et celui du dénominateur, puis déduis le signe de la fraction.`
     };
   }
 
@@ -1921,7 +1926,7 @@
       options: makeOptions(correct, wrongs),
       correct,
       why,
-      hint: `Divisez le numérateur et le dénominateur par ${g}.`
+      hint: `Cherchez un diviseur commun au numérateur et au dénominateur, puis divisez les deux par ce nombre.`
     };
   }
 
@@ -1999,7 +2004,7 @@
         options: makeOptions(correct, wrongs),
         correct,
         why,
-        hint: `L’inverse d’une fraction s’obtient en échangeant le numérateur et le dénominateur.`
+        hint: `Pour trouver l’inverse d’une fraction, cherche le nombre qui, multiplié par elle, donne 1.`
       };
     }
 
@@ -2021,7 +2026,7 @@
       options: makeOptions(correct, wrongs),
       correct,
       why,
-      hint: `L’inverse d’un nombre n est 1/n.`
+      hint: `Cherchez le nombre qui, multiplié par ${n}, donne 1.`
     };
   }
 
@@ -3362,7 +3367,7 @@ print(n)       # 10    (après 10 étapes, le reste est 1/1024)</pre>
         'Elle s’arrête quand le reste est nul'
       ]),
       correct,
-      hint: 'Après k étapes la somme vaut 1 − 1/2^k : elle s’approche de 1 sans jamais l’atteindre, et aucune étape n’est la dernière.'
+      hint: 'Regarde ce que vaut la somme après k étapes : que devient-elle quand on ne s’arrête jamais ?'
     };
   }
 
@@ -5748,6 +5753,19 @@ print(n)       # 10    (après 10 étapes, le reste est 1/1024)</pre>
     renderFlashcard();
   }
 
+  function renderFlashAnswer(text) {
+    var raw = String(text || '').trim();
+    var sep = raw.indexOf(' — ');
+    var answer = sep === -1 ? raw : raw.slice(0, sep).trim();
+    var why = sep === -1 ? '' : raw.slice(sep + 3).trim();
+    var box = document.getElementById('flashVerso');
+    var html = '<div class="flash-answer"><span class="flash-tag">Réponse</span><span class="flash-answer-text">' + escapeHtml(answer) + '</span></div>';
+    if (why) {
+      html += '<div class="flash-why"><span class="flash-tag">Explication</span><span class="flash-why-text">' + escapeHtml(why) + '</span></div>';
+    }
+    box.innerHTML = html;
+  }
+
   function renderFlashcard() {
     if (!flashState) return;
     if (flashState.queue.length === 0) { finishFlashcards(); return; }
@@ -5757,7 +5775,7 @@ print(n)       # 10    (après 10 étapes, le reste est 1/1024)</pre>
 
     document.getElementById('flashDomain').textContent = card.d;
     document.getElementById('flashRecto').textContent = card.q;
-    document.getElementById('flashVerso').textContent = card.a;
+    renderFlashAnswer(card.a);
     if (!/print\(|Fraction\(/.test(card.q)) {
       dfracifyElement(document.getElementById('flashRecto'));
       dfracifyElement(document.getElementById('flashVerso'));
