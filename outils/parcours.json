@@ -422,8 +422,8 @@
       "id": "2cap-ma-resolution-premier-degre",
       "classe": "2CAP",
       "matiere": "Ma",
-      "titre": "Algèbre — reprise de la seconde",
-      "resume": "Reprendre l'algèbre de la seconde : résoudre des équations du premier degré (x+b=d, ax=d, ax+b=c, ax+b=cx+d), traduire une situation ou une figure par une équation et vérifier la solution.",
+      "titre": "Algèbre — équations et mise en équation",
+      "resume": "Résoudre des équations du premier degré (x+b=d, ax=d, ax+b=c, ax+b=cx+d), traduire une situation ou une figure par une équation et vérifier la solution.",
       "ordre": 60,
       "prerequis": [
         "diag-algebre"
@@ -438,8 +438,8 @@
       "niveaux": [
         {
           "id": "n1",
-          "titre": "Niveau 1 — Balance algébrique (reprise)",
-          "objectif": "Reprendre la règle d'or de l'algèbre et isoler x dans des équations simples (x+b=d, ax=d) en gardant l'équilibre.",
+          "titre": "Niveau 1 — Balance algébrique",
+          "objectif": "Appliquer la règle d'or de l'algèbre et isoler x dans des équations simples (x+b=d, ax=d) en gardant l'équilibre.",
           "consigne": "Ouvre l'onglet « Balance algébrique » : manipule les plateaux pour isoler x, puis joue les premiers niveaux du « Défi ÉquaQuest ».",
           "activites": [
             "2CAP_Ma_ResolutionProblemePremierDegre_Sim"

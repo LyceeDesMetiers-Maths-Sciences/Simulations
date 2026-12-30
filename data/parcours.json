@@ -1385,8 +1385,8 @@
       "matiere": "Ma",
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
-      "titre": "Algèbre — reprise de la seconde",
-      "resume": "Reprendre l'algèbre de la seconde : résoudre des équations du premier degré (x+b=d, ax=d, ax+b=c, ax+b=cx+d), traduire une situation ou une figure par une équation et vérifier la solution.",
+      "titre": "Algèbre — équations et mise en équation",
+      "resume": "Résoudre des équations du premier degré (x+b=d, ax=d, ax+b=c, ax+b=cx+d), traduire une situation ou une figure par une équation et vérifier la solution.",
       "ordre": 60,
       "prerequis": [
         {
@@ -1408,8 +1408,8 @@
         {
           "id": "n1",
           "numero": 1,
-          "titre": "Niveau 1 — Balance algébrique (reprise)",
-          "objectif": "Reprendre la règle d'or de l'algèbre et isoler x dans des équations simples (x+b=d, ax=d) en gardant l'équilibre.",
+          "titre": "Niveau 1 — Balance algébrique",
+          "objectif": "Appliquer la règle d'or de l'algèbre et isoler x dans des équations simples (x+b=d, ax=d) en gardant l'équilibre.",
           "consigne": "Ouvre l'onglet « Balance algébrique » : manipule les plateaux pour isoler x, puis joue les premiers niveaux du « Défi ÉquaQuest ».",
           "activites": [
             {
