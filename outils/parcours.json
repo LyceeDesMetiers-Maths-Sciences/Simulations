@@ -297,33 +297,34 @@
       "classe": "1CAP",
       "matiere": "Ma",
       "titre": "Coordonnées et algorithmique",
-      "resume": "Lire des coordonnées sur un repère quadrillé, corriger un programme Codablock pour fermer un contour et calculer les temps de déplacement d'un drone à vitesse constante.",
+      "resume": "Lire des coordonnées sur une grille, corriger un programme Codablock pour suivre un trajet et repasser en bleu les points de contrôle, puis calculer les temps d'un drone à vitesse constante.",
       "ordre": 35,
       "prerequis": [
         "diag-unites"
       ],
       "competences": [
-        "Lire et interpréter des coordonnées sur un repère quadrillé",
-        "Décomposer un déplacement en étapes et corriger un programme Codablock",
-        "Utiliser l'échelle d'un plan et la relation t = d ÷ v",
-        "Calculer et vérifier le temps total d'un parcours à vitesse constante",
-        "Présenter sa démarche et vérifier le résultat"
+        "Lire et interpréter des coordonnées sur un repère quadrillé (grille 6×6).",
+        "Décomposer un déplacement en étapes et corriger un programme Codablock (coordonnées, stylo, durées).",
+        "Suivre un trajet imposé et repasser en bleu les contours passant par les points bleus.",
+        "Utiliser l'échelle d'un plan et la relation t = d ÷ v.",
+        "Calculer et vérifier le temps total d'un parcours à vitesse constante.",
+        "Présenter sa démarche et vérifier le résultat."
       ],
       "niveaux": [
         {
           "id": "n1",
-          "titre": "Niveau 1 — Lire des coordonnées et fermer le contour",
-          "objectif": "Lire les coordonnées des points d'un contour sur un repère quadrillé, repérer les erreurs d'un programme Codablock et le corriger pour fermer le trajet.",
-          "consigne": "Ouvre Le drone de ronde. Mission 1 « Fermer le contour » : lis les coordonnées des points A, B, … sur le plan, repère les blocs erronés, corrige le programme Codablock pour que le trajet A → B → … → A soit fermé, puis exécute et vérifie.",
+          "titre": "Niveau 1 — Repasser en bleu",
+          "objectif": "Corriger un programme Codablock pour qu'un drone de surveillance suive le trajet rouge (0,0)→(3,0)→(3,3)→(6,3), puis ajouter les blocs pour revenir en repassant en bleu par les points de contrôle bleus.",
+          "consigne": "Ouvre Repasser en bleu. Observe la grille 6×6, le trajet rouge et les points bleus. Corrige les coordonnées manquantes des lignes 2 et 3 du programme Codablock, puis ajoute les blocs non assemblés (stylo et déplacements) pour que le drone de surveillance revienne au départ, de (6,3) à (0,0), en repassant en bleu par les points bleus. Exécute et vérifie que l'aller reste rouge et que le retour est bleu.",
           "activites": [
-            "1CAP_Ma_DroneRonde_Sim"
+            "1CAP_Ma_RepasserEnBleu_Sim"
           ]
         },
         {
           "id": "n2",
-          "titre": "Niveau 2 — Vitesse constante et temps de ronde",
-          "objectif": "Utiliser l'échelle du plan et la relation t = d ÷ v pour calculer les durées de chaque étape, puis le temps total de la ronde.",
-          "consigne": "Poursuis avec la Mission 2 « Vitesse constante » : à l'échelle du plan (30 px = 5 m), calcule la distance de chaque étape, déduis-en la durée avec t = d ÷ v pour une vitesse de 20 px/s, puis additionne pour obtenir le temps total. Le Défi « 5 m/s et aire » est un prolongement facultatif : l'aire relève de la Géométrie et n'est pas évaluée ici.",
+          "titre": "Niveau 2 — Le drone de ronde",
+          "objectif": "Lire les coordonnées d'un contour fermé, corriger un programme Codablock pour fermer la ronde, régler les durées pour garder une vitesse constante et calculer le temps total.",
+          "consigne": "Ouvre Le drone de ronde. Mission 1 « Fermer le contour » : lis les coordonnées A, B, … sur le plan, repère les blocs erronés, corrige le programme Codablock pour que le trajet A → B → … → A soit fermé, puis exécute et vérifie. Mission 2 « Vitesse constante » : à l'échelle du plan (30 px = 5 m), calcule la distance de chaque étape, déduis-en la durée avec t = d ÷ v pour une vitesse de 20 px/s, puis additionne pour obtenir le temps total. Le Défi « 5 m/s et aire » est un prolongement facultatif : l'aire relève de la Géométrie et n'est pas évaluée ici.",
           "activites": [
             "1CAP_Ma_DroneRonde_Sim"
           ]

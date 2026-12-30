@@ -61,8 +61,8 @@
     }
   ],
   "total": {
-    "simulations": 38,
-    "octets": 5744301
+    "simulations": 39,
+    "octets": 5813968
   },
   "simulations": [
     {
@@ -277,6 +277,37 @@
       "mtime": "2026-08-26",
       "vignette": "assets/vignettes/1CAP_Ma_SpeedMaths_Sim.webp",
       "source": "Simulations/PUBLICATION_GITHUB/1CAP_Ma_SpeedMaths_Sim.html",
+      "version": null
+    },
+    {
+      "id": "1CAP_Ma_RepasserEnBleu_Sim",
+      "fichier": "1CAP_Ma_RepasserEnBleu_Sim.html",
+      "fichier_public": "1cap-repasser-en-bleu.html",
+      "href": "simulations/1cap-repasser-en-bleu.html",
+      "titre": "Repasser en bleu",
+      "theme": "Algorithmique",
+      "description": "Corriger un programme Codablock pour qu'un drone de surveillance suive un trajet rouge sur une grille 6×6, puis repasser en bleu le retour par les points de contrôle bleus.",
+      "tags": [
+        "Coordonnées",
+        "Grille",
+        "Codablock",
+        "Séquence",
+        "Drone",
+        "Repérage"
+      ],
+      "niveau": "1CAP",
+      "niveau_libelle": "CAP 1re année",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 69667,
+      "sha256": "f93171bb2716a716ba08401455c0be942a863043e623495a19e45feaaf07df48",
+      "mtime": "2026-12-30",
+      "vignette": "assets/vignettes/1CAP_Ma_RepasserEnBleu_Sim.webp",
+      "source": "_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_RepasserEnBleu_Sim.html",
       "version": null
     },
     {

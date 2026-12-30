@@ -677,6 +677,23 @@
       "marque": "",
       "source": "_Terminale BP/Maths/HORS PROGRAMMES/Fonctions_exponentielles_et_logarithme_decimal/simulation/TermBP_Ma_BacPlusLogExpBase10_Sim.html",
       "fichier_public": "termbp-bac-plus-log-exp-base-10.html"
+    },
+    {
+      "fichier": "1CAP_Ma_RepasserEnBleu_Sim.html",
+      "titre": "Repasser en bleu",
+      "theme": "Algorithmique",
+      "description": "Corriger un programme Codablock pour qu'un drone de surveillance suive un trajet rouge sur une grille 6×6, puis repasser en bleu le retour par les points de contrôle bleus.",
+      "tags": [
+        "Coordonnées",
+        "Grille",
+        "Codablock",
+        "Séquence",
+        "Drone",
+        "Repérage"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_RepasserEnBleu_Sim.html",
+      "fichier_public": "1cap-repasser-en-bleu.html"
     }
   ]
 }

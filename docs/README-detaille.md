@@ -20,7 +20,7 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
   - D1 « Passage à l'algèbre » : priorités de calcul, relatifs, fractions, substitution, égalités et équations, mise en équation ;
   - D2 « Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000 » : décalage de virgule, ordres de grandeur, puissances de 10, applications aux unités et à la chimie ;
   - D3 « Grandeurs, unités et conversions » : distinguer grandeur, unité et valeur ; symboles et unités usuelles ; préfixes ; conversions simples et composées ; cohérence et ordre de grandeur.
-- **38 activités interactives** (36 simulations et 2 évaluations) de la sélection, dont Fonctions Partie 1 dans sa version la plus récente (v11GLM53). Chaque simulation s'ouvre dans un nouvel onglet et fonctionne en ligne ; elle peut aussi être téléchargée pour travailler hors connexion.
+- **39 activités interactives** (37 simulations et 2 évaluations) de la sélection, dont Fonctions Partie 1 dans sa version la plus récente (v11GLM53). Chaque simulation s'ouvre dans un nouvel onglet et fonctionne en ligne ; elle peut aussi être téléchargée pour travailler hors connexion.
 - **9 ressources générales** (hors parcours) : 6 activités — NOVA, TRIAGE, Menteurs & probabilités, Douane bayésienne, Jeu de la vie, Probabilités conditionnelles — révisions — et 3 outils — boulier soroban, règle à calcul (manuel interactif et missions). Page dédiée, sans classe ni chapitre ; 4 d'entre elles chargent des polices Google Fonts de façon facultative (sans réseau, polices système).
 - **29 simulations à venir** (hors parcours) : une page « Simulations à venir » présente les emplacements réservés aux simulations non encore publiées, par classe et par matière — objectifs, capacités et connaissances, sans lien de simulation. Ces emplacements ne sont pas jouables et aucune date de publication n'est annoncée ; voir la section dédiée ci-dessous.
 - **Espace enseignant sans login** : l'application locale [Analyse des évaluations](../enseignant/analyse-evaluations.html) est déployée sur le site ; les diagnostics exportent le format de copie qu'elle sait analyser (profil, positionnement, évolution, assistant LLM optionnel).
@@ -62,7 +62,7 @@ Le portail et les diagnostics n'utilisent ni cookie de suivi, ni traceur, ni req
     simulations-a-venir.html           emplacements réservés aux simulations non encore publiées (inactifs)
     chapitres/<id>.html                page d'un chapitre : prérequis, niveaux, activités, compétences
     diagnostics/<slug>.html            page d'un diagnostic : test, résultats, export
-    simulations/*.html                 les 38 simulations publiées sous noms propres (sources non modifiées)
+    simulations/*.html                 les 39 simulations publiées sous noms propres (sources non modifiées)
     simulations/pictos/*.svg           9 pictogrammes GHS utilisés par la simulation Chimie CAP
     ressources/*.html                  les 9 ressources générales (copies des sources, remplacements locaux)
     enseignant/index.html              espace enseignant (mode d'emploi)
@@ -92,14 +92,15 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
 
 ### Sources des simulations
 
-- La **sélection publiée** est la liste des 38 activités de <code>outils/catalogue.json</code> ; par défaut le build prend leur fichier à la racine de :
+- La **sélection publiée** est la liste des 39 activités de <code>outils/catalogue.json</code> ; par défaut le build prend leur fichier à la racine de :
   /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
   Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
 - Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom public propre <code>2bp-fonctions-lecture-graphique.html</code>.
 - La simulation **2CAP Automatismes** pointe la version validée <code>_2CAP/Maths/Automatismes/simulation/2CAP_Ma_Automatismes_CalculMental_Sim.html</code> (six modules d'entraînement, ancienne qualité « à refaire » remplacée le 28/12) tout en conservant l'identifiant interne <code>2CAP_Ma_Automatismes_Sim</code> utilisé par les diagnostics et la vignette. L'ancien simulateur « ×10 ×100 ×1000 » n'est plus publié ; son ancienne URL est retirée.
 - La simulation **Multiplication rapide — méthode des cercles** (chapitre 1CAP Automatismes, nouveau niveau 2) reprend à l'identique la version GOOD <code>Simulations/GOOD/GitHub20260825/GOOD_maths_CAP-Automatismes_SPEEDMATH_G_Qwen_html_20260823_oy6e7l0fk.html</code> (38 239 o), copiée dans <code>PUBLICATION_GITHUB/1CAP_Ma_SpeedMaths_Sim.html</code> et <code>_1CAP/Maths/Automatismes/simulation/1CAP_Ma_SpeedMaths_Sim.html</code>. La source n'est pas modifiée : elle conserve son interface néon d'origine (le chapitre, la carte et la vignette restent en thème B).
 - Les simulations **Monty Hall** et **Chevalier de Méré** (chapitre Fluctuations d'échantillonnage) et **Statistique à une variable** (chapitre 2nde BP) pointent leurs sources dans <code>_Seconde BP/Maths/</code> : <code>Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_MontyHall.html</code>, <code>Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_ChevalierMere.html</code> et <code>Statistique_a_une_variable/simulation/2BP_Ma_StatistiqueVariable_Sim.html</code>. Elles ne figurent pas dans PUBLICATION_GITHUB et les sources ne sont pas modifiées.
-- Les simulations **Proportionnalité et pourcentages** (chapitre 1CAP Proportionnalité, niveaux 1-2) et **Le drone de ronde** (chapitre 1CAP Coordonnées et algorithmique, niveaux 1-2) pointent respectivement <code>_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_Proportionnalite_Sim_v2.html</code> (v2 ; l'ancien fichier bad de 5 359 o n'est pas publié) et <code>_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_DroneRonde_Sim.html</code>.
+- Les simulations **Proportionnalité et pourcentages** (chapitre 1CAP Proportionnalité, niveaux 1-2) et **Le drone de ronde** (chapitre 1CAP Coordonnées et algorithmique, niveau 2 ; les missions 1 et 2 y sont réunies depuis task-50) pointent respectivement <code>_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_Proportionnalite_Sim_v2.html</code> (v2 ; l'ancien fichier bad de 5 359 o n'est pas publié) et <code>_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_DroneRonde_Sim.html</code>.
+- La simulation **Repasser en bleu** (chapitre 1CAP Coordonnées et algorithmique, niveau 1) pointe <code>_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_RepasserEnBleu_Sim.html</code>, publiée sous <code>1cap-repasser-en-bleu.html</code> : grille 6×6, trajet rouge (0,0)→(3,0)→(3,3)→(6,3), retour bleu par les points de contrôle, blocs Codablock (coordonnées, stylo, durées).
 - La simulation **Étude statistique** (chapitre 1CAP Statistique) pointe <code>_1CAP/Maths/Statistique_a_une_variable/simulation/1CAP_Ma_StatistiqueVariable_Sim.html</code> (source explicite, non copiée dans PUBLICATION_GITHUB), publiée sous <code>1cap-etude-statistique.html</code>. Elle charge des polices Google Fonts de façon facultative et ne comporte pas de tableur interactif.
 - La simulation **2CAP Fonctions — Lire une courbe, pas à pas** pointe <code>_2CAP/Maths/Fonctions/simulation/2CAP_Ma_Fonctions_LectureGraphique_Sim.html</code> (chapitre 2CAP Fonctions, n1/n2 ; distincte des fonctions 2nde BP).
 - La simulation **Douane — vols sous contrôle** pointe <code>_2CAP/Maths/Probabilites/simulation/2CAP_Ma_Probabilites_Douane_Sim.html</code> (chapitre 2CAP Probabilités, n2/n3 ; données réelles Eurostat 2024 et contexte DIPA 2024, contrôles modélisés). Le chapitre 2CAP Probabilités réemploie en fréquences les simulations 2BP **Anniversaires**, **Monty Hall** et **Chevalier de Méré** (sources <code>_Seconde BP/Maths/</code> inchangées).
@@ -117,6 +118,7 @@ Les sources gardent leur nomenclature (niveau, matière, séquence, livrable) ; 
 | 1CAP_Ma_Automatismes_Eval.html | 1cap-automatismes-maths-evaluation.html |
 | 1CAP_Ma_SpeedMaths_Sim.html | 1cap-speedmaths-multiplication-rapide.html |
 | 1CAP_Ma_DroneRonde_Sim.html | 1cap-drone-de-ronde.html |
+| 1CAP_Ma_RepasserEnBleu_Sim.html | 1cap-repasser-en-bleu.html |
 | 1CAP_Ma_Proportionnalite_Sim.html | 1cap-proportionnalite-pourcentages.html |
 | 1CAP_Ma_StatistiqueVariable_Sim.html | 1cap-etude-statistique.html |
 | 1CAP_Ma_Fractions_Sim.html | 1cap-mission-fractions.html |
@@ -198,7 +200,7 @@ Les vignettes sont facultatives : si <code>assets/vignettes/&lt;id&gt;.webp</cod
 - Catalogue : <code>outils/ressources.json</code> (groupes Activités générales / Outils, titres, descriptions, tags, niveaux, sources, remplacements, astuces).
 - Sources : <code>Simulations/CANDIDATES Novembre 2026/</code> (NOVA, TRIAGE, Menteurs & probabilités, Douane bayésienne, Jeu de la vie, Probas conditionnelles — révisions) et <code>Simulations/GOOD/</code> (Boulier, Règle à calcul 01 et 02), relatives à la racine LycéePro.
 - Le build copie chaque source dans <code>ressources/&lt;fichier&gt;</code> en appliquant les remplacements éventuels (Douane : CDN Tailwind → <code>assets/vendor/tailwind-play.js</code>), génère <code>data/ressources.json</code> et <code>ressources.html</code>. Les vignettes sont <code>assets/vignettes/ressources/&lt;id&gt;.webp</code> (720×450), sinon le visuel de repli s'affiche.
-- À ne pas confondre avec les 38 activités du parcours : les ressources générales ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics.
+- À ne pas confondre avec les 39 activités du parcours : les ressources générales ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics.
 
 ### Application Analyse des évaluations
 

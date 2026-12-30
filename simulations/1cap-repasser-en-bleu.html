@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Repasser en bleu — 1CAP · Maths · Algorithmique et programmation</title>
+<meta name="description" content="Repasser en bleu : activité 1CAP d'algorithmique. Corrige un programme Codablock pour qu'un drone de surveillance suive un trajet rouge sur une grille 6×6, puis revienne en repassant en bleu par les points de contrôle.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=">
+<style>
+/* Thème B — Affiche éditoriale : blanc, noir, vermillon (#ff5a36 / #b3260e),
+   coins carrés, aucune ombre. Les accents bleus servent au trajet du drone
+   (trace #003fff) et restent doublés par des libellés explicites. */
+:root {
+  --blanc: #ffffff;
+  --encre: #111111;
+  --texte: #111111;
+  --doux: #555555;
+  --gris: #f3f3f3;
+  --gris-2: #e7e7e7;
+  --vermillon: #b3260e;
+  --vermillon-vif: #ff5a36;
+  --vermillon-clair: #ffece6;
+  --bleu: #003fff;
+  --bleu-fonce: #002bb3;
+  --bleu-clair: #eef3ff;
+  --trait: rgba(17, 17, 17, 0.22);
+  --trait-fort: rgba(17, 17, 17, 0.6);
+  --police-titre: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --police-texte: "Fira Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --largeur: 1240px;
+  --gouttiere: clamp(16px, 4vw, 40px);
+  --focus: #003fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.55;
+}
+h1, h2, h3, p, ul, ol, figure { margin-top: 0; }
+p { margin-bottom: 0.7em; }
+a { color: var(--vermillon); text-underline-offset: 3px; }
+a:hover { color: var(--encre); }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button { font: inherit; }
+.mono { font-family: var(--police-mono); }
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.conteneur { width: 100%; max-width: var(--largeur); margin-inline: auto; padding-inline: var(--gouttiere); }
+
+/* Lien d'évitement */
+.lien-evitement {
+  position: absolute; left: 12px; top: -60px; z-index: 20;
+  padding: 10px 14px; background: var(--encre); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.lien-evitement:focus { top: 12px; color: #fff; }
+
+/* En-tête */
+.entete { border-bottom: 2px solid var(--encre); background: var(--blanc); }
+.entete__barre { padding-block: 12px; border-bottom: 1px solid var(--trait); }
+.marque { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0; }
+.marque__nom { font-family: var(--police-titre); font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; text-transform: uppercase; }
+.marque__sous { font-family: var(--police-mono); font-size: 0.72rem; color: var(--doux); }
+.entete__corps { padding-block: clamp(22px, 4vw, 44px); }
+.surtitre {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 10px; font-size: 0.76rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--doux);
+}
+.surtitre__trait { display: inline-block; width: 22px; height: 4px; background: var(--vermillon-vif); flex: none; }
+.titre {
+  margin: 0 0 12px;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7.5vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.titre em { font-style: normal; color: var(--bleu); -webkit-text-decoration: underline; text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.06em; }
+.chapeau { max-width: 72ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.reperes {
+  display: flex; flex-wrap: wrap; gap: 0;
+  list-style: none; padding: 0; margin: 20px 0 0;
+  border-top: 1px solid var(--trait-fort);
+}
+.reperes li {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 9px 20px 9px 0; margin-right: 20px;
+  border-right: 1px solid var(--trait);
+}
+.reperes li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.reperes span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--doux); }
+.reperes strong { font-family: var(--police-mono); font-size: 0.86rem; }
+
+/* Contenu */
+main { padding-bottom: 32px; }
+main:focus { outline: none; }
+.consigne {
+  max-width: 92ch; margin-top: 22px; padding: 14px 18px 6px;
+  border-left: 8px solid var(--vermillon-vif); background: var(--gris);
+}
+.consigne h2 {
+  font-family: var(--police-titre); font-size: 1.05rem; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
+}
+.consigne p { font-size: 0.98rem; }
+.consigne p:last-child { margin-bottom: 8px; }
+
+.atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 22px; align-items: start;
+  margin-top: 26px;
+}
+.carte { min-width: 0; border: 2px solid var(--encre); background: var(--blanc); }
+.carte__entete {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 4px 16px;
+  padding: 14px 16px 11px; border-bottom: 1px solid var(--trait-fort);
+}
+.carte__entete h2, .carte__entete h3 {
+  margin: 0; font-family: var(--police-titre);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.05;
+}
+.carte__note { margin: 0; font-size: 0.77rem; color: var(--doux); max-width: 58ch; }
+.carte__note strong { color: var(--encre); }
+
+/* Grille SVG */
+.plan { padding: clamp(6px, 1.5vw, 14px) clamp(6px, 1.5vw, 14px) 0; }
+#grille { display: block; width: 100%; height: auto; max-width: 100%; }
+.grille { stroke: #cfcfcf; stroke-width: 1; }
+.axe { stroke: #111111; stroke-width: 2.2; }
+.axe-fleche { fill: #111111; }
+.graduation { fill: #333333; font-family: var(--police-mono); font-size: 14px; font-weight: 700; }
+.axe-nom { fill: #111111; font-family: var(--police-mono); font-size: 17px; font-weight: 700; }
+.trajet-rouge { fill: none; stroke: #c81e1e; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.trace-bleue { fill: none; stroke: #003fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.trace-fautive { fill: none; stroke: #b45309; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 9 7; }
+.point { cursor: pointer; }
+.point__zone { fill: transparent; pointer-events: all; }
+#drone { pointer-events: none; }
+.point__halo { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+.point__pastille { fill: #003fff; stroke: #ffffff; stroke-width: 2.5; }
+.point__label {
+  fill: #111111; font-family: var(--police-texte); font-size: 15px; font-weight: 700;
+  paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+}
+.point:hover .point__pastille { fill: #002bb3; }
+.point:focus { outline: none; }
+.point:focus .point__halo { stroke: #111111; stroke-width: 2.5; stroke-dasharray: 4 3; }
+.drone__bras { fill: none; stroke: #111111; stroke-width: 2; stroke-linecap: round; }
+.drone__lien { stroke: #111111; stroke-width: 1.5; stroke-dasharray: 2 2; }
+.drone__rotor { fill: #ffffff; stroke: #111111; stroke-width: 2; }
+.drone__corps { fill: #111111; stroke: #ffffff; stroke-width: 1.4; }
+.drone__objectif { fill: #ffffff; }
+
+.legende {
+  display: flex; flex-wrap: wrap; gap: 7px 16px;
+  list-style: none; margin: 0; padding: 4px 16px 0;
+  font-size: 0.8rem;
+}
+.legende li { display: inline-flex; align-items: center; gap: 7px; }
+.legende__trait { display: inline-block; width: 28px; height: 5px; flex: none; }
+.legende__trait--rouge { background: #c81e1e; height: 9px; }
+.legende__trait--bleu { background: #003fff; }
+.legende__trait--fautif { height: 4px; background: repeating-linear-gradient(90deg, #b45309 0 7px, transparent 7px 11px); }
+.legende__point { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #003fff; border: 2px solid #ffffff; box-sizing: content-box; }
+.lecture, .etat {
+  margin: 10px 16px 0; padding-top: 8px; border-top: 1px solid var(--trait);
+  font-size: 0.86rem;
+}
+.lecture { color: var(--encre); }
+.etat { margin-top: 4px; font-family: var(--police-mono); font-size: 0.8rem; border-top: 0; }
+.etat strong { font-weight: 700; }
+.convention { margin: 10px 16px 13px; font-size: 0.76rem; color: var(--doux); }
+
+/* Programme */
+.carte--programme { scroll-margin-top: 12px; }
+.programme { padding: 12px 16px 0; }
+.liste-programme {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.bloc {
+  position: relative; min-width: 0;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px;
+  padding: 8px 10px; border: 1px solid var(--trait-fort); border-left: 6px solid #999;
+  background: var(--blanc);
+}
+.bloc--glisser { border-left-color: var(--vermillon-vif); }
+.bloc--stylo { border-left-color: var(--bleu); }
+.bloc--attendre { border-left-color: #777777; }
+.bloc--fixe { background: #fafafa; }
+.bloc--actif { outline: 3px solid var(--vermillon-vif); outline-offset: 2px; background: #fff8f4; }
+.bloc__num { flex: none; min-width: 1.5em; font-family: var(--police-mono); font-size: 0.82rem; font-weight: 700; color: var(--doux); }
+.bloc__badge {
+  flex: none; border: 1px solid var(--encre); padding: 1px 5px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.bloc__badge--saisie { border-color: var(--vermillon); color: var(--vermillon); }
+.bloc__corps { flex: 1 1 12em; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.bloc__texte { font-size: 0.93rem; }
+.bloc__texte strong { font-family: var(--police-mono); font-size: 0.9rem; }
+.bloc__axe { font-family: var(--police-mono); font-size: 0.84rem; font-weight: 700; color: var(--doux); }
+.bloc__virgule { color: var(--doux); }
+.champ__saisie {
+  width: 2.6em; min-height: 42px; padding: 4px 5px;
+  border: 2px solid var(--encre); background: var(--blanc); color: var(--encre);
+  font-family: var(--police-mono); font-size: 1rem; font-weight: 700; text-align: center;
+}
+.champ__saisie:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.champ__saisie[aria-invalid="true"] { border-color: var(--vermillon); background: var(--vermillon-clair); }
+.bloc__actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.bloc__actions .btn { min-height: 38px; }
+.depot-avant::before, .depot-apres::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px;
+  background: var(--vermillon-vif); z-index: 2;
+}
+.depot-avant::before { top: -6px; }
+.depot-apres::after { bottom: -6px; }
+.aide-ligne { margin: 10px 16px 0; font-size: 0.8rem; color: var(--doux); }
+
+.palette-bloc { margin: 14px 16px 0; padding-top: 12px; border-top: 1px solid var(--trait-fort); }
+.palette-bloc h3 { margin-bottom: 3px; font-family: var(--police-titre); font-size: 1.08rem; font-weight: 800; }
+.palette-note { font-size: 0.8rem; color: var(--doux); margin-bottom: 9px; }
+.palette {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 8px;
+}
+.palette__item { min-width: 0; }
+.palette__bloc {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; min-height: 62px; padding: 8px 10px;
+  border: 1px solid var(--encre); border-left: 6px solid var(--vermillon-vif);
+  background: var(--blanc); color: var(--encre); text-align: left; cursor: pointer;
+}
+.palette__bloc--stylo { border-left-color: var(--bleu); }
+.palette__bloc--attendre { border-left-color: #777777; }
+.palette__bloc:hover { background: #fff7f4; }
+.palette__bloc-texte { font-size: 0.87rem; font-weight: 700; overflow-wrap: anywhere; }
+.palette__ajout { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--doux); }
+.palette__vide { font-size: 0.84rem; color: var(--doux); border: 1px dashed var(--trait-fort); padding: 10px 12px; }
+
+.vitesse { margin: 16px 16px 0; padding: 9px 12px 11px; border: 1px solid var(--trait-fort); }
+.vitesse legend { padding: 0 5px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.vitesse__options { display: flex; flex-wrap: wrap; gap: 6px; }
+.vitesse__option {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 6px 11px; border: 1px solid var(--encre); background: var(--blanc); cursor: pointer;
+  font-size: 0.86rem; font-weight: 700;
+}
+.vitesse__option input { width: 18px; height: 18px; margin: 0; accent-color: var(--vermillon); }
+.vitesse__option--active { background: var(--encre); color: #ffffff; }
+.vitesse__option--active input { accent-color: var(--vermillon-vif); }
+.vitesse__option:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.vitesse-note { margin: 6px 16px 0; font-size: 0.75rem; color: var(--doux); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 16px 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 46px; padding: 9px 14px;
+  border: 2px solid var(--encre); background: var(--blanc); color: var(--encre);
+  font-size: 0.9rem; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: var(--gris); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.btn--principal { background: var(--vermillon-vif); border-color: var(--encre); color: var(--encre); }
+.btn--principal:hover:not(:disabled) { background: #ff6b4a; }
+.btn--mini { min-height: 38px; padding: 5px 8px; font-size: 0.74rem; font-weight: 700; }
+.btn--discret { background: var(--blanc); }
+
+.feedback {
+  margin: 12px 16px 0; padding: 12px 14px;
+  border: 2px solid var(--trait-fort); border-left-width: 8px;
+  background: var(--blanc);
+}
+.feedback[data-etat=""] { margin: 0; padding: 0; border: 0; }
+.feedback[data-etat="erreur"] { border-color: var(--vermillon); border-left-color: var(--vermillon); background: #fff5f1; }
+.feedback[data-etat="succes"] { border-color: var(--bleu); border-left-color: var(--bleu); background: var(--bleu-clair); }
+.feedback__entete { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.feedback__icone {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 26px; height: 26px; border: 2px solid var(--encre); font-weight: 800;
+}
+.feedback__titre { margin: 0; font-family: var(--police-titre); font-size: 1.1rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+.feedback[data-etat="erreur"] .feedback__titre { color: var(--vermillon); }
+.feedback[data-etat="succes"] .feedback__titre { color: var(--bleu-fonce); }
+.feedback__message { margin: 0 0 8px; font-size: 0.95rem; }
+.feedback__liste { margin: 0; padding-left: 1.15em; font-size: 0.9rem; }
+.feedback__liste li { margin-bottom: 4px; }
+.feedback__liste--bilan li::marker { color: var(--bleu-fonce); }
+.feedback__actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.feedback__actions:empty { display: none; }
+
+.aide-panneau { margin: 12px 16px 16px; padding: 14px; border: 2px solid var(--encre); background: var(--gris); }
+.aide-panneau h3 { margin-bottom: 6px; font-family: var(--police-titre); font-size: 1.25rem; font-weight: 800; }
+.aide-panneau p, .aide-panneau li { font-size: 0.88rem; }
+.aide-panneau ul { margin: 0 0 8px; padding-left: 1.15em; }
+.aide-panneau li { margin-bottom: 4px; }
+
+.pied { border-top: 2px solid var(--encre); padding-block: 16px; }
+.pied__int { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: flex-start; }
+.pied p { margin: 0; font-size: 0.78rem; color: var(--doux); }
+.pied__nom { font-weight: 700; color: var(--encre) !important; }
+
+@media (max-width: 980px) {
+  .atelier { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .actions .btn { flex: 1 1 auto; }
+  .bloc__actions { margin-left: 0; width: 100%; }
+  .bloc__actions .btn { flex: 1 1 auto; }
+  .carte__entete { padding: 12px 12px 9px; }
+  .programme { padding-inline: 12px; }
+  .legende, .lecture, .convention, .aide-ligne, .palette-bloc, .vitesse, .vitesse-note, .actions, .feedback, .aide-panneau { margin-left: 12px; margin-right: 12px; }
+  .palette-bloc { padding-top: 10px; }
+}
+@media (max-width: 380px) {
+  .palette { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body id="haut">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <p class="marque"><span class="marque__nom">Surveillance</span><span class="marque__sous">Parcours · 1CAP</span></p>
+  </div>
+  <div class="conteneur entete__corps">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Mathématiques · Algorithmique et programmation</p>
+    <h1 class="titre">Repasser en <em>bleu</em></h1>
+    <p class="chapeau">Le drone de surveillance doit suivre les segments rouges, puis revenir en repassant en bleu par les points de contrôle.</p>
+    <ul class="reperes" aria-label="Repères de l’activité">
+      <li><span>Classe</span><strong>1CAP</strong></li>
+      <li><span>Grille</span><strong>6 × 6</strong></li>
+      <li><span>Coordonnées</span><strong>(x, y)</strong></li>
+      <li><span>But</span><strong>aller rouge, retour bleu</strong></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <noscript>
+    <p class="consigne">Cette activité interactive nécessite JavaScript pour fonctionner.</p>
+  </noscript>
+
+  <section class="consigne" aria-labelledby="titre-consigne">
+    <h2 id="titre-consigne">Consigne</h2>
+    <p>Observe la grille 6×6, le trajet rouge et les points bleus. Corrige les coordonnées manquantes des lignes 2 et 3 du programme Codablock, puis ajoute les blocs non assemblés (stylo et déplacements) pour que le drone de surveillance revienne au départ, de (6,3) à (0,0), en repassant en bleu par les points de contrôle. Exécute et vérifie que l’aller reste rouge et que le retour est bleu.</p>
+  </section>
+
+  <div class="atelier">
+    <section class="carte carte--plan" aria-labelledby="titre-plan">
+      <div class="carte__entete">
+        <h2 id="titre-plan">Grille de surveillance</h2>
+        <p class="carte__note">Origine (0,0) en haut à gauche · x vers la droite · y vers le bas</p>
+      </div>
+      <div class="plan">
+        <svg id="grille" viewBox="0 0 510 500" role="group" aria-labelledby="grille-titre grille-desc" preserveAspectRatio="xMidYMid meet">
+          <title id="grille-titre">Grille 6 × 6 du trajet du drone</title>
+          <desc id="grille-desc">Grille numérotée de 0 à 6 en abscisse (x vers la droite) et de 0 à 6 en ordonnée (y vers le bas). L’origine (0,0) est en haut à gauche. Le trajet rouge relie (0,0), (3,0), (3,3) et (6,3). Quatre points bleus marquent le départ (0,0), deux points de contrôle (3,0) et (3,3), et l’arrivée (6,3). Le drone part de (0,0), stylo en position haute.</desc>
+          <g id="calque-grille" aria-hidden="true"></g>
+          <g id="calque-axes" aria-hidden="true"></g>
+          <polyline class="trajet-rouge" points="80,84 254,84 254,258 428,258" aria-hidden="true"></polyline>
+          <polyline id="trace-fautive" class="trace-fautive" points="" style="display:none" aria-hidden="true"></polyline>
+          <g id="trace-bleue" class="trace-bleue" aria-hidden="true"></g>
+          <g id="calque-points"></g>
+          <g id="drone" transform="translate(80 84)" aria-hidden="true" focusable="false">
+            <line class="drone__lien" x1="0" y1="0" x2="0" y2="-14"></line>
+            <g transform="translate(0 -14)">
+              <line class="drone__bras" x1="-13" y1="-7" x2="13" y2="-7"></line>
+              <line class="drone__bras" x1="-13" y1="6" x2="13" y2="6"></line>
+              <line class="drone__bras" x1="-13" y1="-7" x2="-13" y2="6"></line>
+              <line class="drone__bras" x1="13" y1="-7" x2="13" y2="6"></line>
+              <circle class="drone__rotor" cx="-13" cy="-7" r="4.5"></circle>
+              <circle class="drone__rotor" cx="13" cy="-7" r="4.5"></circle>
+              <circle class="drone__rotor" cx="-13" cy="6" r="4.5"></circle>
+              <circle class="drone__rotor" cx="13" cy="6" r="4.5"></circle>
+              <rect class="drone__corps" x="-6" y="-4.5" width="12" height="9" rx="3"></rect>
+              <circle class="drone__objectif" cx="0" cy="0" r="2"></circle>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <ul class="legende" aria-label="Légende de la grille">
+        <li><span class="legende__trait legende__trait--rouge" aria-hidden="true"></span>Trajet rouge (aller)</li>
+        <li><span class="legende__trait legende__trait--bleu" aria-hidden="true"></span>Trace bleue (stylo bas)</li>
+        <li><span class="legende__point" aria-hidden="true"></span>Point bleu de contrôle</li>
+        <li id="legende-fautive" hidden><span class="legende__trait legende__trait--fautif" aria-hidden="true"></span>Tracé essayé (pointillés)</li>
+      </ul>
+      <p class="lecture" id="lecture-point" aria-live="polite">Sélectionne un point bleu pour lire ses coordonnées.</p>
+      <p class="etat" id="etat-drone" aria-live="polite">Drone : (0,0) · Stylo : haut</p>
+      <p class="convention">Convention : origine (0,0) en haut à gauche, x vers la droite, y vers le bas.</p>
+    </section>
+
+    <section class="carte carte--programme" aria-labelledby="titre-programme">
+      <div class="carte__entete">
+        <h2 id="titre-programme" tabindex="-1">Programme Codablock</h2>
+        <p class="carte__note">Lignes 1 à 4 fixes · coordonnées des lignes 2 et 3 à compléter · retour à assembler</p>
+      </div>
+      <div class="programme">
+        <ol class="liste-programme" id="liste-programme" aria-label="Programme du drone, dans l’ordre d’exécution" aria-describedby="aide-programme"></ol>
+      </div>
+      <p class="aide-ligne" id="aide-programme">Saisis des nombres entiers de 0 à 6 dans les champs des lignes 2 et 3. Le stylo en position bas laisse une trace bleue. Utilise les boutons pour organiser les blocs.</p>
+
+      <aside class="palette-bloc" aria-labelledby="titre-palette">
+        <h3 id="titre-palette">Blocs à assembler</h3>
+        <p class="palette-note" id="aide-palette">Clique sur un bloc pour l’ajouter au programme, ou glisse-le dans la liste. Chaque bloc ne peut être utilisé qu’une fois.</p>
+        <ul class="palette" id="palette" aria-label="Blocs Codablock à assembler" aria-describedby="aide-palette"></ul>
+        <p class="palette__vide" id="palette-vide" hidden>Tous les blocs disponibles sont dans le programme.</p>
+      </aside>
+
+      <fieldset class="vitesse" aria-describedby="vitesse-note">
+        <legend>Vitesse d’animation</legend>
+        <div class="vitesse__options">
+          <label class="vitesse__option" for="vitesse-1"><input type="radio" name="vitesse" id="vitesse-1" value="1" checked><span>1×</span></label>
+          <label class="vitesse__option" for="vitesse-2"><input type="radio" name="vitesse" id="vitesse-2" value="2"><span>2×</span></label>
+          <label class="vitesse__option" for="vitesse-instantane"><input type="radio" name="vitesse" id="vitesse-instantane" value="0"><span>Instantané</span></label>
+        </div>
+      </fieldset>
+      <p class="vitesse-note" id="vitesse-note">1× : 1 s par glissement. Pour réduire les animations, choisis « Instantané » (ou 2×).</p>
+
+      <div class="actions" role="group" aria-label="Commandes du programme">
+        <button type="button" class="btn btn--principal" id="btn-executer">Exécuter</button>
+        <button type="button" class="btn" id="btn-pas">Pas à pas</button>
+        <button type="button" class="btn" id="btn-suivant" disabled>Bloc suivant</button>
+        <button type="button" class="btn btn--discret" id="btn-reinit">Réinitialiser</button>
+        <button type="button" class="btn" id="btn-aide" aria-expanded="false" aria-controls="panneau-aide">Aide</button>
+      </div>
+
+      <div class="feedback" id="feedback" data-etat="">
+        <div id="feedback-message" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="feedback__actions" id="feedback-actions"></div>
+      </div>
+
+      <section class="aide-panneau" id="panneau-aide" aria-labelledby="titre-aide" hidden>
+        <h3 id="titre-aide">Aide</h3>
+        <p>Le drone part de (0,0), stylo en position haut. Les quatre premiers glissements (lignes 1 à 4) doivent suivre le trajet rouge, sans écrire. Complète les coordonnées des lignes 2 et 3 en les lisant sur la grille.</p>
+        <p>Pour le retour, ajoute les blocs de la palette dans le bon ordre. Le stylo en position bas laisse une trace bleue : il doit être baissé après l’arrivée de l’aller, puis relevé à la fin. Les blocs « attendre 1 s » n’ont pas d’effet sur le trajet.</p>
+        <ul>
+          <li><strong>Ajouter un bloc :</strong> clique sur un bloc de la palette ou glisse-le dans le programme.</li>
+          <li><strong>Réorganiser :</strong> utilise « Monter » et « Descendre », ou glisse un bloc.</li>
+          <li><strong>Supprimer :</strong> le bloc retourne dans la palette.</li>
+          <li><strong>Exécuter :</strong> lance l’animation en entier. <strong>Pas à pas</strong> ou <strong>Bloc suivant</strong> exécutent un bloc à la fois.</li>
+          <li><strong>Vitesse :</strong> 1×, 2× ou Instantané. Le contrôle est le même.</li>
+        </ul>
+        <p>Si une coordonnée est vide ou hors de la grille, le drone ne bouge pas et un message te guide. Un programme de réussite comporte 7 glissements de 1 s (4 à l’aller, 3 au retour), hors blocs d’attente.</p>
+      </section>
+    </section>
+  </div>
+
+  <p class="sr-only" id="annonces" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied__int">
+    <p class="pied__nom">Repasser en bleu — 1CAP · Mathématiques</p>
+    <div>
+      <p>Algorithmique et programmation</p>
+      <p>Activité autonome · aucune donnée envoyée · aucune ressource externe</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================================================================
+     Données de référence
+     ====================================================================== */
+  var CELL = 58;
+  var OX = 80;
+  var OY = 84;
+
+  var POINTS = [
+    { x: 0, y: 0, court: 'Départ', nom: 'Point de départ', detail: 'le drone commence ici, stylo en position haute', lecture: 'Point bleu de départ (0,0) : le drone commence ici, stylo en position haute.' },
+    { x: 3, y: 0, court: 'Contrôle', nom: 'Point de contrôle', detail: 'premier point de contrôle de l’aller', lecture: 'Point bleu de contrôle (3,0) : premier point de contrôle de l’aller.' },
+    { x: 3, y: 3, court: 'Contrôle', nom: 'Point de contrôle', detail: 'point de contrôle de l’aller et du retour', lecture: 'Point bleu de contrôle (3,3) : point de contrôle de l’aller et du retour.' },
+    { x: 6, y: 3, court: 'Arrivée', nom: 'Point d’arrivée', detail: 'arrivée de l’aller', lecture: 'Point bleu d’arrivée (6,3) : fin de l’aller, début du retour.' }
+  ];
+
+  var SOLUTION = [[0, 0], [3, 0], [3, 3], [6, 3], [3, 3], [3, 0], [0, 0]];
+
+  var MESSAGES = {
+    ligne2Vide: "Il manque la coordonnée de la ligne 2 (segment rouge horizontal).",
+    ligne3Vide: "Il manque la coordonnée de la ligne 3 (segment rouge vertical).",
+    ligne2Fausse: "La ligne 2 doit arriver en (3,0) pour suivre le segment rouge.",
+    ligne3Fausse: "La ligne 3 doit arriver en (3,3) pour suivre le segment vertical.",
+    ligneInvalide: function (n) { return 'La ligne ' + n + ' doit contenir un nombre entier entre 0 et 6.'; },
+    horsTrajet: "Le drone quitte le trajet rouge : vérifie les coordonnées.",
+    styloTropTot: "Le stylo est baissé avant l'arrivée : l'aller doit rester rouge.",
+    retourIncomplet: "Le drone doit revenir au départ en passant par les points bleus (3,3), (3,0), (0,0).",
+    retourSansStylo: "Le stylo n'est pas baissé : le retour ne laisse aucune trace bleue.",
+    styloResteBas: "Le stylo doit être relevé à la fin du programme.",
+    programmeIncomplet: "Le retour n'est pas complet : ajoute les blocs manquants de la palette.",
+    succes: "Repasser en bleu réussi : l'aller est rouge, le retour bleu passe par les points de contrôle et le drone est revenu au départ."
+  };
+
+  /* Blocs Codablock. Le stylo bas est préplacé en ligne 5 mais reste amovible. */
+  var BLOC_STYLO_BAS = { id: 'l5', type: 'stylo', pos: 'bas', amovible: true, preplace: true };
+  var PALETTE = [
+    { id: 'p-3-3', type: 'glisser', x: 3, y: 3, amovible: true },
+    { id: 'p-3-0', type: 'glisser', x: 3, y: 0, amovible: true },
+    { id: 'p-0-0', type: 'glisser', x: 0, y: 0, amovible: true },
+    { id: 'p-haut', type: 'stylo', pos: 'haut', amovible: true },
+    { id: 'p-attendre', type: 'attendre', duree: 1, amovible: true },
+    { id: 'p-0-3', type: 'glisser', x: 0, y: 3, amovible: true, distracteur: true },
+    { id: 'p-6-0', type: 'glisser', x: 6, y: 0, amovible: true, distracteur: true },
+    { id: 'p-3-6', type: 'glisser', x: 3, y: 6, amovible: true, distracteur: true },
+    BLOC_STYLO_BAS
+  ];
+
+  function programmeInitial() {
+    return [
+      { id: 'l1', type: 'glisser', x: 0, y: 0, fixe: true },
+      { id: 'l2', type: 'glisser', x: '', y: '', fixe: true, editable: true },
+      { id: 'l3', type: 'glisser', x: '', y: '', fixe: true, editable: true },
+      { id: 'l4', type: 'glisser', x: 6, y: 3, fixe: true },
+      BLOC_STYLO_BAS
+    ];
+  }
+
+  /* ======================================================================
+     Références DOM
+     ====================================================================== */
+  var svg = document.getElementById('grille');
+  var SVG_NS = svg.namespaceURI;
+  var $ = function (sel, racine) { return (racine || document).querySelector(sel); };
+  var $$ = function (sel, racine) { return Array.prototype.slice.call((racine || document).querySelectorAll(sel)); };
+
+  var liste = document.getElementById('liste-programme');
+  var paletteEl = document.getElementById('palette');
+  var paletteVide = document.getElementById('palette-vide');
+  var feedback = document.getElementById('feedback');
+  var feedbackMessage = document.getElementById('feedback-message');
+  var feedbackActions = document.getElementById('feedback-actions');
+  var etatDroneEl = document.getElementById('etat-drone');
+  var lectureEl = document.getElementById('lecture-point');
+  var annonces = document.getElementById('annonces');
+  var traceBleue = document.getElementById('trace-bleue');
+  var traceFautive = document.getElementById('trace-fautive');
+  var drone = document.getElementById('drone');
+  var legendeFautive = document.getElementById('legende-fautive');
+  var btnExecuter = document.getElementById('btn-executer');
+  var btnPas = document.getElementById('btn-pas');
+  var btnSuivant = document.getElementById('btn-suivant');
+  var btnReinit = document.getElementById('btn-reinit');
+  var btnAide = document.getElementById('btn-aide');
+  var panneauAide = document.getElementById('panneau-aide');
+  var radioVitesse = $$('input[name="vitesse"]');
+
+  /* ======================================================================
+     État de l'application
+     ====================================================================== */
+  var blocs = programmeInitial();
+  var etat = {
+    token: 0,
+    occupe: false,
+    mode: 'idle',
+    indexPas: 0,
+    pasFile: 0,
+    vitesse: 1,
+    position: { x: 0, y: 0 },
+    stylo: 'haut'
+  };
+  var glisser = null;
+
+  /* ======================================================================
+     Utilitaires
+     ====================================================================== */
+  function creer(tag, classe, texte) {
+    var el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texte !== undefined) el.textContent = texte;
+    return el;
+  }
+
+  function creerSvg(tag, attrs, texte) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (cle) { el.setAttribute(cle, attrs[cle]); });
+    }
+    if (texte !== undefined) el.textContent = texte;
+    return el;
+  }
+
+  function px(x) { return OX + x * CELL; }
+  function py(y) { return OY + y * CELL; }
+
+  function blocParId(id) {
+    for (var i = 0; i < blocs.length; i++) {
+      if (blocs[i].id === id) return blocs[i];
+    }
+    return null;
+  }
+
+  function libelleBloc(b) {
+    if (b.type === 'glisser') return 'glisser vers (' + b.x + ',' + b.y + ') en 1 s';
+    if (b.type === 'stylo') return 'stylo en position ' + b.pos;
+    if (b.type === 'attendre') return 'attendre ' + (b.duree || 1) + ' s';
+    return 'bloc';
+  }
+
+  function libelleStylo(s) { return s === 'bas' ? 'bas' : 'haut'; }
+
+  function annoncer(texte) {
+    if (!annonces) return;
+    annonces.textContent = '';
+    annonces.textContent = texte;
+  }
+
+  function adapterTexte(el, texte) {
+    if (el) el.textContent = texte;
+  }
+
+  /* ======================================================================
+     Construction de la grille et des points
+     ====================================================================== */
+  function construireGrille() {
+    var calque = $('#calque-grille');
+    var calqueAxes = $('#calque-axes');
+    var i;
+    for (i = 0; i <= 6; i++) {
+      calque.appendChild(creerSvg('line', { x1: px(i), y1: py(0), x2: px(i), y2: py(6), class: 'grille' }));
+      calque.appendChild(creerSvg('line', { x1: px(0), y1: py(i), x2: px(6), y2: py(i), class: 'grille' }));
+    }
+    calqueAxes.appendChild(creerSvg('line', { x1: px(0), y1: py(0), x2: px(6) + 30, y2: py(0), class: 'axe' }));
+    calqueAxes.appendChild(creerSvg('line', { x1: px(0), y1: py(0), x2: px(0), y2: py(6) + 30, class: 'axe' }));
+    calqueAxes.appendChild(creerSvg('polygon', {
+      points: (px(6) + 40) + ',' + py(0) + ' ' + (px(6) + 30) + ',' + (py(0) - 5) + ' ' + (px(6) + 30) + ',' + (py(0) + 5),
+      class: 'axe-fleche'
+    }));
+    calqueAxes.appendChild(creerSvg('polygon', {
+      points: px(0) + ',' + (py(6) + 40) + ' ' + (px(0) - 5) + ',' + (py(6) + 30) + ' ' + (px(0) + 5) + ',' + (py(6) + 30),
+      class: 'axe-fleche'
+    }));
+    calqueAxes.appendChild(creerSvg('text', { x: px(6) + 48, y: py(0) + 5, class: 'axe-nom' }, 'x'));
+    calqueAxes.appendChild(creerSvg('text', { x: px(0), y: py(6) + 52, class: 'axe-nom', 'text-anchor': 'middle' }, 'y'));
+    for (i = 0; i <= 6; i++) {
+      calqueAxes.appendChild(creerSvg('text', { x: px(i), y: py(0) - 30, class: 'graduation', 'text-anchor': 'middle' }, String(i)));
+      calqueAxes.appendChild(creerSvg('text', { x: px(0) - 24, y: py(i) + 4, class: 'graduation', 'text-anchor': 'end' }, String(i)));
+    }
+    construirePoints();
+  }
+
+  function construirePoints() {
+    var calque = $('#calque-points');
+    POINTS.forEach(function (p, index) {
+      var description = p.nom + ' (' + p.x + ',' + p.y + ') — ' + p.detail + '. Lire ses coordonnées.';
+      var g = creerSvg('g', {
+        class: 'point',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': description,
+        'data-x': p.x,
+        'data-y': p.y,
+        'data-index': index
+      });
+      g.appendChild(creerSvg('title', null, p.nom + ' (' + p.x + ',' + p.y + ') — ' + p.detail));
+      if (p.x === 6) {
+        g.appendChild(creerSvg('rect', { class: 'point__zone', x: px(p.x) - 120, y: py(p.y) - 40, width: 138, height: 60 }));
+      } else {
+        g.appendChild(creerSvg('rect', { class: 'point__zone', x: px(p.x) - 18, y: py(p.y) - 24, width: 138, height: 76 }));
+      }
+      g.appendChild(creerSvg('circle', { class: 'point__halo', cx: px(p.x), cy: py(p.y), r: 17 }));
+      g.appendChild(creerSvg('circle', { class: 'point__pastille', cx: px(p.x), cy: py(p.y), r: 8.5 }));
+      var labelX = px(p.x) + 10;
+      var labelY = py(p.y) + 29;
+      var ancre = 'start';
+      if (p.x === 6) {
+        labelX = px(p.x) - 10;
+        labelY = py(p.y) - 19;
+        ancre = 'end';
+      }
+      var texte = creerSvg('text', { class: 'point__label', x: labelX, y: labelY, 'text-anchor': ancre, 'aria-hidden': 'true' }, p.court + ' (' + p.x + ',' + p.y + ')');
+      g.appendChild(texte);
+      g.addEventListener('click', function () { lirePoint(p); });
+      g.addEventListener('focus', function () { lirePoint(p); });
+      g.addEventListener('mouseenter', function () { lirePoint(p); });
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+          ev.preventDefault();
+          lirePoint(p);
+        }
+      });
+      calque.appendChild(g);
+    });
+  }
+
+  function lirePoint(p) {
+    lectureEl.textContent = p.lecture;
+  }
+
+  /* ======================================================================
+     Rendu du programme et de la palette
+     ====================================================================== */
+  var CIBLES_ACTION = { monter: 'monter', descendre: 'descendre', retirer: 'retirer' };
+
+  function creerBoutonAction(action, texteVisible, fleche, libelleBlocTxt, desactive) {
+    var btn = creer('button', 'btn btn--mini');
+    btn.type = 'button';
+    btn.setAttribute('data-action', action);
+    btn.disabled = !!desactive;
+    btn.title = texteVisible + ' le bloc ' + libelleBlocTxt;
+    var flecheEl = creer('span', null, fleche + ' ');
+    flecheEl.setAttribute('aria-hidden', 'true');
+    btn.appendChild(flecheEl);
+    btn.appendChild(creer('span', null, texteVisible));
+    btn.appendChild(creer('span', 'sr-only', ' le bloc ' + libelleBlocTxt));
+    return btn;
+  }
+
+  function badgePourBloc(b) {
+    if (b.id === 'l2') return 'Ligne 2';
+    if (b.id === 'l3') return 'Ligne 3';
+    if (b.id === 'l5') return 'Préplacé';
+    if (b.fixe) return 'Fixe';
+    return '';
+  }
+
+  function creerChamp(b, num, axe) {
+    var id = 'ligne' + num + '-' + axe;
+    var label = creer('label', 'bloc__axe');
+    label.setAttribute('for', id);
+    label.appendChild(creer('span', 'sr-only', 'Ligne ' + num + ', coordonnée '));
+    label.appendChild(creer('span', null, axe));
+    var input = creer('input', 'champ__saisie');
+    input.type = 'text';
+    input.id = id;
+    input.value = b[axe] === null || b[axe] === undefined ? '' : String(b[axe]);
+    input.setAttribute('inputmode', 'numeric');
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('maxlength', '2');
+    input.setAttribute('data-ligne', String(num));
+    input.setAttribute('data-axe', axe);
+    input.setAttribute('aria-describedby', 'aide-programme');
+    input.addEventListener('input', surSaisie);
+    input.addEventListener('change', surSaisie);
+    return { label: label, input: input };
+  }
+
+  function creerBlocElement(b, index) {
+    var li = creer('li', 'bloc bloc--' + b.type + (b.fixe ? ' bloc--fixe' : '') + (b.amovible ? ' bloc--amovible' : ''));
+    li.setAttribute('data-id', b.id);
+    li.appendChild(creer('span', 'bloc__num', String(index + 1)));
+    var badge = badgePourBloc(b);
+    if (badge) li.appendChild(creer('span', 'bloc__badge' + (b.id === 'l2' || b.id === 'l3' ? ' bloc__badge--saisie' : ''), badge));
+    var corps = creer('span', 'bloc__corps');
+
+    if (b.type === 'glisser' && b.editable) {
+      var num = b.id === 'l3' ? 3 : 2;
+      corps.appendChild(creer('span', 'bloc__texte', 'glisser vers ('));
+      var champX = creerChamp(b, num, 'x');
+      corps.appendChild(champX.label);
+      corps.appendChild(champX.input);
+      corps.appendChild(creer('span', 'bloc__virgule', ','));
+      var champY = creerChamp(b, num, 'y');
+      corps.appendChild(champY.label);
+      corps.appendChild(champY.input);
+      corps.appendChild(creer('span', 'bloc__texte', ') en 1 s'));
+    } else if (b.type === 'glisser') {
+      var texte = creer('span', 'bloc__texte', 'glisser vers ');
+      texte.appendChild(creer('strong', null, '(' + b.x + ',' + b.y + ')'));
+      texte.appendChild(document.createTextNode(' en 1 s'));
+      corps.appendChild(texte);
+    } else if (b.type === 'stylo') {
+      var texteStylo = creer('span', 'bloc__texte', 'stylo en position ');
+      texteStylo.appendChild(creer('strong', null, b.pos));
+      corps.appendChild(texteStylo);
+    } else if (b.type === 'attendre') {
+      corps.appendChild(creer('span', 'bloc__texte', 'attendre ' + (b.duree || 1) + ' s'));
+    }
+    li.appendChild(corps);
+
+    if (b.amovible) {
+      li.setAttribute('draggable', 'true');
+      li.addEventListener('dragstart', function (ev) {
+        glisser = { source: 'programme', id: b.id };
+        if (ev.dataTransfer) {
+          ev.dataTransfer.effectAllowed = 'move';
+          ev.dataTransfer.setData('text/plain', 'programme:' + b.id);
+        }
+      });
+      li.addEventListener('dragend', function () { glisser = null; nettoyerIndicateurDepot(); });
+      var actions = creer('span', 'bloc__actions');
+      var txt = libelleBloc(b);
+      var btnMonter = creerBoutonAction('monter', 'Monter', '↑', txt, false);
+      var btnDescendre = creerBoutonAction('descendre', 'Descendre', '↓', txt, false);
+      var btnRetirer = creerBoutonAction('retirer', 'Supprimer', '×', txt, false);
+      btnMonter.addEventListener('click', function () { deplacerBloc(b.id, -1); });
+      btnDescendre.addEventListener('click', function () { deplacerBloc(b.id, 1); });
+      btnRetirer.addEventListener('click', function () { retirerBloc(b.id); });
+      actions.appendChild(btnMonter);
+      actions.appendChild(btnDescendre);
+      actions.appendChild(btnRetirer);
+      li.appendChild(actions);
+    } else {
+      li.setAttribute('draggable', 'false');
+    }
+    return li;
+  }
+
+  function rendreProgramme() {
+    liste.textContent = '';
+    blocs.forEach(function (b, index) {
+      liste.appendChild(creerBlocElement(b, index));
+    });
+    var amovibles = $$('.bloc--amovible', liste);
+    amovibles.forEach(function (li) {
+      var b = blocParId(li.getAttribute('data-id'));
+      if (!b) return;
+      var idx = blocs.indexOf(b);
+      var btnMonter = $('[data-action="monter"]', li);
+      var btnDescendre = $('[data-action="descendre"]', li);
+      if (btnMonter) btnMonter.disabled = idx <= 0;
+      if (btnDescendre) btnDescendre.disabled = idx >= blocs.length - 1;
+    });
+    majBoutons();
+  }
+
+  function rendrePalette() {
+    paletteEl.textContent = '';
+    var disponibles = PALETTE.filter(function (p) { return blocs.indexOf(p) === -1; });
+    disponibles.forEach(function (p) {
+      var li = creer('li', 'palette__item');
+      li.setAttribute('data-id', p.id);
+      li.setAttribute('draggable', 'true');
+      li.addEventListener('dragstart', function (ev) {
+        glisser = { source: 'palette', id: p.id };
+        if (ev.dataTransfer) {
+          ev.dataTransfer.effectAllowed = 'copy';
+          ev.dataTransfer.setData('text/plain', 'palette:' + p.id);
+        }
+      });
+      li.addEventListener('dragend', function () { glisser = null; nettoyerIndicateurDepot(); });
+      var btn = creer('button', 'palette__bloc palette__bloc--' + p.type);
+      btn.type = 'button';
+      btn.setAttribute('data-ajouter', p.id);
+      btn.title = 'Ajouter ce bloc au programme';
+      btn.appendChild(creer('span', 'palette__bloc-texte', libelleBloc(p)));
+      var ajout = creer('span', 'palette__ajout', 'Ajouter');
+      ajout.appendChild(creer('span', 'sr-only', ' au programme'));
+      btn.appendChild(ajout);
+      btn.addEventListener('click', function () { ajouterBloc(p); });
+      li.appendChild(btn);
+      paletteEl.appendChild(li);
+    });
+    if (disponibles.length === 0) {
+      paletteVide.hidden = false;
+    } else {
+      paletteVide.hidden = true;
+    }
+  }
+
+  function rendreTout(focus) {
+    rendreProgramme();
+    rendrePalette();
+    majBoutons();
+    if (focus) appliquerFocus(focus);
+  }
+
+  function appliquerFocus(focus) {
+    if (!focus) return;
+    var i;
+    if (focus.zone === 'palette') {
+      var cible = null;
+      $$('.palette__item', paletteEl).forEach(function (li) {
+        if (li.getAttribute('data-id') === focus.id) cible = $('button', li);
+      });
+      if (cible) {
+        cible.focus();
+        return;
+      }
+    }
+    if (focus.zone === 'programme') {
+      var liBloc = null;
+      Array.prototype.forEach.call(liste.children, function (li) {
+        if (li.getAttribute('data-id') === focus.id) liBloc = li;
+      });
+      if (!liBloc) return;
+      if (focus.action && focus.action !== 'premier') {
+        var direct = $('[data-action="' + focus.action + '"]', liBloc);
+        if (direct && !direct.disabled) {
+          direct.focus();
+          return;
+        }
+      }
+      var premier = $('.bloc__actions button:not([disabled])', liBloc);
+      if (premier) premier.focus();
+    }
+  }
+
+  function surSaisie(ev) {
+    var input = ev.target;
+    if (!input || !input.getAttribute) return;
+    var ligne = input.getAttribute('data-ligne');
+    var axe = input.getAttribute('data-axe');
+    if (!ligne || !axe) return;
+    var b = blocParId('l' + ligne);
+    if (!b) return;
+    b[axe] = input.value;
+    input.removeAttribute('aria-invalid');
+    interromprePourEdition();
+  }
+
+  /* ======================================================================
+     Validation des saisies et du programme
+     ====================================================================== */
+  function synchroniserChamps() {
+    ['l2', 'l3'].forEach(function (id) {
+      var b = blocParId(id);
+      if (!b) return;
+      var num = id.slice(1);
+      ['x', 'y'].forEach(function (axe) {
+        var input = document.getElementById('ligne' + num + '-' + axe);
+        if (input) b[axe] = input.value;
+      });
+    });
+  }
+
+  function coordSaisieValide(valeur) {
+    if (valeur === '' || valeur === null || valeur === undefined) return false;
+    var texte = String(valeur).trim();
+    return /^[0-6]$/.test(texte);
+  }
+
+  function validerSaisies() {
+    var messages = [];
+    var invalides = [];
+    ['l2', 'l3'].forEach(function (id) {
+      var num = id === 'l2' ? 2 : 3;
+      var b = blocParId(id);
+      var xs = b ? String(b.x === null || b.x === undefined ? '' : b.x).trim() : '';
+      var ys = b ? String(b.y === null || b.y === undefined ? '' : b.y).trim() : '';
+      if (xs === '' || ys === '') {
+        messages.push(num === 2 ? MESSAGES.ligne2Vide : MESSAGES.ligne3Vide);
+        if (xs === '') invalides.push('ligne' + num + '-x');
+        if (ys === '') invalides.push('ligne' + num + '-y');
+      } else {
+        var okX = coordSaisieValide(xs);
+        var okY = coordSaisieValide(ys);
+        if (!okX || !okY) {
+          messages.push(MESSAGES.ligneInvalide(num));
+          if (!okX) invalides.push('ligne' + num + '-x');
+          if (!okY) invalides.push('ligne' + num + '-y');
+        }
+      }
+    });
+    return { messages: messages, invalides: invalides };
+  }
+
+  function segmentSurTrajet(a, b) {
+    var x1 = a.x, y1 = a.y, x2 = b.x, y2 = b.y;
+    if (x1 === x2 && y1 === y2) return true;
+    if (y1 === y2 && y1 === 0 && x1 >= 0 && x2 >= 0 && x1 <= 3 && x2 <= 3) return true;
+    if (x1 === x2 && x1 === 3 && y1 >= 0 && y2 >= 0 && y1 <= 3 && y2 <= 3) return true;
+    if (y1 === y2 && y1 === 3 && x1 >= 3 && x2 >= 3 && x1 <= 6 && x2 <= 6) return true;
+    return false;
+  }
+
+  function analyserProgramme() {
+    synchroniserChamps();
+    var saisie = validerSaisies();
+    if (saisie.messages.length) {
+      return { ok: false, messages: saisie.messages, champs: saisie.invalides, mouvements: [], erreurSaisie: true };
+    }
+
+    var l2 = blocParId('l2');
+    var l3 = blocParId('l3');
+    var x2 = Number(String(l2.x).trim());
+    var y2 = Number(String(l2.y).trim());
+    var x3 = Number(String(l3.x).trim());
+    var y3 = Number(String(l3.y).trim());
+    var messages = [];
+    var champs = [];
+    if (x2 !== 3 || y2 !== 0) {
+      messages.push(MESSAGES.ligne2Fausse);
+      champs.push('ligne2-x', 'ligne2-y');
+    }
+    if (x3 !== 3 || y3 !== 3) {
+      messages.push(MESSAGES.ligne3Fausse);
+      champs.push('ligne3-x', 'ligne3-y');
+    }
+
+    var mouvements = [];
+    var penPendant = {};
+    var stylo = 'haut';
+    blocs.forEach(function (b) {
+      if (b.type === 'glisser') {
+        penPendant[b.id] = stylo;
+        mouvements.push({
+          id: b.id,
+          x: Number(String(b.x).trim()),
+          y: Number(String(b.y).trim()),
+          stylo: stylo
+        });
+      } else if (b.type === 'stylo') {
+        stylo = b.pos;
+      }
+    });
+
+    if (messages.length) {
+      return { ok: false, messages: messages, champs: champs, mouvements: mouvements, erreurSaisie: false };
+    }
+
+    if (['l1', 'l2', 'l3', 'l4'].some(function (id) { return penPendant[id] === 'bas'; })) {
+      return { ok: false, messages: [MESSAGES.styloTropTot], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+
+    var horsTrajet = false;
+    var precedent = { x: 0, y: 0 };
+    for (var i = 0; i < mouvements.length; i++) {
+      if (!segmentSurTrajet(precedent, mouvements[i])) {
+        horsTrajet = true;
+        break;
+      }
+      precedent = mouvements[i];
+    }
+    if (horsTrajet) {
+      return { ok: false, messages: [MESSAGES.horsTrajet], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+
+    if (mouvements.length <= 4) {
+      return { ok: false, messages: [MESSAGES.programmeIncomplet], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+
+    var cibles = mouvements.map(function (m) { return m.x + ',' + m.y; });
+    var attendues = SOLUTION.map(function (p) { return p[0] + ',' + p[1]; });
+    if (cibles.slice(0, 4).join('|') !== attendues.slice(0, 4).join('|')) {
+      return { ok: false, messages: [MESSAGES.horsTrajet], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+    if (mouvements.length !== attendues.length || cibles.some(function (c, index) { return c !== attendues[index]; })) {
+      return { ok: false, messages: [MESSAGES.retourIncomplet], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+
+    var retours = mouvements.slice(4);
+    if (retours.some(function (m) { return m.stylo !== 'bas'; })) {
+      return { ok: false, messages: [MESSAGES.retourSansStylo], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+    if (stylo !== 'haut') {
+      return { ok: false, messages: [MESSAGES.styloResteBas], champs: [], mouvements: mouvements, erreurSaisie: false };
+    }
+    return { ok: true, messages: [], champs: [], mouvements: mouvements, erreurSaisie: false };
+  }
+
+  /* ======================================================================
+     Retour visuel, traces, position
+     ====================================================================== */
+  function viderTraceBleue() {
+    traceBleue.textContent = '';
+  }
+
+  function cacherTraceFautive() {
+    traceFautive.setAttribute('points', '');
+    traceFautive.style.display = 'none';
+    legendeFautive.hidden = true;
+  }
+
+  function afficherTraceFautive(mouvements) {
+    if (!mouvements || mouvements.length === 0) return;
+    var points = px(0) + ',' + py(0);
+    mouvements.forEach(function (m) { points += ' ' + px(m.x) + ',' + py(m.y); });
+    traceFautive.setAttribute('points', points);
+    traceFautive.style.display = 'block';
+    legendeFautive.hidden = false;
+  }
+
+  function effacerSurbrillance() {
+    $$('.bloc--actif', liste).forEach(function (li) {
+      li.classList.remove('bloc--actif');
+      li.removeAttribute('aria-current');
+    });
+  }
+
+  function surligner(id) {
+    effacerSurbrillance();
+    Array.prototype.forEach.call(liste.children, function (li) {
+      if (li.getAttribute('data-id') === id) {
+        li.classList.add('bloc--actif');
+        li.setAttribute('aria-current', 'step');
+      }
+    });
+  }
+
+  function deplacerDrone(x, y) {
+    drone.setAttribute('transform', 'translate(' + (OX + x * CELL).toFixed(2) + ' ' + (OY + y * CELL).toFixed(2) + ')');
+  }
+
+  function majEtatPosition() {
+    etatDroneEl.textContent = 'Drone : (' + etat.position.x + ',' + etat.position.y + ') · Stylo : ' + libelleStylo(etat.stylo);
+  }
+
+  function majEtatDeplacement(depart, cible) {
+    etatDroneEl.textContent = 'Drone : de (' + depart.x + ',' + depart.y + ') vers (' + cible.x + ',' + cible.y + ') · Stylo : ' + libelleStylo(etat.stylo);
+  }
+
+  function majEtatAttente(duree) {
+    etatDroneEl.textContent = 'Attente de ' + duree + ' s · Drone : (' + etat.position.x + ',' + etat.position.y + ') · Stylo : ' + libelleStylo(etat.stylo);
+  }
+
+  function reinitialiserVue() {
+    etat.position = { x: 0, y: 0 };
+    etat.stylo = 'haut';
+    deplacerDrone(0, 0);
+    viderTraceBleue();
+    cacherTraceFautive();
+    effacerSurbrillance();
+    majEtatPosition();
+  }
+
+  function cacherFeedback() {
+    feedback.setAttribute('data-etat', '');
+    feedbackMessage.textContent = '';
+    feedbackActions.textContent = '';
+  }
+
+  function marquerChamps(ids) {
+    $$('#liste-programme input[data-ligne]').forEach(function (input) {
+      input.removeAttribute('aria-invalid');
+    });
+    (ids || []).forEach(function (id) {
+      var input = document.getElementById(id);
+      if (input) input.setAttribute('aria-invalid', 'true');
+    });
+  }
+
+  function afficherErreurs(messages, champs) {
+    cacherFeedback();
+    feedback.setAttribute('data-etat', 'erreur');
+    var entete = creer('div', 'feedback__entete');
+    var icone = creer('span', 'feedback__icone', '!');
+    icone.setAttribute('aria-hidden', 'true');
+    entete.appendChild(icone);
+    entete.appendChild(creer('p', 'feedback__titre', 'À corriger'));
+    feedbackMessage.appendChild(entete);
+    var listeMsg = creer('ul', 'feedback__liste');
+    messages.forEach(function (message) { listeMsg.appendChild(creer('li', null, message)); });
+    feedbackMessage.appendChild(listeMsg);
+    marquerChamps(champs);
+  }
+
+  function afficherSucces() {
+    cacherFeedback();
+    marquerChamps([]);
+    feedback.setAttribute('data-etat', 'succes');
+    var entete = creer('div', 'feedback__entete');
+    var icone = creer('span', 'feedback__icone', '✓');
+    icone.setAttribute('aria-hidden', 'true');
+    entete.appendChild(icone);
+    entete.appendChild(creer('p', 'feedback__titre', 'Réussi'));
+    feedbackMessage.appendChild(entete);
+    feedbackMessage.appendChild(creer('p', 'feedback__message', MESSAGES.succes));
+    var bilan = creer('ul', 'feedback__liste feedback__liste--bilan');
+    bilan.appendChild(creer('li', null, 'Coordonnées corrigées : ligne 2 → (3,0), ligne 3 → (3,3).'));
+    bilan.appendChild(creer('li', null, 'L’aller suit le trajet rouge avec le stylo en position haut.'));
+    bilan.appendChild(creer('li', null, 'Le stylo en position bas trace le retour bleu : (6,3) → (3,3) → (3,0) → (0,0).'));
+    bilan.appendChild(creer('li', null, 'Programme : glisser vers (0,0) → (3,0) → (3,3) → (6,3) → stylo bas → (3,3) → (3,0) → (0,0) → stylo haut.'));
+    bilan.appendChild(creer('li', null, 'Le stylo est relevé après le retour ; le drone termine en (0,0).'));
+    if (blocs.some(function (b) { return b.type === 'attendre'; })) {
+      bilan.appendChild(creer('li', null, 'Les blocs « attendre 1 s » n’ont pas d’effet sur le trajet validé.'));
+    }
+    feedbackMessage.appendChild(bilan);
+
+    var btnRejouer = creer('button', 'btn btn--principal', 'Rejouer');
+    btnRejouer.type = 'button';
+    btnRejouer.addEventListener('click', function () { executer(); });
+    var btnRevoir = creer('button', 'btn', 'Revoir');
+    btnRevoir.type = 'button';
+    btnRevoir.addEventListener('click', function () {
+      var titre = document.getElementById('titre-programme');
+      if (titre) titre.focus();
+    });
+    feedbackActions.appendChild(btnRejouer);
+    feedbackActions.appendChild(btnRevoir);
+    etat.mode = 'idle';
+    etat.indexPas = 0;
+    etat.pasFile = 0;
+    majBoutons();
+  }
+
+  /* ======================================================================
+     Animation
+     ====================================================================== */
+  function dureePour(ms) {
+    return etat.vitesse === 0 ? 0 : ms / etat.vitesse;
+  }
+
+  function attendre(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function creerLigneTrace(depart) {
+    var ligne = creerSvg('line', {
+      class: 'trace-bleue__segment',
+      x1: px(depart.x),
+      y1: py(depart.y),
+      x2: px(depart.x),
+      y2: py(depart.y)
+    });
+    traceBleue.appendChild(ligne);
+    return ligne;
+  }
+
+  function majLigneTrace(ligne, x, y) {
+    ligne.setAttribute('x2', px(x).toFixed(2));
+    ligne.setAttribute('y2', py(y).toFixed(2));
+  }
+
+  function animerGlissement(bloc, token) {
+    var depart = { x: etat.position.x, y: etat.position.y };
+    var cible = { x: Number(String(bloc.x).trim()), y: Number(String(bloc.y).trim()) };
+    var duree = dureePour(1000);
+    var ligne = etat.stylo === 'bas' ? creerLigneTrace(depart) : null;
+    majEtatDeplacement(depart, cible);
+
+    if (duree === 0) {
+      if (ligne) { ligne.setAttribute('x2', px(cible.x)); ligne.setAttribute('y2', py(cible.y)); }
+      etat.position = cible;
+      deplacerDrone(cible.x, cible.y);
+      if (token === etat.token) majEtatPosition();
+      return Promise.resolve(token === etat.token);
+    }
+
+    return new Promise(function (resolve) {
+      var debut = performance.now();
+      function frame(now) {
+        if (token !== etat.token) { resolve(false); return; }
+        var t = Math.min(1, (now - debut) / duree);
+        var x = depart.x + (cible.x - depart.x) * t;
+        var y = depart.y + (cible.y - depart.y) * t;
+        if (ligne) majLigneTrace(ligne, x, y);
+        deplacerDrone(x, y);
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          etat.position = cible;
+          deplacerDrone(cible.x, cible.y);
+          majEtatPosition();
+          resolve(true);
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function animerBloc(bloc, token) {
+    surligner(bloc.id);
+    if (bloc.type === 'glisser') {
+      return animerGlissement(bloc, token);
+    }
+    if (bloc.type === 'stylo') {
+      etat.stylo = bloc.pos;
+      majEtatPosition();
+      return Promise.resolve(token === etat.token);
+    }
+    if (bloc.type === 'attendre') {
+      var duree = bloc.duree || 1;
+      majEtatAttente(duree);
+      var ms = dureePour(1000);
+      if (ms === 0) {
+        majEtatPosition();
+        return Promise.resolve(token === etat.token);
+      }
+      return attendre(ms).then(function () {
+        if (token !== etat.token) return false;
+        majEtatPosition();
+        return true;
+      });
+    }
+    return Promise.resolve(true);
+  }
+
+  /* ======================================================================
+     Commandes
+     ====================================================================== */
+  function majOptionsVitesse() {
+    radioVitesse.forEach(function (radio) {
+      var label = radio.closest('label');
+      if (label) label.classList.toggle('vitesse__option--active', radio.checked);
+    });
+  }
+
+  function lireVitesse() {
+    var choisi = $('input[name="vitesse"]:checked');
+    return choisi ? Number(choisi.value) : 1;
+  }
+
+  function majBoutons() {
+    if (etat.occupe) {
+      btnExecuter.setAttribute('aria-disabled', 'true');
+      btnPas.setAttribute('aria-disabled', 'true');
+    } else {
+      btnExecuter.removeAttribute('aria-disabled');
+      btnPas.removeAttribute('aria-disabled');
+    }
+    btnSuivant.disabled = etat.mode !== 'step' || etat.indexPas >= blocs.length;
+  }
+
+  function annulerExecution() {
+    etat.token += 1;
+    etat.occupe = false;
+    etat.mode = 'idle';
+    etat.indexPas = 0;
+    etat.pasFile = 0;
+    majBoutons();
+  }
+
+  function interromprePourEdition() {
+    annulerExecution();
+    cacherFeedback();
+    reinitialiserVue();
+    effacerMarquesChamps();
+  }
+
+  function effacerMarquesChamps() {
+    $$('#liste-programme input[data-ligne]').forEach(function (input) {
+      input.removeAttribute('aria-invalid');
+    });
+  }
+
+  function ajouterBloc(p) {
+    if (!p || blocs.indexOf(p) !== -1) return;
+    interromprePourEdition();
+    blocs.push(p);
+    rendreTout({ zone: 'programme', id: p.id, action: 'premier' });
+    annoncer('Bloc ajouté : ' + libelleBloc(p) + '.');
+  }
+
+  function retirerBloc(id) {
+    var b = blocParId(id);
+    if (!b || !b.amovible) return;
+    interromprePourEdition();
+    blocs.splice(blocs.indexOf(b), 1);
+    rendreTout({ zone: 'palette', id: b.id });
+    annoncer('Bloc supprimé : ' + libelleBloc(b) + '. Retour dans la palette.');
+  }
+
+  function deplacerBloc(id, delta) {
+    var b = blocParId(id);
+    if (!b || !b.amovible) return;
+    var de = blocs.indexOf(b);
+    var vers = de + delta;
+    if (vers < 0 || vers >= blocs.length) return;
+    interromprePourEdition();
+    blocs.splice(de, 1);
+    blocs.splice(vers, 0, b);
+    rendreTout({ zone: 'programme', id: b.id, action: delta < 0 ? 'monter' : 'descendre' });
+    annoncer('Bloc déplacé en position ' + (vers + 1) + '.');
+  }
+
+  function executer() {
+    if (etat.occupe) return;
+    annulerExecution();
+    var token = etat.token;
+    cacherFeedback();
+    reinitialiserVue();
+    effacerMarquesChamps();
+
+    var resultat = analyserProgramme();
+    if (!resultat.ok) {
+      afficherErreurs(resultat.messages, resultat.champs);
+      if (!resultat.erreurSaisie) afficherTraceFautive(resultat.mouvements);
+      return;
+    }
+
+    etat.occupe = true;
+    etat.mode = 'run';
+    majBoutons();
+    var sequence = blocs.slice();
+    var index = 0;
+
+    function suivantBloc() {
+      if (token !== etat.token) return;
+      if (index >= sequence.length) {
+        effacerSurbrillance();
+        if (token !== etat.token) return;
+        etat.occupe = false;
+        etat.mode = 'idle';
+        majBoutons();
+        afficherSucces();
+        return;
+      }
+      var b = sequence[index];
+      index += 1;
+      animerBloc(b, token).then(function (ok) {
+        if (!ok || token !== etat.token) return;
+        suivantBloc();
+      });
+    }
+    suivantBloc();
+  }
+
+  function preparerPasAPas() {
+    annulerExecution();
+    cacherFeedback();
+    reinitialiserVue();
+    effacerMarquesChamps();
+    var saisie = validerSaisies();
+    if (saisie.messages.length) {
+      afficherErreurs(saisie.messages, saisie.invalides);
+      return false;
+    }
+    etat.mode = 'step';
+    etat.indexPas = 0;
+    etat.pasFile = 0;
+    etat.occupe = false;
+    majBoutons();
+    annoncer('Mode pas à pas activé. Chaque clic sur « Pas à pas » ou « Bloc suivant » exécute un bloc.');
+    return true;
+  }
+
+  function demarrerPasAPas() {
+    if (etat.occupe) {
+      if (etat.mode === 'step' && etat.indexPas < blocs.length) {
+        etat.pasFile = Math.min(etat.pasFile + 1, blocs.length - etat.indexPas - 1);
+      }
+      return;
+    }
+    if (etat.mode !== 'step' || etat.indexPas >= blocs.length) {
+      if (!preparerPasAPas()) return;
+    }
+    blocSuivant();
+  }
+
+  function blocSuivant() {
+    if (etat.occupe) {
+      if (etat.mode === 'step' && etat.indexPas < blocs.length) {
+        etat.pasFile = Math.min(etat.pasFile + 1, blocs.length - etat.indexPas - 1);
+      }
+      return;
+    }
+    if (etat.mode !== 'step' || etat.indexPas >= blocs.length) return;
+    var token = etat.token;
+    etat.occupe = true;
+    majBoutons();
+    var b = blocs[etat.indexPas];
+    animerBloc(b, token).then(function (ok) {
+      if (!ok || token !== etat.token) return;
+      etat.indexPas += 1;
+      if (etat.indexPas >= blocs.length) {
+        etat.pasFile = 0;
+        var resultat = analyserProgramme();
+        etat.occupe = false;
+        majBoutons();
+        if (resultat.ok) {
+          afficherSucces();
+        } else {
+          afficherErreurs(resultat.messages, resultat.champs);
+        }
+        return;
+      }
+      etat.occupe = false;
+      majBoutons();
+      if (etat.pasFile > 0) {
+        etat.pasFile -= 1;
+        blocSuivant();
+      }
+    });
+  }
+
+  function reinitialiserTout() {
+    annulerExecution();
+    cacherFeedback();
+    effacerMarquesChamps();
+    blocs = programmeInitial();
+    traiterSaisiesVides();
+    rendreTout();
+    reinitialiserVue();
+    lectureEl.textContent = 'Sélectionne un point bleu pour lire ses coordonnées.';
+    annoncer('Activité réinitialisée. Les coordonnées des lignes 2 et 3 sont vides et le retour est à assembler.');
+  }
+
+  function traiterSaisiesVides() {
+    /* Les champs des lignes 2 et 3 sont recréés avec des valeurs vides. */
+    var l2 = blocParId('l2');
+    var l3 = blocParId('l3');
+    if (l2) { l2.x = ''; l2.y = ''; }
+    if (l3) { l3.x = ''; l3.y = ''; }
+  }
+
+  function basculerAide() {
+    var ouvert = !panneauAide.hidden;
+    panneauAide.hidden = ouvert;
+    btnAide.setAttribute('aria-expanded', String(!ouvert));
+  }
+
+  /* ======================================================================
+     Glisser-déposer et clavier
+     ====================================================================== */
+  function nettoyerIndicateurDepot() {
+    $$('.depot-avant, .depot-apres', liste).forEach(function (li) {
+      li.classList.remove('depot-avant');
+      li.classList.remove('depot-apres');
+    });
+  }
+
+  function indexDepot(clientY) {
+    var enfants = Array.prototype.slice.call(liste.children);
+    for (var i = 0; i < enfants.length; i++) {
+      var rect = enfants[i].getBoundingClientRect();
+      if (clientY < rect.top + rect.height / 2) return i;
+    }
+    return enfants.length;
+  }
+
+  function signalerDepot(clientY) {
+    nettoyerIndicateurDepot();
+    var enfants = liste.children;
+    if (!enfants.length) return;
+    var idx = indexDepot(clientY);
+    if (idx >= enfants.length) {
+      enfants[enfants.length - 1].classList.add('depot-apres');
+    } else {
+      enfants[idx].classList.add('depot-avant');
+    }
+  }
+
+  function deposer(source, id, index) {
+    var item = null;
+    if (source === 'palette') {
+      item = PALETTE.filter(function (p) { return p.id === id; })[0] || null;
+      if (!item || !item.amovible || blocs.indexOf(item) !== -1) return;
+    } else {
+      item = blocParId(id);
+      if (!item || !item.amovible) return;
+    }
+    interromprePourEdition();
+    if (source === 'programme') {
+      var de = blocs.indexOf(item);
+      blocs.splice(de, 1);
+      if (de < index) index -= 1;
+    }
+    if (index < 0) index = 0;
+    if (index > blocs.length) index = blocs.length;
+    blocs.splice(index, 0, item);
+    rendreTout();
+    annoncer('Bloc déplacé.');
+  }
+
+  /* ======================================================================
+     Initialisation
+     ====================================================================== */
+  construireGrille();
+
+  var reduire = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduire) {
+    var radioInstantane = document.getElementById('vitesse-instantane');
+    if (radioInstantane) radioInstantane.checked = true;
+  }
+  majOptionsVitesse();
+  etat.vitesse = lireVitesse();
+
+  rendreTout();
+  reinitialiserVue();
+
+  btnExecuter.addEventListener('click', function () { executer(); });
+  btnPas.addEventListener('click', function () { demarrerPasAPas(); });
+  btnSuivant.addEventListener('click', function () { blocSuivant(); });
+  btnReinit.addEventListener('click', function () { reinitialiserTout(); });
+  btnAide.addEventListener('click', function () { basculerAide(); });
+
+  radioVitesse.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var actif = etat.occupe || etat.mode === 'step';
+      etat.vitesse = lireVitesse();
+      majOptionsVitesse();
+      if (actif) {
+        annulerExecution();
+        cacherFeedback();
+        reinitialiserVue();
+        effacerMarquesChamps();
+      }
+      annoncer('Vitesse d’animation : ' + (etat.vitesse === 0 ? 'instantané' : etat.vitesse + '×') + '.');
+    });
+  });
+
+  liste.addEventListener('dragover', function (ev) {
+    if (!glisser) return;
+    ev.preventDefault();
+    if (ev.dataTransfer) ev.dataTransfer.dropEffect = glisser.source === 'palette' ? 'copy' : 'move';
+    glisser.index = indexDepot(ev.clientY);
+    signalerDepot(ev.clientY);
+  });
+  liste.addEventListener('drop', function (ev) {
+    if (!glisser) return;
+    ev.preventDefault();
+    var index = typeof glisser.index === 'number' ? glisser.index : indexDepot(ev.clientY);
+    var source = glisser.source;
+    var id = glisser.id;
+    glisser = null;
+    nettoyerIndicateurDepot();
+    deposer(source, id, index);
+  });
+})();
+</script>
+</body>
+</html>
