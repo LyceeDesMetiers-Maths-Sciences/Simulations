@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du diapason à l'alarme — ondes, mesures et notes (Acoustique CAP)</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f3ea; --card:#fffdf6; --ink:#1c2333; --ink2:#4d5468;
+  --accent:#0f766e; --accent-d:#0b5a54; --red:#cf2233; --green:#0f7b4f;
+  --amber:#d98e04; --orange:#c2410c; --violet:#5f3dc4; --navy:#0d1b2a;
+  --grid:rgba(23,86,170,.06); --grid2:rgba(23,86,170,.11);
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(12px,2.5vw,28px) 52px}
+header{margin-bottom:16px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;background:#e7f3f1;border:2px solid var(--accent);
+  color:var(--accent-d);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .08em}
+.sub{font-size:1.03rem;color:var(--ink2);max-width:78ch;margin:0 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.formule-chip{
+  display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--math);
+  font-size:1rem;font-style:italic;background:var(--ink);color:#fffdf6;border-radius:10px;
+  padding:7px 14px;box-shadow:4px 4px 0 rgba(28,35,51,.18);max-width:100%;
+}
+.formule-chip b{font-style:normal;font-family:var(--mono);font-size:.82rem;color:#ffd166}
+.stepper{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px;padding:0;list-style:none}
+.stepper li{
+  font-size:.82rem;font-weight:700;padding:5px 10px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:flex;align-items:center;gap:6px;
+}
+.stepper li .n{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.74rem}
+.stepper li.active{background:#e7f3f1;border-color:var(--accent)}
+.stepper li.active .n{background:var(--accent)}
+.stepper li.done{background:#e6f6ec;border-color:var(--green)}
+.stepper li.done .n{background:var(--green)}
+.hud{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;
+  margin:10px 0 20px;font-size:.86rem;font-weight:700;box-shadow:3px 3px 0 rgba(28,35,51,.10);
+}
+.hud-dots{display:flex;gap:6px;flex-wrap:wrap}
+.hud-dots i{display:block;width:16px;height:9px;border-radius:5px;background:#e2ded2;border:1px solid var(--ink2)}
+.hud-dots i.on{background:var(--green);border-color:var(--green)}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;
+  box-shadow:7px 7px 0 rgba(28,35,51,.10);margin-bottom:20px;animation:rise .4s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.phead .num{
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;font-family:var(--mono);font-size:1rem;flex:none;
+}
+.phead h2{font-family:var(--disp);font-size:1.22rem;margin:0;flex:1 1 220px}
+.status,.badge{font-size:.76rem;font-weight:700;font-family:var(--mono);padding:3px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.todo{background:#fff;color:var(--ink2)}
+.status.active{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.status.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.badge{background:#f0ece0;color:var(--ink2);border-color:var(--ink2)}
+.badge.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.brief{margin:0 0 12px;color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.lockmsg{
+  display:flex;align-items:center;gap:10px;background:#f0eee8;border:2px dashed var(--ink2);
+  border-radius:10px;padding:14px 16px;color:var(--ink2);font-weight:600;
+}
+.panel.locked .lockmsg{display:flex}
+.panel.locked .pbody{display:none}
+.panel:not(.locked) .lockmsg{display:none}
+.challenge{margin:14px 0;border:2.5px dashed var(--accent);border-radius:12px;padding:13px 15px;background:#f3faf8}
+.challenge h3{margin:0 0 4px;font-family:var(--disp);font-size:1.03rem}
+.challenge p{margin:0 0 9px;color:var(--ink2);font-size:.93rem}
+.challenge.soft{border-style:solid;border-color:rgba(28,35,51,.28);background:#fffdf6}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;
+  padding:9px 11px;font-weight:600;box-shadow:2px 2px 0 rgba(28,35,51,.14);transition:transform .12s,background .12s;
+}
+.opt:hover{transform:translate(-1px,-1px);background:#fffaf0}
+.opt.sel{background:#e7f3f1;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+.opt.ok{background:#e6f6ec;border-color:var(--green)}
+.opt.ko{background:#fdeaea;border-color:var(--red)}
+.opt .k{font-family:var(--mono);font-weight:800}
+.btn{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:9px 14px;box-shadow:3px 3px 0 rgba(28,35,51,.22);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.24)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.dark{background:var(--ink);color:#fffdf6}
+.btn.small{padding:6px 10px;font-size:.84rem}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+.gal-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));margin:8px 0}
+.gal-grid .btn{text-align:left}
+.gal-grid .btn.on{background:#e7f3f1;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+.ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.ctrl-card{background:#fff;border:2px solid rgba(28,35,51,.25);border-radius:11px;padding:9px 12px}
+.ctrl-card h4{margin:0 0 4px;font-family:var(--disp);font-size:.95rem}
+.ctrl-card p{margin:0;font-size:.9rem;color:var(--ink2)}
+.ctrl-card p strong{color:var(--ink)}
+.howto{margin:6px 0 8px;padding-left:22px;color:var(--ink2);font-size:.9rem}
+.howto li{margin-bottom:4px}
+#cvSpec{cursor:crosshair;touch-action:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.seg .lab{font-family:var(--mono);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.seg button.on{background:#e7f3f1;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+.fb{display:none;margin-top:10px;padding:10px 13px;border-radius:10px;font-weight:600;border:2px solid transparent}
+.fb.show{display:block}
+.fb.ok{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.fb.ko{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.fb.hint{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.fb .mark{font-weight:800;margin-right:6px}
+canvas.scene{width:100%;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf6;touch-action:manipulation;margin-top:10px}
+.readout{font-family:var(--mono);font-weight:700;background:var(--navy);color:#ffd166;border-radius:9px;padding:7px 11px;display:inline-block;max-width:100%}
+.hint{font-size:.86rem;color:var(--ink2);margin:6px 0 0}
+.obs-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.obs-list li{font-family:var(--mono);font-size:.76rem;font-weight:700;padding:3px 8px;border-radius:999px;border:1.5px solid var(--ink2);color:var(--ink2);background:#fff}
+.obs-list li.on{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.inline-calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.inline-calc input[type=number]{
+  font:inherit;font-family:var(--mono);font-weight:700;width:120px;padding:8px 10px;border:2px solid var(--ink);
+  border-radius:9px;background:#fff;max-width:100%;
+}
+.unit{font-family:var(--mono);font-weight:700}
+.phone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.phone{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 13px;box-shadow:3px 3px 0 rgba(28,35,51,.12)}
+.phone h4{margin:0 0 2px;font-family:var(--disp);font-size:.98rem}
+.phone p{margin:0 0 6px;font-size:.82rem;color:var(--ink2)}
+.phone .time{font-family:var(--mono);font-size:1.35rem;font-weight:800;color:var(--accent-d)}
+.phone .time small{font-size:.8rem;color:var(--ink2)}
+.two-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:14px;align-items:start}
+.table-wrap{max-width:100%;overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff}
+.tbl th,.tbl td{border:1.5px solid var(--ink);padding:5px 7px;text-align:left}
+.tbl th{background:#f0ece0;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em}
+.tbl td.f{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.culture{border-left:6px solid var(--violet);background:#f5f1ff;padding:10px 13px;border-radius:0 10px 10px 0;margin:12px 0;font-size:.9rem}
+.culture strong{color:#3f2a91}
+.alarm-grid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:10px 0}
+.alarm{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;box-shadow:3px 3px 0 rgba(28,35,51,.14);display:flex;flex-direction:column;gap:7px}
+.alarm.sel{background:#e7f3f1;border-color:var(--accent-d)}
+.alarm .freq{font-family:var(--mono);font-weight:800;font-size:1.02rem}
+.alarm .desc{font-size:.83rem;color:var(--ink2);flex:1}
+.alarm-actions{display:flex;gap:7px;flex-wrap:wrap}
+.listen-state{margin:8px 0 0;font-family:var(--mono);font-size:.84rem;font-weight:700;color:var(--ink2);border:2px dashed rgba(28,35,51,.28);border-radius:9px;padding:7px 10px;background:#fff}
+.listen-state.playing{color:var(--accent-d);border-color:var(--accent);background:#fff6df}
+.progress-bars{display:grid;gap:6px;margin:8px 0}
+.amp-row{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.82rem;font-weight:700}
+.amp-row .lab{width:90px;flex:none}
+.amp-track{flex:1 1 auto;height:11px;border-radius:6px;background:#ece7da;border:1.5px solid var(--ink2);overflow:hidden;min-width:60px}
+.amp-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .08s linear}
+.amp-fill.b{background:var(--orange)}
+.final{background:var(--navy);color:#eaf2fb;border-radius:12px;padding:16px 18px;margin-top:16px;border:2.5px solid var(--ink)}
+.final h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.final ul{margin:0 0 12px;padding-left:20px}
+.final li{margin-bottom:5px}
+.final .btn{color:var(--ink)}
+.hidden{display:none!important}
+@media (max-width:820px){
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .hud{position:static;border-radius:12px}
+  .panel{padding:14px}
+  .stepper li{font-size:.76rem;padding:4px 8px}
+  .btn{padding:8px 11px}
+  .opts{grid-template-columns:1fr}
+  .phone-grid{grid-template-columns:1fr}
+}
+@media (max-width:430px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .phead h2{font-size:1.08rem}
+  .stepper li{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">CAP · Acoustique · parcours expérimental</span>
+    <h1>Du diapason à <span class="hl">l'alarme</span></h1>
+    <p class="sub">Comprendre ce qui vibre et se propage, expérimenter avec un diapason, deux téléphones, un spectre et un spectrogramme, puis fabriquer les alarmes d'un atelier. Chaque étape commence par une prédiction à enregistrer avant de manipuler.</p>
+    <div class="formule-chip">f = 1 / T <b>·</b> v = 2d / (t<sub>A</sub> − t<sub>B</sub>)</div>
+    <ol class="stepper" aria-label="Progression de l'activité en 6 étapes">
+      <li id="nav1" class="active"><span class="n">1</span>Ondes</li>
+      <li id="nav2"><span class="n">2</span>Diapason</li>
+      <li id="nav3"><span class="n">3</span>Résonance</li>
+      <li id="nav4"><span class="n">4</span>Célérité</li>
+      <li id="nav5"><span class="n">5</span>Spectre &amp; spectrogramme</li>
+      <li id="nav6"><span class="n">6</span>Alarmes</li>
+    </ol>
+  </header>
+
+  <div class="hud" role="group" aria-label="Progression">
+    <span id="progText" role="status" aria-live="polite">0 étape validée sur 6</span>
+    <span class="hud-dots" id="hudDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <!-- ================= ÉTAPE 1 ================= -->
+  <section class="panel" id="panel1" aria-labelledby="h1s">
+    <div class="phead">
+      <span class="num">1</span>
+      <h2 id="h1s">Comment le son se propage-t-il dans la matière ?</h2>
+      <span class="badge" id="badge1">Observations : 0/4</span>
+      <span class="status active" id="st1">En cours</span>
+    </div>
+    <p class="brief">Le son est une vibration qui se transmet de molécule en molécule. <strong>Observe les molécules</strong> dans l'air, dans l'eau et dans l'acier, puis compare avec la courbe de pression.</p>
+    <div class="pbody">
+      <div class="challenge" id="predBox1">
+        <h3>Prédiction 1 — le déplacement des molécules dans l'air</h3>
+        <p>Quand un son se propage dans l'air, comment les molécules d'air se déplacent-elles ?</p>
+        <div class="opts" id="pred1Opts">
+          <button type="button" class="opt" data-val="transversal"><span class="k">A.</span> Perpendiculairement à la direction de propagation (onde transversale)</button>
+          <button type="button" class="opt" data-val="longitudinal"><span class="k">B.</span> Parallèlement à la direction de propagation (compression et dilatation)</button>
+          <button type="button" class="opt" data-val="immobile"><span class="k">C.</span> Elles restent immobiles : seul le son voyage</button>
+        </div>
+        <div class="fb" id="fbPred1" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="seg" role="group" aria-label="Choix du milieu">
+        <span class="lab">Milieu :</span>
+        <button type="button" class="btn small modeBtn" data-mode="air" disabled aria-pressed="false">Air</button>
+        <button type="button" class="btn small modeBtn" data-mode="eau" disabled aria-pressed="false">Eau</button>
+        <button type="button" class="btn small modeBtn" data-mode="acier" disabled aria-pressed="false">Acier</button>
+        <button type="button" class="btn small hidden" id="btnShear" disabled aria-pressed="false">Acier : voir le mode transversal (cisaillement)</button>
+        <button type="button" class="btn small hidden" id="btnSurface" disabled aria-pressed="false">Eau : voir une vague de surface (hors acoustique)</button>
+      </div>
+
+      <canvas id="cvMilieux" class="scene" width="760" height="360" role="img" aria-label="Visualisation moléculaire : dans l'air et l'eau, le son est une onde longitudinale (compression-dilatation) ; dans l'acier, un mode transversal de cisaillement est aussi proposé. En option pour l'eau, une vague de surface est montrée comme phénomène distinct, qui n'est pas un son."></canvas>
+      <p class="hint" id="milieuDesc" role="status" aria-live="polite">Choisis un milieu après avoir enregistré ta prédiction.</p>
+      <ul class="obs-list" id="obsList1" aria-label="Milieux observés">
+        <li data-obs="air">Air</li>
+        <li data-obs="eau">Eau</li>
+        <li data-obs="acierLong">Acier longitudinal</li>
+        <li data-obs="acierTrans">Acier transversal</li>
+      </ul>
+      <p class="hint">La courbe du bas est une <strong>représentation transversale</strong> de la pression : elle ressemble à une vague, mais les molécules se déplacent bien le long du tube. Dans l'<strong>acier</strong>, deux modes coexistent : longitudinal (compression) et transversal (cisaillement, qui dessine une vague). Le cisaillement n'existe ni dans l'air ni dans l'eau. La <strong>vague de surface</strong> de l'eau est un phénomène distinct : ce n'est pas un son.</p>
+      <div class="fb" id="fb1" role="status" aria-live="polite"></div>
+    </div>
+    <div class="lockmsg"><span class="ico">1</span>Cette étape est la première : enregistre ta prédiction pour commencer.</div>
+  </section>
+
+  <!-- ================= ÉTAPE 2 ================= -->
+  <section class="panel locked" id="panel2" aria-labelledby="h2s">
+    <div class="phead">
+      <span class="num">2</span>
+      <h2 id="h2s">Un son pur et la lumière stroboscopique</h2>
+      <span class="badge" id="badge2">Flash : à régler</span>
+      <span class="status todo" id="st2">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Termine l'étape 1 pour débloquer le diapason.</div>
+    <div class="pbody">
+      <p class="brief">Un diapason qui vibre à <strong>440 Hz</strong> émet un <strong>son pur</strong> : une seule fréquence, notée La4. Pour voir ses branches malgré leur vitesse, on les éclaire avec une lumière qui clignote : la <strong>lumière stroboscopique</strong>.</p>
+
+      <div class="challenge" id="predBox2">
+        <h3>Prédiction 2 — figer les branches</h3>
+        <p>Le diapason vibre à 440 Hz. À quelle fréquence faut-il faire clignoter la lumière pour voir les branches immobiles ?</p>
+        <div class="opts" id="pred2Opts">
+          <button type="button" class="opt" data-val="430"><span class="k">A.</span> 430 Hz, un peu moins vite que le diapason</button>
+          <button type="button" class="opt" data-val="440"><span class="k">B.</span> 440 Hz, à la même fréquence que le diapason</button>
+          <button type="button" class="opt" data-val="450"><span class="k">C.</span> 450 Hz, un peu plus vite que le diapason</button>
+        </div>
+        <div class="fb" id="fbPred2" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="btnStrike2" disabled>Frapper le diapason</button>
+        <button type="button" class="btn small" id="btnListen2" disabled>Écouter le son pur à 440 Hz</button>
+      </div>
+      <div class="seg" role="group" aria-label="Fréquence de la lumière stroboscopique">
+        <span class="lab">Lumière :</span>
+        <button type="button" class="btn small strobeBtn" data-strobe="0" disabled aria-pressed="true">Éteinte</button>
+        <button type="button" class="btn small strobeBtn" data-strobe="430" disabled aria-pressed="false">430 Hz</button>
+        <button type="button" class="btn small strobeBtn" data-strobe="440" disabled aria-pressed="false">440 Hz</button>
+        <button type="button" class="btn small strobeBtn" data-strobe="450" disabled aria-pressed="false">450 Hz</button>
+      </div>
+      <canvas id="cvStrobe" class="scene" width="760" height="330" role="img" aria-label="Diapason éclairé par une lampe stroboscopique. À 440 Hz, les branches paraissent immobiles ; à 430 ou 450 Hz, elles semblent battre lentement."></canvas>
+      <div class="btn-row">
+        <span class="readout" id="strobeState" role="status" aria-live="polite">Lumière stroboscopique éteinte</span>
+        <span class="hint" id="strobeRead">Son pur : f = 440 Hz, donc T = 1 / 440 ≈ 2,27 ms.</span>
+      </div>
+      <p class="listen-state" id="listenState2" role="status" aria-live="polite">Clique sur « Écouter » pour entendre le La4 du diapason.</p>
+      <div class="fb" id="fb2" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <!-- ================= ÉTAPE 3 ================= -->
+  <section class="panel locked" id="panel3" aria-labelledby="h3s">
+    <div class="phead">
+      <span class="num">3</span>
+      <h2 id="h3s">Deux diapasons : la résonance par sympathie</h2>
+      <span class="badge" id="badge3">Transmission : à tester</span>
+      <span class="status todo" id="st3">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Termine l'étape 2 pour débloquer les deux diapasons.</div>
+    <div class="pbody">
+      <p class="brief">Deux diapasons identiques sont placés face à face, sans contact. On frappe le diapason <strong>A</strong>, puis on l'étouffe avec la main. Un petit ballon de ping-pong suspendu contre le diapason <strong>B</strong> sert de témoin : il est repoussé si B vibre.</p>
+
+      <div class="challenge" id="predBox3">
+        <h3>Prédiction 3 — que devient B quand A se tait ?</h3>
+        <p>On frappe A (440 Hz), on attend que B réagisse, puis on étouffe A. Que fait le diapason B ?</p>
+        <div class="opts" id="pred3Opts">
+          <button type="button" class="opt" data-val="arret"><span class="k">A.</span> Il s'arrête aussitôt : il n'y a plus de contact avec A</button>
+          <button type="button" class="opt" data-val="continue"><span class="k">B.</span> Il continue à vibrer et à émettre un son : il a récupéré de l'énergie</button>
+          <button type="button" class="opt" data-val="seul"><span class="k">C.</span> Il vibre seulement si on le frappe directement</button>
+        </div>
+        <div class="fb" id="fbPred3" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="btnStrikeA" disabled>Frapper le diapason A</button>
+        <button type="button" class="btn" id="btnMuteA" disabled>Étouffer A avec la main</button>
+        <button type="button" class="btn small" id="btnTune3" disabled>B accordé : 440 Hz</button>
+        <button type="button" class="btn small" id="btnReset3" disabled>Réinitialiser</button>
+      </div>
+      <canvas id="cvForks" class="scene" width="760" height="270" role="img" aria-label="Deux diapasons face à face. Le diapason A transmet son énergie au diapason B accordé à la même fréquence ; le ballon témoin est repoussé tant que B vibre."></canvas>
+      <div class="progress-bars" aria-hidden="true">
+        <div class="amp-row"><span class="lab">A :</span><span class="amp-track"><span class="amp-fill" id="ampA3"></span></span><span id="ampA3txt">0 %</span></div>
+        <div class="amp-row"><span class="lab">B :</span><span class="amp-track"><span class="amp-fill b" id="ampB3"></span></span><span id="ampB3txt">0 %</span></div>
+      </div>
+      <p class="hint" id="read3" role="status" aria-live="polite">Frappe A pour commencer l'expérience.</p>
+      <div class="fb" id="fb3" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= ÉTAPE 4 ================= -->
+  <section class="panel locked" id="panel4" aria-labelledby="h4s">
+    <div class="phead">
+      <span class="num">4</span>
+      <h2 id="h4s">Mesurer la célérité du son avec deux téléphones</h2>
+      <span class="badge" id="badge4">Célérité : à calculer</span>
+      <span class="status todo" id="st4">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Termine l'étape 3 pour débloquer la mesure avec Phyphox.</div>
+    <div class="pbody">
+      <p class="brief">Protocole réel : deux téléphones équipés de l'application <strong>Phyphox</strong> sont posés en <strong>A</strong> et en <strong>B</strong>, à la distance <strong>d = 3,66 m</strong>. On ouvre sur chacun le module <strong>« Chronomètre sonore »</strong>. Un élève placé en A frappe une fois dans ses mains ; un élève placé en B répond par un second claquement dès qu'il voit le chronomètre démarrer.</p>
+
+      <div class="challenge" id="predBox4">
+        <h3>Prédiction 4 — lequel des deux chronomètres mesure la plus grande durée ?</h3>
+        <p>Le premier claquement part de A ; le second part de B. Quel téléphone affiche la durée la plus longue ?</p>
+        <div class="opts" id="pred4Opts">
+          <button type="button" class="opt" data-val="A"><span class="k">A.</span> Le téléphone A, placé près du premier claquement</button>
+          <button type="button" class="opt" data-val="B"><span class="k">B.</span> Le téléphone B, placé près du second claquement</button>
+          <button type="button" class="opt" data-val="egal"><span class="k">C.</span> Les deux affichent exactement la même durée</button>
+        </div>
+        <div class="fb" id="fbPred4" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="btnRunPhyphox" disabled>Lancer l'expérience (clap de A, réponse de B)</button>
+      </div>
+      <canvas id="cvPhy" class="scene" width="760" height="260" role="img" aria-label="Schéma de l'expérience Phyphox : deux téléphones A et B distants de 3,66 mètres, un premier claquement en A puis un second en B."></canvas>
+      <div class="phone-grid" id="phyResults" aria-live="polite">
+        <div class="phone">
+          <h4>Téléphone A — près du 1<sup>er</sup> claquement</h4>
+          <p>Chronomètre sonore Phyphox</p>
+          <div class="time"><output id="tAVal">—</output> <small>s</small></div>
+        </div>
+        <div class="phone">
+          <h4>Téléphone B — près du 2<sup>e</sup> claquement</h4>
+          <p>Chronomètre sonore Phyphox</p>
+          <div class="time"><output id="tBVal">—</output> <small>s</small></div>
+        </div>
+      </div>
+
+      <div class="challenge soft hidden" id="calc4Box">
+        <h3>Calcul de la célérité v</h3>
+        <p>Le son met <strong>d/v</strong> pour aller de A à B. Entre les deux mesures, l'écart <strong>t<sub>A</sub> − t<sub>B</sub></strong> correspond à <strong>deux fois</strong> le trajet A→B, soit 2d. Utilise les valeurs affichées pour calculer la vitesse du son dans l'air.</p>
+        <div class="inline-calc">
+          <label for="vInput">v =</label>
+          <input type="number" id="vInput" inputmode="decimal" min="0" max="1000" step="1" aria-label="Célérité du son en mètres par seconde">
+          <span class="unit">m/s</span>
+          <button type="button" class="btn primary" id="btnCheckV">Vérifier</button>
+        </div>
+        <p class="hint">Ordre de grandeur attendu dans l'air au laboratoire : quelques centaines de m/s. Le détail du calcul est affiché après validation.</p>
+        <div class="fb" id="fb4" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= ÉTAPE 5 ================= -->
+  <section class="panel locked" id="panel5" aria-labelledby="h5s">
+    <div class="phead">
+      <span class="num">5</span>
+      <h2 id="h5s">Spectre, spectrogramme et note chantée</h2>
+      <span class="badge" id="badge5">Missions : 0/2</span>
+      <span class="status todo" id="st5">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Termine l'étape 4 pour débloquer le spectrogramme.</div>
+    <div class="pbody">
+      <p class="brief">Un même son peut se représenter de deux façons complémentaires : par son <strong>spectre</strong> (analyse de Fourier) ou par son <strong>spectrogramme temps-fréquence</strong>. Elles ne se lisent pas de la même façon.</p>
+      <div class="ctrl-grid">
+        <div class="ctrl-card">
+          <h4>Spectre (analyse de Fourier)</h4>
+          <p><strong>Fréquence en abscisse</strong>, <strong>intensité en ordonnée</strong>. Un son pur tenu à une fréquence fixe donne un <strong>pic étroit</strong> à cette fréquence.</p>
+        </div>
+        <div class="ctrl-card">
+          <h4>Spectrogramme temps-fréquence</h4>
+          <p><strong>Temps en abscisse</strong>, <strong>fréquence en ordonnée</strong>, <strong>intensité en couleur</strong> (clair = intense). Un son pur tenu donne une <strong>raie horizontale</strong>.</p>
+        </div>
+      </div>
+
+      <div class="challenge" id="predBox5">
+        <h3>Prédiction 5 — lire un spectrogramme temps-fréquence</h3>
+        <p>Sur un <strong>spectrogramme temps-fréquence</strong> (temps en abscisse, fréquence en ordonnée), comment apparaît un son pur tenu à une fréquence fixe ?</p>
+        <div class="opts" id="pred5Opts">
+          <button type="button" class="opt" data-val="raie"><span class="k">A.</span> Une raie horizontale brillante, à sa fréquence</button>
+          <button type="button" class="opt" data-val="point"><span class="k">B.</span> Un point unique qui monte de gauche à droite</button>
+          <button type="button" class="opt" data-val="toutes"><span class="k">C.</span> Une bande identique à toutes les fréquences</button>
+        </div>
+        <div class="fb" id="fbPred5" role="status" aria-live="polite"></div>
+      </div>
+
+      <h3 style="font-family:var(--disp);margin:16px 0 4px;font-size:1.05rem">Mission A — mesurer une fréquence sur un spectre (Fourier)</h3>
+      <p class="brief" style="margin-bottom:6px">Ici, le <strong>spectre</strong> place la <strong>fréquence en abscisse</strong> et l'<strong>intensité en ordonnée</strong>. Le signal inconnu est un son pur : son spectre présente <strong>un seul pic étroit</strong>. Repère-le et mesure sa fréquence.</p>
+      <ol class="howto">
+        <li><strong>Clique</strong> sur le graphique ou <strong>glisse horizontalement</strong> pour amener la ligne de mesure sur le pic.</li>
+        <li>Affine avec les boutons <strong>− 50 Hz / − 10 Hz / + 10 Hz / + 50 Hz</strong>, ou avec les flèches <strong>← →</strong> (Maj = pas de 50 Hz) quand le graphique a le focus.</li>
+        <li>Quand la ligne est sur le pic, clique sur <strong>Valider la mesure</strong>.</li>
+      </ol>
+      <canvas id="cvSpec" class="scene" width="760" height="280" tabindex="0" role="application" aria-label="Spectre de Fourier d'un signal tenu entre 0 et 1600 hertz : fréquence en abscisse, intensité en ordonnée. Cliquez ou glissez pour déplacer la ligne de mesure, ou utilisez les flèches gauche et droite."></canvas>
+      <div class="btn-row">
+        <span class="readout" id="specCursor" role="status" aria-live="polite">Fréquence visée : 200 Hz</span>
+      </div>
+      <div class="seg" role="group" aria-label="Déplacer la ligne de mesure en fréquence">
+        <span class="lab">Déplacer la ligne :</span>
+        <button type="button" class="btn small" id="btnSpecMinus50" disabled aria-label="Diminuer la fréquence : − 50 Hz">− 50 Hz</button>
+        <button type="button" class="btn small" id="btnSpecMinus10" disabled aria-label="Diminuer la fréquence : − 10 Hz">− 10 Hz</button>
+        <button type="button" class="btn small" id="btnSpecPlus10" disabled aria-label="Augmenter la fréquence : + 10 Hz">+ 10 Hz</button>
+        <button type="button" class="btn small" id="btnSpecPlus50" disabled aria-label="Augmenter la fréquence : + 50 Hz">+ 50 Hz</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn small" id="btnSpecListen" disabled>Écouter le signal</button>
+        <button type="button" class="btn primary" id="btnSpecMeasure" disabled>Valider la mesure</button>
+      </div>
+      <p class="listen-state" id="listenState5" role="status" aria-live="polite">Lecture du signal inconnu : clique sur « Écouter le signal ».</p>
+      <div class="fb" id="fbSpec" role="status" aria-live="polite"></div>
+
+      <h3 style="font-family:var(--disp);margin:20px 0 4px;font-size:1.05rem">Mission B — lire un spectrogramme temps-fréquence et identifier une note tenue</h3>
+      <p class="brief" style="margin-bottom:6px">Ici, le <strong>temps est en abscisse</strong>, la <strong>fréquence en ordonnée</strong> et l'<strong>intensité en couleur</strong>. Écoute la note tenue (synthèse locale), observe la raie la plus basse et la plus brillante, puis choisis la note dans le tableau. Le point clair qui se déplace pendant l'écoute indique l'instant de lecture.</p>
+      <div class="two-col">
+        <div>
+          <canvas id="cvNote" class="scene" width="760" height="300" role="img" aria-label="Spectrogramme de la note tenue : raie fondamentale vers 1397 hertz et harmonique vers 2794 hertz."></canvas>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="btnPlayNote">Écouter la note tenue</button>
+            <span class="listen-state" id="noteListenState" role="status" aria-live="polite" style="margin:0">Note tenue non lancée.</span>
+          </div>
+        </div>
+        <div>
+          <div class="opts" id="noteOpts" role="group" aria-label="Choix de la note">
+            <button type="button" class="opt noteOpt" data-note="La5"><span class="k">A.</span> La5 — 880 Hz</button>
+            <button type="button" class="opt noteOpt" data-note="Do6"><span class="k">B.</span> Do6 — 1 047 Hz</button>
+            <button type="button" class="opt noteOpt" data-note="Fa6"><span class="k">C.</span> Fa6 — 1 397 Hz</button>
+            <button type="button" class="opt noteOpt" data-note="Sol6"><span class="k">D.</span> Sol6 — 1 568 Hz</button>
+          </div>
+          <div class="btn-row"><button type="button" class="btn primary" id="btnCheckNote">Valider la note</button></div>
+          <div class="fb" id="fbNote" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="tbl" id="noteTable" aria-label="Table des fréquences des notes, diapason La4 à 440 hertz">
+          <thead><tr><th>Note</th><th>Fréquence (Hz)</th><th>Repère</th></tr></thead>
+          <tbody>
+            <tr><td>La4</td><td class="f">440,0</td><td>Diapason de référence</td></tr>
+            <tr><td>Do5</td><td class="f">523,3</td><td>Do aigu</td></tr>
+            <tr><td>Ré5</td><td class="f">587,3</td><td>—</td></tr>
+            <tr><td>Mi5</td><td class="f">659,3</td><td>—</td></tr>
+            <tr><td>Fa5</td><td class="f">698,5</td><td>—</td></tr>
+            <tr><td>Sol5</td><td class="f">784,0</td><td>—</td></tr>
+            <tr><td>La5</td><td class="f">880,0</td><td>Une octave au-dessus du La4</td></tr>
+            <tr><td>Do6</td><td class="f">1 046,5</td><td>—</td></tr>
+            <tr><td>Mi6</td><td class="f">1 318,5</td><td>—</td></tr>
+            <tr><td>Fa6</td><td class="f">1 396,9</td><td>Contre-fa aigu</td></tr>
+            <tr><td>Sol6</td><td class="f">1 568,0</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-family:var(--disp);margin:22px 0 4px;font-size:1.05rem">Pour aller plus loin — galerie de spectrogrammes temps-fréquence</h3>
+      <p class="brief" style="margin-bottom:4px">Clique sur un exemple pour afficher son motif, puis sur <strong>« Écouter cet exemple »</strong> pour entendre une synthèse locale et voir le point de lecture se déplacer. Sur un spectrogramme : <strong>temps en abscisse</strong>, <strong>fréquence en ordonnée</strong>, <strong>intensité en couleur</strong> (clair = intense).</p>
+      <div class="gal-grid" id="galGrid" role="group" aria-label="Exemples de spectrogrammes temps-fréquence">
+        <button type="button" class="btn small galBtn on" data-gal="pur" disabled aria-pressed="true">Son pur — 880 Hz</button>
+        <button type="button" class="btn small galBtn" data-gal="sirene" disabled aria-pressed="false">Sirène qui monte et descend</button>
+        <button type="button" class="btn small galBtn" data-gal="mesange" disabled aria-pressed="false">Oiseau — mésange charbonnière</button>
+        <button type="button" class="btn small galBtn" data-gal="merle" disabled aria-pressed="false">Oiseau — merle noir</button>
+        <button type="button" class="btn small galBtn" data-gal="voix" disabled aria-pressed="false">Voix humaine (voyelle)</button>
+        <button type="button" class="btn small galBtn" data-gal="moteur" disabled aria-pressed="false">Bruit moteur</button>
+        <button type="button" class="btn small galBtn" data-gal="pulsar" disabled aria-pressed="false">Pulsar (sonification radio)</button>
+      </div>
+      <canvas id="cvGallery" class="scene" width="760" height="280" role="img" aria-label="Spectrogramme temps-fréquence d'un exemple : temps en abscisse, fréquence en ordonnée, intensité en couleur."></canvas>
+      <div class="btn-row">
+        <button type="button" class="btn small" id="btnGalListen" disabled>Écouter cet exemple</button>
+        <span class="listen-state" id="galListenState" role="status" aria-live="polite" style="margin:0">Choisis un exemple puis clique sur « Écouter cet exemple ».</span>
+      </div>
+      <p class="hint" id="galDesc" role="status" aria-live="polite">Son pur tenu : une seule fréquence, donc une raie horizontale unique à 880 Hz.</p>
+      <p class="hint">Ces exemples sont des <strong>synthèses numériques locales</strong> (aucun fichier audio externe). Les oiseaux sont des motifs simplifiés inspirés de leurs cris ou chants ; le pulsar est une sonification pédagogique, pas un enregistrement spatial.</p>
+      <div class="culture">
+        <strong>Écouter l'invisible : la sonification des pulsars</strong><br>
+        Un pulsar est une étoile à neutrons qui tourne très vite et émet des faisceaux d'ondes radio, des ondes <strong>électromagnétiques</strong> invisibles et inaudibles. Les radiotélescopes enregistrent ces impulsions ; pour les analyser, on peut les <strong>transcrire en sons</strong> (sonification) en transposant les mesures dans le domaine audible : chaque impulsion devient un clic. Le rythme régulier de la galerie s'inspire de celui des pulsars radio, comme PSR B1919+21 (période d'environ 1,34 s) ; c'est un exemple synthétique, pas le son réel de l'étoile.
+      </div>
+
+      <div class="culture">
+        <strong>Clin d'œil musical — « Der Hölle Rache kocht in meinem Herzen »</strong><br>
+        Air de la <strong>Reine de la Nuit</strong> dans l'opéra <em>Die Zauberflöte</em> (<em>La Flûte enchantée</em>) de Wolfgang Amadeus Mozart. Titre allemand exact : <strong>« Der Hölle Rache kocht in meinem Herzen »</strong> ; traduction littérale : <strong>« La vengeance de l'enfer bout dans mon cœur »</strong>, souvent traduit <strong>« La rage de l'enfer bouillonne dans mon cœur »</strong>. Cet air utilise notamment le contre-fa aigu <strong>Fa6</strong> (≈ 1 397 Hz). Ici, la note tenue est synthétisée pour l'exercice d'identification.
+      </div>
+      <div class="fb" id="fb5" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= ÉTAPE 6 ================= -->
+  <section class="panel locked" id="panel6" aria-labelledby="h6s">
+    <div class="phead">
+      <span class="num">6</span>
+      <h2 id="h6s">Générateur d'alarmes : moduler la hauteur ou l'intensité</h2>
+      <span class="badge" id="badge6">Alarme : à fabriquer</span>
+      <span class="status todo" id="st6">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Termine l'étape 5 pour débloquer le générateur d'alarmes.</div>
+    <div class="pbody">
+      <p class="brief">Dans un atelier, on distingue les alarmes par leur <strong>hauteur</strong> (fréquence) et par leur <strong>intensité</strong> (amplitude). Un générateur de fréquence permet de reproduire ces signaux : son continu, son pulsé, sirène ou alternance de deux tons.</p>
+      <p class="brief"><strong>Mission :</strong> le responsable d'atelier veut une alarme qui alterne deux hauteurs (800 Hz puis 1 000 Hz) pour signaler un changement d'équipe. Choisis le type d'alarme à programmer, écoute-le, puis valide-le.</p>
+
+      <div class="challenge" id="predBox6">
+        <h3>Prédiction 6 — fabriquer un « bip-bip-bip »</h3>
+        <p>Pour transformer un son continu de 1 000 Hz en une alarme pulsée « bip-bip-bip », que faut-il moduler ?</p>
+        <div class="opts" id="pred6Opts">
+          <button type="button" class="opt" data-val="hauteur"><span class="k">A.</span> La hauteur (la fréquence)</button>
+          <button type="button" class="opt" data-val="intensite"><span class="k">B.</span> L'intensité (l'amplitude, donc le niveau sonore)</button>
+          <button type="button" class="opt" data-val="vitesse"><span class="k">C.</span> La vitesse de propagation du son</button>
+        </div>
+        <div class="fb" id="fbPred6" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="alarm-grid" id="alarmGrid">
+        <div class="alarm" id="alarm-continue" data-kind="continue">
+          <span class="freq">Continue — 1 000 Hz</span>
+          <span class="desc">Hauteur fixe, intensité fixe : un son continu.</span>
+          <div class="alarm-actions">
+            <button type="button" class="btn small" data-listen6="continue" disabled>Écouter</button>
+            <button type="button" class="btn small" data-pick6="continue" disabled>Choisir</button>
+          </div>
+        </div>
+        <div class="alarm" id="alarm-pulsee" data-kind="pulsee">
+          <span class="freq">Pulsée — 1 000 Hz</span>
+          <span class="desc">Hauteur fixe, intensité modulée : le son est coupé puis relancé (bip-bip).</span>
+          <div class="alarm-actions">
+            <button type="button" class="btn small" data-listen6="pulsee" disabled>Écouter</button>
+            <button type="button" class="btn small" data-pick6="pulsee" disabled>Choisir</button>
+          </div>
+        </div>
+        <div class="alarm" id="alarm-sirene" data-kind="sirene">
+          <span class="freq">Sirène montante — 500 → 1 200 Hz</span>
+          <span class="desc">Hauteur modulée (montée et descente), intensité fixe.</span>
+          <div class="alarm-actions">
+            <button type="button" class="btn small" data-listen6="sirene" disabled>Écouter</button>
+            <button type="button" class="btn small" data-pick6="sirene" disabled>Choisir</button>
+          </div>
+        </div>
+        <div class="alarm" id="alarm-deuxtons" data-kind="deuxtons">
+          <span class="freq">Deux tons — 800 Hz / 1 000 Hz</span>
+          <span class="desc">Hauteur modulée en alternance entre deux fréquences, intensité fixe.</span>
+          <div class="alarm-actions">
+            <button type="button" class="btn small" data-listen6="deuxtons" disabled>Écouter</button>
+            <button type="button" class="btn small" data-pick6="deuxtons" disabled>Choisir</button>
+          </div>
+        </div>
+      </div>
+      <p class="listen-state" id="alarmListenState" role="status" aria-live="polite">Clique sur « Écouter » pour tester un type d'alarme (son synthétisé localement).</p>
+      <canvas id="cvAlarm" class="scene" width="760" height="240" role="img" aria-label="Profil du type d'alarme sélectionné : courbe de fréquence et courbe d'intensité en fonction du temps."></canvas>
+      <div class="btn-row">
+        <span class="hint" id="alarmDesc" style="margin:0">Choisis un type d'alarme pour afficher son profil.</span>
+        <button type="button" class="btn primary" id="btnAlarm6" disabled>Valider l'alarme</button>
+      </div>
+      <div class="fb" id="fbAlarm6" role="status" aria-live="polite"></div>
+
+      <div class="final hidden" id="finalBox" role="status" aria-live="polite">
+        <h3>Parcours terminé — du diapason à l'alarme</h3>
+        <ul>
+          <li><strong>Ondes :</strong> dans l'air et dans l'eau, le son est longitudinal (compression-dilatation). Dans un solide (acier), deux modes coexistent : longitudinal et transversal (cisaillement). La courbe sinusoïdale est une représentation transversale de la pression ; le cisaillement n'existe ni dans l'air ni dans l'eau, et la vague de surface de l'eau n'est pas un son.</li>
+          <li><strong>Diapason :</strong> son pur à 440 Hz (La4), période T ≈ 2,27 ms. Une lumière stroboscopique à 440 Hz immobilise les branches ; à 430 ou 450 Hz, elles semblent battre lentement.</li>
+          <li><strong>Résonance :</strong> deux diapasons accordés à 440 Hz échangent de l'énergie : B continue de vibrer après qu'on a étouffé A.</li>
+          <li><strong>Phyphox :</strong> avec deux téléphones distants de d = 3,66 m, t<sub>A</sub> = 6,156 s et t<sub>B</sub> = 6,134 s ; v = 2d / (t<sub>A</sub> − t<sub>B</sub>) = 7,32 / 0,022 ≈ 333 m/s.</li>
+          <li><strong>Spectrogramme :</strong> une raie à ≈ 660 Hz correspond au Mi5 ; la note tenue à ≈ 1 397 Hz est le Fa6 (contre-fa aigu), clairon de l'air « Der Hölle Rache kocht in meinem Herzen ».</li>
+          <li><strong>Alarmes :</strong> la modulation d'intensité produit un bip-bip ; la modulation de hauteur produit une sirène ou deux tons.</li>
+        </ul>
+        <button type="button" class="btn" id="btnResetAll">Recommencer le parcours</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function(){
+  'use strict';
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function fb(el, type, html){
+    el.className = 'fb show ' + type;
+    el.innerHTML = html;
+  }
+  function clearFb(el){ el.className = 'fb'; el.innerHTML = ''; }
+
+  var STEP_COUNT = 6;
+  var S = {
+    pred: { 1:null, 2:null, 3:null, 4:null, 5:null, 6:null },
+    predCorrect: { 1:'longitudinal', 2:'440', 3:'continue', 4:'A', 5:'raie', 6:'intensite' },
+    done: { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false },
+    step1Viewed: { air:false, eau:false, acierLong:false, acierTrans:false },
+    step1Mode: 'air',
+    step1Shear: false,
+    step1Surface: false,
+    step2Struck: false,
+    step2Strobe: 0,
+    step3Matched: true,
+    step3Struck: false,
+    step3Muted: false,
+    step3A: 0,
+    step3B: 0,
+    step3Run: false,
+    step3HintShown: false,
+    step4Run: false,
+    step4Ok: false,
+    step5F: 200,
+    step5Measured: false,
+    step5NoteSel: null,
+    step5NoteOk: false,
+    notePlaying: false,
+    noteStart: 0,
+    gal: 'pur',
+    galPlaying: false,
+    galStart: 0,
+    step6Kind: null,
+    step6Ok: false
+  };
+
+  var REDUCED = false;
+  try{ REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  function setStatus(id, cls, txt){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.className = 'status ' + cls;
+    el.textContent = txt;
+  }
+  function setBadge(id, txt, done){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.textContent = txt;
+    el.className = 'badge' + (done ? ' done' : '');
+  }
+  function updateProgress(){
+    var count = 0;
+    for(var i = 1; i <= STEP_COUNT; i++) if(S.done[i]) count++;
+    var txt = count + ' étape' + (count > 1 ? 's' : '') + ' validée' + (count > 1 ? 's' : '') + ' sur ' + STEP_COUNT;
+    var p = $('#progText');
+    if(p) p.textContent = txt;
+    var dots = $$('#hudDots i');
+    dots.forEach(function(d, idx){ d.classList.toggle('on', idx < count); });
+  }
+  function unlockPanel(n){
+    var p = document.getElementById('panel' + n);
+    if(!p) return;
+    p.classList.remove('locked');
+    setStatus('st' + n, 'active', 'En cours');
+    try{ p.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }catch(e){}
+  }
+  function markDone(n){
+    if(S.done[n]) return;
+    S.done[n] = true;
+    setStatus('st' + n, 'done', 'Terminé');
+    var li = document.getElementById('nav' + n);
+    if(li){ li.classList.remove('active'); li.classList.add('done'); }
+    var nextLi = document.getElementById('nav' + (n + 1));
+    if(nextLi) nextLi.classList.add('active');
+    updateProgress();
+    if(n < STEP_COUNT) unlockPanel(n + 1);
+  }
+  function confront(n, okText, koText){
+    var ok = (S.pred[n] === S.predCorrect[n]);
+    var label = ok ? '<span class="mark">✓</span><strong>Prédiction confirmée.</strong> ' : '<span class="mark">✗</span><strong>Prédiction contredite.</strong> ';
+    return label + (ok ? okText : koText);
+  }
+  function bindPrediction(n, enableFn){
+    var box = document.getElementById('pred' + n + 'Opts');
+    var f = document.getElementById('fbPred' + n);
+    if(!box) return;
+    box.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('.opt') : null;
+      if(!btn || S.pred[n]) return;
+      var val = btn.getAttribute('data-val');
+      S.pred[n] = val;
+      btn.classList.add('sel');
+      $$('.opt', box).forEach(function(b){ b.disabled = true; });
+      var chosen = btn.textContent.trim().replace(/\s+/g, ' ');
+      fb(f, 'ok', '<span class="mark">✓</span><strong>Prédiction enregistrée :</strong> ' + chosen + ' Tu peux maintenant manipuler et vérifier ; la réponse sera confrontée après l\'expérience.');
+      if(enableFn) enableFn();
+    });
+  }
+
+  /* ---------------- Audio local (Web Audio API) ---------------- */
+  var audioCtx = null, currentNodes = [], audioTimer = null;
+  function ensureAudio(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!audioCtx) audioCtx = new AC();
+    return audioCtx;
+  }
+  function stopAudio(){
+    currentNodes.forEach(function(o){ try{ o.onended = null; o.stop(); }catch(e){} });
+    currentNodes = [];
+    if(audioTimer){ clearTimeout(audioTimer); audioTimer = null; }
+    resetPlaybackVisuals();
+  }
+  function resetPlaybackVisuals(){
+    if(S.notePlaying){
+      S.notePlaying = false;
+      if(S.pred[5]) drawNote();
+      setNoteListenState('Lecture interrompue.', false);
+    }
+    if(S.galPlaying){
+      S.galPlaying = false;
+      drawGallery();
+      setGalListenState('Lecture interrompue.', false);
+    }
+  }
+  function withAudio(startFn, failFn){
+    var ctx = ensureAudio();
+    if(!ctx){ if(failFn) failFn(); return; }
+    try{
+      stopAudio();
+      if(ctx.state === 'suspended' && ctx.resume){
+        ctx.resume().then(function(){ startFn(ctx); }).catch(function(){ if(failFn) failFn(); });
+      } else {
+        startFn(ctx);
+      }
+    }catch(err){ if(failFn) failFn(); }
+  }
+  function addNode(node, list){
+    list.push(node);
+    node.onended = function(){
+      var i = list.indexOf(node);
+      if(i >= 0) list.splice(i, 1);
+    };
+  }
+
+  /* ================= ÉTAPE 1 : ondes dans la matière ================= */
+  var W1 = 760, H1 = 360;
+  var cv1 = $('#cvMilieux'), ctx1 = cv1.getContext('2d');
+  var step1T = 0;
+
+  function prepCanvas(canvas, W, H){
+    var rect = canvas.getBoundingClientRect();
+    var cssW = rect.width || W;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cssH = cssW * H / W;
+    var pw = Math.round(cssW * dpr), ph = Math.round(cssH * dpr);
+    if(canvas._pw !== pw || canvas._ph !== ph){
+      canvas.width = pw;
+      canvas.height = ph;
+      canvas._pw = pw;
+      canvas._ph = ph;
+      canvas.style.height = cssH + 'px';
+    }
+    var c = canvas.getContext('2d');
+    c.setTransform(canvas.width / W, 0, 0, canvas.width / W, 0, 0);
+    return c;
+  }
+
+  function drawWaterSurface(c, phaseShift){
+    var basin = { x: 76, y: 56, w: 612, h: 162 };
+    var x0b = basin.x + 6, x1b = basin.x + basin.w - 6;
+    var y0s = 114, amp = 14, bottom = basin.y + basin.h - 4;
+    function surfaceY(x){
+      var xf = (x - x0b) / (x1b - x0b);
+      return y0s + amp * Math.sin(xf * Math.PI * 4 - phaseShift);
+    }
+    // air above water
+    c.save();
+    c.fillStyle = '#f4f8fd';
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 3;
+    c.beginPath();
+    if(c.roundRect){ c.roundRect(basin.x, basin.y, basin.w, basin.h, 18); } else { c.rect(basin.x, basin.y, basin.w, basin.h); }
+    c.fill();
+    c.clip();
+    // water body
+    c.fillStyle = '#cfeaf3';
+    c.beginPath();
+    c.moveTo(x0b, bottom);
+    for(var xs = x0b; xs <= x1b; xs += 4) c.lineTo(xs, surfaceY(xs));
+    c.lineTo(x1b, bottom);
+    c.closePath();
+    c.fill();
+    // molecules with quasi-circular orbits near the surface, amplitude decaying with depth
+    var cols = 21, rows = 5;
+    var baseR = 3.3;
+    for(var r = 0; r < rows; r++){
+      var yb = 124 + r * 20;
+      for(var col = 0; col < cols; col++){
+        var xb = 100 + col * 28.4;
+        var depth = yb - y0s;
+        var att = Math.exp(-depth / 95);
+        var ph = ((xb - x0b) / (x1b - x0b)) * Math.PI * 4 - phaseShift;
+        var px = xb + 8.5 * att * Math.cos(ph);
+        var py = yb + amp * att * Math.sin(ph);
+        c.fillStyle = '#117a8b';
+        c.beginPath(); c.arc(px, py, baseR + 0.4 * att, 0, Math.PI * 2); c.fill();
+      }
+    }
+    // free surface line
+    c.strokeStyle = 'rgba(17,122,139,.85)';
+    c.lineWidth = 2.6;
+    c.beginPath();
+    for(var xl = x0b; xl <= x1b; xl += 4){
+      var yl = surfaceY(xl);
+      if(xl === x0b) c.moveTo(xl, yl); else c.lineTo(xl, yl);
+    }
+    c.stroke();
+    // small floating buoy rides the surface
+    var bx = 292, by = surfaceY(bx) - 2;
+    c.fillStyle = '#f6b73c';
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 2;
+    c.beginPath(); c.arc(bx, by, 8, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+    // basin outline on top
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 3;
+    c.beginPath();
+    if(c.roundRect){ c.roundRect(basin.x, basin.y, basin.w, basin.h, 18); } else { c.rect(basin.x, basin.y, basin.w, basin.h); }
+    c.stroke();
+
+    // header inside basin (clear band above the wave crests)
+    c.save();
+    c.fillStyle = 'rgba(255,253,246,.94)';
+    c.fillRect(basin.x + 4, basin.y + 3, basin.w - 8, 34);
+    c.strokeStyle = 'rgba(28,35,51,.18)';
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(basin.x + 6, basin.y + 37); c.lineTo(basin.x + basin.w - 6, basin.y + 37); c.stroke();
+    c.restore();
+    c.font = '700 13px "Segoe UI", sans-serif';
+    c.fillStyle = '#8a4b08';
+    c.textAlign = 'left';
+    c.fillText("Vague de surface : ce n'est pas du son (hors acoustique)", basin.x + 14, basin.y + 25);
+    c.fillStyle = '#1c2333';
+    c.textAlign = 'right';
+    c.fillText('Propagation →', basin.x + basin.w - 14, basin.y + 25);
+
+    // bottom graph : surface profile
+    var gx = 76, gy = 246, gw = 612, gh = 86, mid = gy + gh / 2;
+    c.strokeStyle = 'rgba(28,35,51,.35)';
+    c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(gx, mid); c.lineTo(gx + gw, mid); c.stroke();
+    c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx, gy + gh); c.stroke();
+    c.strokeStyle = '#117a8b';
+    c.lineWidth = 3;
+    c.beginPath();
+    for(var i = 0; i <= 300; i++){
+      var xf = i / 300;
+      var ph2 = xf * Math.PI * 4 - phaseShift;
+      var yy = mid - 26 * Math.sin(ph2);
+      if(i === 0) c.moveTo(gx + xf * gw, yy); else c.lineTo(gx + xf * gw, yy);
+    }
+    c.stroke();
+    c.fillStyle = '#4d5468';
+    c.font = '600 12.5px "Segoe UI", sans-serif';
+    c.textAlign = 'left';
+    c.fillText('Hauteur de la surface (profil de la vague) — les molécules décrivent des boucles', gx + 6, gy - 8);
+    c.textAlign = 'center';
+    c.fillText('position →', gx + gw / 2, gy + gh + 14);
+
+    // legend badge
+    c.fillStyle = '#8a4b08';
+    c.font = '700 12px Consolas, monospace';
+    c.textAlign = 'right';
+    c.fillText('EAU — vague de surface (hors son)', W1 - 20, 22);
+  }
+
+  function drawStep1(t){
+    var c = prepCanvas(cv1, W1, H1);
+    c.clearRect(0, 0, W1, H1);
+    c.fillStyle = '#fffdf6';
+    c.fillRect(0, 0, W1, H1);
+
+    var mode = S.step1Mode;
+    var shear = (mode === 'acier' && S.step1Shear);
+    var phaseShift = t * 0.62 * Math.PI * 2;
+    if(mode === 'eau' && S.step1Surface){
+      drawWaterSurface(c, phaseShift);
+      return;
+    }
+    var tube = { x: 76, y: 38, w: 612, h: 180 };
+
+    // tube
+    c.save();
+    c.fillStyle = mode === 'air' ? '#f4f8fd' : (mode === 'eau' ? '#eef8f7' : '#f2f3f7');
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 3;
+    c.beginPath();
+    if(c.roundRect){ c.roundRect(tube.x, tube.y, tube.w, tube.h, 18); } else { c.rect(tube.x, tube.y, tube.w, tube.h); }
+    c.fill(); c.stroke();
+    c.restore();
+
+    // speaker / source at left
+    c.fillStyle = '#4d5468';
+    c.beginPath();
+    c.moveTo(20, 108); c.lineTo(38, 108); c.lineTo(56, 86); c.lineTo(56, 166); c.lineTo(38, 144); c.lineTo(20, 144); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(207,34,51,.45)';
+    c.lineWidth = 2;
+    for(var s = 0; s < 3; s++){
+      c.beginPath();
+      c.arc(58, 126, 16 + s * 11, -0.55, 0.55);
+      c.stroke();
+    }
+
+    // lattice for solid
+    if(mode === 'acier'){
+      c.strokeStyle = 'rgba(95,61,196,.16)';
+      c.lineWidth = 1.2;
+      for(var lc = 0; lc < 23; lc++){
+        var lx = 96 + lc * 25.5;
+        c.beginPath(); c.moveTo(lx, 80); c.lineTo(lx, 204); c.stroke();
+      }
+    }
+
+    var cols = 23;
+    var rows = (mode === 'air') ? 4 : 5;
+    var colStep = 25.5;
+    var yTop = 95, yBottom = 202;
+    var rowStep = (yBottom - yTop) / (rows - 1);
+    var baseR = (mode === 'air') ? 3.1 : (mode === 'eau' ? 3.5 : 4.0);
+    var color = (mode === 'air') ? '#2f6fb3' : (mode === 'eau' ? '#117a8b' : '#555b70');
+
+    function atomPos(col, r){
+      var x0 = 96 + col * colStep;
+      var y0 = yTop + r * rowStep;
+      var phase = (col / cols) * Math.PI * 4 - phaseShift;
+      var wave = Math.sin(phase);
+      var jitterX = 0, jitterY = 0;
+      if(mode === 'air'){
+        jitterX = Math.sin(col * 2.1 + r * 1.3) * 5.5;
+        jitterY = Math.cos(col * 1.4 + r * 2.2) * 5;
+      } else if(mode === 'eau'){
+        jitterX = Math.sin(col * 1.7 + r * 0.9) * 2.2;
+        jitterY = Math.sin(col * 0.8 + r * 1.9) * 4.2;
+      }
+      return {
+        x: x0 + jitterX + (shear ? 0 : 11 * wave),
+        y: y0 + jitterY + (shear ? 10 * wave : 0)
+      };
+    }
+
+    // bonds between neighbours show compression (longitudinal) or waving rows (shear)
+    if(mode === 'acier'){
+      c.strokeStyle = shear ? 'rgba(95,61,196,.38)' : 'rgba(28,35,51,.16)';
+      c.lineWidth = shear ? 1.7 : 1.2;
+      for(var rb = 0; rb < rows; rb++){
+        c.beginPath();
+        for(var cb = 0; cb < cols; cb++){
+          var pb = atomPos(cb, rb);
+          if(cb === 0) c.moveTo(pb.x, pb.y); else c.lineTo(pb.x, pb.y);
+        }
+        c.stroke();
+      }
+    }
+
+    for(var col = 0; col < cols; col++){
+      for(var r = 0; r < rows; r++){
+        var p = atomPos(col, r);
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(p.x, p.y, baseR, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+
+    // propagation and displacement labels on a clean band at the top of the tube
+    c.save();
+    c.fillStyle = 'rgba(255,253,246,.95)';
+    c.fillRect(tube.x + 4, tube.y + 3, tube.w - 8, 34);
+    c.strokeStyle = 'rgba(28,35,51,.18)';
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(tube.x + 6, tube.y + 37); c.lineTo(tube.x + tube.w - 6, tube.y + 37); c.stroke();
+    c.restore();
+    c.font = '700 13px "Segoe UI", sans-serif';
+    c.fillStyle = '#1c2333';
+    c.textAlign = 'left';
+    c.fillText('Propagation →', tube.x + 14, tube.y + 25);
+    c.textAlign = 'right';
+    if(shear){
+      c.fillStyle = '#5f3dc4';
+      c.fillText('Déplacement ⟂ propagation (transversal)', tube.x + tube.w - 14, tube.y + 25);
+    } else {
+      c.fillStyle = '#0b5a54';
+      c.fillText('Déplacement ∥ propagation (longitudinal)', tube.x + tube.w - 14, tube.y + 25);
+    }
+
+    // bottom graph : transverse representation
+    var gx = 76, gy = 246, gw = 612, gh = 86, mid = gy + gh / 2;
+    c.strokeStyle = 'rgba(28,35,51,.35)';
+    c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(gx, mid); c.lineTo(gx + gw, mid); c.stroke();
+    c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx, gy + gh); c.stroke();
+    c.strokeStyle = shear ? '#5f3dc4' : '#0f766e';
+    c.lineWidth = 3;
+    c.beginPath();
+    for(var i = 0; i <= 300; i++){
+      var xf = i / 300;
+      var ph = xf * Math.PI * 4 - phaseShift;
+      var yy = mid - 26 * Math.sin(ph);
+      if(i === 0) c.moveTo(gx + xf * gw, yy); else c.lineTo(gx + xf * gw, yy);
+    }
+    c.stroke();
+    c.fillStyle = '#4d5468';
+    c.font = '600 12.5px "Segoe UI", sans-serif';
+    c.textAlign = 'left';
+    c.fillText(shear ? 'Déplacement vertical des atomes (vague de cisaillement)' : 'Pression en fonction de la position (représentation transversale)', gx + 6, gy - 8);
+    c.textAlign = 'center';
+    c.fillText('position →', gx + gw / 2, gy + gh + 14);
+
+    // legend badge
+    var label = (mode === 'air') ? 'AIR — onde longitudinale' : (mode === 'eau' ? 'EAU — onde longitudinale (son)' : (shear ? 'ACIER — onde transversale (cisaillement)' : 'ACIER — onde longitudinale (compression)'));
+    c.fillStyle = '#1c2333';
+    c.font = '700 12px Consolas, monospace';
+    c.textAlign = 'right';
+    c.fillText(label, W1 - 20, 22);
+  }
+
+  function updateStep1UI(){
+    var n = 0;
+    ['air', 'eau', 'acierLong', 'acierTrans'].forEach(function(k){ if(S.step1Viewed[k]) n++; });
+    setBadge('badge1', n + '/4 observations' + (n === 4 ? ' ✓' : ''), n === 4);
+    $$('#obsList1 li').forEach(function(li){
+      var k = li.getAttribute('data-obs');
+      li.classList.toggle('on', !!S.step1Viewed[k]);
+    });
+    $$('.modeBtn').forEach(function(b){
+      var on = (b.getAttribute('data-mode') === S.step1Mode);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var shearBtn = $('#btnShear');
+    shearBtn.classList.toggle('hidden', S.step1Mode !== 'acier');
+    shearBtn.disabled = !(S.pred[1] && S.step1Mode === 'acier');
+    shearBtn.classList.toggle('on', S.step1Shear);
+    shearBtn.setAttribute('aria-pressed', S.step1Shear ? 'true' : 'false');
+    shearBtn.textContent = S.step1Shear ? 'Acier : revenir au mode longitudinal' : 'Acier : voir le mode transversal (cisaillement)';
+    var surfBtn = $('#btnSurface');
+    surfBtn.classList.toggle('hidden', S.step1Mode !== 'eau');
+    surfBtn.disabled = !(S.pred[1] && S.step1Mode === 'eau');
+    surfBtn.classList.toggle('on', S.step1Surface);
+    surfBtn.setAttribute('aria-pressed', S.step1Surface ? 'true' : 'false');
+    surfBtn.textContent = S.step1Surface ? 'Eau : revenir au son longitudinal' : 'Eau : voir une vague de surface (hors acoustique)';
+
+    var desc = '';
+    if(S.step1Mode === 'air') desc = 'Air : les molécules se déplacent horizontalement, parallèlement à la propagation (compression / dilatation). Onde longitudinale. La courbe du bas est seulement une représentation transversale de la pression.';
+    else if(S.step1Mode === 'eau' && S.step1Surface) desc = 'Eau — vague de surface (hors acoustique) : la surface ondule et les molécules proches de la surface décrivent des boucles dont l\'amplitude diminue avec la profondeur. Ce n\'est pas un son : le son dans l\'eau reste longitudinal (voir « Eau : son longitudinal »).';
+    else if(S.step1Mode === 'eau') desc = 'Eau — son : comme dans l\'air, l\'onde sonore est longitudinale (compression / dilatation) ; les molécules sont plus proches et le son s\'y propage plus vite. La vague de surface est un autre phénomène, qui n\'est pas du son.';
+    else if(S.step1Shear) desc = 'Acier — mode transversal (cisaillement) : les atomes vibrent perpendiculairement à la propagation (vague de cisaillement). Ce mode existe dans les solides, jamais dans l\'air ni dans l\'eau.';
+    else desc = 'Acier — mode longitudinal (compression) : les atomes se rapprochent et s\'écartent le long de la propagation. Dans un solide, ce mode coexiste avec le cisaillement transversal ; il est le plus rapide.';
+    $('#milieuDesc').textContent = desc;
+  }
+
+  function markViewed1(key){
+    if(!S.step1Viewed[key]){
+      S.step1Viewed[key] = true;
+      updateStep1UI();
+    }
+    var all = ['air', 'eau', 'acierLong', 'acierTrans'].every(function(k){ return S.step1Viewed[k]; });
+    if(all && !S.done[1]){
+      fb($('#fb1'), (S.pred[1] === S.predCorrect[1]) ? 'ok' : 'ko',
+        confront(1,
+          'Dans l\'air et dans l\'eau, le son est longitudinal (compression / dilatation) : les molécules oscillent parallèlement à la propagation. La courbe sinusoïdale est une représentation transversale de la pression, pas le déplacement réel. Dans l\'acier, les deux modes coexistent : longitudinal et transversal (cisaillement). Le cisaillement n\'existe ni dans l\'air ni dans l\'eau ; la vague de surface de l\'eau n\'est pas un son.',
+          'Dans l\'air, les molécules ne se déplacent pas perpendiculairement ni ne restent immobiles : elles oscillent parallèlement à la propagation (compression / dilatation). L\'onde est longitudinale. La courbe sinusoïdale est une représentation transversale de la pression. Dans l\'acier, un mode transversal de cisaillement existe en plus du mode longitudinal ; il n\'existe ni dans l\'air ni dans l\'eau. La vague de surface de l\'eau n\'est pas un son.'));
+      markDone(1);
+    }
+  }
+
+  bindPrediction(1, function(){
+    $$('.modeBtn').forEach(function(b){ b.disabled = false; });
+    updateStep1UI();
+  });
+  $$('.modeBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!S.pred[1] || btn.disabled) return;
+      var mode = btn.getAttribute('data-mode');
+      S.step1Mode = mode;
+      S.step1Shear = false;
+      S.step1Surface = false;
+      if(mode === 'acier') markViewed1('acierLong'); else markViewed1(mode);
+      updateStep1UI();
+      drawStep1(step1T);
+    });
+  });
+  $('#btnShear').addEventListener('click', function(){
+    if(!S.pred[1] || S.step1Mode !== 'acier') return;
+    S.step1Shear = !S.step1Shear;
+    S.step1Surface = false;
+    if(S.step1Shear) markViewed1('acierTrans'); else markViewed1('acierLong');
+    updateStep1UI();
+    drawStep1(step1T);
+  });
+  $('#btnSurface').addEventListener('click', function(){
+    if(!S.pred[1] || S.step1Mode !== 'eau') return;
+    S.step1Surface = !S.step1Surface;
+    S.step1Shear = false;
+    updateStep1UI();
+    drawStep1(step1T);
+  });
+
+  /* ================= ÉTAPE 2 : diapason et stroboscope ================= */
+  var W2 = 760, H2 = 330;
+  var cv2 = $('#cvStrobe'), ctx2 = cv2.getContext('2d');
+  var step2T = 0;
+
+  function drawStep2(t){
+    var c = prepCanvas(cv2, W2, H2);
+    c.clearRect(0, 0, W2, H2);
+    c.fillStyle = '#fffdf6';
+    c.fillRect(0, 0, W2, H2);
+
+    var strobe = S.step2Strobe;
+    var struck = S.step2Struck;
+    var phase = 0, amp = 0, statusTxt = 'Lumière stroboscopique éteinte';
+    if(struck){
+      if(strobe === 0){
+        phase = 2 * Math.PI * 1.6 * t;
+        amp = 15;
+        statusTxt = 'Mouvement rapide (ralenti à l\'écran)';
+      } else if(strobe === 440){
+        phase = Math.PI / 2;
+        amp = 15;
+        statusTxt = 'Branches immobilisées';
+      } else {
+        var diff = 440 - strobe;
+        phase = 2 * Math.PI * diff * t;
+        amp = 15;
+        statusTxt = 'Battement lent apparent';
+      }
+    }
+
+    // lamp
+    var lampX = 108, lampY = 145;
+    c.fillStyle = '#4d5468';
+    c.beginPath(); c.arc(lampX, lampY, 34, 0, Math.PI * 2); c.fill();
+    c.fillStyle = strobe ? '#ffd166' : '#cfd4dc';
+    c.beginPath(); c.arc(lampX, lampY, 23, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#1c2333'; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(lampX, lampY, 34, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = '#1c2333';
+    c.font = '700 13px "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('Lampe stroboscopique', lampX, lampY + 62);
+    c.font = '700 13px Consolas, monospace';
+    c.fillText(strobe ? (strobe + ' Hz') : 'éteinte', lampX, lampY + 80);
+
+    // light cone
+    if(strobe){
+      c.save();
+      c.globalAlpha = 0.20 + 0.05 * Math.sin(2 * Math.PI * 12 * t);
+      c.fillStyle = '#f6b73c';
+      c.beginPath();
+      c.moveTo(lampX + 32, lampY - 15);
+      c.lineTo(310, 48);
+      c.lineTo(310, 252);
+      c.lineTo(lampX + 32, lampY + 15);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+
+    // tuning fork
+    var cx = 395, baseY = 250, neckY = 195, topY = 58;
+    var dxL = -amp * Math.sin(phase), dxR = amp * Math.sin(phase);
+    var xL = cx - 30, xR = cx + 30;
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 15;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(xL + dxL, topY);
+    c.lineTo(xL + dxL, 168);
+    c.quadraticCurveTo(xL + dxL, neckY, cx, neckY);
+    c.quadraticCurveTo(xR + dxR, neckY, xR + dxR, 168);
+    c.lineTo(xR + dxR, topY);
+    c.stroke();
+    // stem and foot
+    c.lineWidth = 13;
+    c.beginPath(); c.moveTo(cx, neckY); c.lineTo(cx, baseY - 8); c.stroke();
+    c.fillStyle = '#4d5468';
+    c.beginPath();
+    if(c.roundRect){ c.roundRect(cx - 48, baseY - 8, 96, 16, 8); } else { c.rect(cx - 48, baseY - 8, 96, 16); }
+    c.fill();
+    c.strokeStyle = '#1c2333'; c.lineWidth = 2.5; c.stroke();
+
+    // highlight tine tips
+    c.fillStyle = strobe === 440 && struck ? '#0f7b4f' : '#0f766e';
+    c.beginPath(); c.arc(xL + dxL, topY, 6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(xR + dxR, topY, 6, 0, Math.PI * 2); c.fill();
+
+    c.fillStyle = '#1c2333';
+    c.font = '700 14px "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('Diapason 440 Hz — La4', cx, baseY + 38);
+    c.font = '700 13px Consolas, monospace';
+    c.fillStyle = '#0b5a54';
+    c.fillText(statusTxt, cx, baseY + 58);
+
+    // small spectrum inset : pure sound = one line
+    var ix = 575, iy = 38, iw = 150, ih = 104;
+    c.fillStyle = '#f4f1e8';
+    c.strokeStyle = 'rgba(28,35,51,.45)';
+    c.lineWidth = 1.5;
+    c.fillRect(ix, iy, iw, ih);
+    c.strokeRect(ix, iy, iw, ih);
+    c.fillStyle = '#4d5468';
+    c.font = '700 11.5px "Segoe UI", sans-serif';
+    c.textAlign = 'left';
+    c.fillText('Spectre : son pur', ix + 7, iy + 16);
+    c.beginPath(); c.moveTo(ix + 12, iy + ih - 22); c.lineTo(ix + iw - 10, iy + ih - 22); c.stroke();
+    c.strokeStyle = '#d98e04';
+    c.lineWidth = 5;
+    c.beginPath(); c.moveTo(ix + 78, iy + ih - 22); c.lineTo(ix + 78, iy + 48); c.stroke();
+    c.fillStyle = '#6b4300';
+    c.font = '700 11px Consolas, monospace';
+    c.textAlign = 'center';
+    c.fillText('440 Hz', ix + 78, iy + ih - 7);
+    c.textAlign = 'left';
+    c.fillStyle = '#4d5468';
+    c.fillText('une seule raie', ix + 7, iy + 37);
+
+    // audio state note
+    c.fillStyle = '#4d5468';
+    c.font = '600 12px "Segoe UI", sans-serif';
+    c.textAlign = 'right';
+    c.fillText('T = 1 / 440 ≈ 2,27 ms', W2 - 20, 18);
+  }
+
+  function updateStrobeUI(){
+    $$('.strobeBtn').forEach(function(b){
+      var on = Number(b.getAttribute('data-strobe')) === S.step2Strobe;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var st = $('#strobeState');
+    if(!S.step2Struck) st.textContent = 'Lumière stroboscopique éteinte';
+    else if(S.step2Strobe === 0) st.textContent = 'Lumière stroboscopique éteinte : mouvement rapide';
+    else if(S.step2Strobe === 440) st.textContent = 'Branches immobilisées ✓ (un flash par vibration)';
+    else st.textContent = 'Battement apparent : les branches semblent osciller lentement (10 Hz)';
+  }
+
+  bindPrediction(2, function(){
+    $('#btnStrike2').disabled = false;
+    $('#btnListen2').disabled = false;
+  });
+
+  function playSimpleTone(freq, dur, onState, onEnd){
+    withAudio(function(ctx){
+      var now = ctx.currentTime + 0.02;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain); gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+      gain.gain.setValueAtTime(0.22, now + dur - 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.start(now + 0.01);
+      osc.stop(now + dur + 0.03);
+      addNode(osc, currentNodes);
+      if(onState) onState(true);
+      audioTimer = setTimeout(function(){
+        if(onState) onState(false);
+        if(onEnd) onEnd();
+      }, (dur + 0.15) * 1000);
+    }, function(){
+      if(onState) onState(false);
+      if(onEnd) onEnd(true);
+    });
+  }
+
+  $('#btnListen2').addEventListener('click', function(){
+    if(!S.pred[2]) return;
+    var el = $('#listenState2');
+    playSimpleTone(440, 1.4, function(playing){
+      el.textContent = playing ? '▶ Lecture en cours : La4 (440 Hz, son pur)' : 'Lecture terminée : La4 (440 Hz).';
+      el.classList.toggle('playing', playing);
+    }, function(failed){
+      if(failed) el.textContent = 'Audio indisponible dans ce navigateur.';
+    });
+  });
+
+  $('#btnStrike2').addEventListener('click', function(){
+    if(!S.pred[2] || S.step2Struck) return;
+    S.step2Struck = true;
+    $('#btnStrike2').disabled = true;
+    $('#btnStrike2').textContent = 'Diapason frappé ✓';
+    $$('.strobeBtn').forEach(function(b){ b.disabled = false; });
+    clearFb($('#fb2'));
+    S.step2Strobe = 0;
+    updateStrobeUI();
+    drawStep2(step2T);
+  });
+
+  $$('.strobeBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!S.pred[2] || !S.step2Struck) return;
+      var val = Number(btn.getAttribute('data-strobe'));
+      S.step2Strobe = val;
+      updateStrobeUI();
+      drawStep2(step2T);
+      if(val === 440 && !S.done[2]){
+        fb($('#fb2'), (S.pred[2] === S.predCorrect[2]) ? 'ok' : 'ko',
+          confront(2,
+            'À 440 Hz, la lampe éclaire le diapason une fois par vibration : on le voit toujours au même endroit, les branches paraissent immobiles. À 430 ou 450 Hz, le décalage de 10 Hz fait apparaître un lent battement.',
+            'À 430 ou 450 Hz, la lumière se décale par rapport à la vibration : les branches semblent battre lentement (10 battements par seconde). Pour les immobiliser, il faut éclairer à 440 Hz, la fréquence du diapason.'));
+        setBadge('badge2', 'Branches figées ✓', true);
+        markDone(2);
+      }
+    });
+  });
+
+  /* ================= ÉTAPE 3 : deux diapasons ================= */
+  var W3 = 760, H3 = 270;
+  var cv3 = $('#cvForks'), ctx3 = cv3.getContext('2d');
+  var forkPhase = 0;
+
+  function drawFork(c, cx, baseY, amp, phase, label, sub, accent){
+    var neckY = baseY - 52;
+    var topY = 52;
+    var tineSep = 24;
+    var dx = 12 * amp * Math.sin(phase);
+    c.save();
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 11;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(cx - tineSep + dx, topY);
+    c.lineTo(cx - tineSep + dx, neckY - 24);
+    c.quadraticCurveTo(cx - tineSep + dx, neckY, cx, neckY);
+    c.quadraticCurveTo(cx + tineSep - dx, neckY, cx + tineSep - dx, neckY - 24);
+    c.lineTo(cx + tineSep - dx, topY);
+    c.stroke();
+    c.lineWidth = 10;
+    c.beginPath(); c.moveTo(cx, neckY); c.lineTo(cx, baseY - 8); c.stroke();
+    c.fillStyle = '#4d5468';
+    c.beginPath();
+    if(c.roundRect){ c.roundRect(cx - 42, baseY - 8, 84, 14, 7); } else { c.rect(cx - 42, baseY - 8, 84, 14); }
+    c.fill();
+    c.strokeStyle = '#1c2333'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = accent;
+    c.beginPath(); c.arc(cx - tineSep + dx, topY, 5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(cx + tineSep - dx, topY, 5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#1c2333';
+    c.font = '800 16px Consolas, monospace';
+    c.textAlign = 'center';
+    c.fillText(label, cx, baseY + 26);
+    c.font = '600 12px "Segoe UI", sans-serif';
+    c.fillStyle = '#4d5468';
+    c.fillText(sub, cx, baseY + 43);
+    c.restore();
+  }
+
+  function drawStep3(){
+    var c = prepCanvas(cv3, W3, H3);
+    c.clearRect(0, 0, W3, H3);
+    c.fillStyle = '#fffdf6';
+    c.fillRect(0, 0, W3, H3);
+
+    // table line
+    c.strokeStyle = 'rgba(28,35,51,.28)';
+    c.lineWidth = 2;
+    c.beginPath(); c.moveTo(40, 224); c.lineTo(720, 224); c.stroke();
+
+    var xA = 238, xB = 520, baseY = 216;
+    var phaseA = forkPhase;
+    var phaseB = forkPhase - 1.1;
+
+    // sound waves from A toward B
+    if(S.step3A > 0.03){
+      c.save();
+      c.strokeStyle = 'rgba(15,118,110,' + Math.min(0.9, S.step3A * 0.95) + ')';
+      c.lineWidth = 2.4;
+      for(var k = 0; k < 3; k++){
+        c.beginPath();
+        c.arc(xA + 38, 128, 28 + k * 25, -0.6, 0.6);
+        c.stroke();
+      }
+      c.restore();
+    }
+    if(S.step3B > 0.05){
+      c.save();
+      c.strokeStyle = 'rgba(194,65,12,' + Math.min(0.85, S.step3B * 0.9) + ')';
+      c.lineWidth = 2.2;
+      for(var kb = 0; kb < 2; kb++){
+        c.beginPath();
+        c.arc(xB + 38, 128, 26 + kb * 23, -0.55, 0.55);
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    drawFork(c, xA, baseY, S.step3A, phaseA, 'A', '440 Hz', '#0f766e');
+    drawFork(c, xB, baseY, S.step3B, phaseB, 'B', S.step3Matched ? '440 Hz (accordé)' : '500 Hz (désaccordé)', '#c2410c');
+
+    // support and ball near B
+    var sx = xB + 120, sy = 46;
+    c.strokeStyle = '#4d5468';
+    c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx, sy + 10); c.stroke();
+    var push = S.step3B > 0.16 ? (0.55 + 0.08 * Math.sin(forkPhase * 2)) : 0;
+    var ballX = sx + Math.sin(push) * 56;
+    var ballY = sy + 10 + Math.cos(push) * 56;
+    c.beginPath(); c.moveTo(sx, sy + 10); c.lineTo(ballX, ballY); c.stroke();
+    c.fillStyle = '#f6b73c';
+    c.beginPath(); c.arc(ballX, ballY, 11, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#1c2333'; c.lineWidth = 1.8; c.stroke();
+    c.fillStyle = '#1c2333';
+    c.font = '600 12px "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('Ballon témoin', sx + 16, 152);
+    if(S.step3B > 0.16){
+      c.fillStyle = '#0b5d3b';
+      c.font = '700 12.5px "Segoe UI", sans-serif';
+      c.fillText('repoussé : B vibre', sx + 16, 170);
+    }
+
+    c.fillStyle = '#4d5468';
+    c.font = '600 12px "Segoe UI", sans-serif';
+    c.textAlign = 'left';
+    c.fillText('L\'air transmet l\'énergie de A vers B (sans contact).', 40, 30);
+    c.textAlign = 'right';
+    c.fillText('Si B est accordé sur 440 Hz, il entre en résonance.', 720, 30);
+  }
+
+  function setAmpUI(){
+    var pa = Math.max(0, Math.min(100, Math.round(S.step3A * 100)));
+    var pb = Math.max(0, Math.min(100, Math.round(S.step3B * 100)));
+    $('#ampA3').style.width = pa + '%';
+    $('#ampA3txt').textContent = pa + ' %';
+    $('#ampB3').style.width = pb + '%';
+    $('#ampB3txt').textContent = pb + ' %';
+  }
+
+  function resetStep3(keepMessage){
+    S.step3Struck = false;
+    S.step3Muted = false;
+    S.step3A = 0;
+    S.step3B = 0;
+    S.step3Run = false;
+    S.step3HintShown = false;
+    forkPhase = 0;
+    $('#btnMuteA').disabled = true;
+    $('#btnStrikeA').disabled = false;
+    $('#btnStrikeA').textContent = 'Frapper le diapason A';
+    if(!keepMessage){
+      $('#read3').textContent = 'Frappe A pour commencer l\'expérience.';
+      if(!S.done[3]) clearFb($('#fb3'));
+    }
+    setAmpUI();
+    drawStep3();
+  }
+
+  function tickForks(dt){
+    if(!S.step3Run) return;
+    forkPhase += dt * Math.PI * 2 * 1.7;
+    if(S.step3Matched){
+      S.step3B += (1.8 * S.step3A - 0.55 * S.step3B) * dt;
+    } else {
+      S.step3B += (0.06 * S.step3A - 0.85 * S.step3B) * dt;
+    }
+    if(S.step3Muted) S.step3A *= Math.exp(-9 * dt);
+    else S.step3A *= Math.exp(-0.06 * dt);
+    S.step3B *= Math.exp(-0.10 * dt);
+    if(S.step3A < 0.002) S.step3A = 0;
+    if(S.step3B > 0.95) S.step3B = 0.95;
+    if(S.step3B < 0.002) S.step3B = 0;
+    setAmpUI();
+    drawStep3();
+  }
+
+  bindPrediction(3, function(){
+    $('#btnStrikeA').disabled = false;
+    $('#btnTune3').disabled = false;
+    $('#btnReset3').disabled = false;
+  });
+
+  $('#btnStrikeA').addEventListener('click', function(){
+    if(!S.pred[3]) return;
+    S.step3Struck = true;
+    S.step3Muted = false;
+    S.step3A = 1;
+    S.step3B = 0;
+    S.step3Run = true;
+    S.step3HintShown = false;
+    $('#btnStrikeA').disabled = true;
+    $('#btnStrikeA').textContent = 'Diapason A frappé ✓';
+    $('#btnMuteA').disabled = false;
+    $('#read3').textContent = S.step3Matched ? 'A vibre et envoie des ondes vers B. Attends que B se mette à vibrer, puis étouffe A.' : 'B est désaccordé (500 Hz) : observe si B réagit vraiment.';
+    if(!S.done[3]) clearFb($('#fb3'));
+    setAmpUI();
+    drawStep3();
+  });
+
+  $('#btnMuteA').addEventListener('click', function(){
+    if(!S.pred[3] || !S.step3Struck || S.step3Muted) return;
+    S.step3Muted = true;
+    $('#btnMuteA').disabled = true;
+    if(!S.step3Matched){
+      $('#read3').textContent = 'B ne vibre presque pas : le diapason B n\'est pas accordé sur 440 Hz. Règle B sur 440 Hz puis recommence.';
+      if(!S.done[3]) fb($('#fb3'), 'hint', '<span class="mark">→</span>Deux diapasons de fréquences différentes ne sont pas en résonance : l\'énergie transmise reste très faible.');
+      return;
+    }
+    if(S.step3B < 0.18){
+      $('#read3').textContent = 'B n\'a pas encore assez d\'énergie. Frappe A, laisse B réagir, puis étouffe A.';
+      if(!S.done[3]) fb($('#fb3'), 'hint', '<span class="mark">→</span>Attends que le ballon témoin soit repoussé avant d\'étouffer A, puis recommence.');
+      return;
+    }
+    $('#read3').textContent = 'A est étouffé ; B continue de vibrer et repousse le ballon ✓';
+    if(!S.done[3]){
+      fb($('#fb3'), (S.pred[3] === S.predCorrect[3]) ? 'ok' : 'ko',
+        confront(3,
+          'Le diapason B, accordé sur la même fréquence, a récupéré de l\'énergie par résonance : il continue de vibrer et d\'émettre un son après l\'arrêt de A.',
+          'B ne s\'arrête pas et n\'a pas eu besoin d\'être frappé : les vibrations de A lui ont transmis de l\'énergie par l\'air. Accordé sur 440 Hz, il entre en résonance et continue à sonner quand on étouffe A.'));
+      setBadge('badge3', 'Résonance transmise ✓', true);
+      $('#btnTune3').disabled = true;
+      markDone(3);
+    }
+  });
+
+  $('#btnTune3').addEventListener('click', function(){
+    if(!S.pred[3] || S.done[3]) return;
+    S.step3Matched = !S.step3Matched;
+    $('#btnTune3').textContent = S.step3Matched ? 'B accordé : 440 Hz' : 'B désaccordé : 500 Hz';
+    resetStep3(false);
+    $('#read3').textContent = S.step3Matched ? 'B est réglé sur 440 Hz. Frappe A.' : 'B est réglé sur 500 Hz. Frappe A pour comparer.';
+  });
+
+  $('#btnReset3').addEventListener('click', function(){
+    if(!S.pred[3]) return;
+    resetStep3(false);
+  });
+
+  /* ================= ÉTAPE 4 : célérité avec Phyphox ================= */
+  var W4 = 760, H4 = 260;
+  var cv4 = $('#cvPhy'), ctx4 = cv4.getContext('2d');
+  var phyT = 0;
+
+  function drawStep4(){
+    var c = prepCanvas(cv4, W4, H4);
+    c.clearRect(0, 0, W4, H4);
+    c.fillStyle = '#fffdf6';
+    c.fillRect(0, 0, W4, H4);
+
+    // ground
+    c.strokeStyle = 'rgba(28,35,51,.35)';
+    c.lineWidth = 2;
+    c.beginPath(); c.moveTo(45, 208); c.lineTo(715, 208); c.stroke();
+
+    var ax = 150, bx = 610, py = 122;
+    function drawPhone(x, label, sub, active, timeTxt){
+      // stand
+      c.fillStyle = '#4d5468';
+      c.fillRect(x - 7, py + 55, 14, 25);
+      c.fillStyle = active ? '#e7f3f1' : '#fff';
+      c.strokeStyle = active ? '#0f766e' : '#1c2333';
+      c.lineWidth = active ? 4 : 3;
+      c.beginPath();
+      if(c.roundRect){ c.roundRect(x - 27, py - 38, 54, 92, 9); } else { c.rect(x - 27, py - 38, 54, 92); }
+      c.fill(); c.stroke();
+      // screen
+      c.fillStyle = active ? '#0f766e' : '#dce7f2';
+      c.beginPath();
+      if(c.roundRect){ c.roundRect(x - 20, py - 29, 40, 67, 4); } else { c.rect(x - 20, py - 29, 40, 67); }
+      c.fill();
+      c.fillStyle = active ? '#fff' : '#0d1b2a';
+      c.font = '700 10px Consolas, monospace';
+      c.textAlign = 'center';
+      c.fillText(timeTxt || '0,000', x, py + 6);
+      c.fillStyle = '#1c2333';
+      c.font = '800 19px Consolas, monospace';
+      c.fillText(label, x, py - 48);
+      c.font = '600 12px "Segoe UI", sans-serif';
+      c.fillStyle = '#4d5468';
+      c.fillText(sub, x, py - 68);
+    }
+
+    var t = S.step4Run ? Math.min(phyT, 1.35) : 0;
+    var activeA = S.step4Run && t < 0.28;
+    var activeB = S.step4Run && t >= 0.65 && t < 1.0;
+    drawPhone(ax, 'A', 'clap 1', activeA, S.step4Run ? '6,156' : '0,000');
+    drawPhone(bx, 'B', 'clap 2', activeB, S.step4Run ? '6,134' : '0,000');
+
+    // messages (top band, clear of the phone labels)
+    c.textAlign = 'center';
+    if(!S.step4Run){
+      c.fillStyle = '#4d5468';
+      c.font = '600 13px "Segoe UI", sans-serif';
+      c.fillText('Deux téléphones avec l\'application Phyphox, module « Chronomètre sonore »', 380, 30);
+    } else if(t < 0.65){
+      c.fillStyle = '#0b5a54';
+      c.font = '700 13px "Segoe UI", sans-serif';
+      c.fillText('Clap 1 en A : les chronomètres démarrent.', 380, 19);
+      c.fillText('Le son voyage vers B : il arrive avec un retard d/v.', 380, 38);
+    } else if(t < 1.3){
+      c.fillStyle = '#c2410c';
+      c.font = '700 13px "Segoe UI", sans-serif';
+      c.fillText('Le son du clap 1 atteint B : B déclenche son chrono.', 380, 19);
+      c.fillText('B répond par un clap : le son repart vers A.', 380, 38);
+    } else {
+      c.fillStyle = '#0b5d3b';
+      c.font = '700 13px "Segoe UI", sans-serif';
+      c.fillText('Les deux mesures sont prises : écart Δt = tA − tB = 0,022 s.', 380, 30);
+    }
+
+    // sound pulses, clipped to the gap between the phones
+    if(S.step4Run){
+      c.save();
+      c.beginPath(); c.rect(184, 84, 392, 112); c.clip();
+      function drawPulse(x0, radius, rgb, leftwards){
+        if(radius <= 2 || radius > 480) return;
+        var fade = radius > 430 ? Math.max(0, (480 - radius) / 50) : 1;
+        c.strokeStyle = 'rgba(' + rgb + ',' + (0.85 * fade).toFixed(3) + ')';
+        c.lineWidth = 2.6;
+        var a0 = leftwards ? Math.PI - 0.62 : -0.62;
+        var a1 = leftwards ? Math.PI + 0.62 : 0.62;
+        for(var k = 0; k < 3; k++){
+          var r = radius - k * 11;
+          if(r <= 2) continue;
+          c.beginPath();
+          c.arc(x0, py, r, a0, a1);
+          c.stroke();
+        }
+      }
+      if(t <= 0.65){
+        drawPulse(ax, 22 + (t / 0.65) * 430, '15,118,110', false);
+      } else {
+        var tr = Math.min(1, (t - 0.65) / 0.65);
+        drawPulse(bx, 22 + tr * 430, '194,65,12', true);
+      }
+      c.restore();
+    }
+
+    // clap sparks near the active phone
+    function clapSpark(x, y, on, rgb){
+      if(!on) return;
+      c.save();
+      c.strokeStyle = 'rgba(' + rgb + ',.9)';
+      c.lineWidth = 2;
+      for(var a = -2; a <= 2; a++){
+        if(a === 0) continue;
+        c.beginPath();
+        c.moveTo(x + a * 7, y - 14);
+        c.lineTo(x + a * 12, y - 28);
+        c.stroke();
+      }
+      c.restore();
+    }
+    clapSpark(ax, py - 38, activeA, '15,118,110');
+    clapSpark(bx, py - 38, activeB, '194,65,12');
+
+    // distance bracket
+    c.strokeStyle = '#1c2333';
+    c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(ax, 224); c.lineTo(bx, 224); c.stroke();
+    c.beginPath(); c.moveTo(ax, 214); c.lineTo(ax, 234); c.moveTo(bx, 214); c.lineTo(bx, 234); c.stroke();
+    c.fillStyle = '#1c2333';
+    c.font = '700 13px Consolas, monospace';
+    c.textAlign = 'center';
+    c.fillText('d = 3,66 m', (ax + bx) / 2, 248);
+  }
+
+  function tickPhy(dt){
+    if(!S.step4Run) return;
+    if(phyT < 1.4){
+      phyT = Math.min(1.4, phyT + dt);
+      drawStep4();
+    }
+  }
+
+  bindPrediction(4, function(){
+    $('#btnRunPhyphox').disabled = false;
+  });
+
+  $('#btnRunPhyphox').addEventListener('click', function(){
+    if(!S.pred[4] || S.step4Run) return;
+    S.step4Run = true;
+    phyT = 0;
+    $('#btnRunPhyphox').disabled = true;
+    $('#btnRunPhyphox').textContent = 'Expérience lancée ✓';
+    $('#tAVal').textContent = '6,156';
+    $('#tBVal').textContent = '6,134';
+    $('#calc4Box').classList.remove('hidden');
+    setBadge('badge4', 'Mesures obtenues', false);
+    drawStep4();
+  });
+
+  $('#btnCheckV').addEventListener('click', function(){
+    if(!S.step4Run || S.step4Ok) return;
+    var raw = $('#vInput').value.trim();
+    var v = Number(raw.replace(',', '.'));
+    if(raw === '' || !isFinite(v)){
+      fb($('#fb4'), 'hint', '<span class="mark">→</span>Écris une valeur numérique en m/s.');
+      return;
+    }
+    if(v >= 315 && v <= 350){
+      S.step4Ok = true;
+      $('#vInput').disabled = true;
+      $('#btnCheckV').disabled = true;
+      $('#badge4').textContent = 'v ≈ 333 m/s ✓';
+      $('#badge4').className = 'badge done';
+      var predMsg = (S.pred[4] === 'A')
+        ? '<strong>Prédiction confirmée.</strong> A démarre au premier clap et s\'arrête quand le second clap lui parvient : il mesure donc la plus grande durée.'
+        : '<strong>Prédiction contredite.</strong> A démarre au premier clap et s\'arrête quand le second clap lui parvient : c\'est lui qui mesure la plus grande durée, car le son met un temps d/v à chaque traversée.';
+      fb($('#fb4'), (S.pred[4] === 'A' ? 'ok' : 'hint'),
+        '<span class="mark">✓</span><strong>Mesure cohérente :</strong> Δt = t<sub>A</sub> − t<sub>B</sub> = 6,156 − 6,134 = 0,022 s ; 2d = 2 × 3,66 = 7,32 m ; v = 7,32 / 0,022 ≈ 333 m/s.<br>' + predMsg);
+      markDone(4);
+      return;
+    }
+    if(v >= 150 && v <= 180){
+      fb($('#fb4'), 'hint', '<span class="mark">→</span>Tu as divisé la distance par l\'écart : pendant t<sub>A</sub> − t<sub>B</sub>, le son parcourt un aller-retour, soit <strong>2d</strong>. Multiplie ton résultat par 2.');
+    } else if(v >= 640 && v <= 690){
+      fb($('#fb4'), 'hint', '<span class="mark">→</span>Tu as utilisé la moitié de l\'écart t<sub>A</sub> − t<sub>B</sub>. Reprends t<sub>A</sub> − t<sub>B</sub> = 0,022 s et le trajet total 2d.');
+    } else {
+      fb($('#fb4'), 'hint', '<span class="mark">→</span>Vérifie le calcul : écart t<sub>A</sub> − t<sub>B</sub> = 0,022 s, trajet total 2d = 7,32 m, puis v = 2d / (t<sub>A</sub> − t<sub>B</sub>).');
+    }
+  });
+
+  /* ================= ÉTAPE 5 : spectrogramme et note ================= */
+  var W5 = 760, H5 = 280;
+  var cvSpec = $('#cvSpec'), ctxSpec = cvSpec.getContext('2d');
+  var cvNote = $('#cvNote'), ctxNote = cvNote.getContext('2d');
+  var cvGallery = $('#cvGallery');
+  var SPEC_FMAX = 1600, SPEC_TARGET = 659.25;
+  var NOTE_FUND = 1396.91, NOTE_H2 = 2793.83, NOTE_FMAX = 3000, NOTE_DUR = 2.2;
+
+  function specGeom(){
+    return { padL: 74, padR: 20, padT: 26, padB: 36 };
+  }
+  function yForFreq(f, fmax, H, g){
+    var top = g.padT, bottom = H - g.padB;
+    return bottom - (f / fmax) * (bottom - top);
+  }
+  function fForY(y, fmax, H, g){
+    var top = g.padT, bottom = H - g.padB;
+    var f = (bottom - y) / (bottom - top) * fmax;
+    return Math.max(0, Math.min(fmax, f));
+  }
+
+  function drawSpectrogramBase(c, W, H, fmax, title, ticks){
+    var g = specGeom();
+    c.fillStyle = '#0d1b2a';
+    c.fillRect(0, 0, W, H);
+    var top = g.padT, bottom = H - g.padB, left = g.padL, right = W - g.padR;
+    c.fillStyle = '#101f33';
+    c.fillRect(left, top, right - left, bottom - top);
+    // horizontal frequency grid
+    for(var f = 0; f <= fmax; f += ticks){
+      var y = yForFreq(f, fmax, H, g);
+      c.strokeStyle = f === 0 ? 'rgba(255,255,255,.35)' : 'rgba(180,210,235,.14)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(left, y); c.lineTo(right, y); c.stroke();
+      c.fillStyle = '#a9c6df';
+      c.font = '600 11.5px Consolas, monospace';
+      c.textAlign = 'right';
+      c.fillText(String(f).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), left - 7, y + 4);
+    }
+    // vertical time grid
+    for(var ti = 0; ti <= 4; ti++){
+      var x = left + (right - left) * ti / 4;
+      c.strokeStyle = 'rgba(180,210,235,.12)';
+      c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke();
+      c.fillStyle = '#a9c6df';
+      c.font = '600 11px Consolas, monospace';
+      c.textAlign = 'center';
+      c.fillText((ti * 0.5).toFixed(1).replace('.', ',') + ' s', x, bottom + 17);
+    }
+    c.strokeStyle = 'rgba(255,255,255,.4)';
+    c.lineWidth = 1.5;
+    c.strokeRect(left, top, right - left, bottom - top);
+    c.fillStyle = '#eaf2fb';
+    c.font = '700 13px "Segoe UI", sans-serif';
+    c.textAlign = 'left';
+    c.fillText(title, left, 17);
+    c.save();
+    c.translate(16, top + (bottom - top) / 2);
+    c.rotate(-Math.PI / 2);
+    c.fillStyle = '#a9c6df';
+    c.font = '700 11.5px "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('fréquence (Hz)', 0, 0);
+    c.restore();
+    return { left: left, right: right, top: top, bottom: bottom };
+  }
+
+  function drawBand(c, f0, fmax, H, g, colorRGB, strength, widthPx, timeVar){
+    var y0 = yForFreq(f0, fmax, H, g);
+    var left = g.padL, right = W5 - g.padR;
+    for(var x = left; x < right; x += 3){
+      var t = (x - left) / (right - left) * 2.4;
+      var v = strength * (0.78 + 0.14 * Math.sin(t * 19 + f0) + 0.08 * Math.sin(t * 47 + f0 * 0.1));
+      if(timeVar) v *= timeVar;
+      for(var dy = -widthPx * 2; dy <= widthPx * 2; dy += 2){
+        var a = Math.exp(-Math.pow(dy / widthPx, 2)) * v;
+        if(a < 0.015) continue;
+        c.fillStyle = 'rgba(' + colorRGB + ',' + a.toFixed(3) + ')';
+        c.fillRect(x, y0 + dy, 3, 2);
+      }
+    }
+  }
+
+  function xForFreq(f, fmax, W, g){
+    var left = g.padL, right = W - g.padR;
+    return left + (f / fmax) * (right - left);
+  }
+  function fForX(x, fmax, W, g){
+    var left = g.padL, right = W - g.padR;
+    return Math.max(0, Math.min(fmax, (x - left) / (right - left) * fmax));
+  }
+  function spectrumIntensity(f){
+    var d = (f - SPEC_TARGET) / 9;
+    var peak = Math.exp(-0.5 * d * d);
+    var base = 0.055 + 0.012 * Math.sin(f * 0.043) + 0.008 * Math.sin(f * 0.107 + 1.7);
+    return Math.max(0, Math.min(1, base + 0.945 * peak));
+  }
+  function drawSpectrumBase(c, W, H, fmax, title, step){
+    var g = specGeom();
+    var left = g.padL, right = W - g.padR, top = g.padT, bottom = H - g.padB;
+    c.fillStyle = '#fffdf6';
+    c.fillRect(0, 0, W, H);
+    c.fillStyle = '#fbfaf4';
+    c.fillRect(left, top, right - left, bottom - top);
+    for(var a = 0; a <= 100; a += 25){
+      var y = bottom - (a / 100) * (bottom - top);
+      c.strokeStyle = a === 0 ? 'rgba(28,35,51,.45)' : 'rgba(28,35,51,.12)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(left, y); c.lineTo(right, y); c.stroke();
+      c.fillStyle = '#4d5468';
+      c.font = '600 11px Consolas, monospace';
+      c.textAlign = 'right';
+      c.fillText(a === 0 ? '0' : String(a), left - 7, y + 4);
+    }
+    for(var f = 0; f <= fmax; f += step){
+      var x = xForFreq(f, fmax, W, g);
+      c.strokeStyle = f === 0 ? 'rgba(28,35,51,.45)' : 'rgba(28,35,51,.10)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke();
+      if(f % (step * 2) === 0){
+        c.fillStyle = '#4d5468';
+        c.font = '600 11px Consolas, monospace';
+        c.textAlign = 'center';
+        c.fillText(String(f).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), x, bottom + 17);
+      }
+    }
+    c.strokeStyle = 'rgba(28,35,51,.55)';
+    c.lineWidth = 1.5;
+    c.strokeRect(left, top, right - left, bottom - top);
+    c.fillStyle = '#1c2333';
+    c.font = '700 13px "Trebuchet MS", sans-serif';
+    c.textAlign = 'left';
+    c.fillText(title, left, 17);
+    c.font = '700 11.5px "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('fréquence (Hz)', (left + right) / 2, H - 8);
+    c.save();
+    c.translate(17, top + (bottom - top) / 2);
+    c.rotate(-Math.PI / 2);
+    c.textAlign = 'center';
+    c.fillText('intensité (relative, %)', 0, 0);
+    c.restore();
+    return { left: left, right: right, top: top, bottom: bottom };
+  }
+
+  function drawSpec(){
+    if(!S.pred[5]) return;
+    var c = prepCanvas(cvSpec, W5, H5);
+    c.clearRect(0, 0, W5, H5);
+    var g = specGeom();
+    var geo = drawSpectrumBase(c, W5, H5, SPEC_FMAX, 'Spectre du signal inconnu (0 à 1 600 Hz)', 100);
+    var grad = c.createLinearGradient(0, geo.top, 0, geo.bottom);
+    grad.addColorStop(0, 'rgba(217,142,4,.55)');
+    grad.addColorStop(1, 'rgba(217,142,4,.07)');
+    c.beginPath();
+    c.moveTo(xForFreq(0, SPEC_FMAX, W5, g), geo.bottom);
+    for(var f = 0; f <= SPEC_FMAX; f += 2){
+      var x = xForFreq(f, SPEC_FMAX, W5, g);
+      var y = geo.bottom - spectrumIntensity(f) * (geo.bottom - geo.top);
+      c.lineTo(x, y);
+    }
+    c.lineTo(geo.right, geo.bottom);
+    c.closePath();
+    c.fillStyle = grad;
+    c.fill();
+    c.beginPath();
+    for(var f2 = 0; f2 <= SPEC_FMAX; f2 += 2){
+      var x2 = xForFreq(f2, SPEC_FMAX, W5, g);
+      var y2 = geo.bottom - spectrumIntensity(f2) * (geo.bottom - geo.top);
+      if(f2 === 0) c.moveTo(x2, y2); else c.lineTo(x2, y2);
+    }
+    c.strokeStyle = '#b45309';
+    c.lineWidth = 2;
+    c.stroke();
+    var xc = Math.max(geo.left, Math.min(geo.right, xForFreq(S.step5F, SPEC_FMAX, W5, g)));
+    c.save();
+    c.strokeStyle = '#0f766e';
+    c.lineWidth = 2;
+    c.setLineDash([7, 5]);
+    c.beginPath(); c.moveTo(xc, geo.top); c.lineTo(xc, geo.bottom); c.stroke();
+    c.restore();
+    c.beginPath();
+    c.arc(xc, geo.top, 5, 0, Math.PI * 2);
+    c.fillStyle = '#fffdf6'; c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = '#0f766e'; c.stroke();
+    var label = Math.round(S.step5F) + ' Hz';
+    c.font = '700 12px Consolas, monospace';
+    var tw = c.measureText(label).width + 14;
+    var lx = Math.max(geo.left + 4, Math.min(geo.right - tw - 4, xc - tw / 2));
+    var ly = geo.top + 8;
+    c.fillStyle = 'rgba(13,27,42,.94)';
+    c.fillRect(lx, ly, tw, 19);
+    c.fillStyle = '#ffd166';
+    c.textAlign = 'left';
+    c.fillText(label, lx + 7, ly + 14);
+  }
+
+  function updateSpecReadout(){
+    $('#specCursor').textContent = 'Fréquence visée : ' + Math.round(S.step5F) + ' Hz';
+  }
+  function setSpecFromPointer(ev){
+    if(!S.pred[5] || S.step5Measured) return;
+    var rect = cvSpec.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) / rect.width * W5;
+    S.step5F = Math.round(fForX(x, SPEC_FMAX, W5, specGeom()));
+    if(S.step5F < 0) S.step5F = 0;
+    if(S.step5F > SPEC_FMAX) S.step5F = SPEC_FMAX;
+    updateSpecReadout();
+    drawSpec();
+    clearFb($('#fbSpec'));
+  }
+  function nudgeSpec(delta){
+    if(!S.pred[5] || S.step5Measured) return;
+    S.step5F = Math.max(0, Math.min(SPEC_FMAX, S.step5F + delta));
+    updateSpecReadout();
+    drawSpec();
+    clearFb($('#fbSpec'));
+  }
+  var specDragging = false;
+  cvSpec.addEventListener('pointerdown', function(ev){
+    if(!S.pred[5] || S.step5Measured) return;
+    specDragging = true;
+    try{ cvSpec.setPointerCapture(ev.pointerId); }catch(err){}
+    setSpecFromPointer(ev);
+  });
+  cvSpec.addEventListener('pointermove', function(ev){
+    if(specDragging) setSpecFromPointer(ev);
+  });
+  cvSpec.addEventListener('pointerup', function(){ specDragging = false; });
+  cvSpec.addEventListener('pointercancel', function(){ specDragging = false; });
+  cvSpec.addEventListener('keydown', function(ev){
+    if(!S.pred[5] || S.step5Measured) return;
+    var step = ev.shiftKey ? 50 : 10;
+    var used = true;
+    if(ev.key === 'ArrowUp' || ev.key === 'ArrowRight') S.step5F = Math.min(SPEC_FMAX, S.step5F + step);
+    else if(ev.key === 'ArrowDown' || ev.key === 'ArrowLeft') S.step5F = Math.max(0, S.step5F - step);
+    else if(ev.key === 'Home') S.step5F = 0;
+    else if(ev.key === 'End') S.step5F = SPEC_FMAX;
+    else if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); validateSpec(); return; }
+    else used = false;
+    if(!used) return;
+    ev.preventDefault();
+    updateSpecReadout();
+    drawSpec();
+    clearFb($('#fbSpec'));
+  });
+  [['btnSpecMinus50', -50], ['btnSpecMinus10', -10], ['btnSpecPlus10', 10], ['btnSpecPlus50', 50]].forEach(function(pair){
+    var btn = document.getElementById(pair[0]);
+    if(btn) btn.addEventListener('click', function(){ nudgeSpec(pair[1]); });
+  });
+
+  function disableSpecMoveControls(){
+    ['btnSpecMinus50', 'btnSpecMinus10', 'btnSpecPlus10', 'btnSpecPlus50'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.disabled = true;
+    });
+  }
+  function validateSpec(){
+    if(!S.pred[5] || S.step5Measured) return;
+    var diff = Math.abs(S.step5F - SPEC_TARGET);
+    if(diff <= 25){
+      S.step5Measured = true;
+      $('#btnSpecMeasure').disabled = true;
+      disableSpecMoveControls();
+      fb($('#fbSpec'), 'ok', '<span class="mark">✓</span><strong>Mesure validée :</strong> le pic est à ≈ 659 Hz ; ta ligne est à ' + Math.round(S.step5F) + ' Hz (tolérance ±25 Hz). C\'est la note <strong>Mi5</strong> (659,3 Hz), lue sur le spectre de Fourier.');
+      updateStep5Badge();
+      checkStep5Done();
+      drawSpec();
+    } else if(S.step5F < SPEC_TARGET){
+      fb($('#fbSpec'), 'hint', '<span class="mark">→</span>Le pic est plus à droite que ta ligne : augmente la fréquence (flèche →, bouton +10 Hz, ou clic plus à droite).');
+    } else {
+      fb($('#fbSpec'), 'hint', '<span class="mark">→</span>Le pic est plus à gauche que ta ligne : diminue la fréquence (flèche ←, bouton −10 Hz, ou clic plus à gauche).');
+    }
+  }
+  $('#btnSpecMeasure').addEventListener('click', validateSpec);
+
+  function setSpecListenState(txt, playing){
+    var el = $('#listenState5');
+    el.textContent = txt;
+    el.classList.toggle('playing', !!playing);
+  }
+  $('#btnSpecListen').addEventListener('click', function(){
+    if(!S.pred[5]) return;
+    playSimpleTone(SPEC_TARGET, 1.3, function(playing){
+      setSpecListenState(playing ? '▶ Lecture en cours : signal inconnu.' : 'Lecture terminée : signal inconnu.', playing);
+    }, function(failed){
+      if(failed) setSpecListenState('Audio indisponible dans ce navigateur.', false);
+    });
+  });
+
+  function drawNote(){
+    if(!S.pred[5]) return;
+    var c = prepCanvas(cvNote, W5, 300);
+    c.clearRect(0, 0, W5, 300);
+    var g = specGeom();
+    var pulse = (S.notePlaying && !REDUCED) ? (0.86 + 0.14 * Math.sin(Date.now() / 120)) : 1;
+    var geo = drawSpectrogramBase(c, W5, 300, NOTE_FMAX, 'Spectrogramme temps-fréquence de la note tenue (0 à 3 000 Hz)', 250);
+    drawBand(c, NOTE_FUND, NOTE_FMAX, 300, g, '255,196,64', 0.95 * pulse, 9, 1);
+    drawBand(c, NOTE_H2, NOTE_FMAX, 300, g, '251,146,60', 0.55 * pulse, 6, 1);
+    var y1 = yForFreq(NOTE_FUND, NOTE_FMAX, 300, g);
+    // bracket and caption for fundamental without giving the number
+    c.strokeStyle = 'rgba(255,255,255,.65)';
+    c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(W5 - 66, y1); c.lineTo(W5 - 42, y1); c.stroke();
+    c.fillStyle = '#eaf2fb';
+    c.font = '700 11px "Segoe UI", sans-serif';
+    c.textAlign = 'right';
+    c.fillText('fondamentale', W5 - 36, y1 - 6);
+    c.fillStyle = '#fbd38d';
+    c.fillText('harmonique', W5 - 36, yForFreq(NOTE_H2, NOTE_FMAX, 300, g) - 6);
+    if(S.notePlaying){
+      var prog = Math.max(0, Math.min(1, (Date.now() - S.noteStart) / (NOTE_DUR * 1000)));
+      var xp = geo.left + (geo.right - geo.left) * prog;
+      c.save();
+      c.strokeStyle = 'rgba(255,255,255,.8)';
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(xp, geo.top); c.lineTo(xp, geo.bottom); c.stroke();
+      c.restore();
+      var y2 = yForFreq(NOTE_H2, NOTE_FMAX, 300, g);
+      c.beginPath(); c.arc(xp, y1, 5, 0, Math.PI * 2); c.fillStyle = '#fffdf6'; c.fill();
+      c.strokeStyle = '#0f766e'; c.lineWidth = 2; c.stroke();
+      c.beginPath(); c.arc(xp, y2, 3.5, 0, Math.PI * 2); c.fillStyle = '#fbd38d'; c.fill();
+    }
+  }
+
+  function setNoteListenState(txt, playing){
+    var el = $('#noteListenState');
+    el.textContent = txt;
+    el.classList.toggle('playing', !!playing);
+  }
+
+  function playHeldNote(){
+    withAudio(function(ctx){
+      var now = ctx.currentTime + 0.02;
+      var dur = NOTE_DUR;
+      var osc1 = ctx.createOscillator();
+      var osc2 = ctx.createOscillator();
+      osc1.type = 'sine'; osc1.frequency.value = NOTE_FUND;
+      osc2.type = 'sine'; osc2.frequency.value = NOTE_H2;
+      var g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.0001, now);
+      g1.gain.exponentialRampToValueAtTime(0.18, now + 0.06);
+      g1.gain.setValueAtTime(0.18, now + dur - 0.18);
+      g1.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      var g2 = ctx.createGain();
+      g2.gain.value = 0.24;
+      osc1.connect(g1); osc2.connect(g2); g2.connect(g1); g1.connect(ctx.destination);
+      osc1.start(now + 0.01); osc2.start(now + 0.01);
+      osc1.stop(now + dur + 0.04); osc2.stop(now + dur + 0.04);
+      addNode(osc1, currentNodes); addNode(osc2, currentNodes);
+      S.notePlaying = true;
+      S.noteStart = Date.now();
+      drawNote();
+      setNoteListenState('▶ Lecture en cours : note tenue.', true);
+      audioTimer = setTimeout(function(){
+        S.notePlaying = false;
+        drawNote();
+        setNoteListenState('Lecture terminée : note tenue.', false);
+      }, (dur + 0.15) * 1000);
+    }, function(){
+      S.notePlaying = false;
+      drawNote();
+      setNoteListenState('Audio indisponible dans ce navigateur.', false);
+    });
+  }
+  $('#btnPlayNote').addEventListener('click', function(){
+    if(!S.pred[5]) return;
+    playHeldNote();
+  });
+
+  $$('.noteOpt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!S.pred[5] || S.step5NoteOk) return;
+      S.step5NoteSel = btn.getAttribute('data-note');
+      $$('.noteOpt').forEach(function(b){ b.classList.toggle('sel', b === btn); });
+      clearFb($('#fbNote'));
+    });
+  });
+
+  $('#btnCheckNote').addEventListener('click', function(){
+    if(!S.pred[5] || S.step5NoteOk) return;
+    if(!S.step5NoteSel){
+      fb($('#fbNote'), 'hint', '<span class="mark">→</span>Choisis d\'abord une note dans la liste.');
+      return;
+    }
+    if(S.step5NoteSel === 'Fa6'){
+      S.step5NoteOk = true;
+      $$('.noteOpt').forEach(function(b){ b.disabled = true; });
+      $('#btnCheckNote').disabled = true;
+      fb($('#fbNote'), 'ok', '<span class="mark">✓</span><strong>Note identifiée : Fa6</strong> (contre-fa aigu), fréquence fondamentale ≈ 1 397 Hz. C\'est le contre-fa aigu emblématique de l\'air de la Reine de la Nuit.');
+      updateStep5Badge();
+      checkStep5Done();
+    } else {
+      fb($('#fbNote'), 'hint', '<span class="mark">→</span>Repère la raie fondamentale, la plus basse et la plus brillante : elle se situe entre 1 000 et 1 500 Hz. Compare avec le tableau des fréquences.');
+    }
+  });
+
+  /* --- Galerie de spectrogrammes temps-fréquence --- */
+  var GAL_DUR = 3.0, GAL_FMAX = 4500, GAL_H = 280, VOICE_F0 = 135;
+  var MESANGE_CHIRPS = [
+    { t0: 0.16, t1: 0.34, f0: 3750, f1: 3000 },
+    { t0: 0.40, t1: 0.58, f0: 3750, f1: 3000 },
+    { t0: 0.66, t1: 0.92, f0: 3450, f1: 2600 },
+    { t0: 1.32, t1: 1.50, f0: 3750, f1: 3000 },
+    { t0: 1.56, t1: 1.74, f0: 3750, f1: 3000 },
+    { t0: 1.82, t1: 2.08, f0: 3450, f1: 2600 }
+  ];
+  var MERLE_PHRASES = [
+    { t0: 0.15, t1: 0.80, base: 2150, amp: 420, cycles: 1.15, ph: 0.0 },
+    { t0: 1.02, t1: 1.52, base: 2420, amp: 500, cycles: 1.00, ph: 0.7 },
+    { t0: 1.80, t1: 2.65, base: 2050, amp: 540, cycles: 1.40, ph: 1.1 }
+  ];
+  var PULSAR_TIMES = [0.15, 1.487, 2.824];
+
+  function sirenFreq(t){
+    var half = GAL_DUR / 2;
+    return t <= half ? 650 + 600 * (t / half) : 1250 - 600 * ((t - half) / half);
+  }
+  function mesangeFreq(t){
+    for(var i = 0; i < MESANGE_CHIRPS.length; i++){
+      var ch = MESANGE_CHIRPS[i];
+      if(t >= ch.t0 && t <= ch.t1) return ch.f0 + (ch.f1 - ch.f0) * ((t - ch.t0) / (ch.t1 - ch.t0));
+    }
+    return null;
+  }
+  function merleFreq(t){
+    for(var i = 0; i < MERLE_PHRASES.length; i++){
+      var p = MERLE_PHRASES[i];
+      if(t >= p.t0 && t <= p.t1){
+        var u = (t - p.t0) / (p.t1 - p.t0);
+        return p.base + p.amp * Math.sin(u * Math.PI * 2 * p.cycles + p.ph);
+      }
+    }
+    return null;
+  }
+  function voiceF1(t){ return 700 - 210 * Math.sin(Math.PI * (t / GAL_DUR)); }
+  function voiceF2(t){ return 1180 - 300 * Math.sin(Math.PI * (t / GAL_DUR)); }
+  function fmtHz(n){
+    var s = String(Math.round(n));
+    return s.length > 3 ? s.slice(0, -3) + ' ' + s.slice(-3) : s;
+  }
+
+  function drawGalleryBase(c, title){
+    var g = specGeom();
+    var W = W5, H = GAL_H;
+    var left = g.padL, right = W - g.padR, top = g.padT, bottom = H - g.padB;
+    c.fillStyle = '#0d1b2a';
+    c.fillRect(0, 0, W, H);
+    c.fillStyle = '#101f33';
+    c.fillRect(left, top, right - left, bottom - top);
+    for(var f = 0; f <= GAL_FMAX; f += 500){
+      var y = yForFreq(f, GAL_FMAX, H, g);
+      c.strokeStyle = f === 0 ? 'rgba(255,255,255,.35)' : 'rgba(180,210,235,.14)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(left, y); c.lineTo(right, y); c.stroke();
+      c.fillStyle = '#a9c6df';
+      c.font = '600 11.5px Consolas, monospace';
+      c.textAlign = 'right';
+      c.fillText(fmtHz(f), left - 7, y + 4);
+    }
+    for(var ti = 0; ti <= 6; ti++){
+      var tms = ti * 0.5;
+      var x = left + (right - left) * (tms / GAL_DUR);
+      c.strokeStyle = 'rgba(180,210,235,.12)';
+      c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke();
+      c.fillStyle = '#a9c6df';
+      c.font = '600 11px Consolas, monospace';
+      c.textAlign = 'center';
+      c.fillText(tms.toFixed(1).replace('.', ',') + ' s', x, bottom + 17);
+    }
+    c.strokeStyle = 'rgba(255,255,255,.4)';
+    c.lineWidth = 1.5;
+    c.strokeRect(left, top, right - left, bottom - top);
+    c.fillStyle = '#eaf2fb';
+    c.font = '700 13px "Trebuchet MS", sans-serif';
+    c.textAlign = 'left';
+    c.fillText(title, left, 17);
+    c.font = '700 11.5px "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.fillText('temps (s)', (left + right) / 2, H - 8);
+    c.save();
+    c.translate(16, top + (bottom - top) / 2);
+    c.rotate(-Math.PI / 2);
+    c.fillStyle = '#a9c6df';
+    c.textAlign = 'center';
+    c.fillText('fréquence (Hz)', 0, 0);
+    c.restore();
+    return { left: left, right: right, top: top, bottom: bottom };
+  }
+
+  function galCurve(c, geo, t0, t1, fOfT, strength, widthPx, rgb, g){
+    for(var x = geo.left; x < geo.right; x += 3){
+      var t = ((x - geo.left) / (geo.right - geo.left)) * GAL_DUR;
+      if(t < t0 || t > t1) continue;
+      var f = fOfT(t);
+      if(f == null || f < 0 || f > GAL_FMAX) continue;
+      var y0 = yForFreq(f, GAL_FMAX, GAL_H, g);
+      var env = Math.min(1, (t - t0) / 0.035, (t1 - t) / 0.05);
+      env = Math.max(0, Math.min(1, env));
+      for(var dy = -widthPx * 2; dy <= widthPx * 2; dy += 2){
+        var a = Math.exp(-Math.pow(dy / widthPx, 2)) * strength * env;
+        if(a < 0.015) continue;
+        c.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+        c.fillRect(x, y0 + dy, 3, 2);
+      }
+    }
+  }
+  function galBand(c, geo, freq, t0, t1, strengthFn, widthPx, rgb, g){
+    if(freq < 0 || freq > GAL_FMAX) return;
+    var y0 = yForFreq(freq, GAL_FMAX, GAL_H, g);
+    for(var x = geo.left; x < geo.right; x += 3){
+      var t = ((x - geo.left) / (geo.right - geo.left)) * GAL_DUR;
+      if(t < t0 || t > t1) continue;
+      var env = Math.min(1, (t - t0) / 0.04, (t1 - t) / 0.06);
+      env = Math.max(0, Math.min(1, env));
+      var v = (typeof strengthFn === 'function' ? strengthFn(t) : strengthFn) * env;
+      if(v <= 0) continue;
+      for(var dy = -widthPx * 2; dy <= widthPx * 2; dy += 2){
+        var a = Math.exp(-Math.pow(dy / widthPx, 2)) * v;
+        if(a < 0.015) continue;
+        c.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+        c.fillRect(x, y0 + dy, 3, 2);
+      }
+    }
+  }
+
+  function galRampTone(ctx, type, points, peak, startAt, dur){
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type || 'sine';
+    if(points && points.length){
+      osc.frequency.setValueAtTime(points[0][1], startAt);
+      for(var i = 1; i < points.length; i++){
+        osc.frequency.linearRampToValueAtTime(points[i][1], startAt + points[i][0]);
+      }
+    }
+    var attack = Math.min(0.025, dur * 0.3);
+    var release = Math.min(0.05, dur * 0.35);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.exponentialRampToValueAtTime(peak, startAt + Math.max(0.006, attack));
+    gain.gain.setValueAtTime(peak, startAt + dur - Math.max(0.006, release));
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(startAt);
+    osc.stop(startAt + dur + 0.03);
+    addNode(osc, currentNodes);
+  }
+  function galVoiceAudio(ctx, now){
+    var dur = GAL_DUR - 0.15;
+    var osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.value = VOICE_F0;
+    var f1 = ctx.createBiquadFilter();
+    f1.type = 'bandpass'; f1.Q.value = 5;
+    f1.frequency.setValueAtTime(voiceF1(0), now);
+    f1.frequency.linearRampToValueAtTime(voiceF1(GAL_DUR), now + dur);
+    var f2 = ctx.createBiquadFilter();
+    f2.type = 'bandpass'; f2.Q.value = 7;
+    f2.frequency.setValueAtTime(voiceF2(0), now);
+    f2.frequency.linearRampToValueAtTime(voiceF2(GAL_DUR), now + dur);
+    var g1 = ctx.createGain(); g1.gain.value = 1.7;
+    var g2 = ctx.createGain(); g2.gain.value = 1.2;
+    var master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.2, now + 0.06);
+    master.gain.setValueAtTime(0.2, now + dur - 0.1);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(f1); osc.connect(f2);
+    f1.connect(g1); f2.connect(g2);
+    g1.connect(master); g2.connect(master);
+    master.connect(ctx.destination);
+    osc.start(now); osc.stop(now + dur + 0.03);
+    addNode(osc, currentNodes);
+  }
+  function galMotorAudio(ctx, now){
+    var dur = GAL_DUR - 0.15;
+    var osc1 = ctx.createOscillator(); osc1.type = 'sawtooth'; osc1.frequency.value = 62;
+    var osc2 = ctx.createOscillator(); osc2.type = 'sawtooth'; osc2.frequency.value = 64.5;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.8;
+    var master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.2, now + 0.08);
+    master.gain.setValueAtTime(0.2, now + dur - 0.1);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc1.connect(lp); osc2.connect(lp);
+    lp.connect(master);
+    master.connect(ctx.destination);
+    osc1.start(now); osc2.start(now);
+    osc1.stop(now + dur + 0.03); osc2.stop(now + dur + 0.03);
+    addNode(osc1, currentNodes); addNode(osc2, currentNodes);
+    var len = Math.floor(ctx.sampleRate * (GAL_DUR - 0.15));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var noise = ctx.createBufferSource(); noise.buffer = buf;
+    var nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 220; nf.Q.value = 0.7;
+    var ng = ctx.createGain(); ng.gain.value = 0.5;
+    noise.connect(nf); nf.connect(ng); ng.connect(master);
+    noise.start(now);
+    addNode(noise, currentNodes);
+  }
+  function galPulsarAudio(ctx, now){
+    var len = Math.floor(ctx.sampleRate * 0.2);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i = 0; i < len; i++){
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+    }
+    for(var k = 0; k < PULSAR_TIMES.length; k++){
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var g = ctx.createGain(); g.gain.value = 0.42;
+      src.connect(g); g.connect(ctx.destination);
+      src.start(now + PULSAR_TIMES[k]);
+      addNode(src, currentNodes);
+    }
+  }
+
+  function voiceStrength(f, n){
+    return function(t){
+      var F1 = voiceF1(t), F2 = voiceF2(t);
+      return (0.22 + 1.15 * Math.exp(-Math.pow((f - F1) / 140, 2)) + 0.7 * Math.exp(-Math.pow((f - F2) / 220, 2))) / (1 + 0.07 * n);
+    };
+  }
+  function motorStrength(nn){
+    return function(t){
+      return (0.32 / (1 + 0.12 * nn)) * (0.72 + 0.28 * Math.sin(2 * Math.PI * 3 * t + nn * 0.7));
+    };
+  }
+
+  var GAL_INFO = {
+    pur: {
+      title: 'Son pur — 880 Hz',
+      desc: "Son pur tenu à 880 Hz : une seule fréquence, donc une raie horizontale unique. Le point clair suit cette fréquence pendant la lecture.",
+      track: function(){ return 880; },
+      draw: function(c, geo, g){ galCurve(c, geo, 0, GAL_DUR, function(){ return 880; }, 0.92, 8, '255,196,64', g); },
+      synth: function(ctx, now){ galRampTone(ctx, 'sine', [[0, 880], [GAL_DUR - 0.2, 880]], 0.17, now, GAL_DUR - 0.2); }
+    },
+    sirene: {
+      title: 'Sirène qui monte et descend',
+      desc: "Sirène : la fréquence monte puis redescend ; sur le spectrogramme, la raie se courbe en cloche. Le point clair suit la hauteur du son.",
+      track: function(t){ return sirenFreq(t); },
+      draw: function(c, geo, g){ galCurve(c, geo, 0, GAL_DUR, sirenFreq, 0.9, 8, '103,232,249', g); },
+      synth: function(ctx, now){ galRampTone(ctx, 'sine', [[0, 650], [GAL_DUR / 2, 1250], [GAL_DUR - 0.15, 650]], 0.16, now, GAL_DUR - 0.15); }
+    },
+    mesange: {
+      title: 'Oiseau — mésange charbonnière (cri synthétisé)',
+      desc: "Mésange charbonnière (cri synthétisé) : petites notes descendantes, brèves et répétées en séquences. Le motif est discontinu, séparé par des silences.",
+      track: mesangeFreq,
+      draw: function(c, geo, g){
+        for(var i = 0; i < MESANGE_CHIRPS.length; i++){
+          var ch = MESANGE_CHIRPS[i];
+          galCurve(c, geo, ch.t0, ch.t1, mesangeFreq, 0.95, 6, '255,214,102', g);
+        }
+      },
+      synth: function(ctx, now){
+        for(var i = 0; i < MESANGE_CHIRPS.length; i++){
+          var ch = MESANGE_CHIRPS[i];
+          galRampTone(ctx, 'sine', [[0, ch.f0], [ch.t1 - ch.t0, ch.f1]], 0.14, now + ch.t0, ch.t1 - ch.t0);
+        }
+      }
+    },
+    merle: {
+      title: 'Oiseau — merle noir (chant synthétisé)',
+      desc: "Merle noir (chant synthétisé) : phrases flûtées, notes tenues et glissades, séparées par des pauses. Un motif plus lisse que celui de la mésange.",
+      track: merleFreq,
+      draw: function(c, geo, g){
+        for(var i = 0; i < MERLE_PHRASES.length; i++){
+          var p = MERLE_PHRASES[i];
+          galCurve(c, geo, p.t0, p.t1, merleFreq, 0.9, 7, '180,242,255', g);
+        }
+      },
+      synth: function(ctx, now){
+        for(var i = 0; i < MERLE_PHRASES.length; i++){
+          var p = MERLE_PHRASES[i];
+          var dur = p.t1 - p.t0;
+          var pts = [];
+          for(var k = 0; k <= 8; k++){
+            var u = k / 8;
+            pts.push([u * dur, merleFreq(p.t0 + u * dur)]);
+          }
+          galRampTone(ctx, 'sine', pts, 0.15, now + p.t0, dur);
+        }
+      }
+    },
+    voix: {
+      title: 'Voix humaine (voyelle /a/ → /o/)',
+      desc: "Voix humaine (synthèse) : une fréquence fondamentale et de nombreuses harmoniques ; les zones plus claires sont les formants, qui se déplacent quand la voyelle glisse de /a/ vers /o/.",
+      track: function(){ return VOICE_F0; },
+      draw: function(c, geo, g){
+        for(var n = 1; n <= 20; n++){
+          var f = VOICE_F0 * n;
+          if(f > GAL_FMAX) break;
+          galBand(c, geo, f, 0, GAL_DUR, voiceStrength(f, n), 5, '255,196,64', g);
+        }
+      },
+      synth: function(ctx, now){ galVoiceAudio(ctx, now); }
+    },
+    moteur: {
+      title: 'Bruit moteur (synthèse)',
+      desc: "Bruit moteur (synthèse) : un empilement dense d'harmoniques basses et de composantes parasites ; le spectrogramme est chargé et irrégulier.",
+      track: function(){ return 62; },
+      draw: function(c, geo, g){
+        for(var n = 1; n <= 60; n++){
+          var f = n * 60;
+          if(f > 4000) break;
+          galBand(c, geo, f, 0, GAL_DUR, motorStrength(n), 4.5, '251,146,60', g);
+        }
+        for(var k = 0; k < 4; k++){
+          var nfreq = 320 + k * 350;
+          (function(ff){
+            galBand(c, geo, ff, 0, GAL_DUR, function(t){ return 0.15 + 0.08 * Math.sin(2 * Math.PI * 2.5 * t + ff * 0.01); }, 32, '251,146,60', g);
+          })(nfreq);
+        }
+      },
+      synth: function(ctx, now){ galMotorAudio(ctx, now); }
+    },
+    pulsar: {
+      title: 'Pulsar — sonification radio (synthèse)',
+      desc: "Pulsar (sonification radio) : les impulsions radio régulières sont transcrites en clics. Chaque clic devient une colonne verticale brève sur le spectrogramme ; le rythme est régulier (période ≈ 1,34 s). C'est un exemple synthétique, pas un son émis par l'étoile.",
+      track: null,
+      draw: function(c, geo, g){
+        for(var k = 0; k < PULSAR_TIMES.length; k++){
+          var tp = PULSAR_TIMES[k];
+          var xa = geo.left + (Math.max(0, tp - 0.07) / GAL_DUR) * (geo.right - geo.left);
+          var xb = geo.left + (Math.min(GAL_DUR, tp + 0.09) / GAL_DUR) * (geo.right - geo.left);
+          for(var x = xa; x <= xb; x += 1){
+            var t = ((x - geo.left) / (geo.right - geo.left)) * GAL_DUR;
+            var a = Math.exp(-Math.pow((t - tp) / 0.018, 2)) * 0.92;
+            if(a < 0.02) continue;
+            c.fillStyle = 'rgba(180,242,255,' + a.toFixed(3) + ')';
+            c.fillRect(x, geo.top, 1, geo.bottom - geo.top);
+          }
+        }
+      },
+      synth: function(ctx, now){ galPulsarAudio(ctx, now); }
+    }
+  };
+
+  function drawGallery(){
+    var c = prepCanvas(cvGallery, W5, GAL_H);
+    c.clearRect(0, 0, W5, GAL_H);
+    var info = GAL_INFO[S.gal] || GAL_INFO.pur;
+    var g = specGeom();
+    var geo = drawGalleryBase(c, 'Galerie — ' + info.title);
+    if(info.draw) info.draw(c, geo, g);
+    if(S.galPlaying){
+      var prog = Math.max(0, Math.min(1, (Date.now() - S.galStart) / (GAL_DUR * 1000)));
+      var xp = geo.left + (geo.right - geo.left) * prog;
+      c.save();
+      c.strokeStyle = 'rgba(255,255,255,.8)';
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(xp, geo.top); c.lineTo(xp, geo.bottom); c.stroke();
+      c.restore();
+      if(info.track){
+        var f = info.track(prog * GAL_DUR);
+        if(f != null && f >= 0 && f <= GAL_FMAX){
+          var yp = yForFreq(f, GAL_FMAX, GAL_H, g);
+          c.beginPath(); c.arc(xp, yp, 5, 0, Math.PI * 2);
+          c.fillStyle = '#fffdf6'; c.fill();
+          c.strokeStyle = '#0f766e'; c.lineWidth = 2; c.stroke();
+        }
+      }
+    }
+  }
+  function setGalListenState(txt, playing){
+    var el = $('#galListenState');
+    if(!el) return;
+    el.textContent = txt;
+    el.classList.toggle('playing', !!playing);
+  }
+  function selectGallery(key){
+    if(!S.pred[5] || !GAL_INFO[key]) return;
+    stopAudio();
+    S.gal = key;
+    S.galPlaying = false;
+    $$('.galBtn').forEach(function(b){
+      var on = b.getAttribute('data-gal') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var info = GAL_INFO[key];
+    $('#galDesc').textContent = info.desc;
+    cvGallery.setAttribute('aria-label', 'Spectrogramme temps-fréquence — ' + info.title + ' : temps en abscisse, fréquence en ordonnée, intensité en couleur.');
+    setGalListenState('Exemple choisi : ' + info.title + '.', false);
+    drawGallery();
+  }
+  function playGalleryExample(){
+    if(!S.pred[5]) return;
+    var info = GAL_INFO[S.gal] || GAL_INFO.pur;
+    withAudio(function(ctx){
+      var now = ctx.currentTime + 0.04;
+      info.synth(ctx, now);
+      S.galStart = Date.now();
+      S.galPlaying = true;
+      setGalListenState('▶ Lecture en cours : ' + info.title + '.', true);
+      drawGallery();
+      audioTimer = setTimeout(function(){
+        S.galPlaying = false;
+        drawGallery();
+        setGalListenState('Lecture terminée : ' + info.title + '.', false);
+      }, (GAL_DUR + 0.2) * 1000);
+    }, function(){
+      S.galPlaying = false;
+      drawGallery();
+      setGalListenState('Audio indisponible dans ce navigateur.', false);
+    });
+  }
+  $$('.galBtn').forEach(function(btn){
+    btn.addEventListener('click', function(){ selectGallery(btn.getAttribute('data-gal')); });
+  });
+  $('#btnGalListen').addEventListener('click', function(){
+    if(!S.pred[5]) return;
+    playGalleryExample();
+  });
+
+  function updateStep5Badge(){
+    var n = (S.step5Measured ? 1 : 0) + (S.step5NoteOk ? 1 : 0);
+    setBadge('badge5', 'Missions : ' + n + '/2' + (n === 2 ? ' ✓' : ''), n === 2);
+  }
+  function checkStep5Done(){
+    if(S.step5Measured && S.step5NoteOk && !S.done[5]){
+      fb($('#fb5'), (S.pred[5] === S.predCorrect[5]) ? 'ok' : 'ko',
+        confront(5,
+          'Sur un spectrogramme temps-fréquence, un son pur tenu donne une raie horizontale brillante à sa fréquence ; sur un spectre de Fourier (fréquence en abscisse, intensité en ordonnée), il donne un pic étroit. Le pic mesuré à ≈ 659 Hz est un Mi5 ; la note tenue à ≈ 1 397 Hz est un Fa6.',
+          'Un son pur tenu ne donne ni un point mobile ni une bande à toutes les fréquences sur un spectrogramme temps-fréquence : c\'est une raie horizontale brillante, à sa fréquence. Sur un spectre de Fourier, c\'est un pic étroit. Ici : ≈ 659 Hz pour le Mi5 et ≈ 1 397 Hz pour le Fa6.'));
+      markDone(5);
+    }
+  }
+
+  function setStep5Controls(enabled){
+    ['btnSpecListen', 'btnSpecMeasure', 'btnSpecMinus50', 'btnSpecMinus10', 'btnSpecPlus10', 'btnSpecPlus50', 'btnPlayNote', 'btnCheckNote', 'btnGalListen'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.disabled = !enabled;
+    });
+    $$('.noteOpt').forEach(function(b){ b.disabled = !enabled; });
+    $$('.galBtn').forEach(function(b){ b.disabled = !enabled; });
+  }
+
+  bindPrediction(5, function(){
+    setStep5Controls(true);
+    updateSpecReadout();
+    drawSpec();
+    drawNote();
+    drawGallery();
+  });
+
+  /* ================= ÉTAPE 6 : générateur d'alarmes ================= */
+  var W6 = 760, H6 = 240;
+  var cvAlarm = $('#cvAlarm'), ctxAlarm = cvAlarm.getContext('2d');
+  var ALARM_LABELS = {
+    continue: 'alarme continue',
+    pulsee: 'alarme pulsée',
+    sirene: 'sirène montante',
+    deuxtons: 'alarme deux tons'
+  };
+  var ALARM_DESCS = {
+    continue: 'Alarme continue : hauteur fixe 1 000 Hz, intensité fixe.',
+    pulsee: 'Alarme pulsée : hauteur fixe 1 000 Hz, intensité modulée (0,25 s son / 0,25 s silence).',
+    sirene: 'Sirène : hauteur modulée de 500 à 1 200 Hz, intensité fixe.',
+    deuxtons: 'Alarme deux tons : hauteur modulée en alternance 800 Hz / 1 000 Hz, intensité fixe.'
+  };
+
+  function alarmFunctions(kind, t){
+    // t in [0, 2.4] s
+    if(kind === 'continue') return { f: 1000, a: 1 };
+    if(kind === 'pulsee'){
+      var ph = t % 0.5;
+      return { f: 1000, a: ph < 0.25 ? 1 : 0.04 };
+    }
+    if(kind === 'sirene'){
+      var p = t % 0.8;
+      var f = p < 0.4 ? 500 + (p / 0.4) * 700 : 1200 - ((p - 0.4) / 0.4) * 700;
+      return { f: f, a: 1 };
+    }
+    if(kind === 'deuxtons'){
+      var idx = Math.floor(t / 0.3);
+      return { f: idx % 2 === 0 ? 800 : 1000, a: 1 };
+    }
+    return { f: 1000, a: 0 };
+  }
+
+  function drawAlarm(){
+    var c = prepCanvas(cvAlarm, W6, H6);
+    c.clearRect(0, 0, W6, H6);
+    c.fillStyle = '#fffdf6';
+    c.fillRect(0, 0, W6, H6);
+    if(!S.step6Kind){
+      c.fillStyle = '#4d5468';
+      c.font = '600 14px "Segoe UI", sans-serif';
+      c.textAlign = 'center';
+      c.fillText('Choisis un type d\'alarme pour afficher les courbes de fréquence et d\'intensité.', W6 / 2, H6 / 2);
+      return;
+    }
+    var kind = S.step6Kind;
+    var x0 = 72, x1 = 716, tMax = 2.4;
+    // top frequency plot
+    var fTop = 18, fH = 88, fMin = 400, fMax = 1300;
+    var aTop = 126, aH = 76;
+    function yF(f){ return fTop + fH - (f - fMin) / (fMax - fMin) * fH; }
+    function yA(a){ return aTop + aH - a * aH; }
+    // grids
+    c.strokeStyle = 'rgba(28,35,51,.18)';
+    c.lineWidth = 1;
+    for(var fr = 400; fr <= 1200; fr += 200){
+      var yy = yF(fr);
+      c.beginPath(); c.moveTo(x0, yy); c.lineTo(x1, yy); c.stroke();
+      c.fillStyle = '#4d5468';
+      c.font = '600 10.5px Consolas, monospace';
+      c.textAlign = 'right';
+      c.fillText(fr + ' Hz', x0 - 7, yy + 4);
+    }
+    for(var ti = 0; ti <= 6; ti++){
+      var xx = x0 + (x1 - x0) * ti / 6;
+      c.strokeStyle = 'rgba(28,35,51,.10)';
+      c.beginPath(); c.moveTo(xx, fTop); c.lineTo(xx, aTop + aH); c.stroke();
+      c.fillStyle = '#4d5468';
+      c.font = '600 10.5px Consolas, monospace';
+      c.textAlign = 'center';
+      c.fillText((ti * 0.4).toFixed(1).replace('.', ',') + ' s', xx, aTop + aH + 16);
+    }
+    c.fillStyle = '#1c2333';
+    c.font = '700 12.5px "Segoe UI", sans-serif';
+    c.textAlign = 'left';
+    c.fillText('Fréquence (hauteur) — Hz', x0, 12);
+    c.fillStyle = '#0f766e';
+    c.strokeStyle = '#0f766e';
+    c.lineWidth = 3;
+    c.beginPath();
+    var N = 240, prev = null;
+    for(var i = 0; i <= N; i++){
+      var t = i / N * tMax;
+      var v = alarmFunctions(kind, t);
+      var yy2 = yF(v.f);
+      if(i === 0) c.moveTo(x0, yy2);
+      else {
+        // for two tones draw vertical transitions: lineTo first same x then y
+        if(kind === 'deuxtons' || kind === 'pulsee'){ c.lineTo(x0 + (t / tMax) * (x1 - x0), prev); }
+        c.lineTo(x0 + (t / tMax) * (x1 - x0), yy2);
+      }
+      prev = yy2;
+    }
+    c.stroke();
+    c.fillStyle = '#1c2333';
+    c.fillText('Intensité (amplitude relative)', x0, 120);
+    c.strokeStyle = '#c2410c';
+    c.lineWidth = 3;
+    c.beginPath();
+    prev = null;
+    for(var j = 0; j <= N; j++){
+      var t2 = j / N * tMax;
+      var v2 = alarmFunctions(kind, t2);
+      var xa = x0 + (t2 / tMax) * (x1 - x0);
+      var ya = yA(v2.a);
+      if(j === 0) c.moveTo(xa, ya);
+      else {
+        if(kind === 'pulsee' || kind === 'deuxtons'){ c.lineTo(xa, prev); }
+        c.lineTo(xa, ya);
+      }
+      prev = ya;
+    }
+    c.stroke();
+  }
+
+  function setAlarmListenState(txt, playing){
+    var el = $('#alarmListenState');
+    el.textContent = txt;
+    el.classList.toggle('playing', !!playing);
+  }
+
+  function playAlarm(kind){
+    withAudio(function(ctx){
+      var now = ctx.currentTime + 0.02;
+      var dur = kind === 'continue' ? 1.2 : 1.8;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sine';
+      if(kind === 'continue'){
+        osc.frequency.setValueAtTime(1000, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+        gain.gain.setValueAtTime(0.22, now + dur - 0.12);
+        gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+      } else if(kind === 'pulsee'){
+        osc.frequency.setValueAtTime(1000, now);
+        for(var i = 0; i < 3; i++){
+          var t0 = now + i * 0.5;
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.22, t0 + 0.02);
+          gain.gain.setValueAtTime(0.22, t0 + 0.25);
+          gain.gain.linearRampToValueAtTime(0.0001, t0 + 0.30);
+        }
+      } else if(kind === 'sirene'){
+        osc.frequency.setValueAtTime(500, now);
+        osc.frequency.linearRampToValueAtTime(1200, now + 0.6);
+        osc.frequency.linearRampToValueAtTime(500, now + 1.2);
+        osc.frequency.linearRampToValueAtTime(1200, now + 1.8);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+        gain.gain.setValueAtTime(0.22, now + dur - 0.14);
+        gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+      } else if(kind === 'deuxtons'){
+        for(var k = 0; k < 6; k++){
+          osc.frequency.setValueAtTime(k % 2 === 0 ? 800 : 1000, now + k * 0.3);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+        gain.gain.setValueAtTime(0.22, now + dur - 0.14);
+        gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+      }
+      osc.start(now + 0.01);
+      osc.stop(now + dur + 0.05);
+      addNode(osc, currentNodes);
+      setAlarmListenState('▶ Lecture en cours : ' + ALARM_LABELS[kind] + '.', true);
+      audioTimer = setTimeout(function(){
+        setAlarmListenState('Lecture terminée : ' + ALARM_LABELS[kind] + '.', false);
+      }, (dur + 0.18) * 1000);
+    }, function(){
+      setAlarmListenState('Audio indisponible dans ce navigateur.', false);
+    });
+  }
+
+  function setAlarmControls(enabled){
+    $$('[data-listen6], [data-pick6]').forEach(function(b){ b.disabled = !enabled; });
+    $('#btnAlarm6').disabled = !enabled || !S.step6Kind;
+  }
+
+  bindPrediction(6, function(){
+    setAlarmControls(true);
+    drawAlarm();
+  });
+
+  $('#alarmGrid').addEventListener('click', function(ev){
+    var listen = ev.target.closest ? ev.target.closest('[data-listen6]') : null;
+    if(listen){
+      if(!S.pred[6] || listen.disabled) return;
+      playAlarm(listen.getAttribute('data-listen6'));
+      return;
+    }
+    var pick = ev.target.closest ? ev.target.closest('[data-pick6]') : null;
+    if(pick && !S.step6Ok && S.pred[6] && !pick.disabled){
+      S.step6Kind = pick.getAttribute('data-pick6');
+      $$('#alarmGrid .alarm').forEach(function(card){
+        card.classList.toggle('sel', card.getAttribute('data-kind') === S.step6Kind);
+      });
+      $('#btnAlarm6').disabled = false;
+      $('#alarmDesc').textContent = ALARM_DESCS[S.step6Kind];
+      clearFb($('#fbAlarm6'));
+      drawAlarm();
+    }
+  });
+
+  $('#btnAlarm6').addEventListener('click', function(){
+    if(!S.pred[6] || S.step6Ok) return;
+    if(!S.step6Kind){
+      fb($('#fbAlarm6'), 'hint', '<span class="mark">→</span>Choisis d\'abord un type d\'alarme.');
+      return;
+    }
+    if(S.step6Kind === 'deuxtons'){
+      S.step6Ok = true;
+      $('#btnAlarm6').disabled = true;
+      $$('[data-listen6], [data-pick6]').forEach(function(b){ b.disabled = true; });
+      setBadge('badge6', 'Alarme deux tons ✓', true);
+      fb($('#fbAlarm6'), (S.pred[6] === S.predCorrect[6]) ? 'ok' : 'hint',
+        '<span class="mark">✓</span><strong>Alarme deux tons validée :</strong> elle alterne 800 Hz et 1 000 Hz à intensité fixe, donc elle module la <strong>hauteur</strong>.<br>' +
+        confront(6,
+          'Un « bip-bip-bip » à hauteur fixe s\'obtient bien en modulant l\'<strong>intensité</strong> (on coupe puis relance le son). L\'alarme deux tons, elle, module la hauteur.',
+          'Pour faire « bip-bip-bip » à 1 000 Hz, on ne change pas la hauteur : on module l\'<strong>intensité</strong> (amplitude) pour créer des silences. L\'alarme deux tons module la hauteur.'));
+      markDone(6);
+      $('#finalBox').classList.remove('hidden');
+      try{ $('#finalBox').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' }); }catch(e){}
+    } else if(S.step6Kind === 'continue'){
+      fb($('#fbAlarm6'), 'ko', '<span class="mark">✗</span>Une alarme continue ne module ni la hauteur ni l\'intensité. Le responsable demande une alternance de deux hauteurs (800 Hz / 1 000 Hz).');
+    } else if(S.step6Kind === 'pulsee'){
+      fb($('#fbAlarm6'), 'ko', '<span class="mark">✗</span>L\'alarme pulsée module l\'intensité (bip-bip) à hauteur fixe. Ici, on demande une modulation de hauteur entre deux tons.');
+    } else {
+      fb($('#fbAlarm6'), 'ko', '<span class="mark">✗</span>La sirène module la hauteur en continu (montée / descente). L\'alarme demandée alterne deux paliers : 800 Hz puis 1 000 Hz.');
+    }
+  });
+
+  /* ================= initialisation, boucle et reset ================= */
+  setStep5Controls(false);
+  setAlarmControls(false);
+  $('#btnResetAll').addEventListener('click', function(){ window.location.reload(); });
+
+  updateProgress();
+  updateStep1UI();
+  updateStrobeUI();
+  setAmpUI();
+  drawStep1(0);
+  drawStep2(0);
+  drawStep3();
+  drawStep4();
+  drawAlarm();
+  drawGallery();
+
+  var lastTs = 0;
+  function masterLoop(ts){
+    if(!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if(S.pred[1]){
+      if(!REDUCED) step1T += dt;
+      drawStep1(step1T);
+    }
+    if(S.pred[2]){
+      if(!REDUCED) step2T += dt;
+      drawStep2(step2T);
+    }
+    tickForks(dt);
+    tickPhy(dt);
+    if(S.notePlaying && !REDUCED) drawNote();
+    if(S.galPlaying && !REDUCED) drawGallery();
+    if(window.requestAnimationFrame) window.requestAnimationFrame(masterLoop);
+  }
+  if(window.requestAnimationFrame) window.requestAnimationFrame(masterLoop);
+
+  window.addEventListener('resize', function(){
+    drawStep1(step1T);
+    drawStep2(step2T);
+    drawStep3();
+    drawStep4();
+    if(S.pred[5]){ drawSpec(); drawNote(); }
+    drawGallery();
+    drawAlarm();
+  });
+
+})();
+</script>
+</body>
+</html>

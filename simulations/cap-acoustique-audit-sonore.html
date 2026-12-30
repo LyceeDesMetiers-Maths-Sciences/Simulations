@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit sonore de l'atelier — Acoustique CAP</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f3ea; --card:#fffdf6; --ink:#1c2333; --ink2:#4d5468;
+  --accent:#0f766e; --accent-d:#0b5a54; --red:#cf2233; --green:#0f7b4f;
+  --amber:#d98e04; --orange:#e2571b; --violet:#5f3dc4;
+  --grid:rgba(23,86,170,.06); --grid2:rgba(23,86,170,.11);
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(12px,2.5vw,28px) 52px}
+header{margin-bottom:18px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;background:#e7f3f1;border:2px solid var(--accent);
+  color:var(--accent-d);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .08em}
+.sub{font-size:1.03rem;color:var(--ink2);max-width:74ch;margin:0 0 12px}
+.formule-chip{
+  display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--math);
+  font-size:1.02rem;font-style:italic;background:var(--ink);color:#fffdf6;border-radius:10px;
+  padding:8px 16px;box-shadow:4px 4px 0 rgba(28,35,51,.18);
+}
+.formule-chip b{font-style:normal;font-family:var(--mono);font-size:.86rem;color:#ffd166}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.stepper li{
+  font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:flex;align-items:center;gap:8px;
+}
+.stepper li .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.78rem}
+.stepper li.active{background:#e7f3f1;border-color:var(--accent)}
+.stepper li.active .n{background:var(--accent)}
+.stepper li.done{background:#e6f6ec;border-color:var(--green)}
+.stepper li.done .n{background:var(--green)}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;
+  box-shadow:7px 7px 0 rgba(28,35,51,.10);margin-bottom:20px;
+  animation:rise .45s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.panel:nth-of-type(2){animation-delay:.06s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.phead .num{
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;font-family:var(--mono);font-size:1rem;flex:none;
+}
+.phead h2{font-family:var(--disp);font-size:1.25rem;margin:0;flex:1 1 auto}
+.status{font-size:.78rem;font-weight:700;font-family:var(--mono);padding:3px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.todo{background:#fff;color:var(--ink2)}
+.status.active{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.status.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.brief{margin:0 0 12px;color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.lockmsg{
+  display:flex;align-items:center;gap:10px;background:#f0eee8;border:2px dashed var(--ink2);
+  border-radius:10px;padding:14px 16px;color:var(--ink2);font-weight:600;
+}
+.lockmsg .ico{font-size:1.2rem}
+.panel.locked .lockmsg{display:flex}
+.panel.locked .pbody{display:none}
+.panel:not(.locked) .lockmsg{display:none}
+.workshop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.9fr);gap:16px;align-items:start}
+.machines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.machine{
+  font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:#fff;border:2.5px solid var(--ink);
+  border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;
+  box-shadow:3px 3px 0 rgba(28,35,51,.16);transition:transform .12s,box-shadow .12s,background .12s;
+}
+.machine:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.2)}
+.machine:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.machine svg{width:48px;height:38px;flex:none;color:var(--ink2)}
+.machine .mname{font-weight:800;font-size:.95rem;display:block;line-height:1.15}
+.machine .mstate{font-family:var(--mono);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.machine.on{background:#e7f3f1;border-color:var(--accent)}
+.machine.on svg{color:var(--accent-d);animation:buzz .28s linear infinite alternate}
+.machine.on .mstate{color:var(--accent-d)}
+.machine:disabled{opacity:1;cursor:default}
+@keyframes buzz{from{transform:translateX(-1px) rotate(-1deg)}to{transform:translateX(1px) rotate(1deg)}}
+.sono-card{background:#0d1b2a;color:#eaf2fb;border:2.5px solid var(--ink);border-radius:12px;padding:14px 16px;box-shadow:5px 5px 0 rgba(28,35,51,.18)}
+.sono-card h3{margin:0 0 4px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#9cc3e6}
+.sono-val{font-family:var(--mono);font-size:2.4rem;font-weight:700;line-height:1;display:flex;align-items:baseline;gap:6px}
+.sono-val small{font-size:1rem;color:#9cc3e6;font-weight:600}
+.sono-scale{position:relative;margin:26px 0 6px}
+.sono-track{height:16px;border-radius:8px;background:linear-gradient(90deg,#2f9e44 0%,#94c93d 40%,#f2b705 58%,#e8590c 80%,#cf2233 100%);border:2px solid #eaf2fb;overflow:hidden;position:relative}
+.sono-fill{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(13,27,42,.62);transition:width .25s}
+.sono-mark{position:absolute;top:-24px;bottom:-5px;width:2px;background:#fff;font-size:.68rem;font-family:var(--mono);font-weight:700}
+.sono-mark span{position:absolute;top:-2px;left:0;transform:translateX(-100%);padding-right:4px;white-space:nowrap}
+.sono-mark.danger span{color:#ffd166}
+.sono-mark.pain span{color:#ff9b9b}
+.sono-ticks{position:relative;height:16px;font-family:var(--mono);font-size:.68rem;color:#9cc3e6;margin-top:2px}
+.sono-ticks span{position:absolute;top:0;transform:translateX(-50%)}
+.sono-ticks span:first-child{transform:none}
+.sono-ticks span:last-child{transform:translateX(-100%)}
+.sono-note{font-size:.78rem;color:#b9cde0;margin:0 0 10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:10px 16px;box-shadow:3px 3px 0 rgba(28,35,51,.22);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.24)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.dark{background:var(--ink);color:#fffdf6}
+.btn.small{padding:7px 12px;font-size:.86rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.94rem;background:#fff}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:8px 10px;text-align:left}
+.tbl th{background:#f0ece0;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.tbl td.val{font-family:var(--mono);font-weight:700}
+.tbl td.chk{white-space:nowrap}
+.tbl tr.done td{background:#f1faf4}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600;border:2px solid transparent}
+.fb.show{display:block}
+.fb.ok{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.fb.ko{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.fb.hint{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.fb .mark{font-weight:800;margin-right:6px}
+.challenge{margin-top:16px;border:2.5px dashed var(--accent);border-radius:12px;padding:14px 16px;background:#f3faf8}
+.challenge h3{margin:0 0 4px;font-family:var(--disp);font-size:1.05rem}
+.challenge p{margin:0 0 10px;color:var(--ink2);font-size:.93rem}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;
+  padding:10px 12px;font-weight:600;box-shadow:2px 2px 0 rgba(28,35,51,.14);transition:transform .12s,background .12s;
+}
+.opt:hover{transform:translate(-1px,-1px);background:#fffaf0}
+.opt.sel{background:#e7f3f1;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+.opt.ok{background:#e6f6ec;border-color:var(--green)}
+.opt.ko{background:#fdeaea;border-color:var(--red)}
+.opt .k{font-family:var(--mono);font-weight:800}
+.protect-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:10px}
+.protect{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2.5px solid var(--ink);border-radius:12px;
+  padding:12px 14px;box-shadow:3px 3px 0 rgba(28,35,51,.15);transition:transform .12s,background .12s;
+}
+.protect:hover{transform:translate(-1px,-1px)}
+.protect.sel{background:#fff6df;border-color:var(--amber)}
+.protect .pname{display:block;font-weight:800;font-size:1rem}
+.protect .patt{display:block;font-family:var(--mono);font-size:.86rem;color:var(--ink2);margin-top:2px}
+.protect .pres{display:block;font-size:.82rem;margin-top:6px;color:var(--ink2)}
+.inline-calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.inline-calc input[type=number]{
+  font:inherit;font-family:var(--mono);font-weight:700;width:110px;padding:9px 10px;border:2px solid var(--ink);
+  border-radius:9px;background:#fff;
+}
+.unit{font-family:var(--mono);font-weight:700}
+.osc-wrap{margin-top:10px}
+canvas#osc{width:100%;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf6;touch-action:manipulation}
+.osc-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.readout{font-family:var(--mono);font-weight:700;background:#0d1b2a;color:#ffd166;border-radius:9px;padding:8px 12px}
+.alarm-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:10px 0}
+.alarm{
+  background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;
+  box-shadow:3px 3px 0 rgba(28,35,51,.14);display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+}
+.alarm.sel{background:#e7f3f1;border-color:var(--accent-d)}
+.alarm .freq{font-family:var(--mono);font-weight:800;font-size:1.15rem}
+.alarm .desc{font-size:.86rem;color:var(--ink2)}
+.alarm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.listen-state{
+  margin:8px 0 0;font-family:var(--mono);font-size:.86rem;font-weight:700;color:var(--ink2);
+  border:2px dashed rgba(28,35,51,.28);border-radius:9px;padding:7px 11px;background:#fff;
+}
+.listen-state.playing{color:var(--accent-d);border-color:var(--accent);background:#fff6df}
+.final{background:#0d1b2a;color:#eaf2fb;border-radius:12px;padding:16px 18px;margin-top:16px;border:2.5px solid var(--ink)}
+.final h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.final ul{margin:0 0 12px;padding-left:20px}
+.final li{margin-bottom:4px}
+.hidden{display:none!important}
+@media (max-width:820px){
+  .workshop{grid-template-columns:1fr}
+  .machines{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .machines{grid-template-columns:1fr}
+  .panel{padding:14px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">CAP · Sciences · Acoustique — 2CAP</span>
+    <h1>Audit sonore de <span class="hl">l'atelier</span></h1>
+    <p class="sub">Vous êtes agent de prévention. Avant l'ouverture de l'atelier, mesurez le bruit des machines, protégez les opérateurs et réglez l'alarme d'évacuation.</p>
+    <div class="formule-chip">Niveau d'intensité acoustique en dB <b>·</b> f = 1 / T</div>
+    <ol class="stepper" aria-label="Progression de l'activité">
+      <li id="nav1" class="active"><span class="n">1</span>Mesurer</li>
+      <li id="nav2"><span class="n">2</span>Protéger</li>
+      <li id="nav3"><span class="n">3</span>Régler l'alarme</li>
+    </ol>
+  </header>
+
+  <!-- ÉTAPE 1 -->
+  <section class="panel" id="panel1" aria-labelledby="h1s">
+    <div class="phead">
+      <span class="num">1</span>
+      <h2 id="h1s">Mesurer le bruit des machines</h2>
+      <span class="status active" id="st1">En cours</span>
+    </div>
+    <p class="brief">Toutes les machines sont à l'arrêt. <strong>Allumez une seule machine à la fois</strong>, lisez le sonomètre, puis cliquez sur « Relever ce niveau » pour remplir le carnet d'audit.</p>
+    <div class="pbody">
+      <div class="workshop">
+        <div>
+          <div class="machines" id="machines">
+            <button type="button" class="machine" id="m-perceuse" data-id="perceuse" aria-pressed="false">
+              <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="28" height="16" rx="4"/><path d="M34 22h10l6-6v16l-6-6"/><path d="M50 22l8 3-8 3"/><path d="M2 34h18"/></svg>
+              <span><span class="mname">Perceuse</span><span class="mstate">Arrêt</span></span>
+            </button>
+            <button type="button" class="machine" id="m-scie" data-id="scie" aria-pressed="false">
+              <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="26" r="14"/><circle cx="22" cy="26" r="3"/><path d="M22 12h18a8 8 0 0 1 8 8v2H36"/><path d="M8 34h28"/></svg>
+              <span><span class="mname">Scie circulaire</span><span class="mstate">Arrêt</span></span>
+            </button>
+            <button type="button" class="machine" id="m-compresseur" data-id="compresseur" aria-pressed="false">
+              <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="18" width="30" height="20" rx="10"/><path d="M38 28h10v10h8V16h-6"/><circle cx="16" cy="42" r="3"/><circle cx="40" cy="42" r="3"/><path d="M48 16v-6h8"/></svg>
+              <span><span class="mname">Compresseur</span><span class="mstate">Arrêt</span></span>
+            </button>
+            <button type="button" class="machine" id="m-marteau" data-id="marteau" aria-pressed="false">
+              <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="6" width="12" height="20" rx="3"/><path d="M10 12h10M32 12h10"/><path d="M26 26v10"/><path d="M26 36l4 8h-8z"/></svg>
+              <span><span class="mname">Marteau-piqueur</span><span class="mstate">Arrêt</span></span>
+            </button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn small" id="btnOff">Tout éteindre</button>
+          </div>
+        </div>
+
+        <div class="sono-card">
+          <h3>Sonomètre</h3>
+          <div class="sono-val"><output id="sonoVal" aria-live="polite">—</output><small>dB</small></div>
+          <div class="sono-scale" role="img" aria-label="Échelle de niveau sonore de 0 à 140 décibels, seuil de danger à 85 décibels, seuil de douleur à 120 décibels">
+            <div class="sono-track"><div class="sono-fill" id="sonoFill"></div></div>
+            <div class="sono-mark danger" style="left:60.7%"><span>85</span></div>
+            <div class="sono-mark pain" style="left:85.7%"><span>120</span></div>
+          </div>
+          <div class="sono-ticks" aria-hidden="true"><span style="left:0%">0</span><span style="left:28.6%">40</span><span style="left:57.1%">80</span><span style="left:85.7%">120</span><span style="left:100%">140</span></div>
+          <p class="sono-note">Repères de l'échelle fournie : <strong style="color:#ffd166">85 dB · danger</strong> pour une exposition prolongée, <strong style="color:#ff9b9b">120 dB · douleur</strong>.</p>
+          <button type="button" class="btn primary" id="btnRelever">Relever ce niveau</button>
+        </div>
+      </div>
+
+      <div class="fb" id="fb1" role="status" aria-live="polite"></div>
+
+      <table class="tbl" aria-label="Carnet d'audit sonore">
+        <thead>
+          <tr><th>Machine</th><th>Niveau relevé</th><th>Vérification</th></tr>
+        </thead>
+        <tbody>
+          <tr id="row-perceuse"><td>Perceuse</td><td class="val" data-cell="val">—</td><td class="chk" data-cell="chk">À relever</td></tr>
+          <tr id="row-scie"><td>Scie circulaire</td><td class="val" data-cell="val">—</td><td class="chk" data-cell="chk">À relever</td></tr>
+          <tr id="row-compresseur"><td>Compresseur</td><td class="val" data-cell="val">—</td><td class="chk" data-cell="chk">À relever</td></tr>
+          <tr id="row-marteau"><td>Marteau-piqueur</td><td class="val" data-cell="val">—</td><td class="chk" data-cell="chk">À relever</td></tr>
+        </tbody>
+      </table>
+
+      <div class="challenge hidden" id="q1box">
+        <h3>Défi du carnet : les 4 machines tournent en même temps</h3>
+        <p>Avant de les allumer toutes, <strong>prédisez</strong> ce que va afficher le sonomètre.</p>
+        <div class="opts" id="q1opts">
+          <button type="button" class="opt" data-val="sum"><span class="k">A.</span> 390 dB : les quatre niveaux s'additionnent</button>
+          <button type="button" class="opt" data-val="max"><span class="k">B.</span> 105 dB : c'est le niveau de la machine la plus bruyante</button>
+          <button type="button" class="opt" data-val="log"><span class="k">C.</span> Environ 107 dB : un peu plus que la plus bruyante</button>
+        </div>
+        <div class="fb" id="fb1q" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="lockmsg"><span class="ico">1</span>Cette étape est la première : commencez par mesurer les machines.</div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section class="panel locked" id="panel2" aria-labelledby="h2s">
+    <div class="phead">
+      <span class="num">2</span>
+      <h2 id="h2s">Protéger l'opérateur</h2>
+      <span class="status todo" id="st2">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Terminez l'étape 1 pour débloquer la protection auditive.</div>
+    <div class="pbody">
+      <p class="brief">Le <strong>marteau-piqueur</strong> est utilisé toute la journée. Le médecin du travail exige un niveau résiduel <strong>strictement inférieur à 80 dB</strong> une fois la protection portée.</p>
+
+      <div class="challenge" id="attBox">
+        <h3>1) Calculer l'atténuation minimale</h3>
+        <p>Pour ramener 105 dB sous 80 dB, quelle atténuation minimale faut-il ?</p>
+        <div class="inline-calc">
+          <label for="attMin">105 − 80 =</label>
+          <input type="number" id="attMin" inputmode="numeric" min="0" max="120" step="1" aria-label="Atténuation minimale en décibels">
+          <span class="unit">dB</span>
+          <button type="button" class="btn primary small" id="btnAtt">Vérifier</button>
+        </div>
+        <div class="fb" id="fbAtt" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="hidden" id="protectBox">
+        <p class="brief"><strong>2) Choisissez la protection</strong> qui convient à l'opérateur.</p>
+        <div class="protect-grid" id="protectGrid">
+          <button type="button" class="protect" id="protect-mousse" data-id="mousse" data-att="20"><span class="pname">Bouchons en mousse</span><span class="patt">Atténuation 20 dB</span><span class="pres" data-res></span></button>
+          <button type="button" class="protect" id="protect-moules" data-id="moules" data-att="25"><span class="pname">Bouchons moulés</span><span class="patt">Atténuation 25 dB</span><span class="pres" data-res></span></button>
+          <button type="button" class="protect" id="protect-casque" data-id="casque" data-att="30"><span class="pname">Casque antibruit</span><span class="patt">Atténuation 30 dB</span><span class="pres" data-res></span></button>
+        </div>
+        <div class="btn-row"><button type="button" class="btn primary" id="btnProtect">Valider la protection</button></div>
+        <div class="fb" id="fb2" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="q2box">
+        <h3>3) Avant les EPI, quelle mesure est prioritaire ?</h3>
+        <div class="opts" id="q2opts">
+          <button type="button" class="opt" data-val="source"><span class="k">A.</span> Supprimer ou isoler le bruit à la source</button>
+          <button type="button" class="opt" data-val="musique"><span class="k">B.</span> Mettre de la musique pour couvrir le bruit</button>
+          <button type="button" class="opt" data-val="epi"><span class="k">C.</span> Distribuer des bouchons sans autre mesure</button>
+        </div>
+        <div class="fb" id="fb2q" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section class="panel locked" id="panel3" aria-labelledby="h3s">
+    <div class="phead">
+      <span class="num">3</span>
+      <h2 id="h3s">Régler l'alarme d'évacuation</h2>
+      <span class="status todo" id="st3">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Terminez l'étape 2 pour débloquer l'alarme.</div>
+    <div class="pbody">
+      <p class="brief">L'alarme est un <strong>son pur</strong>. Sur l'oscilloscope, mesurez d'abord sa période, puis calculez sa fréquence et choisissez un signal audible malgré le bruit des machines.</p>
+
+      <div class="osc-wrap">
+        <canvas id="osc" width="700" height="230" tabindex="0" aria-label="Oscilloscope : courbe d'un son pur périodique. Cliquez sur deux sommets consécutifs ou utilisez les flèches et Entrée."></canvas>
+        <div class="osc-meta">
+          <span class="readout" id="tRead">Période mesurée : T = — ms</span>
+          <span class="sono-note" style="color:var(--ink2);margin:0">Cliquez sur <strong>deux sommets consécutifs</strong> de la courbe. Clavier : flèches ← → puis Entrée.</span>
+        </div>
+        <div class="fb" id="fbOsc" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="q3freq">
+        <h3>Calculer la fréquence</h3>
+        <p>La période mesurée vaut <strong>T = 2 ms = 0,002 s</strong>. Calculez la fréquence <span style="font-family:var(--math);font-style:italic">f = 1 / T</span>.</p>
+        <div class="opts" id="q3opts">
+          <button type="button" class="opt" data-val="2"><span class="k">A.</span> 2 Hz</button>
+          <button type="button" class="opt" data-val="50"><span class="k">B.</span> 50 Hz</button>
+          <button type="button" class="opt" data-val="500"><span class="k">C.</span> 500 Hz</button>
+          <button type="button" class="opt" data-val="2000"><span class="k">D.</span> 2 000 Hz</button>
+        </div>
+        <div class="fb" id="fbFreq" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="alarmBox">
+        <h3>Choisir la fréquence de l'alarme</h3>
+        <p>L'oreille humaine entend les sons d'environ <strong>20 Hz à 20 000 Hz</strong>. Sélectionnez l'alarme qui sera perçue par tous, même avec le bruit des machines. Vous pouvez écouter chaque son (généré par le navigateur, aucun fichier externe) ; utilisez un casque ou des enceintes, car un petit haut-parleur restitue mal les sons graves.</p>
+        <div class="alarm-grid" id="alarmGrid">
+          <div class="alarm" id="alarm-100" data-freq="100">
+            <span class="freq">100 Hz</span>
+            <span class="desc">Son grave, proche du grondement des machines.</span>
+            <div class="alarm-actions">
+              <button type="button" class="btn small" data-listen="100">Écouter</button>
+              <button type="button" class="btn small" data-pick="100">Choisir</button>
+            </div>
+          </div>
+          <div class="alarm" id="alarm-1000" data-freq="1000">
+            <span class="freq">1 000 Hz</span>
+            <span class="desc">Son aigu, dans la zone où l'oreille est la plus sensible.</span>
+            <div class="alarm-actions">
+              <button type="button" class="btn small" data-listen="1000">Écouter</button>
+              <button type="button" class="btn small" data-pick="1000">Choisir</button>
+            </div>
+          </div>
+          <div class="alarm" id="alarm-25000" data-freq="25000">
+            <span class="freq">25 000 Hz</span>
+            <span class="desc">Fréquence très élevée, au-delà du spectre audible.</span>
+            <div class="alarm-actions">
+              <button type="button" class="btn small" data-listen="25000">Écouter</button>
+              <button type="button" class="btn small" data-pick="25000">Choisir</button>
+            </div>
+          </div>
+        </div>
+        <p class="listen-state" id="listenState" role="status" aria-live="polite">Cliquez sur « Écouter » pour entendre chaque fréquence.</p>
+        <div class="btn-row"><button type="button" class="btn primary" id="btnAlarm">Valider l'alarme</button></div>
+        <div class="fb" id="fbAlarm" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="final hidden" id="finalBox" role="status" aria-live="polite">
+        <h3>Audit sonore validé</h3>
+        <ul>
+          <li><strong>Niveaux relevés :</strong> perceuse 95 dB · scie circulaire 100 dB · compresseur 90 dB · marteau-piqueur 105 dB.</li>
+          <li><strong>Les 4 machines ensemble :</strong> ≈ 107 dB (échelle logarithmique : les niveaux ne s'additionnent pas comme des nombres ordinaires).</li>
+          <li><strong>Protection retenue :</strong> casque antibruit de 30 dB → 105 − 30 = 75 dB, sous le seuil de 80 dB exigé.</li>
+          <li><strong>Son analysé :</strong> T = 2 ms = 0,002 s, donc f = 1 / 0,002 = 500 Hz.</li>
+          <li><strong>Alarme retenue :</strong> 1 000 Hz, audible et perçante ; 25 000 Hz est un ultrason inaudible.</li>
+        </ul>
+        <button type="button" class="btn" id="btnReset">Recommencer l'audit</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var MACHINES = [
+    { id:'perceuse', nom:'Perceuse', db:95 },
+    { id:'scie', nom:'Scie circulaire', db:100 },
+    { id:'compresseur', nom:'Compresseur', db:90 },
+    { id:'marteau', nom:'Marteau-piqueur', db:105 }
+  ];
+
+  var S = {
+    on: { perceuse:false, scie:false, compresseur:false, marteau:false },
+    measured: { perceuse:false, scie:false, compresseur:false, marteau:false },
+    step1Done:false, step2Done:false, step3Done:false,
+    attMinOk:false, protectSel:null, protectOk:false, q2Ok:false,
+    peaks:[], oscDone:false, freqOk:false, alarmSel:null, alarmOk:false,
+    cursorPeak:0, kbUsed:false
+  };
+
+  var W = 700, H = 230;
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function fb(el, type, html){
+    el.className = 'fb show ' + type;
+    el.innerHTML = html;
+  }
+  function clearFb(el){ el.className = 'fb'; el.innerHTML = ''; }
+
+  /* ---------------- ÉTAPE 1 : machines et sonomètre ---------------- */
+  var sonoVal = $('#sonoVal');
+  var sonoFill = $('#sonoFill');
+  var fb1 = $('#fb1');
+  var fb1q = $('#fb1q');
+
+  function totalDb(){
+    var act = MACHINES.filter(function(m){ return S.on[m.id]; });
+    if(!act.length) return null;
+    var energy = 0;
+    act.forEach(function(m){ energy += Math.pow(10, m.db / 10); });
+    return 10 * Math.log10(energy);
+  }
+
+  function updateSono(){
+    var tot = totalDb();
+    if(tot === null){
+      sonoVal.textContent = '—';
+      sonoFill.style.width = '0%';
+    } else {
+      sonoVal.textContent = String(Math.round(tot));
+      sonoFill.style.width = Math.min(100, tot / 140 * 100) + '%';
+    }
+    MACHINES.forEach(function(m){
+      var btn = $('#m-' + m.id);
+      btn.classList.toggle('on', S.on[m.id]);
+      btn.setAttribute('aria-pressed', S.on[m.id] ? 'true' : 'false');
+      $('.mstate', btn).textContent = S.on[m.id] ? 'Marche' : 'Arrêt';
+    });
+  }
+
+  function toggleMachine(id){
+    if(S.step1Done) return;
+    S.on[id] = !S.on[id];
+    updateSono();
+    clearFb(fb1);
+  }
+
+  MACHINES.forEach(function(m){
+    $('#m-' + m.id).addEventListener('click', function(){ toggleMachine(m.id); });
+  });
+
+  $('#btnOff').addEventListener('click', function(){
+    if(S.step1Done) return;
+    MACHINES.forEach(function(m){ S.on[m.id] = false; });
+    updateSono();
+  });
+
+  $('#btnRelever').addEventListener('click', function(){
+    if(S.step1Done) return;
+    var act = MACHINES.filter(function(m){ return S.on[m.id]; });
+    if(act.length === 0){
+      fb(fb1, 'hint', '<span class="mark">→</span>Allumez d\'abord une machine, puis relevez son niveau.');
+      return;
+    }
+    if(act.length > 1){
+      fb(fb1, 'hint', '<span class="mark">→</span>Plusieurs machines sont en marche : le sonomètre mesure leur somme. Éteignez les autres pour isoler celle-ci.');
+      return;
+    }
+    var m = act[0];
+    S.measured[m.id] = true;
+    var row = $('#row-' + m.id);
+    $('[data-cell="val"]', row).textContent = m.db + ' dB';
+    $('[data-cell="chk"]', row).textContent = '✓ Relevé';
+    row.classList.add('done');
+    fb(fb1, 'ok', '<span class="mark">✓</span>' + m.nom + ' : niveau isolé et noté dans le carnet.');
+    var allDone = MACHINES.every(function(x){ return S.measured[x.id]; });
+    if(allDone){
+      MACHINES.forEach(function(x){ S.on[x.id] = false; });
+      updateSono();
+      MACHINES.forEach(function(x){ $('#m-' + x.id).disabled = true; });
+      $('#btnRelever').disabled = true;
+      $('#btnOff').disabled = true;
+      $('#q1box').classList.remove('hidden');
+    }
+  });
+
+  $('#q1opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.step1Done) return;
+    var val = btn.getAttribute('data-val');
+    if(val === 'log'){
+      btn.classList.add('ok');
+      MACHINES.forEach(function(m){ S.on[m.id] = true; });
+      updateSono();
+      fb(fb1q, 'ok', '<span class="mark">✓</span>Exact : le sonomètre affiche 107 dB. L\'échelle est logarithmique : les sons s\'additionnent en énergie, pas comme des nombres ordinaires (deux sons identiques donnent +3 dB).');
+      S.step1Done = true;
+      finishStep(1);
+    } else if(val === 'sum'){
+      btn.classList.add('ko');
+      fb(fb1q, 'ko', '<span class="mark">✗</span>390 dB n\'existe pas sur l\'échelle : les décibels ne s\'additionnent pas comme des nombres ordinaires. Essayez une autre prédiction.');
+    } else {
+      btn.classList.add('ko');
+      fb(fb1q, 'ko', '<span class="mark">✗</span>105 dB est seulement le niveau de la machine la plus bruyante. Les autres machines ajoutent aussi de l\'énergie sonore.');
+    }
+  });
+
+  /* ---------------- étapes / progression ---------------- */
+  function finishStep(n){
+    if(n === 1){
+      setStatus('st1', 'done', 'Terminé');
+      setStatus('st2', 'active', 'En cours');
+      navDone(1);
+      unlockPanel(2);
+    } else if(n === 2){
+      setStatus('st2', 'done', 'Terminé');
+      setStatus('st3', 'active', 'En cours');
+      navDone(2);
+      unlockPanel(3);
+      drawOsc();
+    } else if(n === 3){
+      setStatus('st3', 'done', 'Terminé');
+      navDone(3);
+    }
+  }
+  function setStatus(id, cls, txt){
+    var el = document.getElementById(id);
+    el.className = 'status ' + cls;
+    el.textContent = txt;
+  }
+  function navDone(n){
+    var li = document.getElementById('nav' + n);
+    li.classList.remove('active');
+    li.classList.add('done');
+    var next = document.getElementById('nav' + (n + 1));
+    if(next) next.classList.add('active');
+  }
+  function unlockPanel(n){
+    var p = document.getElementById('panel' + n);
+    p.classList.remove('locked');
+    p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------------- ÉTAPE 2 : protection ---------------- */
+  var fbAtt = $('#fbAtt');
+  var fb2 = $('#fb2');
+  var fb2q = $('#fb2q');
+
+  $('#btnAtt').addEventListener('click', function(){
+    if(S.attMinOk) return;
+    var raw = $('#attMin').value.trim();
+    var v = Number(raw.replace(',', '.'));
+    if(raw === '' || !isFinite(v)){
+      fb(fbAtt, 'hint', '<span class="mark">→</span>Écrivez un nombre de décibels.');
+      return;
+    }
+    if(Math.abs(v - 25) < 0.01){
+      S.attMinOk = true;
+      $('#attMin').disabled = true;
+      $('#btnAtt').disabled = true;
+      fb(fbAtt, 'ok', '<span class="mark">✓</span>105 − 80 = 25 dB. Il faut donc une atténuation strictement supérieure à 25 dB.');
+      $('#protectBox').classList.remove('hidden');
+    } else {
+      fb(fbAtt, 'ko', '<span class="mark">✗</span>Ce n\'est pas le bon écart. Le niveau initial est 105 dB et la cible est 80 dB : soustrayez les deux valeurs.');
+    }
+  });
+
+  $('#protectGrid').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.protect');
+    if(!btn || S.protectOk || !S.attMinOk) return;
+    S.protectSel = btn.getAttribute('data-id');
+    $$('#protectGrid .protect').forEach(function(b){ b.classList.toggle('sel', b === btn); });
+    clearFb(fb2);
+  });
+
+  $('#btnProtect').addEventListener('click', function(){
+    if(S.protectOk || !S.attMinOk) return;
+    if(!S.protectSel){
+      fb(fb2, 'hint', '<span class="mark">→</span>Sélectionnez d\'abord une protection.');
+      return;
+    }
+    var btn = $('#protect-' + S.protectSel);
+    var att = Number(btn.getAttribute('data-att'));
+    var res = 105 - att;
+    var resEl = $('[data-res]', btn);
+    resEl.textContent = 'Niveau résiduel : 105 − ' + att + ' = ' + res + ' dB';
+    if(res < 80){
+      S.protectOk = true;
+      $$('#protectGrid .protect').forEach(function(b){ b.disabled = true; });
+      $('#btnProtect').disabled = true;
+      fb(fb2, 'ok', '<span class="mark">✓</span>105 − ' + att + ' = ' + res + ' dB, strictement inférieur à 80 dB : cette protection convient.');
+      $('#q2box').classList.remove('hidden');
+    } else if(res === 80){
+      fb(fb2, 'ko', '<span class="mark">✗</span>105 − ' + att + ' = 80 dB : c\'est exactement le seuil, pas strictement moins de 80 dB. Il faut une atténuation supérieure à 25 dB.');
+    } else {
+      fb(fb2, 'ko', '<span class="mark">✗</span>105 − ' + att + ' = ' + res + ' dB : il reste au-dessus de 80 dB (et même au seuil de danger de 85 dB).');
+    }
+  });
+
+  $('#q2opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.q2Ok || !S.protectOk) return;
+    var val = btn.getAttribute('data-val');
+    if(val === 'source'){
+      btn.classList.add('ok');
+      S.q2Ok = true;
+      S.step2Done = true;
+      fb(fb2q, 'ok', '<span class="mark">✓</span>Exact : on agit d\'abord à la source (supprimer, remplacer ou isoler la machine). Les EPI sont le dernier rempart.');
+      finishStep(2);
+    } else if(val === 'musique'){
+      btn.classList.add('ko');
+      fb(fb2q, 'ko', '<span class="mark">✗</span>La musique s\'ajoute au bruit : elle ne protège pas l\'oreille et peut même faire monter le niveau sonore.');
+    } else {
+      btn.classList.add('ko');
+      fb(fb2q, 'ko', '<span class="mark">✗</span>Les bouchons sont utiles, mais ils ne réduisent pas le bruit à sa source. La prévention commence par la source.');
+    }
+  });
+
+  /* ---------------- ÉTAPE 3 : oscilloscope ---------------- */
+  var canvas = $('#osc');
+  var ctx = canvas.getContext('2d');
+  var fbOsc = $('#fbOsc');
+  var fbFreq = $('#fbFreq');
+  var fbAlarm = $('#fbAlarm');
+  var PEAKS = [1, 3, 5, 7, 9]; // ms : sommets de cos(2π(t−1)/2)
+  var PADL = 54, PADR = 22, PADT = 20, PADB = 36;
+
+  function xOf(t){ return PADL + (t / 10) * (W - PADL - PADR); }
+  function yOfVal(v){ var mid = (PADT + (H - PADB)) / 2; var amp = 58; return mid - amp * v; }
+  function tOfX(x){ return (x - PADL) / (W - PADL - PADR) * 10; }
+  function peakValue(t){ return Math.cos(2 * Math.PI * (t - 1) / 2); }
+
+  function drawOsc(){
+    var rect = canvas.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cssW = rect.width || W;
+    var cssH = cssW * H / W;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.height = cssH + 'px';
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.width / W, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // fond
+    ctx.fillStyle = '#fffdf6';
+    ctx.fillRect(0, 0, W, H);
+
+    var top = PADT, bottom = H - PADB;
+    // grille verticale (1 ms)
+    ctx.lineWidth = 1;
+    for(var t = 0; t <= 10; t++){
+      ctx.strokeStyle = (t % 2 === 0) ? 'rgba(20,80,180,.20)' : 'rgba(20,80,180,.09)';
+      ctx.beginPath();
+      ctx.moveTo(xOf(t), top);
+      ctx.lineTo(xOf(t), bottom);
+      ctx.stroke();
+    }
+    // grille horizontale
+    for(var k = 0; k <= 4; k++){
+      var yy = top + (bottom - top) * k / 4;
+      ctx.strokeStyle = 'rgba(20,80,180,.09)';
+      ctx.beginPath();
+      ctx.moveTo(PADL, yy);
+      ctx.lineTo(W - PADR, yy);
+      ctx.stroke();
+    }
+    // axes
+    ctx.strokeStyle = '#1c2333';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(PADL, top);
+    ctx.lineTo(PADL, bottom);
+    ctx.lineTo(W - PADR, bottom);
+    ctx.stroke();
+    // labels temps
+    ctx.fillStyle = '#1c2333';
+    ctx.font = '600 13px Consolas, monospace';
+    ctx.textAlign = 'center';
+    for(var t2 = 0; t2 <= 10; t2 += 2){
+      ctx.fillText(t2 + '', xOf(t2), bottom + 22);
+    }
+    ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('temps (ms)', W - PADR - 4, top + 16);
+
+    // courbe
+    ctx.strokeStyle = '#0f766e';
+    ctx.lineWidth = 3.2;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for(var i = 0; i <= 1000; i++){
+      var tt = i / 100;
+      var xx = xOf(tt);
+      var yy2 = yOfVal(peakValue(tt));
+      if(i === 0) ctx.moveTo(xx, yy2); else ctx.lineTo(xx, yy2);
+    }
+    ctx.stroke();
+
+    // réticule clavier
+    if(S.kbUsed && !S.oscDone){
+      var pk = PEAKS[S.cursorPeak];
+      ctx.strokeStyle = '#d98e04';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(xOf(pk), yOfVal(1), 13, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // sommets placés
+    S.peaks.forEach(function(tt){
+      var xx2 = xOf(tt), yTop = yOfVal(1);
+      ctx.save();
+      ctx.strokeStyle = '#d98e04';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(xx2, top);
+      ctx.lineTo(xx2, bottom);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#d98e04';
+      ctx.beginPath();
+      ctx.moveTo(xx2, yTop - 16);
+      ctx.lineTo(xx2 - 7, yTop - 28);
+      ctx.lineTo(xx2 + 7, yTop - 28);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    if(S.oscDone && S.peaks.length === 2){
+      var x1 = xOf(S.peaks[0]), x2 = xOf(S.peaks[1]);
+      var yb = top + 18;
+      ctx.strokeStyle = '#cf2233';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, yb - 8); ctx.lineTo(x1, yb); ctx.lineTo(x2, yb); ctx.lineTo(x2, yb - 8);
+      ctx.stroke();
+      ctx.fillStyle = '#cf2233';
+      ctx.font = '700 15px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('T = 2 ms', (x1 + x2) / 2, yb + 20);
+    }
+  }
+
+  function placePeak(idx){
+    if(S.oscDone) return;
+    var t = PEAKS[idx];
+    if(S.peaks.length === 0){
+      S.peaks = [t];
+      fb(fbOsc, 'hint', '<span class="mark">→</span>Premier sommet placé. Cliquez maintenant sur le sommet consécutif (votre réponse n\'est pas encore validée).');
+    } else {
+      var first = S.peaks[0];
+      if(Math.abs(t - first) < 0.01){
+        fb(fbOsc, 'hint', '<span class="mark">→</span>Choisissez un autre sommet que le premier.');
+        return;
+      }
+      if(Math.abs(Math.abs(t - first) - 2) < 0.01){
+        S.peaks = [first, t];
+        S.oscDone = true;
+        fb(fbOsc, 'ok', '<span class="mark">✓</span>Deux sommets consécutifs : l\'écart est la période. T = 2 ms = 0,002 s.');
+        $('#tRead').textContent = 'Période mesurée : T = 2 ms = 0,002 s';
+        $('#q3freq').classList.remove('hidden');
+      } else {
+        S.peaks = [];
+        fb(fbOsc, 'ko', '<span class="mark">✗</span>Ces deux sommets ne sont pas consécutifs : il y a un motif complet entre eux. Recommencez avec deux sommets voisins.');
+      }
+    }
+    drawOsc();
+  }
+
+  canvas.addEventListener('pointerdown', function(ev){
+    if(S.step3Done) return;
+    if($('#panel3').classList.contains('locked')) return;
+    var rect = canvas.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) / rect.width * W;
+    var t = tOfX(x);
+    var best = -1, bestD = 99;
+    PEAKS.forEach(function(pk, idx){
+      var d = Math.abs(t - pk);
+      if(d < bestD){ bestD = d; best = idx; }
+    });
+    if(bestD <= 0.32){
+      placePeak(best);
+    } else if(!S.oscDone){
+      fb(fbOsc, 'hint', '<span class="mark">→</span>Ce point n\'est pas un sommet : visez le point le plus haut de la courbe.');
+    }
+  });
+
+  canvas.addEventListener('keydown', function(ev){
+    if(S.step3Done) return;
+    if($('#panel3').classList.contains('locked')) return;
+    if(ev.key === 'ArrowLeft' || ev.key === 'ArrowRight'){
+      ev.preventDefault();
+      S.kbUsed = true;
+      var d = (ev.key === 'ArrowRight') ? 1 : -1;
+      S.cursorPeak = (S.cursorPeak + d + PEAKS.length) % PEAKS.length;
+      drawOsc();
+    } else if(ev.key === 'Enter' || ev.key === ' '){
+      ev.preventDefault();
+      S.kbUsed = true;
+      placePeak(S.cursorPeak);
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    if(S.step2Done) drawOsc();
+  });
+
+  $('#q3opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.freqOk || !S.oscDone) return;
+    var val = btn.getAttribute('data-val');
+    if(val === '500'){
+      btn.classList.add('ok');
+      S.freqOk = true;
+      fb(fbFreq, 'ok', '<span class="mark">✓</span>f = 1 / T = 1 / 0,002 = 500 Hz. Un son de période 2 ms correspond à 500 oscillations par seconde.');
+      $('#alarmBox').classList.remove('hidden');
+      $('#alarmBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if(val === '2000'){
+      btn.classList.add('ko');
+      fb(fbFreq, 'ko', '<span class="mark">✗</span>Vous avez divisé par la période en millisecondes sans la convertir en secondes. 2 ms = 0,002 s.');
+    } else if(val === '2'){
+      btn.classList.add('ko');
+      fb(fbFreq, 'ko', '<span class="mark">✗</span>2 est la valeur de la période en millisecondes, pas la fréquence. Utilisez f = 1 / T avec T en secondes.');
+    } else {
+      btn.classList.add('ko');
+      fb(fbFreq, 'ko', '<span class="mark">✗</span>Attention à l\'unité : la fréquence se calcule avec la période en secondes (0,002 s), pas en millisecondes.');
+    }
+  });
+
+  // Audio : tonalités générées localement
+  var audioCtx = null, currentOsc = null, listenTimer = null;
+  function freqLabel(freq){
+    return freq === 1000 ? '1 000 Hz' : (freq === 25000 ? '25 000 Hz' : freq + ' Hz');
+  }
+  function setListenState(txt, playing){
+    var el = $('#listenState');
+    el.textContent = txt;
+    el.classList.toggle('playing', !!playing);
+  }
+  function toneFail(){
+    setListenState('Audio indisponible dans ce navigateur.', false);
+    fb(fbAlarm, 'hint', '<span class="mark">→</span>L\'écoute audio n\'est pas disponible dans ce navigateur ; utilisez les indications de fréquence.');
+  }
+  function playTone(freq){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){ toneFail(); return; }
+    try{
+      if(!audioCtx) audioCtx = new AC();
+      if(currentOsc){ try{ currentOsc.onended = null; currentOsc.stop(); }catch(e){} currentOsc = null; }
+      if(listenTimer){ clearTimeout(listenTimer); listenTimer = null; }
+      function startTone(){
+        try{
+          var now = audioCtx.currentTime;
+          var isUltra = (freq === 25000);
+          var dur = isUltra ? 0.5 : 1.6;
+          var isLow = (freq <= 150);
+          var peak = isUltra ? 0.08 : (isLow ? 0.18 : 0.25);
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          // son grave : dent de scie (harmoniques 300, 500 Hz… audibles sur les petits haut-parleurs) ; sinus sinon
+          osc.type = isLow ? 'sawtooth' : 'sine';
+          osc.frequency.value = freq;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.04);
+          gain.gain.setValueAtTime(peak, now + dur - 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.start(now + 0.01);
+          osc.stop(now + dur + 0.03);
+          currentOsc = osc;
+          var label = freqLabel(freq);
+          setListenState('▶ Lecture en cours : ' + label + ' (' + dur.toFixed(1).replace('.', ',') + ' s)' + (freq === 25000 ? ' — ultrason inaudible' : ''), true);
+          osc.onended = function(){
+            if(currentOsc !== osc) return;
+            currentOsc = null;
+            if(freq !== 25000 && $('#listenState').classList.contains('playing')){
+              setListenState('Lecture terminée : ' + label + '.', false);
+            }
+          };
+          listenTimer = setTimeout(function(){
+            if(freq === 25000){
+              setListenState('25 000 Hz : ultrason inaudible par l\'oreille humaine.', false);
+            } else if($('#listenState').classList.contains('playing')){
+              setListenState('Lecture terminée : ' + label + '.', false);
+            }
+          }, (dur + 0.25) * 1000);
+        } catch(err){ toneFail(); }
+      }
+      if(audioCtx.state === 'suspended' && audioCtx.resume){
+        audioCtx.resume().then(startTone).catch(toneFail);
+      } else {
+        startTone();
+      }
+    } catch(err){
+      toneFail();
+    }
+  }
+
+  $('#alarmGrid').addEventListener('click', function(ev){
+    var listen = ev.target.closest('[data-listen]');
+    if(listen){
+      var lf = Number(listen.getAttribute('data-listen'));
+      playTone(lf);
+      if(lf === 25000){
+        fb(fbAlarm, 'hint', '<span class="mark">→</span>Vous n\'entendez rien ? C\'est normal : 25 000 Hz est un ultrason, au-delà de 20 000 Hz, inaudible pour l\'oreille humaine.');
+      } else {
+        clearFb(fbAlarm);
+      }
+      return;
+    }
+    var pick = ev.target.closest('[data-pick]');
+    if(pick && !S.alarmOk){
+      S.alarmSel = Number(pick.getAttribute('data-pick'));
+      $$('#alarmGrid .alarm').forEach(function(card){
+        card.classList.toggle('sel', Number(card.getAttribute('data-freq')) === S.alarmSel);
+      });
+      clearFb(fbAlarm);
+    }
+  });
+
+  $('#btnAlarm').addEventListener('click', function(){
+    if(S.alarmOk) return;
+    if(S.alarmSel === null){
+      fb(fbAlarm, 'hint', '<span class="mark">→</span>Sélectionnez d\'abord une fréquence d\'alarme.');
+      return;
+    }
+    if(S.alarmSel === 1000){
+      S.alarmOk = true;
+      S.step3Done = true;
+      $('#btnAlarm').disabled = true;
+      $$('#alarmGrid [data-pick]').forEach(function(b){ b.disabled = true; });
+      fb(fbAlarm, 'ok', '<span class="mark">✓</span>1 000 Hz : ce son aigu se situe dans la zone où l\'oreille humaine est la plus sensible. Il reste audible malgré les bruits graves des machines.');
+      $('#finalBox').classList.remove('hidden');
+      finishStep(3);
+      $('#finalBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if(S.alarmSel === 25000){
+      fb(fbAlarm, 'ko', '<span class="mark">✗</span>25 000 Hz = 25 kHz : c\'est un ultrason, au-dessus de la limite d\'audition (20 000 Hz). Personne ne l\'entendra.');
+    } else {
+      fb(fbAlarm, 'ko', '<span class="mark">✗</span>100 Hz est un son grave, proche du bruit des machines, et l\'oreille y est moins sensible. Cherchez une fréquence plus aiguë, mais audible.');
+    }
+  });
+
+  $('#btnReset').addEventListener('click', function(){ window.location.reload(); });
+
+  // état initial
+  updateSono();
+  if(S.step2Done) drawOsc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La buanderie du lycée : pH, dilution et sécurité — Chimie CAP</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f3ea; --card:#fffdf6; --ink:#1c2333; --ink2:#4d5468;
+  --accent:#1450b4; --accent-d:#0d3a86; --red:#cf2233; --green:#0f7b4f;
+  --amber:#d98e04; --orange:#e2571b; --violet:#5f3dc4;
+  --grid:rgba(23,86,170,.06); --grid2:rgba(23,86,170,.11);
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(12px,2.5vw,28px) 52px}
+header{margin-bottom:18px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;background:#e8f0fd;border:2px solid var(--accent);
+  color:var(--accent-d);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .08em}
+.sub{font-size:1.03rem;color:var(--ink2);max-width:76ch;margin:0 0 12px}
+.formule-chip{
+  display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--math);
+  font-size:1.02rem;font-style:italic;background:var(--ink);color:#fffdf6;border-radius:10px;
+  padding:8px 16px;box-shadow:4px 4px 0 rgba(28,35,51,.18);
+}
+.formule-chip b{font-style:normal;font-family:var(--mono);font-size:.86rem;color:#ffd166}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.stepper li{
+  font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:flex;align-items:center;gap:8px;
+}
+.stepper li .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.78rem}
+.stepper li.active{background:#e8f0fd;border-color:var(--accent)}
+.stepper li.active .n{background:var(--accent)}
+.stepper li.done{background:#e6f6ec;border-color:var(--green)}
+.stepper li.done .n{background:var(--green)}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;
+  box-shadow:7px 7px 0 rgba(28,35,51,.10);margin-bottom:20px;animation:rise .45s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.panel:nth-of-type(2){animation-delay:.06s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.phead .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-family:var(--mono);font-size:1rem;flex:none}
+.phead h2{font-family:var(--disp);font-size:1.25rem;margin:0;flex:1 1 auto}
+.status{font-size:.78rem;font-weight:700;font-family:var(--mono);padding:3px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.todo{background:#fff;color:var(--ink2)}
+.status.active{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.status.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.brief{margin:0 0 12px;color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.lockmsg{display:flex;align-items:center;gap:10px;background:#f0eee8;border:2px dashed var(--ink2);border-radius:10px;padding:14px 16px;color:var(--ink2);font-weight:600}
+.panel.locked .lockmsg{display:flex}
+.panel.locked .pbody{display:none}
+.panel:not(.locked) .lockmsg{display:none}
+.epi-bar{background:#f3f6fb;border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.epi-bar h3{margin:0 0 6px;font-family:var(--disp);font-size:1rem}
+.epi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;background:#fff;box-shadow:2px 2px 0 rgba(28,35,51,.16)}
+.chip[aria-pressed="true"]{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.chip[aria-pressed="true"]::before{content:"✓ ";font-weight:800}
+.chip:focus-visible,.btn:focus-visible,.prod:focus-visible,.cell:focus-visible,.choice:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.epi-state{font-size:.86rem;color:var(--ink2);margin:6px 0 0;font-weight:600}
+.bench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:14px;align-items:start}
+.prod-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prod{
+  font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:#fff;border:2.5px solid var(--ink);
+  border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:3px 3px 0 rgba(28,35,51,.14);
+  transition:transform .12s,background .12s;
+}
+.prod:hover{transform:translate(-1px,-1px)}
+.prod.sel{background:#e8f0fd;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+.prod.done{background:#f1faf4}
+.bottle{width:30px;height:52px;flex:none;position:relative}
+.bottle svg{width:100%;height:100%;display:block}
+.prod .pname{display:block;font-weight:800;font-size:.95rem;line-height:1.15}
+.prod .pmeta{display:block;font-size:.76rem;color:var(--ink2);font-family:var(--mono);margin-top:2px}
+.prod .phaz{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:.72rem;font-weight:700;color:#9a1b1b}
+.ghs{display:inline-grid;place-items:center;width:16px;height:16px;background:#fff;border:2px solid var(--red);transform:rotate(45deg);font-size:9px;font-weight:900;color:var(--ink)}
+.ghs i{transform:rotate(-45deg);font-style:normal}
+.bench-side{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:14px}
+.bench-side h3{margin:0 0 6px;font-family:var(--disp);font-size:1.02rem}
+.sel-info{font-size:.9rem;color:var(--ink2);margin:0 0 10px;min-height:2.6em}
+.strip-zone{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--line,#c9c4b5)}
+.strip{
+  width:34px;height:110px;border:2.5px solid var(--ink);border-radius:6px;background:#efe9d8;flex:none;
+  transition:background .35s;background-image:linear-gradient(135deg,rgba(255,255,255,.35),transparent 55%);
+}
+.strip-label{font-size:.85rem;color:var(--ink2);font-weight:600}
+.chart-wrap{margin-top:14px}
+.chart-title{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin:0 0 6px}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;max-width:760px}
+.cell{
+  font:inherit;font-family:var(--mono);font-weight:800;font-size:.82rem;color:#fff;cursor:pointer;
+  border:2px solid var(--ink);border-radius:7px;padding:8px 0;text-shadow:0 1px 2px rgba(0,0,0,.45);
+  box-shadow:1px 1px 0 rgba(28,35,51,.25);min-height:40px;
+}
+.cell:hover{transform:translateY(-2px)}
+.cell[data-ph="3"],.cell[data-ph="4"],.cell[data-ph="5"],.cell[data-ph="6"],.cell[data-ph="7"],.cell[data-ph="8"]{color:#111;text-shadow:none}
+.cell.ok{outline:3px solid var(--green);outline-offset:2px}
+.cell.ko{outline:3px solid var(--red);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:10px 16px;box-shadow:3px 3px 0 rgba(28,35,51,.22);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.24)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.small{padding:7px 12px;font-size:.86rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600;border:2px solid transparent}
+.fb.show{display:block}
+.fb.ok{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.fb.ko{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.fb.hint{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.fb .mark{font-weight:800;margin-right:6px}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem;background:#fff}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:7px 10px;text-align:left}
+.tbl th{background:#f0ece0;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.03em}
+.tbl td.ph{font-family:var(--mono);font-weight:700}
+.tbl tr.done td{background:#f1faf4}
+.challenge{margin-top:16px;border:2.5px dashed var(--accent);border-radius:12px;padding:14px 16px;background:#f3f7fd}
+.challenge h3{margin:0 0 4px;font-family:var(--disp);font-size:1.05rem}
+.challenge p{margin:0 0 10px;color:var(--ink2);font-size:.93rem}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.opt{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;
+  padding:10px 12px;font-weight:600;box-shadow:2px 2px 0 rgba(28,35,51,.14);transition:transform .12s,background .12s;
+}
+.opt:hover{transform:translate(-1px,-1px);background:#f7faff}
+.opt.ok{background:#e6f6ec;border-color:var(--green)}
+.opt.ko{background:#fdeaea;border-color:var(--red)}
+.opt .k{font-family:var(--mono);font-weight:800}
+.tool-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:10px}
+.tool{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2.5px solid var(--ink);border-radius:12px;
+  padding:12px;box-shadow:3px 3px 0 rgba(28,35,51,.14);display:flex;flex-direction:column;gap:6px;
+}
+.tool:hover{transform:translate(-1px,-1px)}
+.tool.ok{background:#e6f6ec;border-color:var(--green)}
+.tool.ko{background:#fdeaea;border-color:var(--red)}
+.tool .tname{font-weight:800;font-size:.94rem}
+.tool .tdesc{font-size:.8rem;color:var(--ink2)}
+.tool svg{width:74px;height:56px;color:var(--ink2)}
+.dilution-stage{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:center;margin-top:12px}
+.flask-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.flask{width:140px;height:170px}
+.flask-cap{font-family:var(--mono);font-size:.78rem;color:var(--ink2);text-align:center}
+.stage-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stage-list li{font-size:.9rem;padding:8px 10px;border:2px solid #c9c4b5;border-radius:9px;color:var(--ink2);background:#fff}
+.stage-list li.now{border-color:var(--accent);background:#e8f0fd;color:var(--ink);font-weight:600}
+.stage-list li.done{border-color:var(--green);background:#f1faf4;color:#0b5d3b}
+.stage-list li.done::before{content:"✓ ";font-weight:800}
+.sort-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin:10px 0}
+.sort-card{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;box-shadow:3px 3px 0 rgba(28,35,51,.12)}
+.sort-card .sname{font-weight:800;display:block;margin-bottom:2px}
+.sort-card .suse{font-size:.8rem;color:var(--ink2);display:block;margin-bottom:8px}
+.sort-btns{display:flex;gap:6px}
+.choice{font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:8px;padding:6px 8px;background:#fff;flex:1}
+.choice[aria-pressed="true"][data-choice="ok"]{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.choice[aria-pressed="true"][data-choice="interdit"]{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.sort-card.ok{border-color:var(--green);background:#f1faf4}
+.sort-card.ko{border-color:var(--red);background:#fdeaea}
+.final{background:#0d1b2a;color:#eaf2fb;border-radius:12px;padding:16px 18px;margin-top:16px;border:2.5px solid var(--ink)}
+.final h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.final ul{margin:0 0 12px;padding-left:20px}
+.final li{margin-bottom:4px}
+.hidden{display:none!important}
+@media (max-width:820px){
+  .bench{grid-template-columns:1fr}
+  .chart{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .dilution-stage{grid-template-columns:1fr}
+  .flask-wrap{order:-1}
+}
+@media (max-width:480px){.prod-list{grid-template-columns:1fr}.panel{padding:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">CAP · Sciences · Chimie — 2CAP</span>
+    <h1>La buanderie du <span class="hl">lycée</span></h1>
+    <p class="sub">Vous préparez les produits d'entretien. Identifiez les solutions par leur pH, préparez 1 L de Javel diluée 10 fois et réagissez face à un mélange dangereux.</p>
+    <div class="formule-chip">pH &lt; 7 acide <b>·</b> pH = 7 neutre <b>·</b> pH &gt; 7 basique</div>
+    <ol class="stepper" aria-label="Progression de l'activité">
+      <li id="nav1" class="active"><span class="n">1</span>Tester les produits</li>
+      <li id="nav2"><span class="n">2</span>Diluer la Javel</li>
+      <li id="nav3"><span class="n">3</span>Sécuriser</li>
+    </ol>
+  </header>
+
+  <!-- ÉTAPE 1 -->
+  <section class="panel" id="panel1" aria-labelledby="h1s">
+    <div class="phead">
+      <span class="num">1</span>
+      <h2 id="h1s">Identifier les produits par leur pH</h2>
+      <span class="status active" id="st1">En cours</span>
+    </div>
+    <div class="pbody">
+      <p class="brief">Quatre flacons sont posés sur l'étagère. <strong>Équipez-vous</strong>, trempez une bandelette dans chaque produit, puis comparez sa couleur à l'échelle de pH.</p>
+
+      <div class="epi-bar">
+        <h3>Avant de manipuler : EPI</h3>
+        <div class="epi-row">
+          <button type="button" class="chip" id="epi-gants" aria-pressed="false">Gants de protection</button>
+          <button type="button" class="chip" id="epi-lunettes" aria-pressed="false">Lunettes de sécurité</button>
+          <button type="button" class="chip" id="epi-blouse" aria-pressed="false">Blouse</button>
+        </div>
+        <p class="epi-state" id="epiState">EPI portés : aucun.</p>
+      </div>
+
+      <div class="bench">
+        <div class="prod-list" id="prodList">
+          <button type="button" class="prod" id="prod-vinaigre" data-id="vinaigre">
+            <span class="bottle"><svg viewBox="0 0 30 52" aria-hidden="true"><rect x="9" y="2" width="12" height="7" rx="2" fill="#1c2333"/><rect x="7" y="9" width="16" height="10" rx="2" fill="#e9ecef" stroke="#1c2333" stroke-width="2"/><rect x="4" y="19" width="22" height="30" rx="4" fill="#fff4e6" stroke="#1c2333" stroke-width="2"/><rect x="7" y="28" width="16" height="15" rx="2" fill="#e8590c" opacity=".8"/></svg></span>
+            <span><span class="pname">Vinaigre blanc</span><span class="pmeta">Flacon · usage cuisine</span></span>
+          </button>
+          <button type="button" class="prod" id="prod-eau" data-id="eau">
+            <span class="bottle"><svg viewBox="0 0 30 52" aria-hidden="true"><rect x="9" y="2" width="12" height="7" rx="2" fill="#1c2333"/><rect x="7" y="9" width="16" height="10" rx="2" fill="#e9ecef" stroke="#1c2333" stroke-width="2"/><rect x="4" y="19" width="22" height="30" rx="4" fill="#fff" stroke="#1c2333" stroke-width="2"/><rect x="7" y="28" width="16" height="15" rx="2" fill="#d0ebff"/></svg></span>
+            <span><span class="pname">Eau déminéralisée</span><span class="pmeta">Flacon · fer à repasser</span></span>
+          </button>
+          <button type="button" class="prod" id="prod-savon" data-id="savon">
+            <span class="bottle"><svg viewBox="0 0 30 52" aria-hidden="true"><rect x="9" y="2" width="12" height="7" rx="2" fill="#1c2333"/><rect x="7" y="9" width="16" height="10" rx="2" fill="#e9ecef" stroke="#1c2333" stroke-width="2"/><rect x="4" y="19" width="22" height="30" rx="4" fill="#fff" stroke="#1c2333" stroke-width="2"/><rect x="7" y="28" width="16" height="15" rx="2" fill="#a5d8ff"/></svg></span>
+            <span><span class="pname">Savon noir</span><span class="pmeta">Flacon · sols</span></span>
+          </button>
+          <button type="button" class="prod" id="prod-javel" data-id="javel">
+            <span class="bottle"><svg viewBox="0 0 30 52" aria-hidden="true"><rect x="9" y="2" width="12" height="7" rx="2" fill="#cf2233"/><rect x="7" y="9" width="16" height="10" rx="2" fill="#e9ecef" stroke="#1c2333" stroke-width="2"/><rect x="4" y="19" width="22" height="30" rx="4" fill="#fff" stroke="#1c2333" stroke-width="2"/><rect x="7" y="28" width="16" height="15" rx="2" fill="#d0bfff"/></svg></span>
+            <span><span class="pname">Eau de Javel</span><span class="pmeta">Bidon · désinfection</span><span class="phaz"><span class="ghs" aria-hidden="true"><i>!</i></span>SGH05 · corrosion</span></span>
+          </button>
+        </div>
+
+        <div class="bench-side">
+          <h3>Poste de manipulation</h3>
+          <p class="sel-info" id="selInfo">Choisissez un produit sur l'étagère.</p>
+          <button type="button" class="btn primary" id="btnDip">Tremper la bandelette</button>
+          <div class="strip-zone">
+            <span class="strip" id="strip" role="img" aria-label="Bandelette pH non utilisée"></span>
+            <span class="strip-label" id="stripLabel">Bandelette sèche : aucune mesure.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <p class="chart-title">Échelle de pH — cliquez sur la valeur qui correspond à la bandelette</p>
+        <div class="chart" id="chart1" role="group" aria-label="Échelle de pH de 1 à 14"></div>
+      </div>
+
+      <div class="fb" id="fb1" role="status" aria-live="polite"></div>
+
+      <table class="tbl" aria-label="Résultats des tests de pH">
+        <thead><tr><th>Produit</th><th>pH mesuré</th><th>Acide / neutre / basique</th><th>État</th></tr></thead>
+        <tbody>
+          <tr id="row-vinaigre"><td>Vinaigre blanc</td><td class="ph" data-cell="ph">—</td><td data-cell="cls">—</td><td data-cell="st">À tester</td></tr>
+          <tr id="row-eau"><td>Eau déminéralisée</td><td class="ph" data-cell="ph">—</td><td data-cell="cls">—</td><td data-cell="st">À tester</td></tr>
+          <tr id="row-savon"><td>Savon noir</td><td class="ph" data-cell="ph">—</td><td data-cell="cls">—</td><td data-cell="st">À tester</td></tr>
+          <tr id="row-javel"><td>Eau de Javel</td><td class="ph" data-cell="ph">—</td><td data-cell="cls">—</td><td data-cell="st">À tester</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section class="panel locked" id="panel2" aria-labelledby="h2s">
+    <div class="phead">
+      <span class="num">2</span>
+      <h2 id="h2s">Diluer la Javel 10 fois</h2>
+      <span class="status todo" id="st2">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Terminez l'identification des 4 produits pour débloquer la dilution.</div>
+    <div class="pbody">
+      <p class="brief">Le bidon d'eau de Javel (pH 12) porte la consigne : <strong>« À diluer 10 fois pour le nettoyage des sols »</strong>. Vous devez préparer <strong>1 L</strong> de solution diluée.</p>
+
+      <div class="challenge" id="volBox">
+        <h3>1) Quel volume de Javel prélever ?</h3>
+        <p>Pour préparer 1 L de solution diluée 10 fois, il faut prélever … de solution mère.</p>
+        <div class="opts" id="volOpts">
+          <button type="button" class="opt" data-val="10"><span class="k">A.</span> 10 mL</button>
+          <button type="button" class="opt" data-val="100"><span class="k">B.</span> 100 mL</button>
+          <button type="button" class="opt" data-val="500"><span class="k">C.</span> 500 mL</button>
+          <button type="button" class="opt" data-val="1000"><span class="k">D.</span> 1 000 mL</button>
+        </div>
+        <div class="fb" id="fbVol" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="toolBox">
+        <h3>2) Quel matériel pour prélever précisément ce volume ?</h3>
+        <div class="tool-grid" id="toolOpts">
+          <button type="button" class="tool" data-val="becher">
+            <svg viewBox="0 0 74 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h36l-4 38H20z"/><path d="M15 10h38"/><path d="M24 24h12M23 32h12"/></svg>
+            <span class="tname">Bécher de 250 mL</span><span class="tdesc">Gradué tous les 50 mL</span>
+          </button>
+          <button type="button" class="tool" data-val="pipette">
+            <svg viewBox="0 0 74 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M48 8h16"/><path d="M52 8v10l-8 8v6h-8v-6l-8-8V8"/><rect x="24" y="32" width="24" height="10" rx="2"/><path d="M36 42v8"/></svg>
+            <span class="tname">Pipette jaugée de 100 mL</span><span class="tdesc">Un seul trait de jauge : volume précis</span>
+          </button>
+          <button type="button" class="tool" data-val="cuillere">
+            <svg viewBox="0 0 74 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><ellipse cx="22" cy="34" rx="13" ry="9"/><path d="M33 29l30-16"/></svg>
+            <span class="tname">Cuillère à soupe</span><span class="tdesc">Environ 15 mL, sans précision</span>
+          </button>
+        </div>
+        <div class="fb" id="fbTool" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="recBox">
+        <h3>3) Dans quel récipient compléter avec de l'eau jusqu'à 1 L ?</h3>
+        <div class="opts" id="recOpts">
+          <button type="button" class="opt" data-val="fiole"><span class="k">A.</span> Fiole jaugée de 1 L</button>
+          <button type="button" class="opt" data-val="becher"><span class="k">B.</span> Bécher de 250 mL</button>
+          <button type="button" class="opt" data-val="seau"><span class="k">C.</span> Seau opaque sans repère</button>
+        </div>
+        <div class="fb" id="fbRec" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="pourBox">
+        <h3>4) Préparer la solution puis mesurer son pH</h3>
+        <div class="dilution-stage">
+          <div>
+            <ul class="stage-list" id="stageList">
+              <li id="stg1" class="now">Verser les 100 mL de Javel dans la fiole jaugée</li>
+              <li id="stg2">Compléter avec de l'eau jusqu'au trait de jauge (1 L)</li>
+              <li id="stg3">Mesurer le pH de la solution diluée</li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="btn primary small" id="btnPourJavel">Verser la Javel</button>
+              <button type="button" class="btn primary small" id="btnAddWater" disabled>Ajouter de l'eau jusqu'au trait</button>
+            </div>
+            <div class="btn-row hidden" id="dilTestRow">
+              <button type="button" class="btn primary small" id="btnDipDil">Tremper une nouvelle bandelette</button>
+              <span class="strip" id="strip2" role="img" aria-label="Bandelette pH non utilisée"></span>
+            </div>
+            <div class="hidden" id="dilChartWrap">
+              <p class="chart-title" style="margin-top:10px">Échelle de pH — cliquez sur la valeur lue</p>
+              <div class="chart" id="chart2" role="group" aria-label="Échelle de pH de 1 à 14"></div>
+            </div>
+            <div class="fb" id="fbDil" role="status" aria-live="polite"></div>
+          </div>
+          <div class="flask-wrap">
+            <svg class="flask" viewBox="0 0 140 170" role="img" aria-label="Fiole jaugée de 1 litre">
+              <defs><clipPath id="flaskShape"><path d="M55 14 h30 v46 l34 78 a10 10 0 0 1 -9 16 h-80 a10 10 0 0 1 -9 -16 l34 -78z"/></clipPath></defs>
+              <path d="M55 14 h30 v46 l34 78 a10 10 0 0 1 -9 16 h-80 a10 10 0 0 1 -9 -16 l34 -78z" fill="#fff" stroke="#1c2333" stroke-width="3"/>
+              <g clip-path="url(#flaskShape)">
+                <rect id="flaskWater" x="0" y="153" width="140" height="0" fill="#a5d8ff"/>
+                <rect id="flaskJavel" x="0" y="143" width="140" height="0" fill="#5f3dc4"/>
+              </g>
+              <path d="M55 14 h30 v46 l34 78 a10 10 0 0 1 -9 16 h-80 a10 10 0 0 1 -9 -16 l34 -78z" fill="none" stroke="#1c2333" stroke-width="3"/>
+              <line x1="38" y1="80" x2="66" y2="80" stroke="#cf2233" stroke-width="3"/>
+              <text x="92" y="84" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#cf2233">1 L</text>
+              <rect x="62" y="5" width="16" height="9" rx="2" fill="#1c2333"/>
+            </svg>
+            <span class="flask-cap" id="flaskState">Fiole vide</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="challenge hidden" id="qDilBox">
+        <h3>5) Que devient le pH d'une solution basique quand on la dilue ?</h3>
+        <div class="opts" id="qDilOpts">
+          <button type="button" class="opt" data-val="hausse"><span class="k">A.</span> Il augmente vers 14</button>
+          <button type="button" class="opt" data-val="baisse"><span class="k">B.</span> Il diminue et se rapproche de 7</button>
+          <button type="button" class="opt" data-val="stable"><span class="k">C.</span> Il reste égal à 12</button>
+        </div>
+        <div class="fb" id="fbQdil" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="q2lBox">
+        <h3>6) Passer à l'échelle : un seau de 2 L</h3>
+        <p>Pour préparer <strong>2 L</strong> de solution diluée 10 fois, quel volume de Javel faut-il prélever ?</p>
+        <div class="opts" id="q2lOpts">
+          <button type="button" class="opt" data-val="20"><span class="k">A.</span> 20 mL</button>
+          <button type="button" class="opt" data-val="100"><span class="k">B.</span> 100 mL</button>
+          <button type="button" class="opt" data-val="200"><span class="k">C.</span> 200 mL</button>
+          <button type="button" class="opt" data-val="2000"><span class="k">D.</span> 2 000 mL</button>
+        </div>
+        <div class="fb" id="fbQ2l" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section class="panel locked" id="panel3" aria-labelledby="h3s">
+    <div class="phead">
+      <span class="num">3</span>
+      <h2 id="h3s">Sécuriser : le mélange interdit</h2>
+      <span class="status todo" id="st3">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Terminez la dilution pour débloquer la situation de sécurité.</div>
+    <div class="pbody">
+      <p class="brief">Dans la buanderie, un collègue s'apprête à verser du vinaigre dans un seau d'eau de Javel : « ça va désinfecter plus fort ».</p>
+
+      <div class="challenge" id="safetyBox">
+        <h3>Que faites-vous ?</h3>
+        <div class="opts" id="q3opts">
+          <button type="button" class="opt" data-val="continuer"><span class="k">A.</span> Le laisser faire : le mélange désinfecte mieux</button>
+          <button type="button" class="opt" data-val="danger"><span class="k">B.</span> L'arrêter : le mélange Javel + acide dégage du dichlore toxique. Éloigner, aérer, prévenir et ne jamais mélanger.</button>
+          <button type="button" class="opt" data-val="rajouter"><span class="k">C.</span> Ajouter encore de la Javel pour neutraliser</button>
+        </div>
+        <div class="fb" id="fb3" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="sortBox">
+        <h3>À mélanger avec la Javel : autorisé ou interdit ?</h3>
+        <p>Classez chaque produit avant de vérifier.</p>
+        <div class="sort-grid" id="sortGrid">
+          <div class="sort-card" data-prod="eau">
+            <span class="sname">Eau froide</span><span class="suse">Pour diluer la Javel</span>
+            <div class="sort-btns">
+              <button type="button" class="choice" data-choice="ok" aria-pressed="false">Autorisé</button>
+              <button type="button" class="choice" data-choice="interdit" aria-pressed="false">Interdit</button>
+            </div>
+          </div>
+          <div class="sort-card" data-prod="vinaigre">
+            <span class="sname">Vinaigre blanc</span><span class="suse">Produit acide</span>
+            <div class="sort-btns">
+              <button type="button" class="choice" data-choice="ok" aria-pressed="false">Autorisé</button>
+              <button type="button" class="choice" data-choice="interdit" aria-pressed="false">Interdit</button>
+            </div>
+          </div>
+          <div class="sort-card" data-prod="ammoniaque">
+            <span class="sname">Ammoniaque</span><span class="suse">Produit d'entretien basique</span>
+            <div class="sort-btns">
+              <button type="button" class="choice" data-choice="ok" aria-pressed="false">Autorisé</button>
+              <button type="button" class="choice" data-choice="interdit" aria-pressed="false">Interdit</button>
+            </div>
+          </div>
+          <div class="sort-card" data-prod="acide">
+            <span class="sname">Acide chlorhydrique</span><span class="suse">Détartrant puissant</span>
+            <div class="sort-btns">
+              <button type="button" class="choice" data-choice="ok" aria-pressed="false">Autorisé</button>
+              <button type="button" class="choice" data-choice="interdit" aria-pressed="false">Interdit</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row"><button type="button" class="btn primary" id="btnSort">Vérifier le tri</button></div>
+        <div class="fb" id="fbSort" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="final hidden" id="finalBox" role="status" aria-live="polite">
+        <h3>Poste sécurisé</h3>
+        <ul>
+          <li><strong>pH mesurés :</strong> vinaigre 3 (acide) ; eau déminéralisée 7 (neutre) ; savon noir 9 (basique) ; eau de Javel 12 (basique).</li>
+          <li><strong>Dilution :</strong> 100 mL de Javel + de l'eau jusqu'à 1 L (fiole jaugée). La solution diluée 10 fois a un pH de 11 : le pH diminue et se rapproche de 7.</li>
+          <li><strong>Sécurité :</strong> gants et lunettes, pictogramme SGH05 (corrosion). Ne jamais mélanger la Javel avec un acide ou de l'ammoniaque : risque de dégagement de dichlore toxique.</li>
+          <li><strong>Passage à l'échelle :</strong> pour 2 L de solution diluée 10 fois, prélever 200 mL de Javel.</li>
+        </ul>
+        <button type="button" class="btn" id="btnReset">Recommencer l'activité</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PH_COLORS = {
+    1:'#a4133c', 2:'#c9184a', 3:'#e8590c', 4:'#f08c00', 5:'#d9a400', 6:'#8fb52b', 7:'#2f9e44',
+    8:'#12b886', 9:'#1971c2', 10:'#1c5fb8', 11:'#3b5bdb', 12:'#5f3dc4', 13:'#6741d9', 14:'#4c2a85'
+  };
+  var PH_NAMES = {
+    1:'rouge foncé', 2:'rouge', 3:'orange', 4:'orange-jaune', 5:'jaune', 6:'jaune-vert', 7:'vert',
+    8:'vert-bleu', 9:'bleu', 10:'bleu', 11:'bleu-violet', 12:'violet', 13:'violet', 14:'violet foncé'
+  };
+  var PRODUCTS = {
+    vinaigre: { nom:'Vinaigre blanc', pH:3 },
+    eau: { nom:'Eau déminéralisée', pH:7 },
+    savon: { nom:'Savon noir', pH:9 },
+    javel: { nom:'Eau de Javel', pH:12 }
+  };
+  var ORDER = ['vinaigre', 'eau', 'savon', 'javel'];
+
+  var S = {
+    epi: { gants:false, lunettes:false, blouse:false },
+    sel: null, dipped: null, tested: { vinaigre:false, eau:false, savon:false, javel:false },
+    step1Done:false, step2Done:false, step3Done:false,
+    volOk:false, toolOk:false, recOk:false,
+    stage:0, dilDip:false, dilPhOk:false, qDilOk:false, q2lOk:false,
+    q3Ok:false, sorted:false
+  };
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fb(el, type, html){ el.className = 'fb show ' + type; el.innerHTML = html; }
+  function clearFb(el){ el.className = 'fb'; el.innerHTML = ''; }
+  function classeDe(ph){ return ph < 7 ? 'Acide' : (ph > 7 ? 'Basique' : 'Neutre'); }
+
+  /* ---------------- construction des échelles de pH ---------------- */
+  function buildChart(container, onPick){
+    for(var ph = 1; ph <= 14; ph++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cell';
+      b.setAttribute('data-ph', String(ph));
+      b.setAttribute('aria-label', 'pH ' + ph + ', ' + PH_NAMES[ph]);
+      b.style.backgroundColor = PH_COLORS[ph];
+      b.textContent = String(ph);
+      b.addEventListener('click', function(ev){
+        onPick(Number(ev.currentTarget.getAttribute('data-ph')), ev.currentTarget);
+      });
+      container.appendChild(b);
+    }
+  }
+
+  /* ---------------- ÉTAPE 1 : EPI et pH ---------------- */
+  var fb1 = $('#fb1');
+  var strip = $('#strip');
+  var stripLabel = $('#stripLabel');
+  var selInfo = $('#selInfo');
+
+  function updateEpiState(){
+    var portes = [];
+    if(S.epi.gants) portes.push('gants');
+    if(S.epi.lunettes) portes.push('lunettes');
+    if(S.epi.blouse) portes.push('blouse');
+    $('#epiState').textContent = 'EPI portés : ' + (portes.length ? portes.join(', ') : 'aucun') + '.';
+  }
+
+  ['gants', 'lunettes', 'blouse'].forEach(function(k){
+    $('#epi-' + k).addEventListener('click', function(){
+      S.epi[k] = !S.epi[k];
+      this.setAttribute('aria-pressed', S.epi[k] ? 'true' : 'false');
+      updateEpiState();
+      clearFb(fb1);
+    });
+  });
+
+  function detectStep1(){
+    if(ORDER.every(function(id){ return S.tested[id]; })){
+      S.step1Done = true;
+      setStatus('st1', 'done', 'Terminé');
+      setStatus('st2', 'active', 'En cours');
+      navDone(1);
+      unlockPanel(2);
+    }
+  }
+
+  $$('#prodList .prod').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(S.step1Done) return;
+      S.sel = btn.getAttribute('data-id');
+      $$('#prodList .prod').forEach(function(b){ b.classList.toggle('sel', b === btn); });
+      var p = PRODUCTS[S.sel];
+      selInfo.innerHTML = 'Produit sélectionné : <strong>' + p.nom + '</strong>.';
+      clearFb(fb1);
+    });
+  });
+
+  $('#btnDip').addEventListener('click', function(){
+    if(S.step1Done) return;
+    if(!S.sel){
+      fb(fb1, 'hint', '<span class="mark">→</span>Choisissez d\'abord un produit sur l\'étagère.');
+      return;
+    }
+    if(!S.epi.gants || !S.epi.lunettes){
+      var manque = [];
+      if(!S.epi.gants) manque.push('des gants');
+      if(!S.epi.lunettes) manque.push('des lunettes');
+      fb(fb1, 'hint', '<span class="mark">→</span>Avant de manipuler un produit, il manque ' + manque.join(' et ') + ' de protection.');
+      return;
+    }
+    if(S.tested[S.sel]){
+      fb(fb1, 'hint', '<span class="mark">→</span>Ce produit est déjà identifié. Choisissez un autre flacon.');
+      return;
+    }
+    S.dipped = S.sel;
+    var p = PRODUCTS[S.sel];
+    strip.style.background = PH_COLORS[p.pH];
+    strip.setAttribute('aria-label', 'Bandelette pH, teinte ' + PH_NAMES[p.pH]);
+    stripLabel.textContent = 'Bandelette trempée dans ' + p.nom + ' : teinte ' + PH_NAMES[p.pH] + '.';
+    fb(fb1, 'hint', '<span class="mark">→</span>Comparez la couleur avec l\'échelle et cliquez sur le pH correspondant.');
+  });
+
+  function onChart1(ph, btn){
+    if(S.step1Done) return;
+    if(!S.dipped){
+      fb(fb1, 'hint', '<span class="mark">→</span>Trempez d\'abord une bandelette dans un produit.');
+      return;
+    }
+    var id = S.dipped;
+    var p = PRODUCTS[id];
+    if(ph === p.pH){
+      btn.classList.add('ok');
+      S.tested[id] = true;
+      S.dipped = null;
+      strip.style.background = '#efe9d8';
+      strip.setAttribute('aria-label', 'Bandelette pH non utilisée');
+      stripLabel.textContent = 'Mesure enregistrée. Choisissez un autre produit.';
+      var row = $('#row-' + id);
+      $('[data-cell="ph"]', row).textContent = p.pH;
+      $('[data-cell="cls"]', row).textContent = classeDe(p.pH);
+      $('[data-cell="st"]', row).textContent = '✓ Identifié';
+      row.classList.add('done');
+      var card = $('#prod-' + id);
+      card.classList.add('done');
+      $('.pname', card).textContent = p.nom + ' — pH ' + p.pH;
+      selInfo.innerHTML = 'Produit identifié : <strong>' + p.nom + '</strong>, pH ' + p.pH + ' (' + classeDe(p.pH).toLowerCase() + ').';
+      fb(fb1, 'ok', '<span class="mark">✓</span>' + p.nom + ' : pH ' + p.pH + ', solution ' + classeDe(p.pH).toLowerCase() + '.');
+      detectStep1();
+    } else {
+      fb(fb1, 'ko', '<span class="mark">✗</span>' + (ph < p.pH ? 'La teinte est plus foncée que ce repère : cherchez vers la droite de l\'échelle.' : 'La teinte est plus claire que ce repère : cherchez vers la gauche de l\'échelle.') + ' Réessayez.');
+    }
+  }
+  buildChart($('#chart1'), onChart1);
+
+  /* ---------------- progression ---------------- */
+  function setStatus(id, cls, txt){
+    var el = document.getElementById(id);
+    el.className = 'status ' + cls;
+    el.textContent = txt;
+  }
+  function navDone(n){
+    var li = document.getElementById('nav' + n);
+    li.classList.remove('active');
+    li.classList.add('done');
+    var next = document.getElementById('nav' + (n + 1));
+    if(next) next.classList.add('active');
+  }
+  function unlockPanel(n){
+    var p = document.getElementById('panel' + n);
+    p.classList.remove('locked');
+    p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------------- ÉTAPE 2 : dilution ---------------- */
+  function setStage(n){
+    S.stage = n;
+    for(var i = 1; i <= 3; i++){
+      var li = $('#stg' + i);
+      li.classList.toggle('done', i < n);
+      li.classList.toggle('now', i === n);
+    }
+    var javel = $('#flaskJavel'), water = $('#flaskWater');
+    if(n === 0){
+      javel.setAttribute('height', '0');
+      water.setAttribute('height', '0');
+      $('#flaskState').textContent = 'Fiole vide';
+    } else if(n === 1){
+      javel.setAttribute('y', '143'); javel.setAttribute('height', '10');
+      water.setAttribute('height', '0');
+      $('#flaskState').textContent = '100 mL de Javel';
+      $('#btnAddWater').disabled = false;
+    } else if(n >= 2){
+      javel.setAttribute('y', '143'); javel.setAttribute('height', '10');
+      water.setAttribute('y', '80'); water.setAttribute('height', '63');
+      $('#flaskState').textContent = 'Solution complétée à 1 L';
+    }
+  }
+
+  $('#volOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.volOk) return;
+    var val = btn.getAttribute('data-val');
+    if(val === '100'){
+      btn.classList.add('ok');
+      S.volOk = true;
+      fb($('#fbVol'), 'ok', '<span class="mark">✓</span>1 L = 1 000 mL. Diluer 10 fois, c\'est prélever 1 000 ÷ 10 = 100 mL de Javel.');
+      $('#toolBox').classList.remove('hidden');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbVol'), 'ko', '<span class="mark">✗</span>Diluer 10 fois signifie que le volume final (1 000 mL) est 10 fois plus grand que le volume prélevé. Divisez 1 000 par 10.');
+    }
+  });
+
+  $('#toolOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.tool');
+    if(!btn || S.toolOk) return;
+    var val = btn.getAttribute('data-val');
+    if(val === 'pipette'){
+      btn.classList.add('ok');
+      S.toolOk = true;
+      fb($('#fbTool'), 'ok', '<span class="mark">✓</span>La pipette jaugée de 100 mL possède un trait de jauge : elle prélève exactement 100 mL.');
+      $('#recBox').classList.remove('hidden');
+    } else if(val === 'becher'){
+      btn.classList.add('ko');
+      fb($('#fbTool'), 'ko', '<span class="mark">✗</span>Un bécher gradué tous les 50 mL ne permet pas de mesurer précisément 100 mL. Cherchez la verrerie à trait de jauge.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbTool'), 'ko', '<span class="mark">✗</span>Une cuillère ne mesure pas un volume précis. En chimie, on utilise la verrerie jaugée.');
+    }
+  });
+
+  $('#recOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.recOk) return;
+    var val = btn.getAttribute('data-val');
+    if(val === 'fiole'){
+      btn.classList.add('ok');
+      S.recOk = true;
+      fb($('#fbRec'), 'ok', '<span class="mark">✓</span>La fiole jaugée de 1 L permet de compléter exactement jusqu\'au trait de jauge.');
+      $('#pourBox').classList.remove('hidden');
+      setStage(0);
+    } else if(val === 'becher'){
+      btn.classList.add('ko');
+      fb($('#fbRec'), 'ko', '<span class="mark">✗</span>Un bécher de 250 mL est trop petit pour contenir 1 L, et ses graduations sont imprécises.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbRec'), 'ko', '<span class="mark">✗</span>Un seau opaque sans repère ne permet pas de s\'arrêter exactement à 1 L.');
+    }
+  });
+
+  $('#btnPourJavel').addEventListener('click', function(){
+    if(S.stage >= 1) return;
+    setStage(1);
+    $('#btnPourJavel').disabled = true;
+    fb($('#fbDil'), 'hint', '<span class="mark">→</span>La Javel est dans la fiole. Complétez maintenant avec de l\'eau jusqu\'au trait de jauge.');
+  });
+
+  $('#btnAddWater').addEventListener('click', function(){
+    if(S.stage !== 1) return;
+    setStage(2);
+    $('#btnAddWater').disabled = true;
+    $('#dilTestRow').classList.remove('hidden');
+    fb($('#fbDil'), 'hint', '<span class="mark">→</span>Solution complétée à 1 L : elle est diluée 10 fois. Trempez une bandelette pour mesurer son pH.');
+  });
+
+  $('#btnDipDil').addEventListener('click', function(){
+    if(S.dilDip) return;
+    S.dilDip = true;
+    var strip2 = $('#strip2');
+    strip2.style.background = PH_COLORS[11];
+    strip2.setAttribute('aria-label', 'Bandelette pH, teinte bleu-violet');
+    $('#btnDipDil').disabled = true;
+    $('#dilChartWrap').classList.remove('hidden');
+    fb($('#fbDil'), 'hint', '<span class="mark">→</span>Teinte bleu-violet : cliquez sur le pH correspondant sur l\'échelle.');
+  });
+
+  function onChart2(ph, btn){
+    if(S.dilPhOk || !S.dilDip) return;
+    if(ph === 11){
+      btn.classList.add('ok');
+      S.dilPhOk = true;
+      setStage(3);
+      fb($('#fbDil'), 'ok', '<span class="mark">✓</span>pH de la solution diluée : 11. La Javel était à pH 12 ; en diluant 10 fois, le pH diminue d\'une unité et se rapproche de 7.');
+      $('#qDilBox').classList.remove('hidden');
+    } else {
+      fb($('#fbDil'), 'ko', '<span class="mark">✗</span>' + (ph < 11 ? 'Cette teinte est plus claire que la bandelette : cherchez vers la droite (pH plus élevé).' : 'Cette teinte est plus foncée que la bandelette : cherchez vers la gauche (pH plus faible).'));
+    }
+  }
+  buildChart($('#chart2'), onChart2);
+
+  $('#qDilOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.qDilOk) return;
+    var val = btn.getAttribute('data-val');
+    if(val === 'baisse'){
+      btn.classList.add('ok');
+      S.qDilOk = true;
+      fb($('#fbQdil'), 'ok', '<span class="mark">✓</span>Exact : une solution basique diluée devient moins basique, son pH diminue et se rapproche de 7 (ici 12 → 11).');
+      $('#q2lBox').classList.remove('hidden');
+    } else if(val === 'hausse'){
+      btn.classList.add('ko');
+      fb($('#fbQdil'), 'ko', '<span class="mark">✗</span>Diluer avec de l\'eau ne rend pas la solution plus basique. Le pH se rapproche de 7.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbQdil'), 'ko', '<span class="mark">✗</span>Ajouter de l\'eau modifie la concentration : le pH ne reste pas égal à 12.');
+    }
+  });
+
+  $('#q2lOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.q2lOk) return;
+    var val = btn.getAttribute('data-val');
+    if(val === '200'){
+      btn.classList.add('ok');
+      S.q2lOk = true;
+      S.step2Done = true;
+      fb($('#fbQ2l'), 'ok', '<span class="mark">✓</span>Pour 2 L de solution diluée 10 fois : 2 000 mL ÷ 10 = 200 mL de Javel.');
+      setStatus('st2', 'done', 'Terminé');
+      setStatus('st3', 'active', 'En cours');
+      navDone(2);
+      unlockPanel(3);
+    } else if(val === '20'){
+      btn.classList.add('ko');
+      fb($('#fbQ2l'), 'ko', '<span class="mark">✗</span>20 mL correspondrait à une dilution 100 fois pour 2 L. Ici on dilue 10 fois.');
+    } else if(val === '100'){
+      btn.classList.add('ko');
+      fb($('#fbQ2l'), 'ko', '<span class="mark">✗</span>100 mL est le volume pour 1 L, pas pour 2 L. Le volume doit doubler.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbQ2l'), 'ko', '<span class="mark">✗</span>2 000 mL serait la totalité du seau, sans dilution. Il faut diviser par 10.');
+    }
+  });
+
+  /* ---------------- ÉTAPE 3 : sécurité ---------------- */
+  $('#q3opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.q3Ok) return;
+    var val = btn.getAttribute('data-val');
+    if(val === 'danger'){
+      btn.classList.add('ok');
+      S.q3Ok = true;
+      fb($('#fb3'), 'ok', '<span class="mark">✓</span>Danger : un acide mélangé à l\'eau de Javel libère du dichlore, gaz toxique. On arrête, on éloigne les personnes, on aère et on prévient l\'adulte responsable. On ne mélange jamais.');
+      $('#sortBox').classList.remove('hidden');
+    } else if(val === 'continuer'){
+      btn.classList.add('ko');
+      fb($('#fb3'), 'ko', '<span class="mark">✗</span>Le mélange Javel + acide est dangereux : il dégage du dichlore toxique. Il faut l\'empêcher.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fb3'), 'ko', '<span class="mark">✗</span>Ajouter encore de la Javel n\'annule pas la réaction dangereuse : un acide en présence de Javel forme du dichlore.');
+    }
+  });
+
+  var SORT_EXPECT = { eau:'ok', vinaigre:'interdit', ammoniaque:'interdit', acide:'interdit' };
+
+  $$('#sortGrid .choice').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(S.sorted) return;
+      var card = btn.closest('.sort-card');
+      $$('.choice', card).forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      card.classList.remove('ok', 'ko');
+    });
+  });
+
+  $('#btnSort').addEventListener('click', function(){
+    if(S.sorted) return;
+    var allPicked = true;
+    var allOk = true;
+    $$('#sortGrid .sort-card').forEach(function(card){
+      var prod = card.getAttribute('data-prod');
+      var picked = $('.choice[aria-pressed="true"]', card);
+      card.classList.remove('ok', 'ko');
+      if(!picked){ allPicked = false; return; }
+      if(picked.getAttribute('data-choice') === SORT_EXPECT[prod]) card.classList.add('ok');
+      else { card.classList.add('ko'); allOk = false; }
+    });
+    var fbSort = $('#fbSort');
+    if(!allPicked){
+      fb(fbSort, 'hint', '<span class="mark">→</span>Certaines cartes n\'ont pas de réponse : choisissez « Autorisé » ou « Interdit » pour chacune.');
+      return;
+    }
+    if(!allOk){
+      fb(fbSort, 'ko', '<span class="mark">✗</span>Certaines réponses sont à revoir : la Javel est basique. Quels produits sont acides ou à base d\'ammoniaque ?');
+      return;
+    }
+    S.sorted = true;
+    S.step3Done = true;
+    fb(fbSort, 'ok', '<span class="mark">✓</span>Tri exact : seul ajout d\'eau permet de diluer la Javel. Les acides (vinaigre, acide chlorhydrique) et l\'ammoniaque ne doivent jamais être mélangés avec elle.');
+    $('#btnSort').disabled = true;
+    $$('#sortGrid .choice').forEach(function(b){ b.disabled = true; });
+    setStatus('st3', 'done', 'Terminé');
+    navDone(3);
+    $('#finalBox').classList.remove('hidden');
+    $('#finalBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('#btnReset').addEventListener('click', function(){ window.location.reload(); });
+
+  updateEpiState();
+})();
+</script>
+</body>
+</html>

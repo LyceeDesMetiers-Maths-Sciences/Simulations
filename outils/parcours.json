@@ -568,6 +568,195 @@
       ]
     },
     {
+      "id": "2cap-sc-mecanique",
+      "classe": "2CAP",
+      "matiere": "Sc",
+      "titre": "Mécanique — poids, équilibre et mouvement",
+      "resume": "Relier masse et poids (P = m × g, g = 10 N/kg), vérifier l'équilibre d'un solide soumis à deux forces et exploiter une chronophotographie pour calculer une vitesse moyenne. Le mouvement et le référentiel sont proposés en prolongement, la progression 2CAP retenant « poids et masse, sans référentiels ».",
+      "ordre": 70,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Associer grandeur, valeur et unité : masse (kg), poids (N), distance (m), durée (s), vitesse (m/s ou km/h)",
+        "Connaître et utiliser la relation entre le poids et la masse : P = m × g avec g = 10 N/kg",
+        "Représenter une force par sa droite d'action, son sens et sa valeur en newtons ; vérifier les conditions d'équilibre d'un solide soumis à deux forces",
+        "Utiliser la relation entre vitesse moyenne, distance parcourue et durée et convertir des m/s en km/h",
+        "Décrire un mouvement dans un référentiel adapté (prolongement)",
+        "Présenter un calcul avec son unité et contrôler la vraisemblance du résultat"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — La charge et le chariot : poids, équilibre et mouvement",
+          "objectif": "Calculer le poids d'une charge avec P = m × g, vérifier l'équilibre de deux forces et exploiter une chronophotographie pour calculer une vitesse moyenne ; situer le mouvement dans un référentiel.",
+          "consigne": "Ouvrir La charge et le chariot. Étape 1 : calculer le poids des trois caisses avec g = 10 N/kg, puis retrouver la tension qui maintient la charge en équilibre (droite d'action, sens et valeur en N) ; l'activité valide chaque réponse et explique l'erreur, sans prédiction chiffrée bloquante. Étape 2 : relever les positions de la chronophotographie à t = 0 s et à t = 2,0 s, calculer la distance et la vitesse moyenne, convertir en km/h et reconnaître la trajectoire ; la question du référentiel est un prolongement (voir Réserves : la progression 2CAP retient « poids et masse, sans référentiels »). Terminer par le mémo. Prérequis : D3 (grandeurs, unités, conversions) et D2 ; faire formuler à chaque calcul la grandeur, sa valeur et son unité (kg, N, m, s, m/s, km/h). Archimède n'est pas traité (hors programme).",
+          "activites": [
+            "2CAP_Sc_Mecanique_Chariot_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-sc-chimie",
+      "classe": "2CAP",
+      "matiere": "Sc",
+      "titre": "Chimie — pH, dilution et sécurité",
+      "resume": "Identifier des solutions par leur pH (acide, neutre, basique), réaliser une dilution ×10 de Javel avec la verrerie jaugée et appliquer les règles de sécurité (EPI, mélange interdit, tri). Chapitre partiel : la concentration massique et la préparation d'une solution par dissolution restent à traiter.",
+      "ordre": 72,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Reconnaître expérimentalement le caractère acide, basique ou neutre d'une solution et mesurer un pH",
+        "Relier la valeur du pH à la nature de la solution (pH < 7 acide, pH = 7 neutre, pH > 7 basique)",
+        "Réaliser une dilution et reconnaître la verrerie jaugée (pipette, fiole)",
+        "Connaître les effets de la dilution sur la valeur du pH",
+        "Identifier les risques chimiques et les protections adaptées : pictogrammes CLP, EPI, mélange Javel + acide, tri sélectif",
+        "Exploiter un tableau de mesures et justifier une conclusion"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — La buanderie du lycée : pH, dilution et sécurité",
+          "objectif": "Identifier quatre solutions par leur pH, réaliser une dilution ×10 de Javel avec la verrerie jaugée et appliquer les règles de sécurité (EPI, mélange interdit, tri).",
+          "consigne": "Ouvrir La buanderie du lycée. Étape 1 : mettre les EPI, tremper une bandelette dans chacun des quatre flacons et identifier chaque solution par son pH (acide, neutre, basique) ; l'activité valide la mesure et le classement. Étape 2 : préparer 1 L de Javel diluée 10 fois (pipette jaugée, fiole jaugée, complément au trait), relever le pH après dilution, interpréter la variation, puis transposer la même dilution à un seau de 2 L. Étape 3 : réagir au mélange Javel + acide et trier les déchets. Prérequis : D2 (×10, ÷10) et D3 (L, mL). Le chapitre ne traite ni la concentration massique ni la préparation d'une solution par dissolution (à compléter en TP ou dans une activité ultérieure) ; le pH et les pictogrammes ont déjà été abordés en 1CAP Chimie. La simulation ne remplace pas la manipulation (EPI, pipette, fiole).",
+          "activites": [
+            "2CAP_Sc_Chimie_Buanderie_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-sc-thermique",
+      "classe": "2CAP",
+      "matiere": "Sc",
+      "titre": "Thermique — température, équilibre et thermomètres",
+      "resume": "Mesurer des températures et les convertir en kelvins, observer l'équilibre thermique de deux eaux en contact et repérer les paliers de fusion et d'ébullition d'un corps pur avant de comparer un mélange. En approfondissement : vues thermiques, rayonnement dans le vide et principe de sept thermomètres.",
+      "ordre": 74,
+      "prerequis": [
+        "diag-unites"
+      ],
+      "competences": [
+        "Mesurer des températures et convertir entre degrés Celsius et kelvins",
+        "Vérifier que deux corps en contact évoluent vers un état d'équilibre thermique et identifier le sens du transfert",
+        "Décrire l'évolution de la température d'un corps pur et d'un mélange au cours d'un changement d'état",
+        "Connaître différents types de thermomètres et leur principe (approfondissement)",
+        "Interpréter une courbe de chauffage (paliers, états) et un tableau de mesures",
+        "Distinguer un modèle illustratif (vues atomiques) d'un résultat de mesure"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — La cuisine pédagogique : température, équilibre et changements d'état",
+          "objectif": "Mesurer des températures, convertir en kelvins, prédire et observer l'équilibre thermique de deux eaux en contact, puis repérer les paliers de changement d'état d'un corps pur et d'un mélange.",
+          "consigne": "Ouvrir La cuisine pédagogique. Étape 1 : contrôler la chambre froide, le congélateur et le four avec la sonde, convertir les relevés en kelvins (T(K) = θ(°C) + 273,15) et retrouver le zéro absolu. Étape 2 : enregistrer la prédiction, mettre les deux eaux en contact, observer la température d'équilibre (volumes égaux, puis deux fois plus d'eau froide) et justifier le sens du transfert. Étape 3 : prédire puis chauffer l'eau pure, repérer les paliers de fusion et d'ébullition, comparer avec l'eau salée. Prérequis : D3 (unités, conversions) et lecture d'un graphique. La relation Q = m·c·ΔT n'est pas exigée au CAP ; les valeurs sont scénarisées et à confronter à une manipulation réelle si le matériel le permet.",
+          "activites": [
+            "2CAP_Sc_Thermique_Cuisine_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Voir la chaleur : thermomètres et rayonnement (approfondissement)",
+          "objectif": "Comprendre comment un capteur thermique représente la matière qui chauffe, comparer sept thermomètres et leur principe, et observer un échange par rayonnement dans le vide.",
+          "consigne": "Niveau d'approfondissement, à proposer après le niveau 1 (ou aux élèves qui ont déjà travaillé la thermique). Ouvrir Voir la chaleur. Étape 1 : choisir un état (solide, liquide, gaz) et une vue (thermique en niveaux de gris, fausses couleurs, atomique) et atteindre l'objectif de température. Étape 2 : ouvrir ou fermer le volet et agir sur la distance pour atteindre l'équilibre des deux plaques. Étape 3 : parcourir le banc des 7 thermomètres, convertir en kelvins et réussir les 4 associations. Étape 4 : mémo. Ne pas présenter comme attendus évaluables du CAP : les vues atomiques (modèle illustratif de cycle 4), le rayonnement dans le vide, la liste « what else » et les valeurs du banc (illustratives, non à mémoriser) ; ces éléments relèvent d'ouvertures Seconde/Première pro et sont signalés dans la page. Prérequis : D3.",
+          "activites": [
+            "2CAP_Sc_Thermique_VoirChaleur_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-sc-acoustique",
+      "classe": "2CAP",
+      "matiere": "Sc",
+      "titre": "Acoustique — signal sonore, mesures et alarmes",
+      "resume": "Mesurer le niveau sonore et protéger l'audition (décibels, seuils 85/120 dB, EPI), déterminer la période et la fréquence d'un son pur et régler une alarme. En approfondissement : propagation du son, célérité, spectre, spectrogramme et générateur d'alarmes.",
+      "ordre": 76,
+      "prerequis": [
+        "diag-x10",
+        "diag-unites"
+      ],
+      "competences": [
+        "Déterminer la période ou la fréquence d'un son pur et exploiter la relation f = 1/T",
+        "Caractériser un son par sa fréquence et son niveau d'intensité acoustique",
+        "Mesurer un niveau d'intensité acoustique et exploiter l'échelle en décibels, les seuils 85 et 120 dB",
+        "Utiliser les protections adaptées à l'environnement sonore de travail",
+        "Exploiter la chaîne émetteur–milieu–récepteur et comparer la propagation dans différents milieux (approfondissement)",
+        "Lire un spectre ou un spectrogramme et justifier une alarme (approfondissement)"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Audit sonore de l'atelier : niveau sonore et protections",
+          "objectif": "Relever le niveau d'intensité acoustique de quatre machines, exploiter l'échelle en décibels et les seuils de danger, choisir une protection auditive adaptée, déterminer la période et la fréquence d'un son pur et régler une alarme.",
+          "consigne": "Ouvrir Audit sonore de l'atelier. Étape 1 : allumer les machines une par une, relever leur niveau au sonomètre, remplir le carnet d'audit puis répondre à la question du niveau de l'ensemble (une prédiction est demandée avant de valider la réponse). Étape 2 : choisir les protections auditives qui ramènent le niveau sous le seuil de 80 dB et la bonne prévention (agir à la source). Étape 3 : lire la période du signal sur l'oscilloscope, calculer la fréquence et choisir l'alarme d'évacuation. Prérequis : D2 (×10, ÷10) et D3 (ms, s, Hz, dB). Les niveaux sont scénarisés : à coupler avec un sonomètre réel et une écoute à volume modéré. Le seuil « strictement inférieur à 80 dB » est un choix pédagogique à énoncer ; la règle « +3 dB pour deux sons identiques » est une ouverture non évaluée.",
+          "activites": [
+            "2CAP_Sc_Acoustique_AuditSonore_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Du diapason à l'alarme : propagation, mesures et alarmes (approfondissement)",
+          "objectif": "Décrire la propagation d'un son (émetteur, milieu, récepteur), caractériser un son pur par sa fréquence, mesurer la célérité avec deux téléphones, lire un spectre et un spectrogramme et concevoir une alarme par modulation.",
+          "consigne": "Niveau d'approfondissement, à proposer après le niveau 1. Ouvrir Du diapason à l'alarme et suivre les 6 étapes : 1) propagation dans l'air, l'eau et l'acier (distinguer le mode longitudinal du cisaillement dans l'acier ; la vague de surface de l'eau est hors acoustique) ; 2) diapason 440 Hz et lumière stroboscopique ; 3) résonance de deux diapasons ; 4) célérité avec deux téléphones (v = 2d/(tA − tB)) ; 5) spectre de Fourier, spectrogramme, note Fa6 et galerie ; 6) générateur d'alarmes. Ne pas présenter comme attendus évaluables du CAP : la vue moléculaire, le cisaillement dans l'acier, la vague de surface, le stroboscope, la résonance, la mesure avec deux téléphones, la lecture du spectre et du spectrogramme, la table des notes, la culture musicale et les alarmes (ouvertures technologiques ou culturelles signalées dans la page). L'audition réelle (enceintes ou casque, volume modéré) reste à vérifier. Prérequis : D2 et D3.",
+          "activites": [
+            "2CAP_Sc_Acoustique_OndesAlarmes_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2cap-sc-optique",
+      "classe": "2CAP",
+      "matiere": "Sc",
+      "titre": "Optique — réflexion, réfraction et lumière",
+      "resume": "Vérifier la loi de la réflexion, mettre en évidence la réfraction, décomposer la lumière blanche et réaliser la synthèse additive RVB ; consolider par un jeu sur la propagation, les miroirs, les couleurs et les rayonnements infrarouges et ultraviolets.",
+      "ordre": 78,
+      "prerequis": [
+        "diag-unites"
+      ],
+      "competences": [
+        "Vérifier expérimentalement la loi de la réflexion (i = r) et tracer les rayons incident et réfléchi",
+        "Mettre en évidence la réfraction et mesurer un angle d'incidence et de réfraction ; relier qualitativement l'angle à l'indice du milieu",
+        "Décomposer la lumière blanche, repérer le spectre visible et les rayonnements infrarouges et ultraviolets",
+        "Réaliser une synthèse additive des couleurs (rouge, vert, bleu)",
+        "Connaître les effets sur la santé d'une exposition excessive aux infrarouges et ultraviolets et les règles de sécurité du laser",
+        "Exploiter un jeu de consolidation sur la propagation rectiligne et les miroirs"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Le miroir de surveillance : loi de la réflexion",
+          "objectif": "Vérifier expérimentalement la loi de la réflexion de la lumière : i = r, en traçant les rayons incident et réfléchi et en mesurant des angles.",
+          "consigne": "Ouvrir Le miroir de surveillance. Étape 1 : enregistrer la prédiction comparant r et i, puis déplacer et incliner le miroir pour que le rayon réfléchi atteigne le capteur ; lire les angles i et r et comparer à la prédiction. Étape 2 : répondre aux questions sur la loi de la réflexion (r = i ; angle mesuré par rapport à la normale, pas par rapport à la surface). Étape 3 : mémo. Prérequis : D3 (unités, angles) et lecture d'un rapporteur. Le laser est simulé : rappeler les règles de sécurité réelles (ne jamais viser les yeux). Plusieurs couples position/inclinaison conviennent : ne pas imposer 45°.",
+          "activites": [
+            "2CAP_Sc_Optique_Reflexion_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Lumière : bassin, prisme et console RVB",
+          "objectif": "Mettre en évidence la réfraction et sa dépendance qualitative à l'indice, décomposer la lumière blanche, repérer les domaines infrarouge, ultraviolet et visible et réaliser une synthèse additive RVB.",
+          "consigne": "Ouvrir Lumière : le bassin, le prisme et la console RVB. Étape 1 : enregistrer la prédiction, faire pivoter le laser pour atteindre la cible au fond du bassin et lire les angles d'incidence et de réfraction ; conclure sur le changement de direction à l'entrée dans l'eau. Étape 2 : placer les trois détecteurs (télécommande, stérilisateur, projecteur) dans les bonnes zones du spectre (infrarouge, ultraviolet, visible) et conclure sur la composition de la lumière blanche. Étape 3 : régler les projecteurs RVB pour obtenir jaune, cyan, magenta et blanc. La loi de Snell-Descartes quantitative n'est pas exigée au CAP : la relation angle/indice reste qualitative ; les lentilles sont hors programme et ne sont pas traitées. Prérequis : D3.",
+          "activites": [
+            "2CAP_Sc_Optique_Lumiere_Sim"
+          ]
+        },
+        {
+          "id": "n3",
+          "titre": "Niveau 3 — La ronde de la lumière : consolidation (jeu)",
+          "objectif": "Consolider la propagation rectiligne, la loi de la réflexion (un puis deux miroirs), la synthèse additive, les filtres et les rayonnements infrarouge, visible et ultraviolet dans un jeu à niveaux.",
+          "consigne": "Jeu de consolidation, à proposer après les niveaux 1 et 2. Ouvrir La ronde de la lumière : niveau 1, aligner les blocs de pailles (propagation rectiligne) ; niveau 2, régler un miroir pour tourner à angle droit ; niveau 3, deux miroirs successifs pour contourner la cloison ; niveau 4, composer des couleurs (RVB) et observer filtres et veste sous lumière rouge ou bleue ; niveau 5, identifier infrarouge, visible et ultraviolet dans une salle enfumée ; mémo final. Enregistrer la prédiction avant chaque manipulation. Le niveau 1 relève d'un prérequis de cycle 4 (propagation rectiligne) et le niveau 4 des filtres / de la synthèse soustractive est une ouverture hors-BO : ne pas les compter comme attendus évaluables du CAP. La synthèse additive RVB, les rayonnements infrarouges et ultraviolets et leurs effets sur la santé sont au BO. Le mémo peut servir d'auto-évaluation.",
+          "activites": [
+            "2CAP_Sc_Optique_JeuLumiere_Sim"
+          ]
+        }
+      ]
+    },
+    {
       "id": "2bp-ma-fonctions",
       "classe": "2BP",
       "matiere": "Ma",

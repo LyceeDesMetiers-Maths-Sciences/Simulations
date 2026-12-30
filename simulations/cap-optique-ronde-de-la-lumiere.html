@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La ronde de la lumière — jeu d'optique CAP</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f3ea; --card:#fffdf6; --ink:#1c2333; --ink2:#4d5468;
+  --accent:#5f3dc4; --accent-d:#452b96; --red:#cf2233; --green:#0f7b4f;
+  --amber:#d98e04; --teal:#0f766e; --orange:#e2571b;
+  --grid:rgba(23,86,170,.06); --grid2:rgba(23,86,170,.11);
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(12px,2.5vw,28px) 52px}
+header{margin-bottom:18px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;background:#f0ebfe;border:2px solid var(--accent);
+  color:var(--accent-d);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .08em}
+.sub{font-size:1.03rem;color:var(--ink2);max-width:80ch;margin:0 0 12px}
+.formule-chip{
+  display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--mono);
+  font-size:.86rem;font-weight:700;background:var(--ink);color:#fffdf6;border-radius:10px;
+  padding:8px 16px;box-shadow:4px 4px 0 rgba(28,35,51,.18);
+}
+.formule-chip b{color:#ffd166}
+.progress-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 4px}
+.progress-line .stars{font-size:1.25rem;letter-spacing:2px;color:var(--amber)}
+.progress-line .ptxt{font-weight:800;font-family:var(--mono);font-size:.9rem}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;padding:0;list-style:none}
+.stepper li{
+  font-size:.84rem;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:flex;align-items:center;gap:8px;
+}
+.stepper li .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.78rem}
+.stepper li.active{background:#f0ebfe;border-color:var(--accent)}
+.stepper li.active .n{background:var(--accent)}
+.stepper li.done{background:#e6f6ec;border-color:var(--green)}
+.stepper li.done .n{background:var(--green)}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;
+  box-shadow:7px 7px 0 rgba(28,35,51,.10);margin-bottom:20px;animation:rise .4s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.phead .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-family:var(--mono);font-size:1rem;flex:none}
+.phead h2{font-family:var(--disp);font-size:1.22rem;margin:0;flex:1 1 auto}
+.status{font-size:.78rem;font-weight:700;font-family:var(--mono);padding:3px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.todo{background:#fff;color:var(--ink2)}
+.status.active{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.status.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.brief{margin:0 0 12px;color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.goal{display:inline-block;font-family:var(--mono);font-size:.83rem;font-weight:700;background:#fff6df;border:2px solid var(--amber);color:#6b4300;border-radius:999px;padding:3px 12px;margin:0 0 10px}
+.lockmsg{display:flex;align-items:center;gap:10px;background:#f0eee8;border:2px dashed var(--ink2);border-radius:10px;padding:14px 16px;color:var(--ink2);font-weight:600}
+.panel.locked .pbody{display:none}
+.panel:not(.locked) .lockmsg{display:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:10px 16px;box-shadow:3px 3px 0 rgba(28,35,51,.22);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.24)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.small{padding:7px 12px;font-size:.86rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn[aria-pressed="true"]{background:#f0ebfe;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.fb{display:none;margin-top:10px;padding:9px 13px;border-radius:10px;font-weight:600;border:2px solid transparent;font-size:.94rem}
+.fb.show{display:block}
+.fb.ok{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.fb.ko{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.fb.hint{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.fb .mark{font-weight:800;margin-right:6px}
+.challenge{margin-top:14px;border:2.5px dashed var(--accent);border-radius:12px;padding:14px 16px;background:#f8f6fe}
+.challenge h3{margin:0 0 4px;font-family:var(--disp);font-size:1.05rem}
+.challenge p{margin:0 0 10px;color:var(--ink2);font-size:.93rem}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;
+  padding:10px 12px;font-weight:600;box-shadow:2px 2px 0 rgba(28,35,51,.14);transition:transform .12s,background .12s;
+}
+.opt:hover{transform:translate(-1px,-1px);background:#faf8ff}
+.opt.ok{background:#e6f6ec;border-color:var(--green)}
+.opt.ko{background:#fdeaea;border-color:var(--red)}
+.opt.sel{background:#f0ebfe;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+.opt .k{font-family:var(--mono);font-weight:800}
+.opt:disabled{cursor:default;opacity:.75}
+.scene-wrap{margin-top:10px}
+canvas.scene{width:100%;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf6;touch-action:none}
+canvas.scene.ready{cursor:grab}
+canvas.scene.drag{cursor:grabbing}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctrl-row .sep{font-weight:700;font-size:.88rem;color:var(--ink2);margin-right:2px}
+.readout{font-family:var(--mono);font-weight:700;background:#0d1b2a;color:#ffd166;border-radius:9px;padding:8px 12px;font-size:.88rem}
+.state-line{font-weight:700;margin:8px 0 0;font-size:.94rem}
+.state-line.miss{color:#8f1d1d}
+.state-line.hit{color:#0b5d3b}
+.tool-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.tool-row .lbl{font-weight:700;font-size:.88rem;color:var(--ink2)}
+.tool-btn[aria-pressed="true"]{background:#e7f3f1;border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+/* Console additive */
+.add-box{background:#0d1b2a;color:#eaf2fb;border-radius:12px;padding:14px 16px;margin-top:12px;border:2.5px solid var(--ink)}
+.add-box h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.add-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:center}
+.rgb-viz{position:relative;width:240px;height:150px;background:#05080f;border-radius:12px;border:2px solid #2c3a52;overflow:hidden}
+.rgb-viz .lamp{position:absolute;width:92px;height:92px;border-radius:50%;mix-blend-mode:screen;opacity:0;transition:opacity .15s}
+.rgb-viz .lamp.on{opacity:1}
+#lampR{background:#ff0000;left:6px;top:6px}
+#lampG{background:#00ff00;left:142px;top:6px}
+#lampB{background:#0000ff;left:74px;top:50px}
+.switches{display:flex;flex-wrap:wrap;gap:8px}
+.switch{font:inherit;font-weight:800;cursor:pointer;border-radius:999px;border:2px solid #fff;padding:8px 14px;background:#1b2a44;color:#fff}
+.switch[aria-pressed="true"]{box-shadow:0 0 0 3px #ffd166 inset}
+.switch[data-sw="R"][aria-pressed="true"]{background:#b91c1c}
+.switch[data-sw="G"][aria-pressed="true"]{background:#15803d}
+.switch[data-sw="B"][aria-pressed="true"]{background:#1d4ed8}
+.rgb-name{font-family:var(--mono);font-weight:800;font-size:1.05rem;margin-top:10px;color:#ffd166}
+.add-box .btn{background:#fffdf6}
+.add-box .btn.primary{background:var(--accent)}
+/* Filtre + veste */
+.vest-box{margin-top:12px}
+.filter-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.filter-btns .btn[aria-pressed="true"]{background:#f0ebfe;border-color:var(--accent-d);box-shadow:0 0 0 2px var(--accent) inset}
+#cv4{margin-top:8px}
+/* Mémo */
+.stmt-grid{display:grid;gap:10px;margin:10px 0}
+.stmt{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;box-shadow:3px 3px 0 rgba(28,35,51,.12)}
+.stmt .stext{font-weight:600;flex:1 1 280px;font-size:.93rem}
+.stmt .sbtns{display:flex;gap:6px}
+.vf{font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;background:#fff}
+.vf[aria-pressed="true"]{background:#f0ebfe;border-color:var(--accent-d)}
+.stmt.ok{border-color:var(--green);background:#f1faf4}
+.stmt.ko{border-color:var(--red);background:#fdeaea}
+.final{background:#0d1b2a;color:#eaf2fb;border-radius:12px;padding:16px 18px;margin-top:16px;border:2.5px solid var(--ink)}
+.final h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.final ul{margin:0 0 12px;padding-left:20px}
+.final li{margin-bottom:4px}
+.hidden{display:none!important}
+@media (max-width:760px){
+  .add-grid{grid-template-columns:1fr}
+  .rgb-viz{margin:0 auto}
+  .panel{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">CAP · Sciences · Optique · Jeu à niveaux — 2CAP</span>
+    <h1>La ronde de la <span class="hl">lumière</span></h1>
+    <p class="sub">Vous êtes en stage au poste de secours des pompiers. Cinq missions vous attendent pour équiper la caserne : faire traverser la lumière à travers des blocs de pailles, diriger un laser avec un puis deux miroirs, composer les couleurs d'un écran, éclairer une veste de pompier et retrouver un foyer dans une salle enfumée.</p>
+    <div class="formule-chip">Lumière en ligne droite <b>·</b> i = r <b>·</b> RVB <b>·</b> IR / visible / UV</div>
+    <div class="progress-line">
+      <span class="stars" id="stars" aria-hidden="true">☆☆☆☆☆</span>
+      <span class="ptxt" id="progText" role="status" aria-live="polite">Niveau 1 sur 5 — 0 niveau validé</span>
+    </div>
+    <ol class="stepper" aria-label="Progression du jeu">
+      <li id="nav1" class="active"><span class="n">1</span>Pailles</li>
+      <li id="nav2"><span class="n">2</span>Un miroir</li>
+      <li id="nav3"><span class="n">3</span>Deux miroirs</li>
+      <li id="nav4"><span class="n">4</span>Couleurs</li>
+      <li id="nav5"><span class="n">5</span>Fumée &amp; IR</li>
+    </ol>
+  </header>
+
+  <!-- NIVEAU 1 : PROPAGATION RECTILIGNE -->
+  <section class="panel" id="panel1" aria-labelledby="h1s">
+    <div class="phead">
+      <span class="num">1</span>
+      <h2 id="h1s">Les blocs de pailles : la lumière file droit</h2>
+      <span class="status active" id="st1">En cours</span>
+    </div>
+    <div class="pbody">
+      <span class="goal">Objectif : les 3 trous alignés à moins de 0,8 cm</span>
+      <p class="brief">Trois <strong>blocs de pailles liées</strong> sont posés entre une lampe et l'œil. Chaque bloc est percé d'un trou. <strong>Glissez chaque bloc</strong> vers le haut ou le bas (ou utilisez les boutons / flèches du clavier) pour que la lumière passe à travers les trois trous jusqu'à l'œil.</p>
+
+      <div class="challenge" id="pred1Box">
+        <h3>Avant d'allumer : prédisez</h3>
+        <p>Pour que la lampe soit vue à travers les trois blocs, les trous doivent être…</p>
+        <div class="opts" id="pred1Opts">
+          <button type="button" class="opt" data-val="aligne"><span class="k">A.</span> alignés sur une même droite</button>
+          <button type="button" class="opt" data-val="zigzag"><span class="k">B.</span> disposés en zigzag</button>
+          <button type="button" class="opt" data-val="large"><span class="k">C.</span> le plus large possible</button>
+        </div>
+        <div class="fb" id="fbPred1" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="cv1" class="scene" width="760" height="460" tabindex="0" aria-label="Vue de dessus : une lampe à gauche, trois blocs de pailles percés d'un trou, un œil à droite. Glissez les blocs verticalement ou utilisez les boutons pour aligner les trous."></canvas>
+      </div>
+
+      <div class="ctrl-row" role="group" aria-label="Réglage des blocs de pailles">
+        <span class="sep">Bloc :</span>
+        <button type="button" class="btn small l1sel" data-blk="0" aria-pressed="true" disabled>1</button>
+        <button type="button" class="btn small l1sel" data-blk="1" aria-pressed="false" disabled>2</button>
+        <button type="button" class="btn small l1sel" data-blk="2" aria-pressed="false" disabled>3</button>
+        <button type="button" class="btn small" id="l1Up" disabled>▲ Monter</button>
+        <button type="button" class="btn small" id="l1Down" disabled>▼ Descendre</button>
+        <button type="button" class="btn small toolBtn" data-tool="rule" aria-pressed="false">Règle</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="readout" id="l1Read">Trous : bloc 1 +0,0 cm · bloc 2 +0,0 cm · bloc 3 +0,0 cm</span>
+        <button type="button" class="btn primary" id="btnL1" disabled>Allumer la lampe</button>
+      </div>
+      <p class="state-line miss" id="l1State">La lampe est éteinte : alignez les blocs puis allumez-la.</p>
+      <div class="fb" id="fbL1" role="status" aria-live="polite"></div>
+      <p class="brief" style="margin-top:10px;font-size:.88rem"><strong>En classe :</strong> on colle plusieurs pailles en fagot, on perce un trou au centre de trois blocs, on place une lampe d'un côté et l'œil de l'autre. On ne voit la lumière que si les trois trous sont alignés : la lumière se propage en ligne droite.</p>
+    </div>
+    <div class="lockmsg">Niveau 1 : alignez les trois blocs de pailles.</div>
+  </section>
+
+  <!-- NIVEAU 2 : UN MIROIR -->
+  <section class="panel locked" id="panel2" aria-labelledby="h2s">
+    <div class="phead">
+      <span class="num">2</span>
+      <h2 id="h2s">Un miroir pour tourner à angle droit</h2>
+      <span class="status todo" id="st2">Verrouillé</span>
+    </div>
+    <div class="lockmsg">🔒 Terminez le niveau 1 pour déverrouiller le miroir.</div>
+    <div class="pbody">
+      <span class="goal">Objectif : le laser atteint la cible — i = r = 45°</span>
+      <p class="brief">Le laser part de la gauche et doit atteindre la cible en haut. <strong>Glissez le miroir</strong> depuis le plateau jusqu'au support, puis <strong>inclinez-le</strong> (boutons ou glisser sur le miroir) pour que le rayon réfléchi monte vers la cible. Activez la règle et le rapporteur pour mesurer.</p>
+
+      <div class="challenge">
+        <h3>Avant de lancer : prédisez</h3>
+        <p>Pour renvoyer un rayon horizontal vers le haut (angle droit), le miroir doit faire avec l'horizontale un angle de…</p>
+        <div class="opts" id="pred2Opts">
+          <button type="button" class="opt" data-val="0"><span class="k">A.</span> 0°</button>
+          <button type="button" class="opt" data-val="45"><span class="k">B.</span> 45°</button>
+          <button type="button" class="opt" data-val="90"><span class="k">C.</span> 90°</button>
+        </div>
+        <div class="fb" id="fbPred2" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="cv2" class="scene" width="760" height="460" tabindex="0" aria-label="Scène : un laser horizontal à gauche, un support vide en bas à droite, une cible en haut à droite et un plateau avec un miroir. Glissez le miroir sur le support puis inclinez-le."></canvas>
+      </div>
+
+      <div class="ctrl-row" role="group" aria-label="Réglage du miroir">
+        <button type="button" class="btn small" id="btnMirror2" disabled>Installer le miroir</button>
+        <button type="button" class="btn small" id="rot2L" disabled>↺ −5°</button>
+        <button type="button" class="btn small" id="rot2R" disabled>↻ +5°</button>
+        <button type="button" class="btn small toolBtn" data-tool="rule" aria-pressed="false">Règle</button>
+        <button type="button" class="btn small toolBtn" data-tool="prot" aria-pressed="false">Rapporteur</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="readout" id="l2Read">Miroir : non installé · inclinaison : —</span>
+        <button type="button" class="btn primary" id="btnL2" disabled>Lancer le laser</button>
+      </div>
+      <p class="state-line miss" id="l2State">Le laser est éteint.</p>
+      <div class="fb" id="fbL2" role="status" aria-live="polite"></div>
+      <p class="brief" style="margin-top:10px;font-size:.88rem"><strong>Sécurité laser :</strong> ne jamais regarder directement le faisceau ni sa réflexion. La loi de la réflexion s'écrit i = r, angles mesurés par rapport à la normale au miroir.</p>
+    </div>
+  </section>
+
+  <!-- NIVEAU 3 : DEUX MIROIRS -->
+  <section class="panel locked" id="panel3" aria-labelledby="h3s">
+    <div class="phead">
+      <span class="num">3</span>
+      <h2 id="h3s">Deux miroirs successifs autour de la cloison</h2>
+      <span class="status todo" id="st3">Verrouillé</span>
+    </div>
+    <div class="lockmsg">🔒 Terminez le niveau 2 pour déverrouiller les deux miroirs.</div>
+    <div class="pbody">
+      <span class="goal">Objectif : atteindre la cible avec 2 miroirs, sans toucher la cloison</span>
+      <p class="brief">Une cloison bloque le passage direct. Le laser part en haut à gauche, la cible est en bas à gauche. <strong>Glissez les deux miroirs</strong> du plateau vers les deux supports, puis inclinez-les un par un : le rayon doit faire deux réflexions (i = r à chaque miroir) pour atteindre la cible.</p>
+
+      <div class="challenge">
+        <h3>Avant de lancer : prédisez</h3>
+        <p>Le rayon part vers la droite. Après deux réflexions sur deux miroirs à 45° (déviations de 90° chacune), il repart…</p>
+        <div class="opts" id="pred3Opts">
+          <button type="button" class="opt" data-val="same"><span class="k">A.</span> dans la même direction (vers la droite)</button>
+          <button type="button" class="opt" data-val="opp"><span class="k">B.</span> dans la direction opposée (vers la gauche)</button>
+          <button type="button" class="opt" data-val="90"><span class="k">C.</span> vers le haut</button>
+        </div>
+        <div class="fb" id="fbPred3" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="cv3" class="scene" width="760" height="460" tabindex="0" aria-label="Scène : laser en haut à gauche, cible en bas à gauche, cloison au centre, deux supports à droite et un plateau avec deux miroirs. Glissez les miroirs sur les supports puis inclinez-les."></canvas>
+      </div>
+
+      <div class="ctrl-row" role="group" aria-label="Installation et réglage des deux miroirs">
+        <button type="button" class="btn small" id="btnM3a" disabled>Installer miroir haut</button>
+        <button type="button" class="btn small" id="btnM3b" disabled>Installer miroir bas</button>
+        <button type="button" class="btn small rot3" data-m="0" data-d="-5" disabled>↺ M1 −5°</button>
+        <button type="button" class="btn small rot3" data-m="0" data-d="5" disabled>↻ M1 +5°</button>
+        <button type="button" class="btn small rot3" data-m="1" data-d="-5" disabled>↺ M2 −5°</button>
+        <button type="button" class="btn small rot3" data-m="1" data-d="5" disabled>↻ M2 +5°</button>
+        <button type="button" class="btn small toolBtn" data-tool="rule" aria-pressed="false">Règle</button>
+        <button type="button" class="btn small toolBtn" data-tool="prot" aria-pressed="false">Rapporteur</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="readout" id="l3Read">M1 : non installé · M2 : non installé</span>
+        <button type="button" class="btn primary" id="btnL3" disabled>Lancer le laser</button>
+      </div>
+      <p class="state-line miss" id="l3State">Le laser est éteint.</p>
+      <div class="fb" id="fbL3" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- NIVEAU 4 : COULEURS -->
+  <section class="panel locked" id="panel4" aria-labelledby="h4s">
+    <div class="phead">
+      <span class="num">4</span>
+      <h2 id="h4s">Couleurs : projecteurs, filtres et veste de pompier</h2>
+      <span class="status todo" id="st4">Verrouillé</span>
+    </div>
+    <div class="lockmsg">🔒 Terminez le niveau 3 pour déverrouiller l'atelier des couleurs.</div>
+    <div class="pbody">
+      <span class="goal">Objectif : obtenir le cyan, puis faire apparaître la veste en rouge</span>
+      <p class="brief">Dans la salle de matériel, trois projecteurs <strong>rouge, vert et bleu</strong> éclairent un écran noir. Plus loin, une lampe blanche éclaire la <strong>veste jaune</strong> d'un pompier.</p>
+
+      <div class="challenge">
+        <h3>1) Avant d'allumer : prédisez</h3>
+        <p>Un projecteur <strong>rouge</strong> et un projecteur <strong>vert</strong> éclairent le même endroit d'un écran blanc. La zone éclairée apparaît…</p>
+        <div class="opts" id="pred4aOpts">
+          <button type="button" class="opt" data-val="jaune"><span class="k">A.</span> jaune</button>
+          <button type="button" class="opt" data-val="cyan"><span class="k">B.</span> cyan</button>
+          <button type="button" class="opt" data-val="magenta"><span class="k">C.</span> magenta</button>
+          <button type="button" class="opt" data-val="blanc"><span class="k">D.</span> blanc</button>
+        </div>
+        <div class="fb" id="fbPred4a" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="add-box hidden" id="addBox">
+        <h3>Console additive — mission : obtenir le CYAN</h3>
+        <div class="add-grid">
+          <div>
+            <div class="switches" role="group" aria-label="Interrupteurs des projecteurs">
+              <button type="button" class="switch" id="swR" data-sw="R" aria-pressed="false">Rouge : ÉTEINT</button>
+              <button type="button" class="switch" id="swG" data-sw="G" aria-pressed="false">Vert : ÉTEINT</button>
+              <button type="button" class="switch" id="swB" data-sw="B" aria-pressed="false">Bleu : ÉTEINT</button>
+            </div>
+            <p class="brief" style="margin:10px 0 0;color:#c9d6ea;font-size:.9rem">Mélangez la lumière des projecteurs : la couleur s'ajoute. Les 3 projecteurs éteints au départ.</p>
+            <div class="btn-row"><button type="button" class="btn primary" id="btnRgb">Valider l'écran</button></div>
+            <div class="fb" id="fbRgb" role="status" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="rgb-viz" aria-hidden="true">
+              <span class="lamp" id="lampR"></span><span class="lamp" id="lampG"></span><span class="lamp" id="lampB"></span>
+            </div>
+            <div class="rgb-name" id="rgbName">Écran : noir</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="challenge hidden" id="filterBox">
+        <h3>2) Filtre devant la lampe : prédisez</h3>
+        <p>Un <strong>filtre bleu</strong> est placé devant une lampe blanche. La lumière qui traverse le filtre…</p>
+        <div class="opts" id="pred4bOpts">
+          <button type="button" class="opt" data-val="bleue"><span class="k">A.</span> devient bleue : le filtre laisse passer le bleu et absorbe le reste</button>
+          <button type="button" class="opt" data-val="blanche"><span class="k">B.</span> reste blanche : un filtre ne change rien</button>
+          <button type="button" class="opt" data-val="noire"><span class="k">C.</span> devient noire : le filtre bloque toute la lumière</button>
+        </div>
+        <div class="fb" id="fbPred4b" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="vestBox">
+        <h3>3) La veste jaune du pompier</h3>
+        <p>La veste jaune réfléchit le rouge et le vert (elle absorbe le bleu). La lampe blanche émet rouge + vert + bleu. <strong>Quel filtre placez-vous devant la lampe pour que la veste apparaisse ROUGE ?</strong></p>
+        <div class="filter-btns" role="group" aria-label="Choix du filtre">
+          <button type="button" class="btn small vestF" data-filter="none" aria-pressed="false">Aucun filtre</button>
+          <button type="button" class="btn small vestF" data-filter="red" aria-pressed="false">Filtre rouge</button>
+          <button type="button" class="btn small vestF" data-filter="blue" aria-pressed="false">Filtre bleu</button>
+        </div>
+        <div class="scene-wrap"><canvas id="cv4" class="scene" width="760" height="220" aria-label="Scène : une lampe blanche, un emplacement de filtre et une veste jaune de pompier."></canvas></div>
+        <div class="btn-row"><button type="button" class="btn primary" id="btnVest" disabled>Éclairer la veste</button></div>
+        <p class="state-line" id="vestState">Choisissez un filtre puis éclairez la veste.</p>
+        <div class="fb" id="fbVest" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NIVEAU 5 : FUMÉE, IR, UV -->
+  <section class="panel locked" id="panel5" aria-labelledby="h5s">
+    <div class="phead">
+      <span class="num">5</span>
+      <h2 id="h5s">Salle enfumée : infrarouge, visible ou ultraviolet ?</h2>
+      <span class="status todo" id="st5">Verrouillé</span>
+    </div>
+    <div class="lockmsg">🔒 Terminez le niveau 4 pour déverrouiller la salle enfumée.</div>
+    <div class="pbody">
+      <span class="goal">Objectif : essayer les 3 outils puis localiser le foyer</span>
+      <p class="brief">Un feu couve derrière la fumée dans un local. Vous disposez d'une lampe blanche, d'une lampe ultraviolette et d'une caméra thermique. <strong>Essayez les trois outils</strong>, puis validez celui qui permet de repérer le foyer.</p>
+
+      <div class="challenge">
+        <h3>Avant d'observer : prédisez</h3>
+        <p>Dans une salle enfumée, pour repérer un foyer derrière la fumée, on utilise…</p>
+        <div class="opts" id="pred5Opts">
+          <button type="button" class="opt" data-val="thermique"><span class="k">A.</span> la caméra thermique (rayonnement infrarouge)</button>
+          <button type="button" class="opt" data-val="blanche"><span class="k">B.</span> la lampe blanche (lumière visible)</button>
+          <button type="button" class="opt" data-val="uv"><span class="k">C.</span> la lampe ultraviolette</button>
+        </div>
+        <div class="fb" id="fbPred5" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="cv5" class="scene" width="760" height="380" role="img" aria-label="Local enfumé avec un foyer caché. Choisissez un outil pour observer la scène."></canvas>
+      </div>
+
+      <div class="ctrl-row" role="group" aria-label="Outils d'observation">
+        <button type="button" class="btn small tool5" data-tool="blanche" aria-pressed="false" disabled>Lampe blanche</button>
+        <button type="button" class="btn small tool5" data-tool="uv" aria-pressed="false" disabled>Lampe UV</button>
+        <button type="button" class="btn small tool5" data-tool="thermique" aria-pressed="false" disabled>Caméra thermique</button>
+        <button type="button" class="btn primary" id="btnVal5" disabled>Valider cet outil</button>
+      </div>
+      <p class="state-line miss" id="l5State">Choisissez un premier outil après avoir prédit.</p>
+      <div class="fb" id="fbL5" role="status" aria-live="polite"></div>
+      <p class="brief" style="margin-top:10px;font-size:.88rem"><strong>Santé :</strong> une exposition excessive aux infrarouges (chaleur) ou aux ultraviolets (brûlures, yeux) est dangereuse ; on ne regarde jamais une lampe UV ni un laser directement.</p>
+    </div>
+  </section>
+
+  <!-- MÉMO -->
+  <section class="panel locked" id="panel6" aria-labelledby="h6s">
+    <div class="phead">
+      <span class="num">★</span>
+      <h2 id="h6s">Le mémo de la mission</h2>
+      <span class="status todo" id="st6">Verrouillé</span>
+    </div>
+    <div class="lockmsg">🔒 Terminez les 5 niveaux pour déverrouiller le mémo.</div>
+    <div class="pbody">
+      <div class="stmt-grid" id="stmtGrid">
+        <div class="stmt" data-id="droit" data-ans="vrai">
+          <span class="stext">Dans un milieu homogène (l'air de la salle), la lumière se propage en ligne droite.</span>
+          <span class="sbtns"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+        </div>
+        <div class="stmt" data-id="reflexion" data-ans="vrai">
+          <span class="stext">Sur un miroir, l'angle réfléchi r est égal à l'angle incident i (mesurés par rapport à la normale).</span>
+          <span class="sbtns"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+        </div>
+        <div class="stmt" data-id="filtre" data-ans="faux">
+          <span class="stext">Un filtre rouge laisse passer toutes les couleurs de la lumière blanche.</span>
+          <span class="sbtns"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+        </div>
+        <div class="stmt" data-id="rvb" data-ans="vrai">
+          <span class="stext">Avec les trois lumières rouge, verte et bleu allumées ensemble, l'écran blanc apparaît blanc.</span>
+          <span class="sbtns"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+        </div>
+        <div class="stmt" data-id="thermique" data-ans="vrai">
+          <span class="stext">La caméra thermique détecte le rayonnement infrarouge émis par un corps chaud, même à travers la fumée.</span>
+          <span class="sbtns"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+        </div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn primary" id="btnMemo">Valider le mémo</button></div>
+      <div class="fb" id="fbMemo" role="status" aria-live="polite"></div>
+
+      <div class="final hidden" id="finalBox" role="status" aria-live="polite">
+        <h3>Mission accomplie : 5 niveaux validés</h3>
+        <ul>
+          <li><strong>Ligne droite :</strong> dans un milieu homogène, la lumière se propage en ligne droite ; trois trous alignés laissent passer la lumière, un trou décalé l'arrête.</li>
+          <li><strong>Miroirs :</strong> la loi de la réflexion est i = r. Un miroir à 45° dévie un rayon de 90° ; deux miroirs successifs permettent de contourner un obstacle et de repartir dans la direction opposée.</li>
+          <li><strong>Couleurs :</strong> la lumière blanche est la somme du rouge, du vert et du bleu : rouge + vert = jaune, vert + bleu = cyan, rouge + bleu = magenta, rouge + vert + bleu = blanc. Un filtre coloré laisse passer sa couleur et absorbe les autres : un filtre rouge devant une lampe blanche donne une lumière rouge ; la veste jaune (qui réfléchit rouge + vert) apparaît alors rouge, et noire sous un filtre bleu.</li>
+          <li><strong>Fumée &amp; rayonnements :</strong> la lumière visible est diffusée par la fumée ; la caméra thermique détecte les infrarouges émis par le foyer et le révèle à travers la fumée. Les ultraviolets ne sont pas visibles mais révèlent les marquages fluorescents (sécurité).</li>
+        </ul>
+        <button type="button" class="btn" id="btnReset">Recommencer la mission</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fb(el, type, html){ el.className = 'fb show ' + type; el.innerHTML = html; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function comma(v, d){ return Number(v).toFixed(d === undefined ? 1 : d).replace('.', ','); }
+  function reduced(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function animate(dur, step, done){
+    if(reduced()){ step(1); done(); return; }
+    var start = null;
+    function frame(ts){
+      if(start === null) start = ts;
+      var p = clamp((ts - start) / dur, 0, 1);
+      step(p);
+      if(p < 1) requestAnimationFrame(frame); else done();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var S = {
+    done: { 1:false, 2:false, 3:false, 4:false, 5:false },
+    showRule: false, showProt: false, memoDone: false
+  };
+  var W = 760, H = 460;
+
+  /* ============================================================
+     OUTILS DE DESSIN (règle, rapporteur, rayon, lampe)
+     ============================================================ */
+  function drawRuler(ctx, h){
+    var y0 = h - 26;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,253,246,.92)'; ctx.fillRect(8, y0, W - 16, 20);
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(8, y0); ctx.lineTo(W - 8, y0); ctx.stroke();
+    ctx.fillStyle = '#1c2333'; ctx.font = '600 10px Consolas, monospace'; ctx.textAlign = 'center';
+    for(var px = 10; px <= W - 14; px += 10){
+      var cm = (px - 10) / 10;
+      var big = (cm % 5 === 0);
+      ctx.beginPath(); ctx.moveTo(px, y0); ctx.lineTo(px, y0 + (big ? 11 : 6)); ctx.stroke();
+      if(big) ctx.fillText(String(cm), px, y0 + 20);
+    }
+    ctx.textAlign = 'left'; ctx.font = '700 10px Consolas, monospace';
+    ctx.fillText('règle (cm)', 14, y0 - 4);
+    ctx.restore();
+  }
+  function drawProtractor(ctx, m, hit){
+    var cx = m.cx, cy = m.cy, R = 66;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(15,118,110,.75)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    for(var d = 0; d < 360; d += 10){
+      var a = d * Math.PI / 180;
+      var r1 = (d % 30 === 0) ? R - 10 : R - 6;
+      ctx.beginPath(); ctx.moveTo(cx + r1 * Math.cos(a), cy - r1 * Math.sin(a));
+      ctx.lineTo(cx + R * Math.cos(a), cy - R * Math.sin(a)); ctx.stroke();
+    }
+    // normale au miroir (en pointillés)
+    var n = { x: Math.sin(m.a * Math.PI / 180), y: Math.cos(m.a * Math.PI / 180) };
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx - n.x * 78, cy - n.y * 78); ctx.lineTo(cx + n.x * 78, cy + n.y * 78); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#0f766e'; ctx.font = '700 10px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('N', cx + n.x * 88, cy + n.y * 88 + 3);
+    if(hit && hit.displayN){
+      var dn = hit.displayN, di = hit.din, do_ = hit.dout;
+      function ang(vx, vy){ return Math.atan2(-vy, vx); }
+      // arc incident entre -di et dn
+      var a1 = ang(-di.x, -di.y), a2 = ang(dn.x, dn.y);
+      ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 34, Math.min(a1, a2), Math.max(a1, a2)); ctx.stroke();
+      var a3 = ang(do_.x, do_.y);
+      ctx.strokeStyle = '#0f7b4f';
+      ctx.beginPath(); ctx.arc(cx, cy, 42, Math.min(a2, a3), Math.max(a2, a3)); ctx.stroke();
+      ctx.font = '800 11px Consolas, monospace';
+      ctx.fillStyle = '#b45309'; ctx.textAlign = 'right';
+      ctx.fillText('i=' + Math.round(hit.i) + '°', cx - 16, cy - 40);
+      ctx.fillStyle = '#0b5d3b'; ctx.textAlign = 'left';
+      ctx.fillText('r=' + Math.round(hit.r) + '°', cx + 16, cy - 36);
+    }
+    ctx.restore();
+  }
+  function drawLamp(ctx, x, y, on, color, label){
+    ctx.save();
+    ctx.fillStyle = on ? '#fde68a' : '#e5e7eb';
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(x - 24, y - 20, 48, 40, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = on ? (color || '#b45309') : '#6b7280';
+    ctx.beginPath(); ctx.arc(x + 18, y, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1c2333'; ctx.font = '700 11px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    if(label !== '') ctx.fillText(label === undefined ? 'LAMPE' : label, x, y + 34);
+    ctx.restore();
+  }
+  function drawBeam(ctx, segs, color, width){
+    if(!segs.length) return;
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = color || 'rgba(239,68,68,.28)'; ctx.lineWidth = (width || 5) * 2.6;
+    ctx.beginPath(); segs.forEach(function(s, i){ if(i === 0) ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); }); ctx.stroke();
+    ctx.strokeStyle = color ? '#fff3b0' : '#e11d48'; ctx.lineWidth = width || 5;
+    ctx.beginPath(); segs.forEach(function(s, i){ if(i === 0) ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); }); ctx.stroke();
+    ctx.restore();
+  }
+  function partialSegs(segs, p){
+    // renvoie les segments tronqués à la fraction p de la longueur totale
+    var total = 0, i;
+    for(i = 0; i < segs.length; i++) total += Math.hypot(segs[i].x2 - segs[i].x1, segs[i].y2 - segs[i].y1);
+    var remaining = total * clamp(p, 0, 1), out = [];
+    for(i = 0; i < segs.length && remaining > 0; i++){
+      var s = segs[i], L = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+      if(L <= remaining){ out.push(s); remaining -= L; }
+      else { var f = remaining / L; out.push({ x1:s.x1, y1:s.y1, x2:s.x1 + (s.x2 - s.x1) * f, y2:s.y1 + (s.y2 - s.y1) * f }); remaining = 0; }
+    }
+    return out;
+  }
+  function ptr(cv, ev){
+    var r = cv.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) / r.width * cv.width, y: (ev.clientY - r.top) / r.height * cv.height };
+  }
+  function setPressed(el, on){ el.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+
+  /* ============================================================
+     NIVEAU 1 — BLOCS DE PAILLES (propagation rectiligne)
+     ============================================================ */
+  var L1 = { base:230, xs:[230, 380, 530], off:[-48, 30, -22], sel:0, pred:null, launched:false, running:false, solved:false, progress:0, trace:null, drag:null };
+  var cv1 = $('#cv1'), c1 = cv1.getContext('2d');
+  var TOL = 8; // px = 0,8 cm
+
+  function l1Trace(){
+    for(var i = 0; i < 3; i++){
+      if(Math.abs(L1.off[i]) > TOL) return { blocked:i, off:L1.off[i] };
+    }
+    return { blocked:-1 };
+  }
+  function drawL1(){
+    var ctx = c1;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+    // ligne de table
+    ctx.strokeStyle = 'rgba(28,35,51,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(20, 420); ctx.lineTo(W - 20, 420); ctx.stroke();
+
+    var on = L1.launched;
+    drawLamp(ctx, 70, L1.base, on, '#d97706');
+    // œil / récepteur
+    ctx.save();
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 2.5; ctx.fillStyle = on && L1.trace && L1.trace.blocked < 0 && L1.progress >= 1 ? '#bbf7d0' : '#fff';
+    ctx.beginPath(); ctx.ellipse(690, L1.base, 34, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1c2333'; ctx.beginPath(); ctx.arc(690, L1.base, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 11px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('ŒIL / CIBLE', 690, L1.base + 36);
+    ctx.restore();
+
+    // rayon (tracé animé)
+    if(L1.launched && L1.trace){
+      var stopX = L1.trace.blocked < 0 ? 658 : L1.xs[L1.trace.blocked] - 31;
+      var segs = [{ x1:97, y1:L1.base, x2:stopX, y2:L1.base }];
+      drawBeam(ctx, partialSegs(segs, L1.progress), null, 5);
+      if(L1.progress >= 1 && L1.trace.blocked >= 0){
+        var bx = L1.xs[L1.trace.blocked] - 31;
+        ctx.fillStyle = '#cf2233'; ctx.beginPath(); ctx.arc(bx, L1.base, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '800 12px "Segoe UI", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('ARRÊT', bx - 12, L1.base - 26);
+      }
+    }
+    // blocs de pailles
+    for(var i = 0; i < 3; i++){
+      var cx = L1.xs[i], holeY = L1.base + L1.off[i], bw = 58, bh = 168;
+      ctx.save();
+      ctx.fillStyle = '#f3d27a'; ctx.strokeStyle = i === L1.sel ? '#5f3dc4' : '#1c2333';
+      ctx.lineWidth = i === L1.sel ? 4 : 2.5;
+      ctx.beginPath(); ctx.roundRect(cx - bw / 2, holeY - bh / 2, bw, bh, 8); ctx.fill(); ctx.stroke();
+      // pailles liées (stries verticales)
+      ctx.strokeStyle = 'rgba(120,72,10,.35)'; ctx.lineWidth = 1.2;
+      for(var sx = -20; sx <= 20; sx += 10){
+        ctx.beginPath(); ctx.moveTo(cx + sx, holeY - bh / 2 + 6); ctx.lineTo(cx + sx, holeY + bh / 2 - 6); ctx.stroke();
+      }
+      // liens (ficelle)
+      ctx.strokeStyle = '#7c4a12'; ctx.lineWidth = 4;
+      [-56, 56].forEach(function(dy){
+        ctx.beginPath(); ctx.moveTo(cx - bw / 2, holeY + dy); ctx.lineTo(cx + bw / 2, holeY + dy); ctx.stroke();
+      });
+      // trou
+      var aligned = Math.abs(L1.off[i]) <= TOL;
+      ctx.fillStyle = '#fffdf6'; ctx.strokeStyle = aligned ? '#0f7b4f' : '#1c2333'; ctx.lineWidth = aligned ? 3.5 : 2.5;
+      ctx.beginPath(); ctx.arc(cx, holeY, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      if(aligned){
+        ctx.strokeStyle = 'rgba(15,123,79,.55)'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(cx - 30, holeY); ctx.lineTo(cx + 30, holeY); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.fillStyle = '#1c2333'; ctx.font = '800 12px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Bloc ' + (i + 1), cx, 78);
+      ctx.font = '600 11px Consolas, monospace'; ctx.fillStyle = '#4d5468';
+      ctx.fillText((L1.off[i] / 10 >= 0 ? '+' : '') + comma(L1.off[i] / 10, 1) + ' cm', cx, 412);
+      ctx.restore();
+    }
+    // cotes des trous
+    ctx.save(); ctx.strokeStyle = 'rgba(95,61,196,.45)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(96, L1.base); ctx.lineTo(660, L1.base); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(95,61,196,.78)'; ctx.font = '600 10px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('axe de visée', 102, L1.base + 17);
+    ctx.restore();
+    if(S.showRule) drawRuler(ctx, H);
+    // légende
+    ctx.fillStyle = '#4d5468'; ctx.font = '600 11.5px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Glissez un bloc verticalement (ou flèches ▲ ▼) pour aligner les trois trous.', 20, 28);
+  }
+  function l1UpdateRead(){
+    var max = 0;
+    for(var i = 0; i < 3; i++){
+      var cm = L1.off[i] / 10;
+      if(Math.abs(cm) > Math.abs(max)) max = cm;
+    }
+    $('#l1Read').textContent = 'Trous : bloc 1 ' + (L1.off[0] >= 0 ? '+' : '') + comma(L1.off[0] / 10, 1) + ' cm · bloc 2 ' + (L1.off[1] >= 0 ? '+' : '') + comma(L1.off[1] / 10, 1) + ' cm · bloc 3 ' + (L1.off[2] >= 0 ? '+' : '') + comma(L1.off[2] / 10, 1) + ' cm';
+    if(!L1.launched){
+      $('#l1State').className = 'state-line miss';
+      $('#l1State').textContent = 'Écart max : ' + comma(Math.abs(max), 1) + ' cm (toléré : 0,8 cm) — la lampe est éteinte.';
+    }
+  }
+  function l1Move(delta){
+    if(L1.pred === null || L1.solved || L1.running) return;
+    var i = L1.sel;
+    var v = clamp(L1.off[i] + delta, -80, 80);
+    if(Math.abs(v) <= 6) v = 0;
+    L1.off[i] = v;
+    L1.launched = false; L1.trace = null; L1.progress = 0;
+    drawL1(); l1UpdateRead();
+  }
+  function l1Select(k){
+    if(L1.pred === null || L1.solved) return;
+    L1.sel = k;
+    $$('.l1sel').forEach(function(b){ setPressed(b, Number(b.getAttribute('data-blk')) === k); });
+    drawL1();
+  }
+  $('#pred1Opts').addEventListener('click', function(ev){
+    var b = ev.target.closest('.opt');
+    if(!b || L1.pred !== null) return;
+    L1.pred = b.getAttribute('data-val');
+    b.classList.add('sel');
+    $$('#pred1Opts .opt').forEach(function(x){ x.disabled = true; });
+    var labels = { aligne:'alignés sur une même droite', zigzag:'disposés en zigzag', large:'le plus large possible' };
+    fb($('#fbPred1'), 'hint', '<span class="mark">→</span>Prédiction enregistrée : ' + labels[L1.pred] + '. Réglez les blocs puis cliquez sur « Allumer la lampe ».');
+    $('#btnL1').disabled = false;
+    $$('.l1sel').forEach(function(x){ x.disabled = false; });
+    $('#l1Up').disabled = false; $('#l1Down').disabled = false;
+    l1UpdateRead();
+  });
+  $('#btnL1').addEventListener('click', function(){
+    if(L1.pred === null || L1.running || L1.solved) return;
+    L1.launched = true; L1.running = true; L1.progress = 0; L1.trace = l1Trace();
+    $('#btnL1').disabled = true;
+    animate(460, function(p){ L1.progress = p; drawL1(); }, function(){
+      L1.running = false; L1.progress = 1; drawL1(); l1Finish();
+    });
+  });
+  function l1Finish(){
+    var t = L1.trace;
+    if(t.blocked < 0){
+      L1.solved = true; S.done[1] = true;
+      $('#l1State').className = 'state-line hit';
+      $('#l1State').textContent = 'La lumière traverse les trois trous alignés et atteint l’œil.';
+      var okPred = L1.pred === 'aligne';
+      fb($('#fbL1'), 'ok', '<span class="mark">✓</span>La lumière sort de la lampe, traverse les trois trous alignés et arrive à l’œil : elle se propage en <strong>ligne droite</strong>. Votre prédiction (' + (okPred ? '« alignés sur une même droite »' : '« ' + (L1.pred === 'zigzag' ? 'en zigzag' : 'le plus large possible') + ' »') + ') est ' + (okPred ? 'confirmée' : 'contredite') + ' par l’observation. Un seul trou décalé suffit à arrêter le rayon.');
+      $$('.l1sel').forEach(function(b){ b.disabled = true; });
+      $('#l1Up').disabled = true; $('#l1Down').disabled = true; $('#btnL1').disabled = true;
+      markDone(1);
+    } else {
+      var i = t.blocked;
+      $('#l1State').className = 'state-line miss';
+      $('#l1State').textContent = 'La lumière s’arrête au bloc ' + (i + 1) + ' : son trou est décalé de ' + comma(Math.abs(t.off) / 10, 1) + ' cm (toléré : 0,8 cm).';
+      fb($('#fbL1'), 'hint', '<span class="mark">→</span>Le rayon est arrêté par le carton du bloc ' + (i + 1) + ' : son trou n’est pas sur la trajectoire rectiligne lampe → œil. Déplacez ce bloc puis rallumez la lampe.');
+      $('#btnL1').disabled = false;
+    }
+  }
+  cv1.addEventListener('pointerdown', function(ev){
+    if(L1.pred === null || L1.solved || L1.running) return;
+    var p = ptr(cv1, ev);
+    for(var i = 0; i < 3; i++){
+      if(Math.abs(p.x - L1.xs[i]) <= 36){
+        L1.drag = { i:i, dy: p.y - (L1.base + L1.off[i]) };
+        l1Select(i);
+        try{ cv1.setPointerCapture(ev.pointerId); }catch(e){}
+        ev.preventDefault();
+        return;
+      }
+    }
+  });
+  cv1.addEventListener('pointermove', function(ev){
+    if(!L1.drag || L1.running) return;
+    var p = ptr(cv1, ev);
+    var v = clamp(p.y - L1.drag.dy - L1.base, -80, 80);
+    if(Math.abs(v) <= 6) v = 0;
+    L1.off[L1.drag.i] = v;
+    L1.launched = false; L1.trace = null; L1.progress = 0;
+    drawL1(); l1UpdateRead();
+  });
+  function l1EndDrag(){ L1.drag = null; }
+  cv1.addEventListener('pointerup', l1EndDrag);
+  cv1.addEventListener('pointercancel', l1EndDrag);
+  cv1.addEventListener('keydown', function(ev){
+    if(ev.key === 'ArrowUp'){ ev.preventDefault(); l1Move(-6); }
+    else if(ev.key === 'ArrowDown'){ ev.preventDefault(); l1Move(6); }
+  });
+  $$('.l1sel').forEach(function(b){ b.addEventListener('click', function(){ l1Select(Number(b.getAttribute('data-blk'))); }); });
+  $('#l1Up').addEventListener('click', function(){ l1Move(-6); });
+  $('#l1Down').addEventListener('click', function(){ l1Move(6); });
+
+  /* ============================================================
+     TRACÉ DE RAYON (réflexions, obstacles, cible)
+     ============================================================ */
+  function raySeg(px, py, dx, dy, x1, y1, x2, y2){
+    var sx = x2 - x1, sy = y2 - y1;
+    var den = dx * sy - dy * sx;
+    if(Math.abs(den) < 1e-9) return null;
+    var qx = x1 - px, qy = y1 - py;
+    var t = (qx * sy - qy * sx) / den;
+    var u = (qx * dy - qy * dx) / den;
+    if(t <= 1e-6 || u < -1e-6 || u > 1 + 1e-6) return null;
+    return { t:t };
+  }
+  function rayCircle(px, py, dx, dy, cx, cy, r){
+    var fx = px - cx, fy = py - cy;
+    var b = fx * dx + fy * dy, c0 = fx * fx + fy * fy - r * r;
+    var disc = b * b - c0;
+    if(disc < 0) return null;
+    var s = Math.sqrt(disc), t = -b - s;
+    if(t <= 1e-6) t = -b + s;
+    return t > 1e-6 ? t : null;
+  }
+  function mirrorEnds(m){
+    var a = m.a * Math.PI / 180, h = m.len / 2;
+    return { x1: m.cx - h * Math.cos(a), y1: m.cy + h * Math.sin(a), x2: m.cx + h * Math.cos(a), y2: m.cy - h * Math.sin(a) };
+  }
+  function traceRay(origin, dir, mirrors, walls, target, maxB){
+    var segs = [], hits = [], p = { x:origin.x, y:origin.y }, d = { x:dir.x, y:dir.y };
+    var hitTarget = false, reason = 'wall', b, i;
+    for(b = 0; b < maxB; b++){
+      var best = { t:Infinity, type:null };
+      for(i = 0; i < walls.length; i++){
+        var s = walls[i], rw = raySeg(p.x, p.y, d.x, d.y, s[0], s[1], s[2], s[3]);
+        if(rw && rw.t < best.t) best = { t:rw.t, type:'wall' };
+      }
+      for(i = 0; i < mirrors.length; i++){
+        var m = mirrors[i], e = mirrorEnds(m);
+        var rm = raySeg(p.x, p.y, d.x, d.y, e.x1, e.y1, e.x2, e.y2);
+        if(rm && rm.t < best.t) best = { t:rm.t, type:'mirror', m:m };
+      }
+      var tc = rayCircle(p.x, p.y, d.x, d.y, target.x, target.y, target.r);
+      if(tc && tc < best.t) best = { t:tc, type:'target' };
+      if(!isFinite(best.t)) break;
+      var q = { x:p.x + d.x * best.t, y:p.y + d.y * best.t };
+      segs.push({ x1:p.x, y1:p.y, x2:q.x, y2:q.y });
+      if(best.type === 'target'){ hitTarget = true; reason = 'target'; break; }
+      if(best.type === 'wall'){ reason = 'wall'; break; }
+      // réflexion sur miroir
+      var mm = best.m, rad = mm.a * Math.PI / 180;
+      var n = { x:Math.sin(rad), y:Math.cos(rad) };
+      var dot = d.x * n.x + d.y * n.y;
+      var nd = { x:d.x - 2 * dot * n.x, y:d.y - 2 * dot * n.y };
+      var inc = { x:d.x, y:d.y };
+      var dispN = dot > 0 ? { x:-n.x, y:-n.y } : { x:n.x, y:n.y };
+      var ang = Math.acos(Math.min(1, Math.abs(dot))) * 180 / Math.PI;
+      hits.push({ m:mm, x:q.x, y:q.y, i:ang, r:ang, din:inc, dout:nd, displayN:dispN, n:n });
+      p = q; d = nd;
+    }
+    return { segs:segs, hits:hits, hitTarget:hitTarget, reason:reason };
+  }
+  function rectWalls(x1, y1, x2, y2){
+    return [[x1, y1, x2, y1], [x2, y1, x2, y2], [x2, y2, x1, y2], [x1, y2, x1, y1]];
+  }
+  var WALLS = rectWalls(8, 8, W - 8, H - 8);
+
+  /* ============================================================
+     NIVEAU 2 — UN MIROIR
+     ============================================================ */
+  var M2 = { x:520, y:360 }, T2 = { x:520, y:100, r:17 }, TRAY2 = { x:60, y:36, w:150, h:96 }, TOK2 = { x:135, y:84 };
+  var L2 = { pred:null, placed:false, angle:90, tok:{ x:TOK2.x, y:TOK2.y }, drag:null, running:false, launched:false, solved:false, progress:0, trace:null };
+  var cv2 = $('#cv2'), c2 = cv2.getContext('2d');
+
+  function l2Mirrors(){ return L2.placed ? [{ cx:M2.x, cy:M2.y, a:L2.angle, len:96, idx:0 }] : []; }
+  function drawMirror(ctx, m, active){
+    var e = mirrorEnds(m);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+    ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+    // dos du miroir
+    var rad = m.a * Math.PI / 180, nx = Math.sin(rad), ny = Math.cos(rad);
+    ctx.strokeStyle = active ? '#5f3dc4' : '#4d5468'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(e.x1 + nx * 9, e.y1 + ny * 9); ctx.lineTo(e.x2 + nx * 9, e.y2 + ny * 9); ctx.stroke();
+    ctx.restore();
+  }
+  function drawTarget(ctx, t, hit){
+    ctx.save();
+    ctx.fillStyle = hit ? '#bbf7d0' : '#fff'; ctx.strokeStyle = hit ? '#0f7b4f' : '#1c2333'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(t.x, t.y, 7, 0, Math.PI * 2); ctx.fillStyle = hit ? '#0f7b4f' : '#cf2233'; ctx.fill();
+    ctx.beginPath(); ctx.arc(t.x, t.y, t.r + 7, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(28,35,51,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#1c2333'; ctx.font = '800 11px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('CIBLE', t.x, t.y - t.r - 12);
+    ctx.restore();
+  }
+  function drawTray(ctx, box, label, tokens){
+    ctx.save();
+    ctx.fillStyle = 'rgba(95,61,196,.06)'; ctx.strokeStyle = 'rgba(95,61,196,.6)'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.roundRect(box.x, box.y, box.w, box.h, 10); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#452b96'; ctx.font = '700 11px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(label, box.x + 8, box.y - 6);
+    ctx.restore();
+    if(!tokens.length){
+      ctx.save(); ctx.fillStyle = 'rgba(69,43,150,.55)'; ctx.font = '600 11px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('vide', box.x + box.w / 2, box.y + box.h / 2 + 4); ctx.restore();
+    }
+    tokens.forEach(function(tok){
+      // mini miroir incliné dans le plateau
+      var m = { cx:tok.x, cy:tok.y, a:45, len:52 };
+      drawMirror(ctx, m, false);
+    });
+  }
+  function drawL2(){
+    var ctx = c2;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+    drawTarget(ctx, T2, L2.launched && L2.trace && L2.trace.hitTarget && L2.progress >= 1);
+    // support
+    ctx.save();
+    ctx.strokeStyle = '#4d5468'; ctx.lineWidth = 3; ctx.fillStyle = 'rgba(28,35,51,.06)';
+    ctx.beginPath(); ctx.arc(M2.x, M2.y, 62, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#4d5468'; ctx.font = '700 11px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('SUPPORT', M2.x, M2.y + 82);
+    ctx.restore();
+    // plateau + jeton
+    drawTray(ctx, TRAY2, 'MATÉRIEL (glisser)', L2.placed ? [] : [L2.tok]);
+    if(!L2.placed){
+      ctx.fillStyle = '#452b96'; ctx.font = '700 10px Consolas, monospace'; ctx.textAlign = 'center';
+      ctx.fillText('MIROIR', L2.tok.x, L2.tok.y + 34);
+    }
+    // laser
+    drawLamp(ctx, 46, M2.y, true, '#dc2626', 'LASER');
+    // miroir installé
+    if(L2.placed){
+      var m = { cx:M2.x, cy:M2.y, a:L2.angle, len:96 };
+      if(L2.pred !== null) drawMirror(ctx, m, true);
+      if(S.showProt) drawProtractor(ctx, m, L2.launched && L2.trace && L2.trace.hits[0] ? L2.trace.hits[0] : null);
+    }
+    // rayon
+    if(L2.launched && L2.trace){
+      drawBeam(ctx, partialSegs(L2.trace.segs, L2.progress), null, 5);
+      if(L2.trace.hits[0] && L2.progress >= 1){
+        var h = L2.trace.hits[0];
+        ctx.fillStyle = '#0d1b2a'; ctx.beginPath(); ctx.arc(h.x, h.y, 4, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if(L2.pred !== null){
+      // rayon d'attente (côté laser) pour visualiser la direction
+      ctx.save(); ctx.strokeStyle = 'rgba(207,34,51,.35)'; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(72, M2.y); ctx.lineTo(750, M2.y); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    }
+    if(S.showRule) drawRuler(ctx, H);
+    ctx.fillStyle = '#4d5468'; ctx.font = '600 11.5px "Segoe UI", sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText('Glissez le miroir sur le support, puis inclinez-le (boutons ou glisser).', W - 20, 26);
+  }
+  function l2Update(){
+    if(L2.placed){
+      $('#l2Read').textContent = 'Miroir : installé · inclinaison : ' + Math.round(L2.angle) + '°';
+    } else {
+      $('#l2Read').textContent = 'Miroir : non installé · inclinaison : —';
+    }
+    var active = L2.pred !== null && !L2.solved;
+    $('#btnMirror2').disabled = !(active && !L2.running);
+    $('#btnMirror2').textContent = L2.placed ? 'Retirer le miroir' : 'Installer le miroir';
+    $('#rot2L').disabled = !(active && L2.placed && !L2.running);
+    $('#rot2R').disabled = !(active && L2.placed && !L2.running);
+    $('#btnL2').disabled = !(active && L2.placed && !L2.running);
+    if(L2.launched && L2.trace && L2.trace.hits[0] && L2.progress >= 1){
+      $('#l2Read').textContent = 'Miroir : ' + Math.round(L2.angle) + '° · i = ' + Math.round(L2.trace.hits[0].i) + '° · r = ' + Math.round(L2.trace.hits[0].r) + '°';
+    }
+  }
+  function l2Place(on){
+    if(L2.pred === null || L2.solved || L2.running) return;
+    L2.placed = on;
+    if(!on){ L2.tok.x = TOK2.x; L2.tok.y = TOK2.y; }
+    L2.launched = false; L2.trace = null; L2.progress = 0;
+    drawL2(); l2Update();
+  }
+  function l2Rotate(d){
+    if(!L2.placed || L2.pred === null || L2.solved || L2.running) return;
+    L2.angle = ((L2.angle + d) % 180 + 180) % 180;
+    L2.launched = false; L2.trace = null; L2.progress = 0;
+    drawL2(); l2Update();
+  }
+  $('#pred2Opts').addEventListener('click', function(ev){
+    var b = ev.target.closest('.opt');
+    if(!b || L2.pred !== null) return;
+    L2.pred = b.getAttribute('data-val');
+    b.classList.add('sel');
+    $$('#pred2Opts .opt').forEach(function(x){ x.disabled = true; });
+    fb($('#fbPred2'), 'hint', '<span class="mark">→</span>Prédiction enregistrée : ' + L2.pred + '°. Installez le miroir, inclinez-le puis lancez le laser.');
+    drawL2(); l2Update();
+  });
+  $('#btnMirror2').addEventListener('click', function(){ l2Place(!L2.placed); });
+  $('#rot2L').addEventListener('click', function(){ l2Rotate(-5); });
+  $('#rot2R').addEventListener('click', function(){ l2Rotate(5); });
+  $('#btnL2').addEventListener('click', function(){
+    if(L2.pred === null || !L2.placed || L2.running || L2.solved) return;
+    L2.launched = true; L2.running = true; L2.progress = 0;
+    L2.trace = traceRay({ x:72, y:M2.y }, { x:1, y:0 }, l2Mirrors(), WALLS, T2, 6);
+    l2Update();
+    animate(520, function(p){ L2.progress = p; drawL2(); }, function(){
+      L2.running = false; L2.progress = 1; drawL2(); l2Update(); l2Finish();
+    });
+  });
+  function l2Finish(){
+    var t = L2.trace;
+    if(t.hitTarget){
+      L2.solved = true; S.done[2] = true;
+      $('#l2State').className = 'state-line hit';
+      $('#l2State').textContent = 'Cible atteinte : le rayon monte après réflexion. i = r = ' + Math.round(t.hits[0].i) + '°.';
+      var okPred = L2.pred === '45';
+      fb($('#fbL2'), 'ok', '<span class="mark">✓</span>Cible atteinte ! Le miroir à 45° renvoie le rayon horizontal vers le haut : la normale est à 45° du rayon, donc i = r = 45°. Votre prédiction (' + L2.pred + '°) est ' + (okPred ? 'confirmée' : 'contredite') + ' : pour dévier de 90°, le miroir doit être incliné de 45°.');
+      l2Update();
+      markDone(2);
+    } else {
+      var hitInfo = t.hits[0] ? ' Après réflexion : i = r = ' + Math.round(t.hits[0].i) + '°, mais le rayon n’atteint pas la cible.' : ' Le rayon n’a pas rencontré le miroir.';
+      $('#l2State').className = 'state-line miss';
+      $('#l2State').textContent = 'Le laser n’atteint pas la cible.' + hitInfo;
+      fb($('#fbL2'), 'hint', '<span class="mark">→</span>Le rayon réfléchi part dans une autre direction.' + (L2.placed ? ' Modifiez l’inclinaison de 5° en 5° : cherchez l’angle pour lequel le rayon réfléchi monte à la verticale.' : ' Installez d’abord le miroir sur son support.'));
+      l2Update();
+    }
+  }
+  cv2.addEventListener('pointerdown', function(ev){
+    if(L2.pred === null || L2.solved || L2.running) return;
+    var p = ptr(cv2, ev);
+    if(L2.placed){
+      if(Math.hypot(p.x - M2.x, p.y - M2.y) <= 74){ L2.drag = { mode:'rot' }; try{ cv2.setPointerCapture(ev.pointerId); }catch(e){} ev.preventDefault(); }
+    } else if(Math.hypot(p.x - L2.tok.x, p.y - L2.tok.y) <= 38){
+      L2.drag = { mode:'token', dx:p.x - L2.tok.x, dy:p.y - L2.tok.y };
+      try{ cv2.setPointerCapture(ev.pointerId); }catch(e){} ev.preventDefault();
+    }
+  });
+  cv2.addEventListener('pointermove', function(ev){
+    if(!L2.drag || L2.running) return;
+    var p = ptr(cv2, ev);
+    if(L2.drag.mode === 'token'){
+      L2.tok.x = clamp(p.x - L2.drag.dx, 30, W - 30); L2.tok.y = clamp(p.y - L2.drag.dy, 30, H - 30);
+      drawL2();
+    } else {
+      var deg = Math.atan2(-(p.y - M2.y), p.x - M2.x) * 180 / Math.PI;
+      var snapped = Math.round(deg / 5) * 5;
+      L2.angle = ((snapped % 180) + 180) % 180;
+      L2.launched = false; L2.trace = null; L2.progress = 0;
+      drawL2(); l2Update();
+    }
+  });
+  function l2End(ev){
+    if(!L2.drag) return;
+    if(L2.drag.mode === 'token'){
+      var d = Math.hypot(L2.tok.x - M2.x, L2.tok.y - M2.y);
+      if(d <= 80){ L2.placed = true; L2.tok.x = TOK2.x; L2.tok.y = TOK2.y; }
+      else { L2.tok.x = TOK2.x; L2.tok.y = TOK2.y; }
+      drawL2(); l2Update();
+    }
+    L2.drag = null;
+  }
+  cv2.addEventListener('pointerup', l2End);
+  cv2.addEventListener('pointercancel', l2End);
+  cv2.addEventListener('keydown', function(ev){
+    if(ev.key === 'ArrowLeft'){ ev.preventDefault(); l2Rotate(-5); }
+    else if(ev.key === 'ArrowRight'){ ev.preventDefault(); l2Rotate(5); }
+  });
+
+  /* ============================================================
+     NIVEAU 3 — DEUX MIROIRS SUCCESSIFS
+     ============================================================ */
+  var M3 = [{ x:600, y:100 }, { x:600, y:370 }];
+  var T3 = { x:100, y:370, r:17 };
+  var OBS = { x1:280, y1:190, x2:480, y2:300 };
+  var WALLS3 = WALLS.concat(rectWalls(OBS.x1, OBS.y1, OBS.x2, OBS.y2));
+  var TRAY3 = { x:270, y:22, w:200, h:76 };
+  var TOK3 = [{ x:325, y:60 }, { x:415, y:60 }];
+  var L3 = { pred:null, mirrors:[{ placed:false, angle:90 }, { placed:false, angle:90 }], toks:[{ x:325, y:60 }, { x:415, y:60 }], drag:null, running:false, launched:false, solved:false, progress:0, trace:null };
+  var cv3 = $('#cv3'), c3 = cv3.getContext('2d');
+
+  function l3UnplacedCount(){ return (L3.mirrors[0].placed ? 0 : 1) + (L3.mirrors[1].placed ? 0 : 1); }
+  function l3Mirrors(){
+    var out = [];
+    for(var i = 0; i < 2; i++) if(L3.mirrors[i].placed) out.push({ cx:M3[i].x, cy:M3[i].y, a:L3.mirrors[i].angle, len:96, idx:i });
+    return out;
+  }
+  function drawL3Scene(){
+    var ctx = c3;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+    drawTarget(ctx, T3, L3.launched && L3.trace && L3.trace.hitTarget && L3.progress >= 1);
+    // cloison
+    ctx.save();
+    ctx.fillStyle = '#d8d2c4'; ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(OBS.x1, OBS.y1, OBS.x2 - OBS.x1, OBS.y2 - OBS.y1, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#4d5468'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('CLOISON', (OBS.x1 + OBS.x2) / 2, (OBS.y1 + OBS.y2) / 2 + 4);
+    ctx.restore();
+    // supports
+    for(var i = 0; i < 2; i++){
+      ctx.save();
+      ctx.strokeStyle = '#4d5468'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(M3[i].x, M3[i].y, 60, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#4d5468'; ctx.font = '700 11px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(i === 0 ? 'HAUT' : 'BAS', M3[i].x + 68, M3[i].y + 4);
+      ctx.restore();
+    }
+    // plateau
+    drawTray(ctx, TRAY3, 'MATÉRIEL (glisser)', L3.toks.slice(0, l3UnplacedCount()));
+    // laser
+    drawLamp(ctx, 46, 100, true, '#dc2626', 'LASER');
+    // miroirs installés
+    for(i = 0; i < 2; i++){
+      if(!L3.mirrors[i].placed) continue;
+      var m = { cx:M3[i].x, cy:M3[i].y, a:L3.mirrors[i].angle, len:96, idx:i };
+      drawMirror(ctx, m, true);
+      if(S.showProt){
+        var hh = null;
+        if(L3.launched && L3.trace){ for(var k = 0; k < L3.trace.hits.length; k++) if(L3.trace.hits[k].m.idx === i) hh = L3.trace.hits[k]; }
+        drawProtractor(ctx, m, hh);
+      }
+    }
+    // rayon
+    if(L3.launched && L3.trace){
+      drawBeam(ctx, partialSegs(L3.trace.segs, L3.progress), null, 5);
+    } else if(L3.pred !== null){
+      ctx.save(); ctx.strokeStyle = 'rgba(207,34,51,.35)'; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(72, 100); ctx.lineTo(750, 100); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+    }
+    if(S.showRule) drawRuler(ctx, H);
+    ctx.fillStyle = '#4d5468'; ctx.font = '600 11.5px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Glissez les 2 miroirs sur les supports, inclinez-les, puis lancez le laser.', 20, 438);
+  }
+  function l3Update(){
+    var txt = 'M1 : ' + (L3.mirrors[0].placed ? L3.mirrors[0].angle + '°' : 'non installé') +
+              ' · M2 : ' + (L3.mirrors[1].placed ? L3.mirrors[1].angle + '°' : 'non installé');
+    if(L3.launched && L3.trace && L3.progress >= 1){
+      for(var i = 0; i < L3.trace.hits.length; i++){
+        var h = L3.trace.hits[i];
+        txt += ' · M' + (h.m.idx + 1) + ' : i = r = ' + Math.round(h.i) + '°';
+      }
+    }
+    $('#l3Read').textContent = txt;
+    var active = L3.pred !== null && !L3.solved;
+    $('#btnM3a').disabled = !(active && !L3.running);
+    $('#btnM3b').disabled = !(active && !L3.running);
+    $('#btnM3a').textContent = L3.mirrors[0].placed ? 'Retirer miroir haut' : 'Installer miroir haut';
+    $('#btnM3b').textContent = L3.mirrors[1].placed ? 'Retirer miroir bas' : 'Installer miroir bas';
+    $$('.rot3').forEach(function(b){ b.disabled = !(active && !L3.running && L3.mirrors[Number(b.getAttribute('data-m'))].placed); });
+    $('#btnL3').disabled = !(active && L3.mirrors[0].placed && L3.mirrors[1].placed && !L3.running);
+  }
+  function l3Toggle(idx){
+    if(L3.pred === null || L3.solved || L3.running) return;
+    var m = L3.mirrors[idx];
+    m.placed = !m.placed;
+    L3.launched = false; L3.trace = null; L3.progress = 0;
+    drawL3Scene(); l3Update();
+  }
+  function l3Rotate(idx, d){
+    if(L3.pred === null || L3.solved || L3.running || !L3.mirrors[idx].placed) return;
+    var m = L3.mirrors[idx];
+    m.angle = ((m.angle + d) % 180 + 180) % 180;
+    L3.launched = false; L3.trace = null; L3.progress = 0;
+    drawL3Scene(); l3Update();
+  }
+  $('#pred3Opts').addEventListener('click', function(ev){
+    var b = ev.target.closest('.opt');
+    if(!b || L3.pred !== null) return;
+    L3.pred = b.getAttribute('data-val');
+    b.classList.add('sel');
+    $$('#pred3Opts .opt').forEach(function(x){ x.disabled = true; });
+    var labels = { same:'dans la même direction', opp:'dans la direction opposée', '90':'vers le haut' };
+    fb($('#fbPred3'), 'hint', '<span class="mark">→</span>Prédiction enregistrée : ' + labels[L3.pred] + '. Installez les deux miroirs, inclinez-les puis lancez le laser.');
+    drawL3Scene(); l3Update();
+  });
+  $('#btnM3a').addEventListener('click', function(){ l3Toggle(0); });
+  $('#btnM3b').addEventListener('click', function(){ l3Toggle(1); });
+  $$('.rot3').forEach(function(b){
+    b.addEventListener('click', function(){ l3Rotate(Number(b.getAttribute('data-m')), Number(b.getAttribute('data-d'))); });
+  });
+  $('#btnL3').addEventListener('click', function(){
+    if(L3.pred === null || L3.running || L3.solved) return;
+    L3.launched = true; L3.running = true; L3.progress = 0;
+    L3.trace = traceRay({ x:72, y:100 }, { x:1, y:0 }, l3Mirrors(), WALLS3, T3, 8);
+    l3Update();
+    animate(650, function(p){ L3.progress = p; drawL3Scene(); }, function(){
+      L3.running = false; L3.progress = 1; drawL3Scene(); l3Update(); l3Finish();
+    });
+  });
+  function l3Finish(){
+    var t = L3.trace;
+    if(t.hitTarget){
+      L3.solved = true; S.done[3] = true;
+      $('#l3State').className = 'state-line hit';
+      $('#l3State').textContent = 'Cible atteinte après ' + t.hits.length + ' réflexions : le rayon contourne la cloison.';
+      var okPred = L3.pred === 'opp';
+      fb($('#fbL3'), 'ok', '<span class="mark">✓</span>Cible atteinte avec deux miroirs à 45° (M1 à 135°, M2 à 45°) : à chaque miroir i = r = 45°. Le rayon repart vers la gauche, dans la direction <strong>opposée</strong> à son départ. Votre prédiction est ' + (okPred ? 'confirmée' : 'contredite') + '.');
+      l3Update();
+      markDone(3);
+    } else {
+      var n = t.hits.length;
+      $('#l3State').className = 'state-line miss';
+      $('#l3State').textContent = n === 0 ? 'Le laser n’a rencontré aucun miroir.' : 'Le rayon a subi ' + n + ' réflexion' + (n > 1 ? 's' : '') + ' mais n’atteint pas la cible.';
+      fb($('#fbL3'), 'hint', '<span class="mark">→</span>' + (L3.mirrors[0].placed && L3.mirrors[1].placed ? 'Ajustez les inclinaisons : pour un virage à angle droit, chaque miroir doit être à 45° de l’horizontale (M1 à 135°, M2 à 45°).' : 'Installez les deux miroirs sur leurs supports, puis réglez-les.'));
+      l3Update();
+    }
+  }
+  cv3.addEventListener('pointerdown', function(ev){
+    if(L3.pred === null || L3.solved || L3.running) return;
+    var p = ptr(cv3, ev);
+    // miroir déjà installé : rotation
+    for(var i = 0; i < 2; i++){
+      if(L3.mirrors[i].placed && Math.hypot(p.x - M3[i].x, p.y - M3[i].y) <= 72){
+        L3.drag = { mode:'rot', idx:i };
+        try{ cv3.setPointerCapture(ev.pointerId); }catch(e){}
+        ev.preventDefault(); return;
+      }
+    }
+    // jeton du plateau (seulement les jetons visibles)
+    for(i = 0; i < l3UnplacedCount(); i++){
+      var tok = L3.toks[i];
+      if(Math.hypot(p.x - tok.x, p.y - tok.y) <= 34){
+        L3.drag = { mode:'token', idx:i, dx:p.x - tok.x, dy:p.y - tok.y };
+        try{ cv3.setPointerCapture(ev.pointerId); }catch(e){}
+        ev.preventDefault(); return;
+      }
+    }
+  });
+  cv3.addEventListener('pointermove', function(ev){
+    if(!L3.drag || L3.running) return;
+    var p = ptr(cv3, ev);
+    if(L3.drag.mode === 'token'){
+      var tok = L3.toks[L3.drag.idx];
+      tok.x = clamp(p.x - L3.drag.dx, 24, W - 24); tok.y = clamp(p.y - L3.drag.dy, 24, H - 24);
+      drawL3Scene();
+    } else {
+      var idx = L3.drag.idx;
+      var deg = Math.atan2(-(p.y - M3[idx].y), p.x - M3[idx].x) * 180 / Math.PI;
+      L3.mirrors[idx].angle = ((Math.round(deg / 5) * 5 % 180) + 180) % 180;
+      L3.launched = false; L3.trace = null; L3.progress = 0;
+      drawL3Scene(); l3Update();
+    }
+  });
+  function l3End(){
+    if(!L3.drag) return;
+    if(L3.drag.mode === 'token'){
+      var idx = L3.drag.idx, tok = L3.toks[idx], bestJ = -1, bestD = 1e9;
+      for(var j = 0; j < 2; j++){
+        if(L3.mirrors[j].placed) continue;
+        var d = Math.hypot(tok.x - M3[j].x, tok.y - M3[j].y);
+        if(d < bestD){ bestD = d; bestJ = j; }
+      }
+      if(bestJ >= 0 && bestD <= 80) L3.mirrors[bestJ].placed = true;
+      tok.x = TOK3[idx].x; tok.y = TOK3[idx].y;
+      drawL3Scene(); l3Update();
+    }
+    L3.drag = null;
+  }
+  cv3.addEventListener('pointerup', l3End);
+  cv3.addEventListener('pointercancel', l3End);
+  cv3.addEventListener('keydown', function(ev){
+    if(L3.solved || L3.running || L3.pred === null) return;
+    if(ev.key === 'ArrowLeft' || ev.key === 'ArrowRight'){
+      ev.preventDefault();
+      var d = ev.key === 'ArrowLeft' ? -5 : 5;
+      for(var i = 0; i < 2; i++) if(L3.mirrors[i].placed) l3Rotate(i, d);
+    }
+  });
+
+  /* ============================================================
+     OUTILS (règle / rapporteur) partagés
+     ============================================================ */
+  $$('.toolBtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-tool');
+      if(t === 'rule') S.showRule = !S.showRule;
+      else S.showProt = !S.showProt;
+      $$('.toolBtn').forEach(function(x){
+        var xt = x.getAttribute('data-tool');
+        setPressed(x, xt === 'rule' ? S.showRule : S.showProt);
+      });
+      drawL1(); drawL2(); drawL3Scene();
+    });
+  });
+  function markDone(n){
+    S.done[n] = true;
+    var st = $('#st' + n);
+    st.className = 'status done'; st.textContent = 'Terminé';
+    var nav = $('#nav' + n);
+    nav.classList.remove('active'); nav.classList.add('done');
+    var next = $('#nav' + (n + 1));
+    if(next) next.classList.add('active');
+    if(n < 5){
+      var p = $('#panel' + (n + 1));
+      p.classList.remove('locked');
+      $('#st' + (n + 1)).className = 'status active';
+      $('#st' + (n + 1)).textContent = 'En cours';
+      p.scrollIntoView({ behavior:'smooth', block:'start' });
+    } else {
+      var pm = $('#panel6');
+      pm.classList.remove('locked');
+      $('#st6').className = 'status active'; $('#st6').textContent = 'En cours';
+      pm.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    updateProgress();
+  }
+  function updateProgress(){
+    var n = 0;
+    for(var i = 1; i <= 5; i++) if(S.done[i]) n++;
+    var stars = '';
+    for(i = 1; i <= 5; i++) stars += S.done[i] ? '★' : '☆';
+    $('#stars').textContent = stars;
+    $('#progText').textContent = n < 5 ? ('Niveau ' + Math.min(n + 1, 5) + ' sur 5 — ' + n + ' niveau' + (n > 1 ? 'x' : '') + ' validé' + (n > 1 ? 's' : '')) : '5 niveaux sur 5 validés — mémo à compléter';
+  }
+
+  /* ============================================================
+     NIVEAU 4 — COULEURS (synthèse additive, filtres, veste)
+     ============================================================ */
+  var L4 = { predA:null, rgb:{ R:false, G:false, B:false }, cyan:false, predB:null, filter:null, lit:false, solved:false };
+  var RGB_NAMES = { 0:'noir', 1:'rouge', 2:'vert', 3:'jaune', 4:'bleu', 5:'magenta', 6:'cyan', 7:'blanc' };
+  function rgbKey(){ return (L4.rgb.R ? 1 : 0) + (L4.rgb.G ? 2 : 0) + (L4.rgb.B ? 4 : 0); }
+  function drawRgb(){
+    ['R', 'G', 'B'].forEach(function(c){
+      var on = L4.rgb[c];
+      var b = $('#sw' + c);
+      setPressed(b, on);
+      b.textContent = ({ R:'Rouge', G:'Vert', B:'Bleu' })[c] + ' : ' + (on ? 'ALLUMÉ' : 'ÉTEINT');
+      $('#lamp' + c).classList.toggle('on', on);
+    });
+    var name = RGB_NAMES[rgbKey()];
+    $('#rgbName').textContent = 'Écran : ' + name;
+  }
+  $('#pred4aOpts').addEventListener('click', function(ev){
+    var b = ev.target.closest('.opt');
+    if(!b || L4.predA !== null) return;
+    L4.predA = b.getAttribute('data-val');
+    b.classList.add('sel');
+    $$('#pred4aOpts .opt').forEach(function(x){ x.disabled = true; });
+    var labels = { jaune:'jaune', cyan:'cyan', magenta:'magenta', blanc:'blanc' };
+    fb($('#fbPred4a'), 'hint', '<span class="mark">→</span>Prédiction enregistrée : ' + labels[L4.predA] + '. Allumez les projecteurs pour obtenir le cyan sur l’écran.');
+    $('#addBox').classList.remove('hidden');
+    drawRgb();
+  });
+  $$('.switch').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(L4.cyan || L4.predA === null) return;
+      var c = b.getAttribute('data-sw');
+      L4.rgb[c] = !L4.rgb[c];
+      drawRgb();
+    });
+  });
+  $('#btnRgb').addEventListener('click', function(){
+    if(L4.cyan || L4.predA === null) return;
+    var k = rgbKey(), name = RGB_NAMES[k], el = $('#fbRgb');
+    if(k === 6){
+      L4.cyan = true;
+      $$('.switch').forEach(function(b){ b.disabled = true; });
+      $('#btnRgb').disabled = true;
+      var okA = L4.predA === 'jaune';
+      fb(el, 'ok', '<span class="mark">✓</span>Écran cyan obtenu avec <strong>vert + bleu</strong>, rouge éteint. En synthèse additive : rouge + vert = jaune (votre prédiction « ' + ({ jaune:'jaune', cyan:'cyan', magenta:'magenta', blanc:'blanc' })[L4.predA] + ' » est ' + (okA ? 'confirmée' : 'contredite') + '), vert + bleu = cyan, rouge + bleu = magenta, rouge + vert + bleu = blanc.');
+      $('#filterBox').classList.remove('hidden');
+      $('#filterBox').scrollIntoView({ behavior:'smooth', block:'nearest' });
+    } else if(k === 7){
+      fb(el, 'hint', '<span class="mark">→</span>Rouge + vert + bleu = blanc : les trois projecteurs réunis donnent du blanc, pas du cyan. Pour le cyan, il faut vert + bleu et pas de rouge.');
+    } else if(k === 3){
+      fb(el, 'hint', '<span class="mark">→</span>Rouge + vert = jaune, ce n’est pas la cible. Cherchez le mélange vert + bleu, sans rouge.');
+    } else {
+      fb(el, 'hint', '<span class="mark">→</span>Écran ' + name + ' : ce n’est pas le cyan. Le cyan est un mélange de deux lumières : vert + bleu (le rouge doit rester éteint).');
+    }
+  });
+
+  $('#pred4bOpts').addEventListener('click', function(ev){
+    var b = ev.target.closest('.opt');
+    if(!b || L4.predB !== null) return;
+    L4.predB = b.getAttribute('data-val');
+    b.classList.add('sel');
+    $$('#pred4bOpts .opt').forEach(function(x){ x.disabled = true; });
+    var labels = { bleue:'elle devient bleue', blanche:'elle reste blanche', noire:'elle devient noire' };
+    fb($('#fbPred4b'), 'hint', '<span class="mark">→</span>Prédiction enregistrée : ' + labels[L4.predB] + '. Choisissez maintenant un filtre pour la veste.');
+    $('#vestBox').classList.remove('hidden');
+    drawVest();
+    $('#vestBox').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+
+  var cv4 = $('#cv4'), c4 = cv4.getContext('2d');
+  function drawVestShape(ctx, cx, cy, fill){
+    ctx.save();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#0d1b2a'; ctx.fillStyle = fill;
+    ctx.beginPath(); ctx.roundRect(cx - 48, cy - 62, 96, 124, 12); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(cx - 86, cy - 42, 38, 78, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(cx + 48, cy - 42, 38, 78, 10); ctx.fill(); ctx.stroke();
+    // bandes réfléchissantes
+    ctx.fillStyle = 'rgba(226,232,240,.85)';
+    ctx.fillRect(cx - 46, cy - 18, 92, 10);
+    ctx.fillRect(cx - 46, cy + 18, 92, 10);
+    ctx.fillStyle = '#0d1b2a';
+    ctx.beginPath(); ctx.moveTo(cx - 22, cy - 62); ctx.lineTo(cx, cy - 34); ctx.lineTo(cx + 22, cy - 62); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function drawVest(){
+    var ctx = c4, W4 = 760, H4 = 220;
+    ctx.clearRect(0, 0, W4, H4);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W4, H4);
+    // lampe blanche
+    ctx.fillStyle = '#e5e7eb'; ctx.strokeStyle = '#0d1b2a'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(30, 70, 64, 76, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(94, 108, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Lampe blanche', 62, 168);
+    // emplacement du filtre
+    ctx.strokeStyle = 'rgba(226,232,240,.5)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+    ctx.strokeRect(180, 68, 34, 80); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(226,232,240,.75)'; ctx.font = '600 11px "Segoe UI", sans-serif';
+    ctx.fillText('Filtre', 197, 60);
+    // veste
+    var f = L4.filter;
+    var col = f === 'red' ? '#ef4444' : (f === 'blue' ? '#1f2937' : '#ffe600');
+    if(L4.lit && L4.filter === 'blue') col = '#1f2937';
+    if(!L4.lit) col = '#8a7a2a';
+    drawVestShape(ctx, 560, 110, col);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Veste du pompier (jaune : réfléchit rouge + vert)', 560, 204);
+    // filtre choisi
+    if(f){
+      ctx.fillStyle = f === 'red' ? 'rgba(239,68,68,.85)' : (f === 'blue' ? 'rgba(59,130,246,.85)' : 'rgba(255,255,255,.35)');
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(182, 70, 30, 76, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '700 11px "Segoe UI", sans-serif';
+      ctx.fillText(f === 'red' ? 'rouge' : (f === 'blue' ? 'bleu' : 'aucun'), 197, 164);
+    }
+    // faisceau + résultat
+    if(L4.lit){
+      var beamCol = f === 'red' ? '#ef4444' : (f === 'blue' ? '#3b82f6' : '#fff7cc');
+      ctx.save(); ctx.globalAlpha = .85; ctx.fillStyle = beamCol;
+      ctx.beginPath(); ctx.moveTo(214, 90); ctx.lineTo(492, 46); ctx.lineTo(492, 174); ctx.lineTo(214, 128); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#f8fafc'; ctx.font = '800 14px Consolas, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('Veste éclairée : ' + (f === 'red' ? 'ROUGE' : (f === 'blue' ? 'NOIRE' : 'JAUNE')), 290, 32);
+    } else {
+      ctx.fillStyle = 'rgba(226,232,240,.85)'; ctx.font = '600 13px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Choisissez un filtre puis cliquez sur « Éclairer la veste ».', 290, 32);
+    }
+  }
+  $$('.vestF').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(L4.solved || L4.predB === null) return;
+      L4.filter = b.getAttribute('data-filter');
+      L4.lit = false;
+      $$('.vestF').forEach(function(x){ setPressed(x, x === b); });
+      $('#btnVest').disabled = false;
+      $('#vestState').className = 'state-line';
+      $('#vestState').textContent = 'Filtre choisi : ' + (L4.filter === 'red' ? 'filtre rouge' : (L4.filter === 'blue' ? 'filtre bleu' : 'aucun filtre')) + '. Cliquez sur « Éclairer la veste ».';
+      drawVest();
+    });
+  });
+  $('#btnVest').addEventListener('click', function(){
+    if(L4.solved || L4.predB === null || L4.filter === null) return;
+    L4.lit = true;
+    drawVest();
+    var el = $('#fbVest'), st = $('#vestState');
+    var deco = (L4.predB === 'bleue') ? 'confirmée' : 'contredite';
+    if(L4.filter === 'red'){
+      L4.solved = true; S.done[4] = true;
+      st.className = 'state-line hit'; st.textContent = 'La veste apparaît ROUGE : le filtre rouge laisse passer le rouge et absorbe le vert et le bleu.';
+      fb(el, 'ok', '<span class="mark">✓</span>Un <strong>filtre rouge</strong> laisse passer la lumière rouge et absorbe le vert et le bleu. La veste jaune réfléchit le rouge et le vert : sous lumière rouge, elle renvoie le rouge et apparaît <strong>rouge</strong>. Filtre bleu : la lumière devient bleue (prédiction ' + deco + ') ; sous lumière bleue, la veste jaune absorbe tout et apparaît noire — un filtre ne crée pas de lumière, il en retire.');
+      $$('.vestF').forEach(function(b){ b.disabled = true; });
+      $('#btnVest').disabled = true;
+      markDone(4);
+    } else if(L4.filter === 'blue'){
+      st.className = 'state-line miss'; st.textContent = 'La veste apparaît NOIRE : sous lumière bleue, la veste jaune absorbe tout et ne renvoie rien.';
+      fb(el, 'ko', '<span class="mark">✗</span>Avec un <strong>filtre bleu</strong>, seule la lumière bleue éclaire la veste. La veste jaune absorbe le bleu : elle apparaît noire. Pour qu’elle apparaisse rouge, il faut lui envoyer de la lumière rouge.');
+    } else {
+      st.className = 'state-line miss'; st.textContent = 'La veste apparaît JAUNE : sans filtre, la lampe blanche éclaire la veste jaune normalement.';
+      fb(el, 'hint', '<span class="mark">→</span>Sans filtre, la lampe blanche (rouge + vert + bleu) éclaire la veste jaune, qui réfléchit le rouge et le vert : elle reste jaune. Placez un filtre devant la lampe.');
+    }
+  });
+
+  /* ============================================================
+     NIVEAU 5 — SALLE ENFUMÉE : IR / VISIBLE / UV
+     ============================================================ */
+  var L5 = { pred:null, tested:{ blanche:false, uv:false, thermique:false }, tool:null, solved:false };
+  var cv5 = $('#cv5'), c5 = cv5.getContext('2d');
+  var W5 = 760, H5 = 380;
+  function drawL5(){
+    var ctx = c5;
+    ctx.clearRect(0, 0, W5, H5);
+    var thermal = L5.tool === 'thermique', uv = L5.tool === 'uv', white = L5.tool === 'blanche';
+    // fond
+    ctx.fillStyle = thermal ? '#0b1026' : (uv ? '#140b26' : (white ? '#1f2937' : '#0b1220'));
+    ctx.fillRect(0, 0, W5, H5);
+    // cadre du local
+    ctx.strokeStyle = thermal ? '#3b4a7a' : '#334155'; ctx.lineWidth = 3;
+    ctx.strokeRect(14, 14, W5 - 28, H5 - 28);
+    // fumée
+    for(var i = 0; i < 9; i++){
+      var sx = 90 + (i * 137) % 600, sy = 70 + (i * 83) % 250;
+      var g = ctx.createRadialGradient(sx, sy, 8, sx, sy, 105);
+      if(thermal){ g.addColorStop(0, 'rgba(120,90,160,.26)'); g.addColorStop(1, 'rgba(120,90,160,0)'); }
+      else if(uv){ g.addColorStop(0, 'rgba(120,80,200,.22)'); g.addColorStop(1, 'rgba(120,80,200,0)'); }
+      else { g.addColorStop(0, white ? 'rgba(226,232,240,.30)' : 'rgba(148,163,184,.22)'); g.addColorStop(1, 'rgba(148,163,184,0)'); }
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 105, 0, Math.PI * 2); ctx.fill();
+    }
+    // panneau de sortie (fluorescence)
+    function exitSign(){
+      var glow = uv;
+      ctx.save();
+      ctx.fillStyle = glow ? '#d9f99d' : '#1f3a2e';
+      ctx.strokeStyle = glow ? '#fef08a' : '#2f4f3f'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(70, 54, 118, 44, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = glow ? '#14532d' : '#3f5f4f'; ctx.font = '800 16px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('SORTIE →', 129, 82);
+      if(glow){
+        ctx.strokeStyle = 'rgba(217,249,157,.55)'; ctx.lineWidth = 2;
+        for(var k = 0; k < 10; k++){
+          var a = k * Math.PI / 5;
+          ctx.beginPath(); ctx.moveTo(129 + 64 * Math.cos(a), 76 + 26 * Math.sin(a));
+          ctx.lineTo(129 + 82 * Math.cos(a), 76 + 34 * Math.sin(a)); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    exitSign();
+    // foyer
+    if(thermal){
+      // halo thermique
+      var gh = ctx.createRadialGradient(560, 262, 6, 560, 262, 130);
+      gh.addColorStop(0, 'rgba(255,255,255,1)');
+      gh.addColorStop(0.18, 'rgba(255,237,120,.95)');
+      gh.addColorStop(0.42, 'rgba(249,115,22,.8)');
+      gh.addColorStop(0.7, 'rgba(147,51,234,.35)');
+      gh.addColorStop(1, 'rgba(30,27,75,0)');
+      ctx.fillStyle = gh; ctx.beginPath(); ctx.arc(560, 262, 130, 0, Math.PI * 2); ctx.fill();
+      // silhouette de flamme chaude
+      ctx.fillStyle = '#fff7ed';
+      ctx.beginPath(); ctx.moveTo(560, 306); ctx.bezierCurveTo(524, 300, 528, 258, 552, 234);
+      ctx.bezierCurveTo(556, 254, 566, 246, 568, 222); ctx.bezierCurveTo(598, 254, 600, 294, 560, 306); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.ellipse(560, 280, 12, 22, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde68a'; ctx.font = '800 13px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('FOYER (chaud)', 560, 342);
+      // petite silhouette de personne tiède
+      ctx.fillStyle = 'rgba(251,146,60,.55)';
+      ctx.beginPath(); ctx.ellipse(250, 268, 24, 52, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fdba74'; ctx.beginPath(); ctx.arc(250, 206, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(253,186,116,.85)'; ctx.font = '700 11px "Segoe UI", sans-serif';
+      ctx.fillText('personne', 250, 336);
+      // légende caméra
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Caméra thermique — rayonnement infrarouge (fausses couleurs)', 24, 32);
+    } else if(white){
+      // cône de lumière visible diffusé par la fumée
+      var gw = ctx.createLinearGradient(60, 330, 600, 180);
+      gw.addColorStop(0, 'rgba(255,251,210,.55)'); gw.addColorStop(1, 'rgba(255,251,210,0)');
+      ctx.fillStyle = gw;
+      ctx.beginPath(); ctx.moveTo(50, 340); ctx.lineTo(640, 80); ctx.lineTo(640, 330); ctx.closePath(); ctx.fill();
+      // fumée éclairée
+      for(i = 0; i < 6; i++){
+        var fx = 200 + i * 78, fy = 215 - (i % 2) * 44;
+        var gf = ctx.createRadialGradient(fx, fy, 5, fx, fy, 80);
+        gf.addColorStop(0, 'rgba(226,232,240,.42)'); gf.addColorStop(1, 'rgba(226,232,240,0)');
+        ctx.fillStyle = gf; ctx.beginPath(); ctx.arc(fx, fy, 80, 0, Math.PI * 2); ctx.fill();
+      }
+      drawLamp(ctx, 48, 340, true, '#fef3c7');
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Lampe blanche — lumière visible diffusée par la fumée : le foyer reste caché', 24, 32);
+    } else if(uv){
+      // signature fluorescente : le panneau SORTIE brille déjà ; ajouter traces au sol
+      ctx.save();
+      ctx.strokeStyle = '#d9f99d'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]);
+      ctx.beginPath(); ctx.moveTo(300, 330); ctx.lineTo(470, 330); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      ctx.fillStyle = '#c4b5fd'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Lampe ultraviolette — seuls les marquages fluorescents brillent', 24, 32);
+      ctx.fillStyle = 'rgba(196,181,253,.85)'; ctx.font = '600 11px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('marquage de sécurité', 385, 352);
+    } else {
+      ctx.fillStyle = 'rgba(226,232,240,.85)'; ctx.font = '600 14px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Choisissez un outil pour observer le local enfumé.', W5 / 2, H5 / 2);
+      ctx.fillStyle = 'rgba(226,232,240,.6)';
+      ctx.beginPath(); ctx.arc(560, 262, 30, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function l5Update(){
+    var n = 0;
+    ['blanche', 'uv', 'thermique'].forEach(function(t){ if(L5.tested[t]) n++; });
+    var active = L5.pred !== null && !L5.solved;
+    $$('.tool5').forEach(function(b){
+      var t = b.getAttribute('data-tool');
+      b.disabled = !active;
+      setPressed(b, L5.tool === t);
+    });
+    $('#btnVal5').disabled = !(active && n === 3 && L5.tool);
+    if(!L5.solved && L5.pred !== null){
+      $('#l5State').textContent = (L5.tool ? ({
+        blanche:'Lampe blanche : la lumière visible est diffusée par la fumée, le foyer n’apparaît pas.',
+        uv:'Lampe UV : le marquage fluorescent brille, mais le foyer reste invisible.',
+        thermique:'Caméra thermique : le foyer apparaît nettement à travers la fumée.'
+      })[L5.tool] : 'Choisissez un outil pour observer.') + ' Outils essayés : ' + n + '/3.';
+    }
+  }
+  $('#pred5Opts').addEventListener('click', function(ev){
+    var b = ev.target.closest('.opt');
+    if(!b || L5.pred !== null) return;
+    L5.pred = b.getAttribute('data-val');
+    b.classList.add('sel');
+    $$('#pred5Opts .opt').forEach(function(x){ x.disabled = true; });
+    var labels = { thermique:'la caméra thermique (infrarouge)', blanche:'la lampe blanche (visible)', uv:'la lampe ultraviolette' };
+    fb($('#fbPred5'), 'hint', '<span class="mark">→</span>Prédiction enregistrée : ' + labels[L5.pred] + '. Essayez les trois outils, puis validez celui qui localise le foyer.');
+    l5Update();
+  });
+  $$('.tool5').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(L5.pred === null || L5.solved) return;
+      L5.tool = b.getAttribute('data-tool');
+      L5.tested[L5.tool] = true;
+      drawL5(); l5Update();
+    });
+  });
+  $('#btnVal5').addEventListener('click', function(){
+    if(L5.solved || L5.pred === null) return;
+    var el = $('#fbL5');
+    if(L5.tool === 'thermique'){
+      L5.solved = true; S.done[5] = true;
+      var okP = L5.pred === 'thermique';
+      $('#l5State').className = 'state-line hit';
+      $('#l5State').textContent = 'Foyer localisé : la caméra thermique détecte le rayonnement infrarouge émis par le foyer à travers la fumée.';
+      fb(el, 'ok', '<span class="mark">✓</span>La <strong>caméra thermique</strong> détecte le rayonnement infrarouge (invisible) émis par le foyer : la fumée le laisse passer et l’image en fausses couleurs le révèle. Votre prédiction est ' + (okP ? 'confirmée' : 'contredite') + '. La lampe blanche n’éclaire que la fumée (diffusion) ; la lampe UV révèle les marquages fluorescents (sécurité) mais pas le foyer.');
+      drawL5(); l5Update();
+      markDone(5);
+    } else if(L5.tool === 'blanche'){
+      fb(el, 'ko', '<span class="mark">✗</span>Avec la lampe blanche, la lumière visible est diffusée par la fumée : on voit la fumée éclairée, pas le foyer derrière.');
+    } else {
+      fb(el, 'ko', '<span class="mark">✗</span>Avec la lampe UV, on révèle le marquage fluorescent de sécurité, mais le foyer reste invisible : les UV ne permettent pas de voir à travers la fumée.');
+    }
+  });
+
+  /* ============================================================
+     MÉMO + FIN
+     ============================================================ */
+  $$('#stmtGrid .vf').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(S.memoDone) return;
+      var stmt = btn.closest('.stmt');
+      $$('.vf', stmt).forEach(function(b){ setPressed(b, b === btn); });
+      stmt.classList.remove('ok', 'ko');
+    });
+  });
+  $('#btnMemo').addEventListener('click', function(){
+    if(S.memoDone) return;
+    var allPicked = true, allOk = true;
+    $$('#stmtGrid .stmt').forEach(function(stmt){
+      var picked = $('.vf[aria-pressed="true"]', stmt);
+      stmt.classList.remove('ok', 'ko');
+      if(!picked){ allPicked = false; return; }
+      if(picked.getAttribute('data-v') === stmt.getAttribute('data-ans')) stmt.classList.add('ok');
+      else { stmt.classList.add('ko'); allOk = false; }
+    });
+    var el = $('#fbMemo');
+    if(!allPicked){
+      fb(el, 'hint', '<span class="mark">→</span>Certaines affirmations n’ont pas de réponse : choisissez Vrai ou Faux pour chacune.');
+      return;
+    }
+    if(!allOk){
+      fb(el, 'ko', '<span class="mark">✗</span>Certaines réponses sont à revoir : pensez à la ligne droite, à i = r, au rôle d’un filtre et aux infrarouges.');
+      return;
+    }
+    S.memoDone = true;
+    fb(el, 'ok', '<span class="mark">✓</span>Mémo exact : la mission est terminée !');
+    $('#btnMemo').disabled = true;
+    $$('#stmtGrid .vf').forEach(function(b){ b.disabled = true; });
+    $('#st6').className = 'status done'; $('#st6').textContent = 'Terminé';
+    $('#finalBox').classList.remove('hidden');
+    $('#progText').textContent = 'Mission terminée : 5 niveaux + mémo validés';
+    $('#finalBox').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+  $('#btnReset').addEventListener('click', function(){ window.location.reload(); });
+
+  // Init
+  drawL1(); l1UpdateRead();
+  drawL2(); l2Update();
+  drawL3Scene(); l3Update();
+  drawRgb(); drawVest();
+  drawL5();
+  updateProgress();
+})();
+</script>
+</body>
+</html>

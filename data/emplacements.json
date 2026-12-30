@@ -5,7 +5,7 @@
   "titre": "Simulations à venir",
   "intro": "Ces espaces réservent la place de simulations en préparation pour les chapitres du programme 2026-2027. Ils ne sont pas encore jouables : ils seront activés au fur et à mesure de leur publication.",
   "note": "Les rattachements aux programmes et aux groupements sont indicatifs et peuvent évoluer. La 1re Bac Pro est en préparation ; les sciences de 2nde Bac Pro ne sont pas encore référencées. Pour le CAP, la géométrie et les calculs commerciaux ne figurent pas dans ces emplacements : leur rattachement dépend du groupement de spécialité et reste à confirmer. Aucune date de publication n'est annoncée.",
-  "total": 36,
+  "total": 31,
   "classes": [
     {
       "code": "1CAP",
@@ -295,7 +295,7 @@
       "code": "2CAP",
       "libelle": "CAP 2e année",
       "statut": "publiee",
-      "total": 12,
+      "total": 7,
       "matieres": [
         {
           "id": "2cap-ma",
@@ -416,74 +416,8 @@
           "id": "2cap-sc",
           "code": "Sc",
           "libelle": "Sciences",
-          "total": 8,
+          "total": 3,
           "emplacements": [
-            {
-              "id": "2cap-sc-mecanique",
-              "classe": "2CAP",
-              "matiere": "Sc",
-              "chapitre": "Mécanique",
-              "titre": "Mécanique — mouvement et forces",
-              "theme": "Mécanique",
-              "objectif": "Décrire un mouvement et exploiter les relations entre force, masse et mouvement.",
-              "modules_bo": [
-                "Mécanique : comment décrire le mouvement ?"
-              ],
-              "capacites": [
-                "Délimiter un système et choisir un référentiel adapté.",
-                "Reconnaître un état de repos ou de mouvement d’un objet par rapport à un autre objet.",
-                "Différencier trajectoire rectiligne, circulaire et quelconque pour un point donné d’un objet.",
-                "Identifier la nature d’un mouvement à partir d’un enregistrement.",
-                "Déterminer expérimentalement une vitesse moyenne dans le cas d’un mouvement rectiligne.",
-                "Utiliser la relation entre vitesse moyenne, distance parcourue et durée.",
-                "Faire l’inventaire des actions mécaniques qui s’exercent sur un solide.",
-                "Représenter et caractériser une action mécanique par une force.",
-                "Vérifier expérimentalement les conditions d’équilibre d’un solide soumis à deux forces.",
-                "Mesurer la valeur du poids d’un corps."
-              ],
-              "connaissances": [
-                "Savoir qu’un mouvement ne peut être défini que dans un référentiel choisi.",
-                "Connaître l’existence de mouvements de natures différentes : mouvement uniforme et mouvement uniformément varié (accéléré ou ralenti).",
-                "Connaître la relation entre vitesse moyenne, distance parcourue et durée.",
-                "Savoir qu’une action mécanique se modélise par une force.",
-                "Connaître les caractéristiques d’une force (droite d’action, sens et valeur en newton).",
-                "Connaître les caractéristiques du poids d’un corps (vertical, du haut vers le bas et valeur en newton).",
-                "Connaître et utiliser la relation entre le poids et la masse."
-              ],
-              "chapitre_publie": false,
-              "ordre": 1
-            },
-            {
-              "id": "2cap-sc-chimie",
-              "classe": "2CAP",
-              "matiere": "Sc",
-              "chapitre": "Chimie",
-              "titre": "Chimie — caractériser une solution",
-              "theme": "Chimie",
-              "objectif": "Caractériser une solution (soluté, solvant, concentration) et exploiter des mesures simples.",
-              "modules_bo": [
-                "Chimie : comment caractériser une solution ?"
-              ],
-              "capacites": [
-                "Identifier expérimentalement des espèces chimiques en solution aqueuse.",
-                "Associer les éléments à leur symbole à l’aide de la classification périodique.",
-                "Interpréter une formule chimique en termes atomiques.",
-                "Construire un modèle moléculaire à partir d’une formule chimique simple.",
-                "Reconnaître et nommer le matériel et la verrerie de laboratoire employés lors des manipulations.",
-                "Reconnaître expérimentalement le caractère acide, basique ou neutre d’une solution.",
-                "Mesurer un pH.",
-                "Réaliser expérimentalement une dilution.",
-                "Préparer une solution de concentration massique donnée, par dissolution."
-              ],
-              "connaissances": [
-                "Connaître la différence entre ion, molécule et atome.",
-                "Savoir qu’une solution acide a un pH inférieur à 7 et qu’une solution basique a un pH supérieur à 7.",
-                "Connaître les effets de la dilution sur la valeur du pH.",
-                "Connaître la notion de concentration massique d’un soluté (en g/L)."
-              ],
-              "chapitre_publie": false,
-              "ordre": 2
-            },
             {
               "id": "2cap-sc-electricite",
               "classe": "2CAP",
@@ -551,96 +485,6 @@
               ],
               "chapitre_publie": false,
               "ordre": 4
-            },
-            {
-              "id": "2cap-sc-thermique",
-              "classe": "2CAP",
-              "matiere": "Sc",
-              "chapitre": "Thermique",
-              "titre": "Thermique — température et transferts",
-              "theme": "Thermique",
-              "objectif": "Caractériser les échanges thermiques et exploiter une mesure de température.",
-              "modules_bo": [
-                "Thermique : comment caractériser les échanges d’énergie sous forme thermique ?"
-              ],
-              "capacites": [
-                "Mesurer des températures.",
-                "Utiliser un capteur de température.",
-                "Vérifier expérimentalement que deux corps en contact évoluent vers un état d’équilibre thermique.",
-                "Étudier expérimentalement l’évolution de la température d’un corps pur puis celle d’un mélange au cours de différents types de changements d’état."
-              ],
-              "connaissances": [
-                "Connaître les échelles de température : Celsius et Kelvin.",
-                "Connaître différents types de thermomètres.",
-                "Savoir que l’élévation (diminution) de température d’un corps nécessite un apport (une perte) d’énergie.",
-                "Savoir que la chaleur est un mode de transfert d’énergie (transfert thermique) entre deux corps de températures différentes.",
-                "Savoir qu’un changement d’état nécessite un transfert thermique sous forme de chaleur."
-              ],
-              "chapitre_publie": false,
-              "ordre": 5
-            },
-            {
-              "id": "2cap-sc-acoustique",
-              "classe": "2CAP",
-              "matiere": "Sc",
-              "chapitre": "Acoustique",
-              "titre": "Acoustique — signal sonore et alarme",
-              "theme": "Acoustique",
-              "objectif": "Caractériser un signal sonore et exploiter sa propagation dans une situation d’alarme.",
-              "modules_bo": [
-                "Acoustique : comment caractériser et exploiter un signal sonore ?"
-              ],
-              "capacites": [
-                "Déterminer la période ou la fréquence d’un son pur.",
-                "Caractériser un son par sa fréquence et son niveau d’intensité acoustique.",
-                "Mesurer le niveau d’intensité acoustique.",
-                "Exploiter une échelle de niveau d’intensité acoustique.",
-                "Produire et classer des sons du plus grave au plus aigu.",
-                "Comparer expérimentalement les atténuations phoniques de différents milieux traversés.",
-                "Mettre en œuvre des émetteurs et des capteurs piézoélectriques.",
-                "Mettre en œuvre une chaine de transmission d’informations par canal sonore."
-              ],
-              "connaissances": [
-                "Savoir qu’un son se caractérise par sa fréquence et son niveau d’intensité exprimé en décibels.",
-                "Connaître le seuil de dangerosité et de douleur pour l’oreille humaine (l’échelle de niveau d’intensité acoustique étant fournie).",
-                "Savoir que les isolants phoniques sont des matériaux qui absorbent une grande partie de l’énergie véhiculée par les signaux sonores.",
-                "Savoir que la transmission du son nécessite un émetteur, un milieu de propagation et un récepteur."
-              ],
-              "chapitre_publie": false,
-              "ordre": 6
-            },
-            {
-              "id": "2cap-sc-optique",
-              "classe": "2CAP",
-              "matiere": "Sc",
-              "chapitre": "Optique",
-              "titre": "Optique — signal lumineux",
-              "theme": "Optique",
-              "objectif": "Caractériser un signal lumineux et exploiter sa propagation.",
-              "modules_bo": [
-                "Optique : comment caractériser un signal lumineux ?"
-              ],
-              "capacites": [
-                "Vérifier expérimentalement la loi de la réflexion de la lumière.",
-                "Mettre en évidence expérimentalement le phénomène de réfraction de la lumière.",
-                "Mesurer un angle d’incidence et un angle de réfraction.",
-                "Relier qualitativement l’angle de réfraction à l’indice de réfraction d’un milieu transparent.",
-                "Décomposer expérimentalement la lumière blanche.",
-                "Réaliser le spectre de la lumière visible.",
-                "Réaliser expérimentalement une synthèse additive des couleurs."
-              ],
-              "connaissances": [
-                "Connaître la loi de la réflexion de la lumière.",
-                "Savoir tracer un rayon incident, un rayon réfléchi et un rayon réfracté.",
-                "Savoir que la valeur de l’angle de réfraction dépend de l’indice du milieu.",
-                "Savoir que la lumière blanche est constituée de rayonnements de différentes couleurs.",
-                "Savoir que la lumière blanche est composée de rayonnements visibles et d’autres invisibles à l’œil nu.",
-                "Connaître l’existence des rayonnements infrarouges et ultraviolets.",
-                "Connaître les effets sur la santé d’une exposition excessive aux rayonnements infrarouges et ultraviolets.",
-                "Savoir que trois lumières colorées (rouge/vert/bleu) suffisent pour créer toutes les couleurs."
-              ],
-              "chapitre_publie": false,
-              "ordre": 7
             },
             {
               "id": "2cap-sc-alarme-feu",

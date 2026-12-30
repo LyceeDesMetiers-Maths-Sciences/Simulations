@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voir la chaleur — matière, vues thermiques et thermomètres</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f4f0e4; --card:#fffdf6; --card2:#faf6ea; --ink:#1b2538; --ink2:#4c566c;
+  --accent:#b45309; --accent-d:#7c3a06; --red:#c2212f; --green:#0d7348; --amber:#d18a05;
+  --blue:#1d4ed8; --cold:#1d64ad; --line:#cfc6b2; --line-strong:#1b2538;
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(27,37,56,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(27,37,56,.045) 1px,transparent 1px);
+  background-size:28px 28px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(10px,2.5vw,28px) 56px}
+header.top{margin-bottom:16px}
+.kicker{font-family:var(--mono);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-d);margin:0 0 4px}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+.lede{max-width:820px;color:var(--ink2);margin:0 0 10px;font-size:1rem}
+.bo-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card)}
+.tag.cap{border-color:var(--accent);color:var(--accent-d);background:#fdeede}
+.tag.sec{border-color:var(--cold);color:#123c73;background:#e8f1fb}
+.tag.ouv{border-color:#6b21a8;color:#581c87;background:#f3e8ff;border-style:dashed}
+.hud{
+  position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+  justify-content:space-between;background:rgba(255,253,246,.94);backdrop-filter:blur(4px);
+  border:2px solid var(--line-strong);border-radius:12px;padding:8px 12px;margin:0 0 16px;
+  box-shadow:0 4px 0 rgba(27,37,56,.12);
+}
+.hud-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.hudStep{
+  display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 9px;
+  border-radius:999px;border:1.5px solid var(--line);color:var(--ink2);background:#fff;
+}
+.hudStep .num{display:inline-flex;width:19px;height:19px;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.7rem}
+.hudStep.current{border-color:var(--accent);background:#fff3df;color:var(--accent-d)}
+.hudStep.current .num{background:var(--accent)}
+.hudStep.done{border-color:var(--green);background:#e7f5ee;color:#0a5636}
+.hudStep.done .num{background:var(--green)}
+.hudScore{font-family:var(--mono);font-weight:700;font-size:.86rem;white-space:nowrap}
+#stars{color:var(--amber);letter-spacing:2px}
+.panel{
+  background:var(--card);border:2px solid var(--line-strong);border-radius:16px;
+  padding:clamp(12px,2.4vw,22px);margin:0 0 20px;box-shadow:0 6px 0 rgba(27,37,56,.12);
+  scroll-margin-top:86px;
+}
+.panel.locked{background:repeating-linear-gradient(135deg,#f7f2e6,#f7f2e6 12px,#f1ebdb 12px,#f1ebdb 24px);border-style:dashed}
+.panel.locked .panel-body{display:none}
+.panel:not(.locked) .locknote{display:none}
+.locknote{display:flex;gap:10px;align-items:center;color:var(--ink2);font-weight:600;padding:6px 2px}
+.locknote .ico{font-size:1.4rem}
+.panel-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px;justify-content:space-between;margin-bottom:10px}
+.panel-head h2{font-family:var(--disp);font-size:clamp(1.25rem,2.6vw,1.7rem);margin:0;line-height:1.15}
+.panel-head .step-k{font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d);margin:0 0 2px}
+.panel-head p{margin:2px 0 0;color:var(--ink2);font-size:.92rem;max-width:780px}
+.bo-note{
+  border-left:4px solid var(--accent);background:#fdf5e8;border-radius:0 10px 10px 0;
+  padding:8px 12px;font-size:.86rem;margin:8px 0 12px;color:#3a3226;
+}
+.bo-note strong{color:var(--accent-d)}
+.model-note{border-left-color:#6b21a8;background:#f7f0fc;color:#3b2350}
+.model-note strong{color:#581c87}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;align-items:start}
+.layout.wide{grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.card h3{font-family:var(--disp);font-size:1rem;margin:0 0 8px}
+.card p{margin:0 0 6px;font-size:.88rem;color:var(--ink2)}
+.card p:last-child{margin-bottom:0}
+canvas{display:block;width:100%;height:auto;border:2px solid var(--line-strong);border-radius:12px;background:#e9e4d6;touch-action:manipulation}
+canvas:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.caption{font-size:.82rem;color:var(--ink2);margin:6px 2px 0}
+.btn{
+  font-family:var(--body);font-size:.86rem;font-weight:700;color:var(--ink);
+  background:#fff;border:2px solid var(--line-strong);border-radius:10px;
+  padding:8px 11px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  justify-content:center;text-align:center;line-height:1.2;
+}
+.btn:hover:not(:disabled){background:#fff3df}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:focus-visible,.predBtn:focus-visible,.vf:focus-visible,.chip:focus-visible,.stateTab:focus-visible,.viewTab:focus-visible,.sit:focus-visible,.qSensor:focus-visible,.predOpt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent-d);color:#fffdf6}
+.btn.primary:hover:not(:disabled){background:#9a4607}
+.btn.dark{background:var(--ink);color:#fffdf6;border-color:var(--ink)}
+.btn.dark:hover:not(:disabled){background:#2b3850}
+.btn.small{font-size:.78rem;padding:6px 9px;min-height:34px}
+.btn[aria-pressed="true"]{background:#e7f5ee;border-color:var(--green);color:#0a5636}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.tight{gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg-btn{
+  font-family:var(--body);font-size:.84rem;font-weight:700;border:2px solid var(--line-strong);
+  background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:38px;
+}
+.seg-btn[aria-pressed="true"]{background:var(--ink);color:#fffdf6}
+.seg-btn:disabled{opacity:.45;cursor:not-allowed}
+.seg-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pred-zone{border:2px dashed var(--accent);border-radius:12px;padding:10px 12px;background:#fffaf1}
+.pred-zone.done{border-style:solid;background:#f6fbf8}
+.pred-title{font-weight:800;font-size:.9rem;margin:0 0 6px;display:flex;gap:6px;align-items:flex-start}
+.pred-title .q{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.76rem;flex:none}
+.predOpts{display:flex;flex-direction:column;gap:6px}
+.predBtn{
+  text-align:left;font-family:var(--body);font-size:.84rem;line-height:1.3;font-weight:600;
+  background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;color:var(--ink);
+  display:flex;gap:8px;align-items:flex-start;min-height:40px;
+}
+.predBtn .l{font-family:var(--mono);font-weight:700;color:var(--accent-d);flex:none}
+.predBtn:hover:not(:disabled){border-color:var(--accent);background:#fff6e8}
+.predBtn[aria-pressed="true"]{border-color:var(--accent);background:#fdeede;box-shadow:inset 0 0 0 1px var(--accent)}
+.predBtn:disabled{cursor:default;opacity:.75}
+.predBtn[aria-pressed="true"]:disabled{opacity:1}
+.fb{font-size:.86rem;font-weight:600;border-radius:9px;padding:8px 10px;margin-top:8px;border-left:4px solid var(--line);background:#f7f4ec;color:var(--ink2);min-height:1.2em}
+.fb:empty{display:none}
+.fb.ok{border-left-color:var(--green);background:#e9f7ef;color:#0a5636}
+.fb.ko{border-left-color:var(--red);background:#fdeeee;color:#8d1520}
+.fb.info{border-left-color:var(--blue);background:#edf3fd;color:#173f8a}
+.readout{font-family:var(--mono);font-weight:700}
+.big{font-size:1.5rem;line-height:1.1;color:var(--ink)}
+.sub{font-size:.78rem;color:var(--ink2);font-weight:600}
+.metric{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+.metric .lab{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.metric .val{font-family:var(--mono);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 9px;border:1.5px solid var(--line);background:#fff;color:var(--ink2)}
+.badge.done{border-color:var(--green);background:#e7f5ee;color:#0a5636}
+.goal{font-size:.85rem;font-weight:700;background:#fff3df;border:1.5px solid var(--accent);border-radius:9px;padding:7px 9px;color:#5c2c05}
+.goal.done{background:#e7f5ee;border-color:var(--green);color:#0a5636}
+.legend-scale{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--ink2);font-weight:600;margin-top:6px}
+.legend-scale .bar{flex:1;height:10px;border-radius:999px;border:1px solid var(--line-strong)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Banc des thermomètres */
+.sensor-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}
+.thermCard{border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:9px 10px;transition:border-color .15s,box-shadow .15s}
+.thermCard.hl{border-color:var(--accent);box-shadow:0 0 0 2px #f6c98b}
+.thermCard h4{margin:0 0 3px;font-size:.86rem;font-family:var(--disp);display:flex;gap:6px;align-items:center}
+.thermCard .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.72rem;flex:none}
+.thermCard .kind{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-d);margin-bottom:3px}
+.thermCard p{font-size:.8rem;margin:0 0 5px;color:var(--ink2)}
+.thermCard .reading{font-family:var(--mono);font-size:.84rem;font-weight:700;color:var(--ink);background:#f6f2e6;border-radius:6px;padding:3px 6px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--body);font-size:.78rem;font-weight:700;border:1.5px solid var(--line-strong);background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer;min-height:34px;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent-d)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.sit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:8px 0}
+.sit{
+  text-align:left;font-family:var(--body);font-size:.83rem;line-height:1.3;font-weight:600;
+  border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;cursor:pointer;color:var(--ink);min-height:56px;
+}
+.sit strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-d);margin-bottom:2px}
+.sit[aria-pressed="true"]{border-color:var(--accent);background:#fff3df;box-shadow:inset 0 0 0 1px var(--accent)}
+.sit.ok{border-color:var(--green);background:#e9f7ef;cursor:default}
+.sit.ok::after{content:" ✓";color:var(--green);font-weight:800}
+.sit:disabled{opacity:.85}
+.qSensors{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.qSensor{font-family:var(--body);font-size:.78rem;font-weight:700;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:6px 9px;cursor:pointer;color:var(--ink);min-height:36px}
+.qSensor[aria-pressed="true"]{background:var(--ink);color:#fff}
+.qSensor:disabled{opacity:.45;cursor:not-allowed}
+.ext-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 0}
+.ext-list li{font-size:.78rem;font-weight:600;background:#f7f0fc;border:1px solid #c4a6e0;color:#3b2350;border-radius:999px;padding:3px 9px}
+/* Mémo */
+.stmt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;margin-bottom:8px}
+.stmt .txt{flex:1 1 260px;font-size:.88rem;font-weight:600}
+.stmt .vfrow{display:flex;gap:6px}
+.vf{font-family:var(--body);font-size:.8rem;font-weight:800;border:2px solid var(--line-strong);border-radius:8px;background:#fff;padding:6px 12px;min-width:68px;min-height:36px;cursor:pointer;color:var(--ink)}
+.vf[aria-pressed="true"]{background:var(--ink);color:#fff}
+.stmt.ko{border-color:var(--red);background:#fdf1f1}
+.stmt.ok{border-color:var(--green);background:#f0faf4}
+.stmt .mark{font-weight:800;font-size:.8rem;min-width:26px;text-align:center}
+.final{display:none;margin-top:14px;border:2px solid var(--green);border-radius:14px;background:#eef9f2;padding:14px}
+.final.show{display:block}
+.final h3{font-family:var(--disp);margin:0 0 6px;color:#0a5636;font-size:1.2rem}
+.final ul{margin:6px 0 10px;padding-left:20px;font-size:.88rem;color:#173a29}
+.final li{margin-bottom:4px}
+.hint{font-size:.78rem;color:var(--ink2);margin:4px 0 0}
+.small-note{font-size:.76rem;color:var(--ink2);margin:6px 0 0}
+@media (max-width:900px){
+  .layout,.layout.wide{grid-template-columns:minmax(0,1fr)}
+  .hud{position:static}
+}
+@media (max-width:620px){
+  .wrap{padding:10px 8px 40px}
+  .panel{padding:12px 10px;border-radius:13px}
+  .hudStep{font-size:.72rem;padding:3px 7px}
+  .hudStep .lab{display:none}
+  .btn{padding:7px 9px;font-size:.82rem}
+  .metric{min-width:0}
+  .stmt .txt{flex-basis:100%}
+  .predBtn{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">CAP · Seconde pro · Première pro — sciences physiques et chimiques</p>
+    <h1>Voir la chaleur</h1>
+    <p class="lede">Trois vues pour comprendre la matière qui chauffe (thermique en niveaux de gris, thermique en fausses couleurs, modèle atomique), un banc pour comprendre le rayonnement dans le vide, puis sept thermomètres à comparer. On prédit avant d’agir, on règle, on observe, on confronte.</p>
+    <div class="bo-tags">
+      <span class="tag cap">CAP : équilibre, °C/K, types de thermomètres</span>
+      <span class="tag sec">Seconde pro : principes des thermomètres</span>
+      <span class="tag ouv">Première pro : 3 modes de transfert, dilatation (groupements)</span>
+      <span class="tag ouv">Modèle atomique : illustratif (cycle 4)</span>
+    </div>
+  </header>
+
+  <nav class="hud" aria-label="Progression de la séance">
+    <ol class="hud-steps" id="hudSteps">
+      <li class="hudStep current" data-step="1"><span class="num">1</span><span class="lab">Matière &amp; vues</span></li>
+      <li class="hudStep" data-step="2"><span class="num">2</span><span class="lab">Rayonnement</span></li>
+      <li class="hudStep" data-step="3"><span class="num">3</span><span class="lab">Thermomètres</span></li>
+      <li class="hudStep" data-step="4"><span class="num">4</span><span class="lab">Mémo</span></li>
+    </ol>
+    <div class="hudScore"><span id="stars" aria-hidden="true">★☆☆☆</span> <span id="progText">étape 1 sur 4</span></div>
+  </nav>
+  <div class="sr-only" id="srLive" role="status" aria-live="polite"></div>
+
+  <!-- ================= ÉTAPE 1 ================= -->
+  <section class="panel" id="panel1" aria-labelledby="h-panel1">
+    <div class="panel-head">
+      <div>
+        <p class="step-k">Étape 1 sur 4</p>
+        <h2 id="h-panel1">La matière sous trois vues</h2>
+        <p>Choisis un état de la matière et une vue, puis fais avancer le temps : la chaleur se propage-t-elle de la même façon dans un solide, un liquide et un gaz ?</p>
+      </div>
+      <div class="badges" id="m1Badges" role="group" aria-label="Objectifs des trois états">
+        <span class="badge" data-m1badge="solid">Solide ○</span>
+        <span class="badge" data-m1badge="liquid">Liquide ○</span>
+        <span class="badge" data-m1badge="gas">Gaz ○</span>
+      </div>
+    </div>
+
+    <div class="bo-note">
+      <strong>Attendus (CAP / cycle 4) :</strong> la chaleur est un transfert d’énergie du corps chaud vers le corps froid ; la température se mesure en °C ou en K. <strong>Modèle atomique :</strong> les atomes et les vitesses sont une <em>image illustrative</em> (cycle 4) : ils expliquent l’observation mais ne constituent pas un attendu évaluable au CAP.
+    </div>
+    <div class="bo-note model-note">
+      <strong>Comment le modèle est construit :</strong> solide = vibration des atomes sur place et diffusion de l’agitation de proche en proche ; liquide = écoulement calculé à partir de la flottabilité (le liquide chaud, moins dense, monte) ; gaz = particules qui se déplacent, se choquent et échangent de l’énergie avec les parois. La carte thermique du gaz est déduite de l’énergie des particules, sans dessin décoratif.
+    </div>
+
+    <div class="layout">
+      <div class="stack">
+        <canvas id="cv1" width="760" height="440" tabindex="0" role="img" aria-label="Vue thermique interactive de la matière" aria-describedby="cv1Aide cv1Legende"></canvas>
+        <p class="caption" id="cv1Legende">Vue thermique en niveaux de gris — froid sombre, chaud clair.</p>
+        <p class="caption" id="cv1Aide"><strong>Clavier :</strong> flèches pour déplacer la sonde (cercle pointillé) et lire la température locale ; les boutons de droite font avancer le temps.</p>
+        <div class="legend-scale" aria-hidden="true">
+          <span>20 °C</span>
+          <span class="bar" id="m1Scale"></span>
+          <span>80 °C</span>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="pred-zone" id="predZone1">
+          <p class="pred-title"><span class="q">?</span>Prédiction obligatoire : dans un solide chauffé à une extrémité, que font les atomes ?</p>
+          <div class="predOpts" id="pred1Opts">
+            <button type="button" class="predBtn" data-val="bloc" aria-pressed="false"><span class="l">A</span><span>Ils se déplacent en bloc vers l’extrémité froide pour y porter la chaleur.</span></button>
+            <button type="button" class="predBtn" data-val="vibration" aria-pressed="false"><span class="l">B</span><span>Ils restent à leur place et vibrent davantage ; l’agitation se transmet de proche en proche.</span></button>
+            <button type="button" class="predBtn" data-val="vide" aria-pressed="false"><span class="l">C</span><span>La chaleur saute directement d’un atome à l’autre sans les faire vibrer.</span></button>
+          </div>
+          <div class="fb" id="fbPred1" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>1. État de la matière</h3>
+          <div class="seg" id="stateTabs" role="group" aria-label="Choisir un état de la matière">
+            <button type="button" class="seg-btn stateTab" data-state="solid" aria-pressed="true" data-lp="1" disabled>Solide</button>
+            <button type="button" class="seg-btn stateTab" data-state="liquid" aria-pressed="false" data-lp="1" disabled>Liquide</button>
+            <button type="button" class="seg-btn stateTab" data-state="gas" aria-pressed="false" data-lp="1" disabled>Gaz</button>
+          </div>
+          <h3 style="margin-top:12px">2. Vue</h3>
+          <div class="seg" id="viewTabs" role="group" aria-label="Choisir une vue">
+            <button type="button" class="seg-btn viewTab" data-view="gray" aria-pressed="true" data-lp="1" disabled>Thermique grise</button>
+            <button type="button" class="seg-btn viewTab" data-view="color" aria-pressed="false" data-lp="1" disabled>Thermique fausses couleurs</button>
+            <button type="button" class="seg-btn viewTab" data-view="atomic" aria-pressed="false" data-lp="1" disabled>Atomique (modèle)</button>
+          </div>
+          <p class="hint" id="viewHint">Les deux vues thermiques montrent la même grandeur (la température) avec deux palettes ; la vue atomique montre le modèle qui produit cette carte.</p>
+        </div>
+
+        <div class="card">
+          <h3>Objectif et mesures</h3>
+          <div class="badges" id="m1Badges2" style="margin-bottom:8px">
+            <span class="badge" data-m1badge="solid">Solide ○</span>
+            <span class="badge" data-m1badge="liquid">Liquide ○</span>
+            <span class="badge" data-m1badge="gas">Gaz ○</span>
+          </div>
+          <p class="goal" id="m1Goal">Objectif : le capteur au centre de la barre atteint 45 °C.</p>
+          <div class="metrics" style="margin-top:8px">
+            <div class="metric"><span class="lab" id="m1SensorLabel">Capteur au centre</span><span class="val" id="m1SensorVal">23,0 °C</span></div>
+            <div class="metric"><span class="lab">Temps simulé</span><span class="val" id="m1Time">0,0 s</span></div>
+            <div class="metric"><span class="lab">Sonde locale</span><span class="val" id="m1Probe">—</span></div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn primary" id="btnPlay1" data-lp="1" disabled>▶ Lecture</button>
+            <button type="button" class="btn" id="btnStep1" data-lp="1" disabled>⏩ Avancer 2 s</button>
+            <button type="button" class="btn" id="btnReset1" data-lp="1" disabled>↺ Réinitialiser</button>
+          </div>
+          <div class="fb" id="fb1" role="status" aria-live="polite"></div>
+          <p class="small-note" id="m1Status">Prédiction en attente : les commandes sont verrouillées.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÉTAPE 2 ================= -->
+  <section class="panel locked" id="panel2" aria-labelledby="h-panel2" aria-disabled="true">
+    <div class="locknote"><span class="ico" aria-hidden="true">🔒</span><span>Étape 2 verrouillée : termine les trois états de l’étape 1 (solide, liquide, gaz) pour ouvrir le rayonnement.</span></div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <div>
+          <p class="step-k">Étape 2 sur 4</p>
+          <h2 id="h-panel2">Rayonnement : deux plaques dans le vide</h2>
+          <p>Deux plaques sont séparées par du vide. L’une est chaude (80 °C), l’autre froide (20 °C). Que peut-il bien se passer puisqu’il n’y a aucune matière entre elles pour conduire la chaleur ?</p>
+        </div>
+        <span class="badge" id="radBadge">Équilibre non atteint</span>
+      </div>
+
+      <div class="bo-note">
+        <strong>Attendus (Première pro, groupements 1 à 4 ; prolongement Seconde pro) :</strong> un transfert thermique se fait spontanément du corps le plus chaud vers le corps le plus froid ; le rayonnement thermique se propage sans milieu matériel. <strong>En CAP :</strong> on retient surtout qu’un échange thermique s’arrête à l’équilibre, quand les températures sont égales (ici ≈ 50 °C).
+      </div>
+      <div class="bo-note model-note">
+        <strong>Modèle simplifié :</strong> chaque plaque émet un rayonnement infrarouge ; l’échange net dépend de l’écart de température et de la distance (fraction de rayonnement reçue). Quand les plaques atteignent la même température, les échanges s’équilibrent : la température moyenne reste constante (énergie conservée).
+      </div>
+
+      <div class="layout wide">
+        <div class="stack">
+          <canvas id="cv2" width="760" height="330" role="img" aria-label="Deux plaques verticales face à face dans le vide, avec un volet isolant entre elles. La plaque gauche est chaude, la droite froide."></canvas>
+          <p class="caption">Dans le vide, aucun atome ne transporte la chaleur : seuls les rayonnements infrarouges émis par les plaques traversent l’espace (lignes ondulées). Le volet, lui, les bloque.</p>
+        </div>
+
+        <div class="stack">
+          <div class="pred-zone" id="predZone2">
+            <p class="pred-title"><span class="q">?</span>Prédiction : deux plaques à 80 °C et 20 °C séparées par le vide, sans contact. Que prévois-tu ?</p>
+            <div class="predOpts" id="pred2Opts">
+              <button type="button" class="predBtn" data-val="rien" aria-pressed="false"><span class="l">A</span><span>Rien ne se passe : sans matière entre elles, la chaleur ne peut pas passer.</span></button>
+              <button type="button" class="predBtn" data-val="echange" aria-pressed="false"><span class="l">B</span><span>La plaque chaude cède de l’énergie par rayonnement : les deux températures convergent vers une valeur commune.</span></button>
+              <button type="button" class="predBtn" data-val="froid" aria-pressed="false"><span class="l">C</span><span>La plaque froide se refroidit encore et la plaque chaude reste à 80 °C.</span></button>
+            </div>
+            <div class="fb" id="fbPred2" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <h3>Réglages</h3>
+            <div class="row">
+              <button type="button" class="btn" id="btnShutter" data-lp="2" aria-pressed="false" disabled>Ouvrir le volet</button>
+              <button type="button" class="btn small" id="btnNear" data-lp="2" disabled>− Rapprocher</button>
+              <button type="button" class="btn small" id="btnFar" data-lp="2" disabled>+ Éloigner</button>
+            </div>
+            <p class="small-note" id="gapLabel">Distance entre les plaques : moyenne. Volet fermé.</p>
+            <div class="row" style="margin-top:8px">
+              <button type="button" class="btn primary" id="btnPlay2" data-lp="2" disabled>▶ Lecture</button>
+              <button type="button" class="btn" id="btnStep2" data-lp="2" disabled>⏩ Avancer 2 s</button>
+              <button type="button" class="btn" id="btnReset2" data-lp="2" disabled>↺ Réinitialiser</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Mesures</h3>
+            <p class="goal" id="radGoal">Objectif : ouvrir le volet et amener l’écart entre les plaques à 2 °C ou moins.</p>
+            <div class="metrics" style="margin-top:8px">
+              <div class="metric"><span class="lab">Plaque gauche (chaude)</span><span class="val" id="radLeftT">80,0 °C</span></div>
+              <div class="metric"><span class="lab">Plaque droite (froide)</span><span class="val" id="radRightT">20,0 °C</span></div>
+              <div class="metric"><span class="lab">Écart</span><span class="val" id="radDelta">60,0 °C</span></div>
+              <div class="metric"><span class="lab">Température moyenne</span><span class="val" id="radMean">50,0 °C</span></div>
+            </div>
+            <p class="small-note" id="radStatus">Prédiction en attente : les commandes sont verrouillées.</p>
+            <div class="fb" id="fb2" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= ÉTAPE 3 ================= -->
+  <section class="panel locked" id="panel3" aria-labelledby="h-panel3" aria-disabled="true">
+    <div class="locknote"><span class="ico" aria-hidden="true">🔒</span><span>Étape 3 verrouillée : atteins l’équilibre des deux plaques (étape 2) pour ouvrir le banc des thermomètres.</span></div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <div>
+          <p class="step-k">Étape 3 sur 4</p>
+          <h2 id="h-panel3">Le banc des thermomètres</h2>
+          <p>Un bain thermostaté sert de température commune. Change sa température et observe comment sept thermomètres réagissent ; puis associe chaque situation au capteur le plus adapté.</p>
+        </div>
+        <span class="badge" id="quizBadge">Associations : 0/4</span>
+      </div>
+
+      <div class="bo-note">
+        <strong>Attendus (Seconde pro, module Thermique) :</strong> connaître différents types de thermomètres et leur principe de fonctionnement (thermomètre à résistance, Pt100, thermocouple, thermomètres à infrarouge, thermomètre à cristaux liquides) ; échelles Celsius et Kelvin. <strong>CAP :</strong> connaître différents types de thermomètres et les échelles °C/K. Les valeurs affichées (Ω, mV, kg/m³, µm) sont <em>illustratives</em> : aucune formule n’est à mémoriser.
+      </div>
+      <div class="bo-note model-note">
+        <strong>Précision sur les modèles :</strong> les réponses des capteurs sont simplifiées et linéarisées autour de 20 °C. Le thermomètre à cristaux liquides ne donne qu’une indication dans une plage étroite. La barre métallique est dessinée avec un allongement exagéré pour être visible.
+      </div>
+
+      <div class="layout wide">
+        <div class="stack">
+          <canvas id="cv3" width="760" height="440" role="img" aria-label="Banc schématique : un bain thermostaté et sept thermomètres numérotés de 1 à 7 (dilatation liquide, barre métallique, densité, Pt100, thermocouple, infrarouge, cristaux liquides)."></canvas>
+          <p class="caption">Les numéros du dessin correspondent aux fiches ci-dessous. La sonde sélectionnée est entourée en orange.</p>
+          <div class="card">
+            <h3>Température du bain</h3>
+            <div class="row">
+              <button type="button" class="btn" id="bathMinus" data-lp="3" disabled>− 5 °C</button>
+              <span class="readout big" id="bathRead">20,0 °C</span>
+              <button type="button" class="btn" id="bathPlus" data-lp="3" disabled>+ 5 °C</button>
+            </div>
+            <p class="small-note" id="bathK">Kelvin : 293,15 K — T(K) = T(°C) + 273,15</p>
+            <div class="row" style="margin-top:8px">
+              <button type="button" class="btn small" id="bathPreset20" data-lp="3" disabled>Ambiant 20 °C</button>
+              <button type="button" class="btn small" id="bathPreset37" data-lp="3" disabled>Corps 37 °C</button>
+              <button type="button" class="btn small" id="bathPreset60" data-lp="3" disabled>Eau chaude 60 °C</button>
+            </div>
+            <p class="small-note">Plage du bain : 10 °C à 80 °C.</p>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="pred-zone" id="predZone3">
+            <p class="pred-title"><span class="q">?</span>Prédiction : pour mesurer à distance la température d’une pièce mécanique, quel thermomètre choisir ?</p>
+            <div class="predOpts" id="pred3Opts">
+              <button type="button" class="predBtn" data-val="liquid" aria-pressed="false"><span class="l">A</span><span>Un thermomètre à dilatation de liquide, posé contre la pièce.</span></button>
+              <button type="button" class="predBtn" data-val="ir" aria-pressed="false"><span class="l">B</span><span>Un thermomètre à infrarouge, pointé vers la pièce sans la toucher.</span></button>
+              <button type="button" class="predBtn" data-val="lcd" aria-pressed="false"><span class="l">C</span><span>Une bande de cristaux liquides, collée sur la pièce.</span></button>
+            </div>
+            <div class="fb" id="fbPred3" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <h3>Choisir un thermomètre à observer</h3>
+            <div class="chips" id="benchChips" role="group" aria-label="Sélectionner un thermomètre sur le banc">
+              <button type="button" class="chip" data-sensor="liquid" data-lp="3" aria-pressed="true" disabled>1 · Dilatation liquide</button>
+              <button type="button" class="chip" data-sensor="solid" data-lp="3" aria-pressed="false" disabled>2 · Barre métallique</button>
+              <button type="button" class="chip" data-sensor="density" data-lp="3" aria-pressed="false" disabled>3 · Densité</button>
+              <button type="button" class="chip" data-sensor="pt100" data-lp="3" aria-pressed="false" disabled>4 · Pt100</button>
+              <button type="button" class="chip" data-sensor="thermocouple" data-lp="3" aria-pressed="false" disabled>5 · Thermocouple</button>
+              <button type="button" class="chip" data-sensor="ir" data-lp="3" aria-pressed="false" disabled>6 · Infrarouge</button>
+              <button type="button" class="chip" data-sensor="lcd" data-lp="3" aria-pressed="false" disabled>7 · Cristaux liquides</button>
+            </div>
+            <p class="small-note" id="sensorHint">Sélectionne un thermomètre pour mettre sa fiche en évidence.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--disp);margin:16px 0 4px">Les sept thermomètres du banc</h3>
+      <div class="sensor-list" id="sensorCards">
+        <div class="thermCard hl" id="card-liquid" data-sensor="liquid">
+          <h4><span class="num">1</span>Dilatation de liquide</h4>
+          <div class="kind">Contact · lecture directe</div>
+          <p>Le liquide se dilate quand la température augmente et monte dans un tube capillaire gradué. Simple et lisible, mais fragile et lent à se mettre à l’équilibre.</p>
+          <span class="reading" data-reading="liquid">20,0 °C</span>
+        </div>
+        <div class="thermCard" id="card-solid" data-sensor="solid">
+          <h4><span class="num">2</span>Dilatation d’une barre métallique</h4>
+          <div class="kind">Contact · démonstration</div>
+          <p>Une barre d’acier s’allonge très légèrement quand elle chauffe et se contracte quand elle refroidit. L’allongement est minuscule : le dessin est exagéré pour le rendre visible.</p>
+          <span class="reading" data-reading="solid">Allongement : +0 µm</span>
+        </div>
+        <div class="thermCard" id="card-density" data-sensor="density">
+          <h4><span class="num">3</span>Thermomètre à densité</h4>
+          <div class="kind">Contact · par étalonnage</div>
+          <p>La masse volumique d’un liquide diminue généralement quand la température augmente (il se dilate). Un flotteur étalonné ou une mesure de masse volumique permet de retrouver la température.</p>
+          <span class="reading" data-reading="density">ρ ≈ 850,0 kg/m³</span>
+        </div>
+        <div class="thermCard" id="card-pt100" data-sensor="pt100">
+          <h4><span class="num">4</span>Thermistance / Pt100</h4>
+          <div class="kind">Contact · signal électrique</div>
+          <p>La résistance électrique varie avec la température. Pour une Pt100 : environ 100 Ω à 0 °C, et la résistance augmente avec la température. Une thermistance (CTN) varie souvent en sens inverse. Un boîtier électronique convertit la résistance en température.</p>
+          <span class="reading" data-reading="pt100">R = 107,7 Ω</span>
+        </div>
+        <div class="thermCard" id="card-thermocouple" data-sensor="thermocouple">
+          <h4><span class="num">5</span>Thermocouple</h4>
+          <div class="kind">Contact · signal électrique</div>
+          <p>Deux métaux différents sont soudés à une extrémité (soudure chaude). Avec une soudure froide de référence, la jonction produit une petite tension (quelques millivolts) qui dépend de la différence de température. Robuste, il se glisse dans une sonde à piquer.</p>
+          <span class="reading" data-reading="thermocouple">U = 0,00 mV (réf. 20 °C)</span>
+        </div>
+        <div class="thermCard" id="card-ir" data-sensor="ir">
+          <h4><span class="num">6</span>Thermomètre à infrarouge</h4>
+          <div class="kind">Sans contact</div>
+          <p>Le capteur reçoit le rayonnement infrarouge émis par la surface visée et en déduit sa température. Pratique pour un objet inaccessible, en mouvement ou trop chaud. Il mesure la surface et dépend de l’émissivité : une surface métallique brillante est difficile à mesurer.</p>
+          <span class="reading" data-reading="ir">T surface = 20,0 °C</span>
+        </div>
+        <div class="thermCard" id="card-lcd" data-sensor="lcd">
+          <h4><span class="num">7</span>Cristaux liquides</h4>
+          <div class="kind">Contact · plage étroite</div>
+          <p>Les cristaux liquides changent de couleur de façon réversible dans une petite plage de température (souvent 36–38 °C pour une bande frontale). Ils donnent une tendance, pas une valeur précise.</p>
+          <span class="reading" data-reading="lcd">hors plage (35–39 °C)</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Mission : associer 4 situations au bon thermomètre</h3>
+        <p class="small-note" id="quizSteps">1. Clique une situation. 2. Clique un thermomètre. 3. Valide l’association.</p>
+        <div class="sit-grid" id="sitGrid">
+          <button type="button" class="sit" data-sit="lcd" data-lp="3" aria-pressed="false" disabled><strong>Situation A</strong>Repérer la fièvre d’un patient avec une bande posée sur le front.</button>
+          <button type="button" class="sit" data-sit="thermo" data-lp="3" aria-pressed="false" disabled><strong>Situation B</strong>Mesurer la température à cœur d’un rôti à la broche.</button>
+          <button type="button" class="sit" data-sit="pt100" data-lp="3" aria-pressed="false" disabled><strong>Situation C</strong>Réguler un chauffe-eau avec une sonde dont la résistance varie avec la température.</button>
+          <button type="button" class="sit" data-sit="ir" data-lp="3" aria-pressed="false" disabled><strong>Situation D</strong>Repérer la chaleur d’un moteur sans le toucher, à distance.</button>
+        </div>
+        <div class="qSensors" id="qSensors" role="group" aria-label="Choisir un thermomètre pour la situation sélectionnée">
+          <button type="button" class="qSensor" data-q="liquid" data-lp="3" aria-pressed="false" disabled>Dilatation liquide</button>
+          <button type="button" class="qSensor" data-q="solid" data-lp="3" aria-pressed="false" disabled>Barre métallique</button>
+          <button type="button" class="qSensor" data-q="density" data-lp="3" aria-pressed="false" disabled>Densité</button>
+          <button type="button" class="qSensor" data-q="pt100" data-lp="3" aria-pressed="false" disabled>Pt100 / thermistance</button>
+          <button type="button" class="qSensor" data-q="thermocouple" data-lp="3" aria-pressed="false" disabled>Thermocouple</button>
+          <button type="button" class="qSensor" data-q="ir" data-lp="3" aria-pressed="false" disabled>Infrarouge</button>
+          <button type="button" class="qSensor" data-q="lcd" data-lp="3" aria-pressed="false" disabled>Cristaux liquides</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="btnQuiz" data-lp="3" disabled>Valider l’association</button>
+          <span class="readout" id="quizCount">0/4 associations réussies</span>
+        </div>
+        <div class="fb" id="fbQuiz" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Pour aller plus loin : d’autres thermomètres (« what else? »)</h3>
+        <p>Selon l’application, on trouve aussi :</p>
+        <ul class="ext-list">
+          <li>bilame métallique (2 lames de métaux différents qui se courbent)</li>
+          <li>thermomètre à gaz (pression ou volume d’un gaz)</li>
+          <li>pyromètre optique (très hautes températures, fours, métaux en fusion)</li>
+          <li>sonde à fibre optique (milieux électromagnétiques ou zones difficiles)</li>
+          <li>thermomètre à pression de vapeur</li>
+          <li>capteur numérique intégré (ex. DS18B20 dans un boîtier)</li>
+          <li>caméra thermique à matrice (image thermique complète)</li>
+        </ul>
+        <p class="small-note">Ces prolongements sont proposés comme ouverture culturelle : ils ne sont pas exigés par le BO.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÉTAPE 4 ================= -->
+  <section class="panel locked" id="panel4" aria-labelledby="h-panel4" aria-disabled="true">
+    <div class="locknote"><span class="ico" aria-hidden="true">🔒</span><span>Étape 4 verrouillée : réussis les 4 associations de thermomètres (étape 3) pour ouvrir le mémo.</span></div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <div>
+          <p class="step-k">Étape 4 sur 4</p>
+          <h2 id="h-panel4">Mémo : vrai ou faux ?</h2>
+          <p>Réponds aux six affirmations, puis valide. Les réponses erronées sont signalées sans être dévoilées : utilise les observations des étapes précédentes pour corriger.</p>
+        </div>
+        <span class="badge" id="memoBadge">0/6 réponses justes</span>
+      </div>
+
+      <div id="memoStmts">
+        <div class="stmt" data-id="sens">
+          <span class="txt">1. La chaleur passe spontanément du corps le plus chaud vers le corps le plus froid.</span>
+          <span class="vfrow"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <div class="stmt" data-id="atomes">
+          <span class="txt">2. Dans un solide chauffé, les atomes se déplacent vers le point froid pour transporter la chaleur.</span>
+          <span class="vfrow"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <div class="stmt" data-id="vide">
+          <span class="txt">3. Le rayonnement thermique peut traverser le vide.</span>
+          <span class="vfrow"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <div class="stmt" data-id="ir">
+          <span class="txt">4. Un thermomètre infrarouge doit toucher la surface pour mesurer sa température.</span>
+          <span class="vfrow"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <div class="stmt" data-id="thermo">
+          <span class="txt">5. Un thermocouple produit une petite tension grâce à la jonction de deux métaux différents.</span>
+          <span class="vfrow"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <div class="stmt" data-id="equilibre">
+          <span class="txt">6. Quand deux corps en contact sont à l’équilibre thermique, ils ont la même température.</span>
+          <span class="vfrow"><button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button><button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button></span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" id="btnMemo">Valider le mémo</button>
+      </div>
+      <div class="fb" id="fbMemo" role="status" aria-live="polite"></div>
+
+      <div class="final" id="finalBox" role="status" aria-live="polite">
+        <h3>Bilan terminé : les 4 étapes sont validées</h3>
+        <ul>
+          <li>La chaleur est un transfert d’énergie : spontanément, elle va du corps chaud vers le corps froid jusqu’à l’équilibre thermique (même température).</li>
+          <li>Dans un solide, l’agitation se transmet de proche en proche sans déplacement des atomes ; dans un liquide, la convection est pilotée par la flottabilité ; dans un gaz, les particules se déplacent et se choquent. Ces vues atomiques sont illustratives (cycle 4).</li>
+          <li>Le rayonnement thermique traverse le vide sans matière ; un volet l’arrête et l’énergie totale se conserve (température moyenne constante).</li>
+          <li>Sept thermomètres : dilatation de liquide, dilatation d’une barre solide, densité, Pt100/thermistance, thermocouple, infrarouge, cristaux liquides.</li>
+          <li>What else? Bilame, thermomètre à gaz, pyromètre optique, fibre optique, pression de vapeur, capteur numérique intégré, caméra thermique.</li>
+        </ul>
+        <button type="button" class="btn dark" id="btnRestart">↺ Recommencer la séance</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   Voir la chaleur — simulation autonome (aucune dépendance)
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const fmt1 = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
+const fmt2 = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+
+/* ---------- Palettes thermiques (LUT 256 entrées) ---------- */
+const STOPS = {
+  gray: [[0,[13,16,24]],[.35,[74,76,84]],[.7,[176,172,164]],[1,[251,247,236]]],
+  color: [[0,[12,12,48]],[.17,[48,28,128]],[.34,[116,45,150]],[.5,[190,58,105]],[.66,[236,98,54]],[.82,[247,168,52]],[1,[255,246,190]]],
+  atom: [[0,[43,92,150]],[.35,[48,132,158]],[.55,[176,146,62]],[.78,[214,84,44]],[1,[164,24,42]]]
+};
+function buildLut(stops){
+  const out = new Uint8Array(256 * 3);
+  for (let i = 0; i < 256; i++){
+    const t = i / 255;
+    let a = stops[0], b = stops[stops.length - 1];
+    for (let k = 0; k < stops.length - 1; k++){
+      if (t >= stops[k][0] && t <= stops[k + 1][0]){ a = stops[k]; b = stops[k + 1]; break; }
+    }
+    const span = (b[0] - a[0]) || 1;
+    const f = clamp((t - a[0]) / span, 0, 1);
+    out[i * 3] = Math.round(lerp(a[1][0], b[1][0], f));
+    out[i * 3 + 1] = Math.round(lerp(a[1][1], b[1][1], f));
+    out[i * 3 + 2] = Math.round(lerp(a[1][2], b[1][2], f));
+  }
+  return out;
+}
+const LUT = { gray: buildLut(STOPS.gray), color: buildLut(STOPS.color), atom: buildLut(STOPS.atom) };
+function lutIdx(t){ return Math.max(0, Math.min(255, Math.round(t * 255))); }
+function lutRgb(name, t){ const i = lutIdx(t) * 3, L = LUT[name]; return [L[i], L[i + 1], L[i + 2]]; }
+function lutCss(name, t, a){ const c = lutRgb(name, t); return a === undefined ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+function fillLutBar(ctx, name, x, y, w, h){
+  for (let i = 0; i < w; i++){
+    ctx.fillStyle = lutCss(name, i / Math.max(1, w - 1));
+    ctx.fillRect(x + i, y, 1, h);
+  }
+}
+const cv1 = $('#cv1'), ctx1 = cv1.getContext('2d');
+const cv2 = $('#cv2'), ctx2 = cv2.getContext('2d');
+const cv3 = $('#cv3'), ctx3 = cv3.getContext('2d');
+const cv1W = 760, cv1H = 440, cv2W = 760, cv2H = 330, cv3W = 760, cv3H = 440;
+
+/* ---------- Petits utilitaires de dessin ---------- */
+function rr(ctx, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+function roundRectFill(ctx, x, y, w, h, r, fill, stroke, lw){
+  rr(ctx, x, y, w, h, r);
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
+}
+function chipText(ctx, text, x, y, opts){
+  opts = opts || {};
+  const size = opts.size || 12, padX = opts.padX || 8, padY = opts.padY || 5;
+  ctx.font = `${opts.weight || 700} ${size}px "Segoe UI", Arial, sans-serif`;
+  const w = ctx.measureText(text).width + padX * 2, h = size + padY * 2 + 2;
+  let bx = x, by = y;
+  if (opts.align === 'center') bx = x - w / 2;
+  if (opts.align === 'right') bx = x - w;
+  roundRectFill(ctx, bx, by, w, h, 7, opts.bg || 'rgba(255,253,246,.92)', opts.border || 'rgba(27,37,56,.25)', 1);
+  ctx.fillStyle = opts.color || '#1b2538';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, bx + padX, by + h / 2 + 0.5);
+  return {w, h};
+}
+function arrow(ctx, x1, y1, x2, y2, color, lw, head){
+  head = head || 7;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw || 2;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * head * .8, y2 - Math.sin(ang) * head * .8); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - .42), y2 - head * Math.sin(ang - .42));
+  ctx.lineTo(x2 - head * Math.cos(ang + .42), y2 - head * Math.sin(ang + .42));
+  ctx.closePath(); ctx.fill();
+}
+function seededRng(seed){
+  let s = seed >>> 0;
+  return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function announce(msg){ const el = $('#srLive'); if (el) el.textContent = msg; }
+
+/* ---------- Progression, prédictions et déverrouillage ---------- */
+const progress = {1:false, 2:false, 3:false, 4:false};
+const predictions = {1:null, 2:null, 3:null};
+const subDone = {solid:false, liquid:false, gas:false};
+
+function updateHud(){
+  const n = [1,2,3,4].filter(k => progress[k]).length;
+  $('#stars').textContent = '★'.repeat(n) + '☆'.repeat(4 - n);
+  $('#progText').textContent = n === 4 ? '4 étapes sur 4 — terminé' : `étape ${Math.min(4, n + 1)} sur 4`;
+  let currentSet = false;
+  $$('.hudStep').forEach(el => {
+    const k = Number(el.dataset.step);
+    el.classList.toggle('done', !!progress[k]);
+    const cur = !progress[k] && !currentSet;
+    if (cur) currentSet = true;
+    el.classList.toggle('current', cur);
+  });
+}
+function unlockPanel(n){
+  const p = $('#panel' + n);
+  if (!p) return;
+  p.classList.remove('locked');
+  p.setAttribute('aria-disabled', 'false');
+}
+function completeStep(n, msg){
+  if (progress[n]) return;
+  progress[n] = true;
+  updateHud();
+  if (n === 1){ unlockPanel(2); announce('Étape 1 terminée. Étape 2 déverrouillée : rayonnement dans le vide.'); }
+  if (n === 2){ unlockPanel(3); announce('Étape 2 terminée. Étape 3 déverrouillée : le banc des thermomètres.'); }
+  if (n === 3){ unlockPanel(4); announce('Étape 3 terminée. Étape 4 déverrouillée : le mémo.'); }
+  if (n === 4){ announce('Mémo validé : les 4 étapes sont terminées.'); }
+  if (msg) announce(msg);
+}
+function setControlsEnabled(step, enabled){
+  $$('[data-lp="' + step + '"]').forEach(el => { el.disabled = !enabled; });
+}
+function registerPrediction(step, val, label, fbId, zoneId, statusId, statusText){
+  predictions[step] = val;
+  const opts = $('#pred' + step + 'Opts');
+  $$('.predBtn', opts).forEach(b => { b.setAttribute('aria-pressed', b.dataset.val === val ? 'true' : 'false'); b.disabled = true; });
+  const zone = $('#' + zoneId); if (zone) zone.classList.add('done');
+  const fb = $('#' + fbId);
+  if (fb){ fb.className = 'fb info'; fb.textContent = 'Prédiction enregistrée : ' + label + ' Tu peux maintenant manipuler et vérifier.'; }
+  setControlsEnabled(step, true);
+  if (statusId){ const st = $('#' + statusId); if (st) st.textContent = statusText || 'Prêt : utilise les commandes pour tester ta prédiction.'; }
+  announce('Prédiction enregistrée pour l’étape ' + step + '. Commandes déverrouillées.');
+}
+function confront(fbEl, ok, okText, koText){
+  if (!fbEl) return;
+  fbEl.className = 'fb ' + (ok ? 'ok' : 'ko');
+  fbEl.textContent = ok ? ('Prédiction confirmée. ' + okText) : ('Prédiction contredite. ' + koText);
+}
+
+/* ---------- Sonde (étape 1) : position normalisée 0..1 ---------- */
+const probe = {x:.5, y:.5};
+function bindProbeKeys(canvas, onChange){
+  canvas.addEventListener('keydown', e => {
+    let used = true;
+    const dx = e.key === 'ArrowLeft' ? -0.04 : e.key === 'ArrowRight' ? 0.04 : 0;
+    const dy = e.key === 'ArrowUp' ? -0.05 : e.key === 'ArrowDown' ? 0.05 : 0;
+    if (e.key === 'Home'){ probe.x = .5; probe.y = .5; }
+    else if (dx || dy){ probe.x = clamp(probe.x + dx, 0.04, 0.96); probe.y = clamp(probe.y + dy, 0.08, 0.92); }
+    else used = false;
+    if (used){ e.preventDefault(); onChange(); }
+  });
+  canvas.addEventListener('click', e => {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    probe.x = clamp(x, 0.04, 0.96); probe.y = clamp(y, 0.08, 0.92);
+    onChange();
+  });
+}
+/* ============================================================
+   ÉTAPE 1 — matière et vues (solide, liquide, gaz)
+   ============================================================ */
+let state1 = 'solid', view1 = 'gray', playing1 = false;
+const T_MIN = 20, T_MAX = 80;
+const tempC = t => T_MIN + (T_MAX - T_MIN) * t;
+const stateFeedback1 = {solid:'', liquid:'', gas:''};
+const feedbackClass1 = {solid:'', liquid:'', gas:''};
+
+/* --- Solide : diffusion 1D, atomes sur sites fixes --- */
+const SOLID_N = 24, SOLID_ALPHA = .32;
+const solid = {T: new Float32Array(SOLID_N), frames: 0};
+function resetSolid(){
+  solid.T.fill(.05); solid.T[0] = 1; solid.T[SOLID_N - 1] = 0; solid.frames = 0;
+}
+function stepSolidCore(){
+  for (let s = 0; s < 2; s++){
+    const prev = solid.T.slice();
+    for (let i = 1; i < SOLID_N - 1; i++){
+      solid.T[i] = prev[i] + SOLID_ALPHA * (prev[i - 1] - 2 * prev[i] + prev[i + 1]);
+    }
+    solid.T[0] = 1; solid.T[SOLID_N - 1] = 0;
+  }
+  solid.frames++;
+}
+
+/* --- Liquide : convection pilotée par la flottabilité --- */
+const LQ = {NX: 32, NY: 18, dt: .06, buoy: 120, diff: .06, flowScale: 3, iters: 24, amp: .10, maxV: .45, TR: 140};
+const lq = {
+  T: new Float32Array(LQ.NX * LQ.NY), psi: new Float32Array(LQ.NX * LQ.NY),
+  u: new Float32Array(LQ.NX * LQ.NY), v: new Float32Array(LQ.NX * LQ.NY),
+  S: new Float32Array(LQ.NX * LQ.NY), Tn: new Float32Array(LQ.NX * LQ.NY),
+  tx: new Float32Array(LQ.TR), ty: new Float32Array(LQ.TR),
+  tu: new Float32Array(LQ.TR), tv: new Float32Array(LQ.TR),
+  ratio: 1, frames: 0
+};
+const lqOff = document.createElement('canvas'); lqOff.width = LQ.NX; lqOff.height = LQ.NY;
+const lqOffCtx = lqOff.getContext('2d');
+const lqImg = lqOffCtx.createImageData(LQ.NX, LQ.NY);
+function resetLiquid(){
+  const {NX, NY} = LQ, idx = (i, j) => j * NX + i;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++){
+    const x = i / (NX - 1), y = j / (NY - 1);
+    lq.T[idx(i, j)] = 0.10 + 0.03 * Math.sin(8 * x + 1) * Math.sin(5 * y + 0.5);
+  }
+  lq.psi.fill(0); lq.u.fill(0); lq.v.fill(0);
+  const rand = seededRng(2027);
+  for (let k = 0; k < LQ.TR; k++){ lq.tx[k] = 1 + rand() * (NX - 3); lq.ty[k] = 1 + rand() * (NY - 3); lq.tu[k] = 0; lq.tv[k] = 0; }
+  lq.ratio = 1; lq.frames = 0;
+}
+function stepLiquidCore(){
+  const {NX, NY, dt, buoy, diff, flowScale, iters, amp, maxV} = LQ;
+  const idx = (i, j) => j * NX + i, T = lq.T, psi = lq.psi, u = lq.u, v = lq.v, S = lq.S, Tn = lq.Tn;
+  // paroi du bas chaude (j=0), paroi du haut froide (j=NY-1) ; j augmente vers le haut
+  for (let i = 0; i < NX; i++){
+    const x = i / (NX - 1);
+    T[idx(i, 0)] = .85 + amp * Math.sin(4 * Math.PI * x);
+    T[idx(i, NY - 1)] = .15;
+  }
+  for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++){
+    S[idx(i, j)] = -(T[idx(i + 1, j)] - T[idx(i - 1, j)]) * .5 * buoy;
+  }
+  psi.fill(0);
+  for (let it = 0; it < iters; it++) for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++){
+    psi[idx(i, j)] = .25 * (psi[idx(i - 1, j)] + psi[idx(i + 1, j)] + psi[idx(i, j - 1)] + psi[idx(i, j + 1)] - S[idx(i, j)]);
+  }
+  let maxs = 0;
+  for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++){
+    const uu = (psi[idx(i, j + 1)] - psi[idx(i, j - 1)]) * .5 * flowScale;
+    const vv = -(psi[idx(i + 1, j)] - psi[idx(i - 1, j)]) * .5 * flowScale;
+    u[idx(i, j)] = uu; v[idx(i, j)] = vv;
+    const s = Math.hypot(uu, vv); if (s > maxs) maxs = s;
+  }
+  const ratio = Math.max(1, maxs * dt / maxV);
+  lq.ratio = ratio;
+  Tn.set(T);
+  for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++){
+    const uu = u[idx(i, j)] / ratio, vv = v[idx(i, j)] / ratio;
+    const x = clamp(i - uu * dt, 0, NX - 1), y = clamp(j - vv * dt, 0, NY - 1);
+    const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(NX - 1, x0 + 1), y1 = Math.min(NY - 1, y0 + 1);
+    const fx = x - x0, fy = y - y0;
+    Tn[idx(i, j)] = (1 - fx) * (1 - fy) * T[idx(x0, y0)] + fx * (1 - fy) * T[idx(x1, y0)] + (1 - fx) * fy * T[idx(x0, y1)] + fx * fy * T[idx(x1, y1)];
+  }
+  for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++){
+    const l = Tn[idx(i - 1, j)], r = Tn[idx(i + 1, j)], up = Tn[idx(i, j - 1)], d = Tn[idx(i, j + 1)];
+    T[idx(i, j)] = Tn[idx(i, j)] + diff * (.25 * (l + r + up + d) - Tn[idx(i, j)]);
+  }
+  for (let i = 0; i < NX; i++){
+    const x = i / (NX - 1);
+    T[idx(i, 0)] = .85 + amp * Math.sin(4 * Math.PI * x);
+    T[idx(i, NY - 1)] = .15;
+  }
+  for (let j = 0; j < NY; j++){ T[idx(0, j)] = T[idx(1, j)]; T[idx(NX - 1, j)] = T[idx(NX - 2, j)]; }
+  // traceurs advectés par le même champ de vitesse (coordonnées grille, j vers le haut)
+  for (let k = 0; k < LQ.TR; k++){
+    let tx = lq.tx[k], ty = lq.ty[k];
+    const i0 = clamp(Math.floor(tx), 1, NX - 2), j0 = clamp(Math.floor(ty), 1, NY - 2);
+    const i1 = Math.min(NX - 1, i0 + 1), j1 = Math.min(NY - 1, j0 + 1);
+    const fx = tx - i0, fy = ty - j0;
+    const ub = (1 - fx) * (1 - fy) * u[idx(i0, j0)] + fx * (1 - fy) * u[idx(i1, j0)] + (1 - fx) * fy * u[idx(i0, j1)] + fx * fy * u[idx(i1, j1)];
+    const vb = (1 - fx) * (1 - fy) * v[idx(i0, j0)] + fx * (1 - fy) * v[idx(i1, j0)] + (1 - fx) * fy * v[idx(i0, j1)] + fx * fy * v[idx(i1, j1)];
+    tx += ub / ratio * dt; ty += vb / ratio * dt;
+    if (tx < .6){ tx = .6 + (.6 - tx); } if (tx > NX - 1.6){ tx = NX - 1.6 - (tx - (NX - 1.6)); }
+    if (ty < .6){ ty = .6 + (.6 - ty); } if (ty > NY - 1.6){ ty = NY - 1.6 - (ty - (NY - 1.6)); }
+    lq.tx[k] = clamp(tx, .5, NX - 1.5); lq.ty[k] = clamp(ty, .5, NY - 1.5);
+    lq.tu[k] = ub / ratio * dt; lq.tv[k] = vb / ratio * dt;
+  }
+  lq.frames++;
+}
+function liquidSample(tx, ty){
+  const {NX, NY} = LQ, T = lq.T, idx = (i, j) => j * NX + i;
+  const x = clamp(tx, 0, NX - 1), y = clamp(ty, 0, NY - 1);
+  const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(NX - 1, x0 + 1), y1 = Math.min(NY - 1, y0 + 1);
+  const fx = x - x0, fy = y - y0;
+  return (1 - fx) * (1 - fy) * T[idx(x0, y0)] + fx * (1 - fy) * T[idx(x1, y0)] + (1 - fx) * fy * T[idx(x0, y1)] + fx * fy * T[idx(x1, y1)];
+}
+
+/* --- Gaz : particules, chocs élastiques, échange aux parois --- */
+const GAS = {N: 90, dt: 1 / 60, hotAcc: .8, coldAcc: .3, speed0: .65, rad: .015, W: 1, H: .56, steps: 0,
+             GX: 28, GY: 16, sigma: .075};
+const gas = {ps: []};
+function resetGas(){
+  const rand = seededRng(42), vfrome = e => GAS.speed0 + 1.0 * Math.sqrt(Math.max(0, e));
+  gas.ps = [];
+  for (let i = 0; i < GAS.N; i++){
+    const x = .03 + .94 * rand(), y = .03 + .50 * rand(), a = rand() * 2 * Math.PI, v = vfrome(0);
+    gas.ps.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, e: 0, flash: 0});
+  }
+  GAS.steps = 0;
+  gasMap = null;
+}
+function stepGasCore(){
+  const {dt, hotAcc, coldAcc, speed0, rad, W, H, N} = GAS;
+  const vfrome = e => speed0 + 1.0 * Math.sqrt(Math.max(0, e));
+  const ps = gas.ps;
+  for (const p of ps){
+    p.x += p.vx * dt; p.y += p.vy * dt; if (p.flash > 0) p.flash--;
+    if (p.x < rad){
+      p.x = rad;
+      if (p.vx < 0){
+        p.e = Math.min(1, p.e + hotAcc * (1 - p.e));
+        const v = vfrome(p.e), sp = Math.hypot(p.vx, p.vy) || 1;
+        p.vx = Math.abs(p.vx) / sp * v; p.vy = p.vy / sp * v; p.flash = 8;
+      }
+    }
+    if (p.x > W - rad){
+      p.x = W - rad;
+      if (p.vx > 0){
+        p.e = Math.max(0, p.e - coldAcc * p.e);
+        const v = vfrome(p.e), sp = Math.hypot(p.vx, p.vy) || 1;
+        p.vx = -Math.abs(p.vx) / sp * v; p.vy = p.vy / sp * v; p.flash = 8;
+      }
+    }
+    if (p.y < rad){ p.y = rad; p.vy = Math.abs(p.vy); }
+    if (p.y > H - rad){ p.y = H - rad; p.vy = -Math.abs(p.vy); }
+  }
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++){
+    const a = ps[i], b = ps[j];
+    const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy, dmin = 2 * rad;
+    if (d2 < dmin * dmin && d2 > 1e-12){
+      const d = Math.sqrt(d2), ux = dx / d, uy = dy / d, ov = dmin - d;
+      a.x -= ux * ov / 2; a.y -= uy * ov / 2; b.x += ux * ov / 2; b.y += uy * ov / 2;
+      const va = a.vx * ux + a.vy * uy, vb = b.vx * ux + b.vy * uy;
+      if (va - vb > 0){
+        const dv = va - vb;
+        a.vx -= dv * ux; a.vy -= dv * uy; b.vx += dv * ux; b.vy += dv * uy;
+        a.flash = Math.max(a.flash, 2); b.flash = Math.max(b.flash, 2);
+      }
+    }
+  }
+  GAS.steps++;
+  gasMap = null;
+}
+let gasMap = null;
+function computeGasMap(){
+  const {GX, GY, W, H, sigma} = GAS, inv2 = 1 / (2 * sigma * sigma);
+  const out = new Float32Array(GX * GY);
+  for (let gy = 0; gy < GY; gy++) for (let gx = 0; gx < GX; gx++){
+    const cx = (gx + .5) / GX * W, cy = (gy + .5) / GY * H;
+    let sw = 0, se = 0;
+    for (const p of gas.ps){
+      const dx = p.x - cx, dy = p.y - cy, w = Math.exp(-(dx * dx + dy * dy) * inv2);
+      sw += w; se += w * p.e;
+    }
+    out[gy * GX + gx] = sw > 1e-9 ? se / sw : 0;
+  }
+  gasMap = out;
+  // léger lissage de la carte (moyenne 3×3) pour éviter les cellules trop contrastées
+  for (let pass = 0; pass < 2; pass++){
+    const tmp = out.slice();
+    for (let gy = 1; gy < GY - 1; gy++) for (let gx = 1; gx < GX - 1; gx++){
+      let s = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += tmp[(gy + dy) * GX + gx + dx];
+      out[gy * GX + gx] = s / 9;
+    }
+    gasMap = out;
+  }
+  return out;
+}
+function gasMeanE(){ let s = 0; for (const p of gas.ps) s += p.e; return s / gas.ps.length; }
+function gasMeanSpeed(){ let s = 0; for (const p of gas.ps) s += Math.hypot(p.vx, p.vy); return s / gas.ps.length; }
+function gasSampleMap(px, py){
+  const map = gasMap || computeGasMap(), gx = clamp(Math.floor(px * GAS.GX), 0, GAS.GX - 1), gy = clamp(Math.floor(py * GAS.GY), 0, GAS.GY - 1);
+  return map[gy * GAS.GX + gx];
+}
+
+/* --- Initialisation et objectifs --- */
+resetSolid(); resetLiquid(); resetGas();
+function resetCurrentState1(){
+  if (subDone[state1]) return;
+  if (state1 === 'solid') resetSolid(); else if (state1 === 'liquid') resetLiquid(); else resetGas();
+  stateFeedback1[state1] = ''; feedbackClass1[state1] = '';
+  syncStep1Dom(); drawStep1();
+}
+function currentSensorInfo(){
+  if (state1 === 'solid'){
+    const t = solid.T[SOLID_N >> 1];
+    return {label: 'Capteur au centre', c: tempC(t), goal: 45};
+  }
+  if (state1 === 'liquid'){
+    const t = lq.T[(LQ.NY - 3) * LQ.NX + (LQ.NX >> 1)];
+    return {label: 'Capteur près du haut', c: tempC(t), goal: 50};
+  }
+  return {label: 'Température moyenne', c: tempC(gasMeanE()), goal: 45};
+}
+function probeTempC(){
+  if (state1 === 'solid') return tempC(solid.T[clamp(Math.round(probe.x * (SOLID_N - 1)), 0, SOLID_N - 1)]);
+  if (state1 === 'liquid') return tempC(liquidSample(probe.x * (LQ.NX - 1), (1 - probe.y) * (LQ.NY - 1)));
+  return tempC(gasSampleMap(probe.x, probe.y * GAS.H / GAS.H));
+}
+function checkObjectives1(){
+  if (!subDone.solid && tempC(solid.T[SOLID_N >> 1]) >= 45){
+    subDone.solid = true; playing1 = false;
+    const ok = predictions[1] === 'vibration';
+    stateFeedback1.solid = (ok ? 'Prédiction confirmée. ' : 'Prédiction contredite. ') +
+      'Les atomes du solide ne se déplacent pas : ils vibrent autour de leur position et transmettent l’agitation de proche en proche. Le centre de la barre a atteint 45 °C.';
+    feedbackClass1.solid = ok ? 'ok' : 'ko';
+    const fbp = $('#fbPred1'); confront(fbp, ok, 'Les atomes vibrent sur place et l’agitation se propage.', 'Les atomes ne se déplacent pas en bloc : ils vibrent sur place et l’agitation se transmet de proche en proche.');
+  }
+  if (!subDone.liquid && tempC(lq.T[(LQ.NY - 3) * LQ.NX + (LQ.NX >> 1)]) >= 50){
+    subDone.liquid = true; playing1 = false;
+    stateFeedback1.liquid = 'Objectif atteint : le capteur près du haut dépasse 50 °C. Le liquide chaud, moins dense, monte (flottabilité) et transporte la chaleur bien plus vite que la seule conduction : c’est la convection.';
+    feedbackClass1.liquid = 'ok';
+  }
+  if (!subDone.gas && tempC(gasMeanE()) >= 45){
+    subDone.gas = true; playing1 = false;
+    stateFeedback1.gas = 'Objectif atteint : la température moyenne du gaz dépasse 45 °C. Les particules se déplacent, se choquent et échangent de l’énergie aux parois : la carte thermique est calculée à partir de leur énergie.';
+    feedbackClass1.gas = 'ok';
+  }
+  const allDone = subDone.solid && subDone.liquid && subDone.gas;
+  if (allDone && !progress[1]){
+    completeStep(1, 'Les trois états sont validés : étape 1 terminée.');
+    $('#m1Status').textContent = 'Étape 1 terminée : les trois états sont validés. Étape 2 déverrouillée.';
+  }
+}
+function step1CoreOnce(){
+  if (subDone[state1]) return;
+  if (state1 === 'solid') stepSolidCore(); else if (state1 === 'liquid') stepLiquidCore(); else stepGasCore();
+}
+function advanceStep1(n){
+  if (!predictions[1]) return;
+  for (let k = 0; k < n && !subDone[state1]; k++) step1CoreOnce();
+  checkObjectives1(); syncStep1Dom(); drawStep1();
+}
+function refreshBadges1(){
+  $$('[data-m1badge]').forEach(el => {
+    const k = el.dataset.m1badge, done = subDone[k];
+    const names = {solid: 'Solide', liquid: 'Liquide', gas: 'Gaz'};
+    el.textContent = names[k] + (done ? ' ✓' : ' ○');
+    el.classList.toggle('done', done);
+  });
+}
+function gradientCss(name){
+  const parts = [];
+  for (let k = 0; k <= 8; k++) parts.push(lutCss(name, k / 8));
+  return 'linear-gradient(90deg,' + parts.join(',') + ')';
+}
+function syncStep1Dom(){
+  const info = currentSensorInfo(), mDone = subDone[state1];
+  $('#m1SensorLabel').textContent = info.label;
+  $('#m1SensorVal').textContent = fmt1(info.c) + ' °C';
+  $('#m1Probe').textContent = fmt1(probeTempC()) + ' °C';
+  $('#m1Time').textContent = fmt1((state1 === 'solid' ? solid.frames : state1 === 'liquid' ? lq.frames : GAS.steps) / 60) + ' s';
+  const goalEl = $('#m1Goal');
+  let goalTxt = '';
+  if (state1 === 'solid') goalTxt = 'le capteur au centre de la barre atteint 45 °C';
+  else if (state1 === 'liquid') goalTxt = 'le capteur près de la paroi froide (en haut) atteint 50 °C grâce à la convection';
+  else goalTxt = 'la température moyenne du gaz atteint 45 °C';
+  goalEl.textContent = (mDone ? 'Objectif atteint : ' : 'Objectif : ') + goalTxt + '.';
+  goalEl.classList.toggle('done', mDone);
+  const fb = $('#fb1');
+  fb.className = 'fb ' + (feedbackClass1[state1] || (subDone[state1] ? 'ok' : ''));
+  fb.textContent = stateFeedback1[state1] || '';
+  refreshBadges1();
+  const scaleName = view1 === 'atomic' ? 'atom' : view1;
+  $('#m1Scale').style.background = gradientCss(scaleName);
+  // Libellés de vue
+  const caps = {
+    gray: 'Vue thermique en niveaux de gris — le froid est sombre, le chaud est clair (même grandeur que la vue en fausses couleurs).',
+    color: 'Vue thermique en fausses couleurs — palette lisible pour repérer les contrastes de température.',
+    atomic: state1 === 'solid'
+      ? 'Vue atomique (modèle) — les atomes vibrent sur place ; l’agitation se transmet de proche en proche.'
+      : state1 === 'liquid'
+        ? 'Vue atomique (modèle) — les traceurs suivent l’écoulement calculé par flottabilité : le liquide chaud monte, le froid descend.'
+        : 'Vue atomique (modèle) — les particules se déplacent et se choquent ; la carte thermique est déduite de leur énergie.'
+  };
+  $('#cv1Legende').textContent = caps[view1];
+  $$('.stateTab').forEach(b => b.setAttribute('aria-pressed', b.dataset.state === state1 ? 'true' : 'false'));
+  $$('.viewTab').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view1 ? 'true' : 'false'));
+  $('#btnPlay1').textContent = playing1 ? '⏸ Pause' : '▶ Lecture';
+  $('#btnPlay1').disabled = !predictions[1] || mDone;
+  $('#btnStep1').disabled = !predictions[1] || mDone;
+  $('#btnReset1').disabled = !predictions[1] || mDone;
+  $$('.stateTab').forEach(b => { b.disabled = !predictions[1]; });
+  $$('.viewTab').forEach(b => { b.disabled = !predictions[1]; });
+}
+
+/* --- Dessin de l'étape 1 --- */
+const F1 = {x: 70, y: 72, w: 620, h: 318};
+function fieldLegend1(ctx, y){
+  const label = view1 === 'gray' ? 'Niveaux de gris (20 → 80 °C)' : view1 === 'color' ? 'Fausses couleurs (20 → 80 °C)' : 'Vue atomique : froid → chaud';
+  ctx.font = '700 12px "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#4c566c'; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left'; ctx.fillText(label, 96, y + 6);
+  const bx = 392, bw = 250, bh = 12;
+  for (let i = 0; i < bw; i++){
+    ctx.fillStyle = lutCss(view1 === 'atomic' ? 'atom' : view1, i / (bw - 1));
+    ctx.fillRect(bx + i, y, 1, bh);
+  }
+  ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, y, bw, bh);
+  ctx.fillStyle = '#1b2538'; ctx.font = '700 11px Consolas, monospace';
+  ctx.textAlign = 'right'; ctx.fillText('20 °C', bx - 6, y + 6);
+  ctx.textAlign = 'left'; ctx.fillText('80 °C', bx + bw + 6, y + 6);
+}
+function drawHeader1(ctx, title, viewTag){
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 17px "Trebuchet MS", "Segoe UI", sans-serif'; ctx.fillStyle = '#1b2538';
+  ctx.fillText(title, 34, 30);
+  chipText(ctx, viewTag, 726, 18, {align: 'right', bg: 'rgba(255,253,246,.95)'});
+}
+function drawProbeOn(ctx, x, y, temp){
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+  ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.2; ctx.setLineDash([4, 3]); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x - 15, y); ctx.lineTo(x + 15, y); ctx.moveTo(x, y - 15); ctx.lineTo(x, y + 15);
+  ctx.strokeStyle = 'rgba(27,37,56,.75)'; ctx.lineWidth = 1.4; ctx.stroke();
+  chipText(ctx, fmt1(temp) + ' °C', clamp(x + 14, 10, 650), clamp(y - 30, 44, 380), {size: 11, bg: 'rgba(255,253,246,.96)', border: '#b45309', color: '#7c3a06'});
+  ctx.restore();
+}
+function drawSolid1(ctx){
+  const BX = 116, BY = 146, BW = 572, BH = 160, N = SOLID_N, T = solid.T;
+  if (view1 === 'gray' || view1 === 'color'){
+    for (let i = 0; i < N; i++){
+      ctx.fillStyle = lutCss(view1, T[i]);
+      ctx.fillRect(BX + i * BW / N, BY, BW / N + 1, BH);
+    }
+    ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2.5; ctx.strokeRect(BX, BY, BW, BH);
+  } else {
+    roundRectFill(ctx, BX, BY, BW, BH, 10, '#f8f3e6', '#1b2538', 2);
+    const cols = N, rows = 5, dx = BW / cols, dy = BH / rows;
+    // liaisons entre atomes voisins
+    ctx.strokeStyle = 'rgba(27,37,56,.22)'; ctx.lineWidth = 2;
+    for (let r = 0; r < rows; r++){
+      for (let c = 0; c < cols - 1; c++){
+        const x1 = BX + (c + .5) * dx, x2 = BX + (c + 1.5) * dx, y = BY + (r + .5) * dy;
+        ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+      }
+    }
+    const tSim = solid.frames * .06;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+      const t = T[c], amp = .6 + 3.7 * t, ph = c * 1.71 + r * .93;
+      const jx = Math.sin(tSim * 9 + ph) * amp, jy = Math.cos(tSim * 7.5 + ph * 1.3) * amp * .8;
+      const x = BX + (c + .5) * dx + jx, y = BY + (r + .5) * dy + jy;
+      ctx.beginPath(); ctx.arc(x, y, 6.2, 0, Math.PI * 2);
+      ctx.fillStyle = lutCss('atom', t); ctx.fill();
+      ctx.strokeStyle = 'rgba(27,37,56,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+  }
+  // source chaude à gauche, source froide à droite
+  roundRectFill(ctx, 58, BY, 32, BH, 8, '#f6c9a4', '#b45309', 2);
+  ctx.fillStyle = '#7c3a06'; ctx.font = '700 11px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.translate(74, BY + BH / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('CHAUD', 0, 0); ctx.restore();
+  roundRectFill(ctx, 716, BY, 32, BH, 8, '#cfe0f5', '#1d64ad', 2);
+  ctx.fillStyle = '#123c73'; ctx.save(); ctx.translate(732, BY + BH / 2); ctx.rotate(Math.PI / 2); ctx.fillText('FROID', 0, 0); ctx.restore();
+  // légende des atomes
+  ctx.textAlign = 'center'; ctx.font = '600 12px "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#4c566c';
+  ctx.fillText(view1 === 'atomic' ? 'Chaque point est un atome (5 rangées × 24 colonnes) ; il vibre sans quitter son site.' : 'Barre solide : la température est représentée le long de la barre.', 402, BY + BH + 36);
+  drawProbeOn(ctx, BX + probe.x * BW, BY + probe.y * BH, probeTempC());
+}
+function drawLiquid1(ctx){
+  const {NX, NY} = LQ, idx = (i, j) => j * NX + i, FX = F1.x, FY = F1.y, FW = F1.w, FH = F1.h;
+  if (view1 === 'gray' || view1 === 'color'){
+    const L = LUT[view1], data = lqImg.data;
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++){
+      const t = lq.T[idx(i, j)], li = lutIdx(t) * 3, pc = ((NY - 1 - j) * NX + i) * 4;
+      data[pc] = L[li]; data[pc + 1] = L[li + 1]; data[pc + 2] = L[li + 2]; data[pc + 3] = 255;
+    }
+    lqOffCtx.putImageData(lqImg, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(lqOff, 0, 0, NX, NY, FX, FY, FW, FH);
+    ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2.5; ctx.strokeRect(FX, FY, FW, FH);
+  } else {
+    roundRectFill(ctx, FX, FY, FW, FH, 8, '#f8f3e6', '#1b2538', 2);
+    ctx.save(); rr(ctx, FX + 1, FY + 1, FW - 2, FH - 2, 7); ctx.clip();
+    // flèches de vitesse (champ calculé)
+    for (let j = 2; j < NY - 2; j += 3) for (let i = 2; i < NX - 2; i += 4){
+      const dx = lq.u[idx(i, j)] / lq.ratio * LQ.dt, dy = lq.v[idx(i, j)] / lq.ratio * LQ.dt;
+      const sx = FX + i / (NX - 1) * FW, sy = FY + FH - j / (NY - 1) * FH;
+      const ex = sx + dx * 115, ey = sy - dy * 115;
+      if (Math.hypot(ex - sx, ey - sy) > 3) arrow(ctx, sx, sy, ex, ey, 'rgba(27,37,56,.38)', 1.9, 8);
+    }
+    // traceurs advectés (avec une petite traînée pour lire le sens de l'écoulement)
+    for (let k = 0; k < LQ.TR; k++){
+      const tx = lq.tx[k], ty = lq.ty[k];
+      const t = liquidSample(tx, ty);
+      const sx = FX + tx / (NX - 1) * FW, sy = FY + FH - ty / (NY - 1) * FH;
+      ctx.beginPath(); ctx.moveTo(sx - lq.tu[k] * 160, sy + lq.tv[k] * 160); ctx.lineTo(sx, sy);
+      ctx.strokeStyle = 'rgba(27,37,56,.32)'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx, sy, 4.4, 0, Math.PI * 2);
+      ctx.fillStyle = lutCss('atom', t); ctx.fill();
+      ctx.strokeStyle = 'rgba(27,37,56,.55)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // parois chaude (bas) et froide (haut)
+  roundRectFill(ctx, FX, FY + FH + 6, FW, 16, 6, '#f2b48a', '#b45309', 1.8);
+  ctx.fillStyle = '#7c3a06'; ctx.font = '700 11px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('PAROI CHAUDE (bas du récipient)', FX + FW / 2, FY + FH + 15);
+  roundRectFill(ctx, FX, FY - 22, FW, 16, 6, '#cfe0f5', '#1d64ad', 1.8);
+  ctx.fillStyle = '#123c73'; ctx.fillText('PAROI FROIDE (haut du récipient)', FX + FW / 2, FY - 13);
+  drawProbeOn(ctx, FX + probe.x * FW, FY + probe.y * FH, probeTempC());
+}
+function drawGas1(ctx){
+  const FX = 92, FY = 72, FW = 576, FH = 326, {W, H} = GAS;
+  const sx = x => FX + x / W * FW, sy = y => FY + y / H * FH;
+  if (view1 === 'gray' || view1 === 'color'){
+    const map = gasMap || computeGasMap(), {GX, GY} = GAS, L = LUT[view1];
+    const off = drawGas1.off || (drawGas1.off = document.createElement('canvas'));
+    off.width = GX; off.height = GY;
+    const oc = drawGas1.offCtx || (drawGas1.offCtx = off.getContext('2d'));
+    const img = drawGas1.img || (drawGas1.img = oc.createImageData(GX, GY));
+    const data = img.data;
+    for (let k = 0; k < GX * GY; k++){
+      const li = lutIdx(map[k]) * 3, pc = k * 4;
+      data[pc] = L[li]; data[pc + 1] = L[li + 1]; data[pc + 2] = L[li + 2]; data[pc + 3] = 255;
+    }
+    oc.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, GX, GY, FX, FY, FW, FH);
+    ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2.5; ctx.strokeRect(FX, FY, FW, FH);
+  } else {
+    roundRectFill(ctx, FX, FY, FW, FH, 8, '#f8f3e6', '#1b2538', 2);
+    ctx.save(); rr(ctx, FX + 1, FY + 1, FW - 2, FH - 2, 7); ctx.clip();
+    for (const p of gas.ps){
+      const x = sx(p.x), y = sy(p.y);
+      const vlen = 15;
+      ctx.strokeStyle = 'rgba(27,37,56,.35)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + p.vx * vlen, y + p.vy * vlen); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 4.6, 0, Math.PI * 2);
+      ctx.fillStyle = lutCss('atom', p.e); ctx.fill();
+      ctx.strokeStyle = 'rgba(27,37,56,.55)'; ctx.lineWidth = 1.1; ctx.stroke();
+      if (p.flash > 0){
+        ctx.beginPath(); ctx.arc(x, y, 8 + (8 - p.flash) * .8, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(180,83,9,' + (p.flash / 10).toFixed(2) + ')'; ctx.lineWidth = 1.8; ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  // paroi chaude gauche, paroi froide droite, parois isolées haut/bas
+  const gHot = ctx.createLinearGradient(70, 0, FX, 0); gHot.addColorStop(0, '#e98a55'); gHot.addColorStop(1, '#f8d2b0');
+  roundRectFill(ctx, 68, FY, 20, FH, 5, gHot, '#b45309', 1.8);
+  const gCold = ctx.createLinearGradient(FX + FW, 0, FX + FW + 24, 0); gCold.addColorStop(0, '#e3eefb'); gCold.addColorStop(1, '#7fa9de');
+  roundRectFill(ctx, FX + FW + 4, FY, 20, FH, 5, gCold, '#1d64ad', 1.8);
+  ctx.strokeStyle = 'rgba(27,37,56,.35)'; ctx.lineWidth = 1.3;
+  for (let k = 0; k < 20; k++){
+    ctx.beginPath(); ctx.moveTo(FX + 10 + k * 29, FY - 4); ctx.lineTo(FX + 18 + k * 29, FY - 11); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(FX + 10 + k * 29, FY + FH + 11); ctx.lineTo(FX + 18 + k * 29, FY + FH + 4); ctx.stroke();
+  }
+  ctx.fillStyle = '#4c566c'; ctx.font = '700 11px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('paroi isolée', FX + FW / 2, FY - 12);
+  ctx.fillText('paroi isolée', FX + FW / 2, FY + FH + 12);
+  ctx.save(); ctx.translate(78, FY + FH / 2); ctx.rotate(-Math.PI / 2); ctx.fillStyle = '#7c3a06'; ctx.fillText('PAROI CHAUDE', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(FX + FW + 14, FY + FH / 2); ctx.rotate(Math.PI / 2); ctx.fillStyle = '#123c73'; ctx.fillText('PAROI FROIDE', 0, 0); ctx.restore();
+  drawProbeOn(ctx, FX + probe.x * FW, FY + probe.y * FH, probeTempC());
+}
+function drawStep1(){
+  const ctx = ctx1;
+  ctx.clearRect(0, 0, cv1W, cv1H);
+  ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, cv1W, cv1H);
+  const viewTag = view1 === 'gray' ? 'Vue thermique · niveaux de gris' : view1 === 'color' ? 'Vue thermique · fausses couleurs' : 'Vue atomique · modèle illustratif';
+  const titles = {solid: 'SOLIDE — conduction (diffusion)', liquid: 'LIQUIDE — convection (flottabilité)', gas: 'GAZ — particules en mouvement'};
+  drawHeader1(ctx, titles[state1], viewTag);
+  if (state1 === 'solid') drawSolid1(ctx); else if (state1 === 'liquid') drawLiquid1(ctx); else drawGas1(ctx);
+  fieldLegend1(ctx, 422);
+}
+
+/* --- Événements étape 1 --- */
+$$('#pred1Opts .predBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predictions[1]) return;
+    const labels = {bloc: 'A — les atomes se déplacent en bloc vers le froid', vibration: 'B — les atomes vibrent sur place et transmettent l’agitation', vide: 'C — la chaleur saute sans faire vibrer les atomes'};
+    registerPrediction(1, btn.dataset.val, labels[btn.dataset.val], 'fbPred1', 'predZone1', 'm1Status', 'Prêt : choisis un état, une vue, puis fais avancer le temps.');
+    syncStep1Dom(); drawStep1();
+  });
+});
+$$('.stateTab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!predictions[1]) return;
+    state1 = btn.dataset.state; playing1 = false;
+    syncStep1Dom(); drawStep1();
+  });
+});
+$$('.viewTab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!predictions[1]) return;
+    view1 = btn.dataset.view;
+    syncStep1Dom(); drawStep1();
+  });
+});
+$('#btnPlay1').addEventListener('click', () => {
+  if (!predictions[1] || subDone[state1]) return;
+  playing1 = !playing1; syncStep1Dom(); drawStep1();
+});
+$('#btnStep1').addEventListener('click', () => { if (predictions[1] && !subDone[state1]) advanceStep1(120); });
+$('#btnReset1').addEventListener('click', () => { resetCurrentState1(); syncStep1Dom(); drawStep1(); });
+bindProbeKeys(cv1, () => { if (!predictions[1]) return; syncStep1Dom(); drawStep1(); });
+/* ============================================================
+   ÉTAPE 2 — rayonnement entre deux plaques dans le vide
+   ============================================================ */
+const rad = {L: 1, R: 0, open: false, gap: 1, playing: false, frames: 0, phase: .15, reached: false};
+const RAD_GAPS = [{name: 'courte', mult: 1.25}, {name: 'moyenne', mult: 1}, {name: 'longue', mult: .78}];
+function resetRad(){
+  rad.L = 1; rad.R = 0; rad.open = false; rad.gap = 1; rad.playing = false; rad.frames = 0; rad.phase = .15; rad.reached = false;
+}
+function radTemps(){ return {L: tempC(rad.L), R: tempC(rad.R), d: Math.abs(rad.L - rad.R) * 60, mean: tempC((rad.L + rad.R) / 2)}; }
+function stepRadCore(){
+  if (!rad.open) return;
+  const eff = RAD_GAPS[rad.gap].mult, k = .6, dt = 1 / 60;
+  const f = k * eff * (Math.pow(rad.L, 4) - Math.pow(rad.R, 4)) * dt;
+  rad.L = clamp(rad.L - f, 0, 1); rad.R = clamp(rad.R + f, 0, 1);
+  rad.frames++;
+}
+function checkRad(){
+  const t = radTemps();
+  if (!rad.reached && rad.open && t.d <= 2){
+    rad.reached = true; rad.playing = false;
+    const ok = predictions[2] === 'echange';
+    const fb = $('#fb2');
+    fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+    fb.textContent = (ok ? 'Prédiction confirmée. ' : 'Prédiction contredite. ') +
+      'Les deux plaques atteignent une température commune (≈ 50 °C) : l’échange net de rayonnement s’arrête. La température moyenne est restée à 50 °C : l’énergie s’est conservée.';
+    const fbp = $('#fbPred2');
+    if (fbp){
+      fbp.className = 'fb ' + (ok ? 'ok' : 'ko');
+      fbp.textContent = ok
+        ? 'Prédiction confirmée : la plaque chaude cède de l’énergie par rayonnement et les températures convergent vers ≈ 50 °C.'
+        : 'Prédiction contredite : même dans le vide, le rayonnement transporte de l’énergie de la plaque chaude vers la plaque froide jusqu’à l’équilibre (≈ 50 °C).';
+    }
+    completeStep(2, 'Équilibre thermique atteint : étape 2 terminée.');
+  }
+}
+function advanceRad(n){
+  if (!predictions[2] || rad.reached) return;
+  for (let k = 0; k < n && !rad.reached; k++){
+    if (!rad.open){ break; }
+    stepRadCore(); checkRad();
+  }
+  syncRadDom(); drawRad();
+}
+function syncRadDom(){
+  const t = radTemps();
+  $('#radLeftT').textContent = fmt1(t.L) + ' °C';
+  $('#radRightT').textContent = fmt1(t.R) + ' °C';
+  $('#radDelta').textContent = fmt1(t.d) + ' °C';
+  $('#radMean').textContent = fmt1(t.mean) + ' °C';
+  const gap = RAD_GAPS[rad.gap];
+  $('#gapLabel').textContent = 'Distance entre les plaques : ' + gap.name + '. Volet ' + (rad.open ? 'ouvert.' : 'fermé.');
+  const shutter = $('#btnShutter');
+  shutter.setAttribute('aria-pressed', rad.open ? 'true' : 'false');
+  shutter.textContent = rad.open ? 'Fermer le volet' : 'Ouvrir le volet';
+  $('#btnNear').disabled = !predictions[2] || rad.gap === 0;
+  $('#btnFar').disabled = !predictions[2] || rad.gap === 2;
+  $('#btnShutter').disabled = !predictions[2];
+  $('#btnPlay2').disabled = !predictions[2] || rad.reached;
+  $('#btnStep2').disabled = !predictions[2] || rad.reached;
+  $('#btnReset2').disabled = !predictions[2];
+  $('#btnPlay2').textContent = rad.playing ? '⏸ Pause' : '▶ Lecture';
+  const badge = $('#radBadge');
+  badge.textContent = rad.reached ? 'Équilibre atteint ✓' : 'Équilibre non atteint';
+  badge.classList.toggle('done', rad.reached);
+  const goal = $('#radGoal');
+  goal.textContent = (rad.reached ? 'Objectif atteint : ' : 'Objectif : ') + 'ouvrir le volet et amener l’écart entre les plaques à 2 °C ou moins.';
+  goal.classList.toggle('done', rad.reached);
+  const st = $('#radStatus');
+  if (!predictions[2]) st.textContent = 'Prédiction en attente : les commandes sont verrouillées.';
+  else if (rad.reached) st.textContent = 'Équilibre thermique atteint : les échanges nets s’arrêtent, la température moyenne reste à ' + fmt1(t.mean) + ' °C.';
+  else if (!rad.open) st.textContent = 'Volet fermé : le rayonnement infrarouge est bloqué. Ouvre le volet pour tester ta prédiction.';
+  else st.textContent = 'Volet ouvert : le rayonnement traverse le vide entre les deux plaques.';
+  if (!predictions[2]){ $('#fb2').textContent = ''; $('#fb2').className = 'fb'; }
+}
+function drawRad(){
+  const ctx = ctx2, W = cv2W, H = cv2H;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+  drawHeader1Rad(ctx);
+  const gapPx = [170, 260, 350][rad.gap], plateW = 74, top = 80, ph = 190, mid = 380;
+  const lx = mid - gapPx / 2 - plateW, rx = mid + gapPx / 2;
+  // fond "vide"
+  ctx.save();
+  ctx.fillStyle = 'rgba(27,37,56,.035)'; ctx.fillRect(lx + plateW, top, rx - (lx + plateW), ph);
+  ctx.restore();
+  ctx.font = '700 13px "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#4c566c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('VIDE — aucune matière entre les plaques', mid, 44);
+  // photons / ondes IR
+  if (rad.open){
+    for (let k = 0; k < 12; k++){
+      const speed = (k % 2 === 0) ? (.006 + .016 * rad.L) : (.004 + .016 * rad.R);
+      const p = ((k * .173 + rad.phase * (k % 2 === 0 ? 1 : -1)) % 1 + 1) % 1;
+      const fromLeft = k % 2 === 0;
+      const x1 = lx + plateW + 6, x2 = rx - 6;
+      const x = fromLeft ? lerp(x1, x2, p) : lerp(x2, x1, p);
+      const y = top + 18 + ((k * 37) % (ph - 36));
+      const col = fromLeft ? 'rgba(194,33,47,.78)' : 'rgba(29,100,173,.65)';
+      ctx.beginPath();
+      for (let s = -10; s <= 10; s++){
+        const yy = y + Math.sin((s + x * .25) * .55) * 4.2;
+        if (s === -10) ctx.moveTo(x + s, yy); else ctx.lineTo(x + s, yy);
+      }
+      ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
+      arrow(ctx, x + 10 * Math.sign(fromLeft ? 1 : -1), y, x + 19 * Math.sign(fromLeft ? 1 : -1), y, col, 2, 6);
+    }
+  }
+  // volet
+  if (!rad.open){
+    roundRectFill(ctx, mid - 7, top - 12, 14, ph + 24, 5, '#5b6474', '#1b2538', 2);
+    ctx.save(); ctx.translate(mid, top + ph / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#fffdf6'; ctx.font = '800 12px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('VOLET FERMÉ', 0, 4); ctx.restore();
+  } else {
+    ctx.strokeStyle = 'rgba(27,37,56,.25)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 6]);
+    ctx.beginPath(); ctx.moveTo(mid, top - 6); ctx.lineTo(mid, top + ph + 6); ctx.stroke(); ctx.setLineDash([]);
+    chipText(ctx, 'volet ouvert', mid, 56, {align: 'center', size: 11});
+  }
+  // plaques
+  const glowL = ctx.createLinearGradient(lx + plateW, 0, lx + plateW + 18, 0);
+  glowL.addColorStop(0, 'rgba(236,98,54,' + (.45 * rad.L).toFixed(2) + ')'); glowL.addColorStop(1, 'rgba(236,98,54,0)');
+  ctx.fillStyle = glowL; ctx.fillRect(lx + plateW, top, 18, ph);
+  const glowR = ctx.createLinearGradient(rx, 0, rx - 18, 0);
+  glowR.addColorStop(0, 'rgba(48,28,128,' + (.4 * (1 - rad.R)).toFixed(2) + ')'); glowR.addColorStop(1, 'rgba(48,28,128,0)');
+  ctx.fillStyle = glowR; ctx.fillRect(rx - 18, top, 18, ph);
+  roundRectFill(ctx, lx, top, plateW, ph, 10, lutCss('color', rad.L), '#1b2538', 2.5);
+  roundRectFill(ctx, rx, top, plateW, ph, 10, lutCss('color', rad.R), '#1b2538', 2.5);
+  chipText(ctx, 'GAUCHE ' + fmt1(tempC(rad.L)) + ' °C', lx + plateW / 2, top - 30, {align: 'center', bg: '#fff3df', border: '#b45309', color: '#7c3a06'});
+  chipText(ctx, 'DROITE ' + fmt1(tempC(rad.R)) + ' °C', rx + plateW / 2, top - 30, {align: 'center', bg: '#edf3fd', border: '#1d64ad', color: '#123c73'});
+  // pied : distance et moyenne
+  ctx.font = '600 13px "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#4c566c'; ctx.textAlign = 'center';
+  ctx.fillText('Distance : ' + RAD_GAPS[rad.gap].name + '  ·  température moyenne (énergie conservée) : ' + fmt1(tempC((rad.L + rad.R) / 2)) + ' °C', mid, 304);
+  // écart visuel : barre horizontale entre les deux températures
+  const barX = 180, barW = 400, barY = 286;
+  ctx.fillStyle = 'rgba(27,37,56,.1)'; ctx.fillRect(barX, barY, barW, 4);
+  ctx.fillStyle = '#b45309'; ctx.fillRect(barX, barY, barW * rad.L, 4);
+  ctx.fillStyle = '#1d64ad'; ctx.fillRect(barX + barW * rad.R, barY, barW * (1 - rad.R), 4);
+}
+function drawHeader1Rad(ctx){
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 17px "Trebuchet MS", "Segoe UI", sans-serif'; ctx.fillStyle = '#1b2538';
+  ctx.fillText('RAYONNEMENT — deux plaques dans le vide', 34, 26);
+  chipText(ctx, 'Échange par infrarouge', 726, 14, {align: 'right', bg: 'rgba(255,253,246,.95)'});
+}
+
+/* --- Événements étape 2 --- */
+$$('#pred2Opts .predBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predictions[2]) return;
+    const labels = {rien: 'A — rien ne se passe sans matière entre les plaques', echange: 'B — la plaque chaude cède de l’énergie par rayonnement et les deux températures convergent', froid: 'C — la plaque froide se refroidit encore'};
+    registerPrediction(2, btn.dataset.val, labels[btn.dataset.val], 'fbPred2', 'predZone2', null);
+    syncRadDom(); drawRad();
+  });
+});
+$('#btnShutter').addEventListener('click', () => {
+  if (!predictions[2]) return;
+  rad.open = !rad.open; syncRadDom(); drawRad();
+});
+$('#btnNear').addEventListener('click', () => { if (!predictions[2]) return; rad.gap = Math.max(0, rad.gap - 1); syncRadDom(); drawRad(); });
+$('#btnFar').addEventListener('click', () => { if (!predictions[2]) return; rad.gap = Math.min(2, rad.gap + 1); syncRadDom(); drawRad(); });
+$('#btnPlay2').addEventListener('click', () => {
+  if (!predictions[2] || rad.reached) return;
+  rad.playing = !rad.playing; syncRadDom(); drawRad();
+});
+$('#btnStep2').addEventListener('click', () => advanceRad(120));
+$('#btnReset2').addEventListener('click', () => {
+  if (!predictions[2]) return;
+  resetRad(); const fb = $('#fb2'); fb.className = 'fb'; fb.textContent = '';
+  syncRadDom(); drawRad();
+});
+syncRadDom(); drawRad();
+/* ============================================================
+   ÉTAPE 3 — banc des thermomètres et associations
+   ============================================================ */
+let bathT = 20;
+let selSensor = 'liquid', selSit = null, selQ = null;
+const sitSolved = {lcd: false, thermo: false, pt100: false, ir: false};
+const SIT_ANSWER = {lcd: 'lcd', thermo: 'thermocouple', pt100: 'pt100', ir: 'ir'};
+const SENSOR_NAMES = {liquid: 'dilatation de liquide', solid: 'barre métallique', density: 'densité', pt100: 'Pt100 / thermistance', thermocouple: 'thermocouple', ir: 'infrarouge', lcd: 'cristaux liquides'};
+const SENSOR_NUM = {liquid: 1, solid: 2, density: 3, pt100: 4, thermocouple: 5, ir: 6, lcd: 7};
+const SIT_HINTS = {
+  lcd: 'Indice : cherche un capteur en forme de bande, qui change de couleur sur une plage étroite autour de 37 °C.',
+  thermo: 'Indice : il faut une sonde à piquer, robuste, qui produit une petite tension à partir de deux métaux différents.',
+  pt100: 'Indice : la situation parle d’une sonde dont la résistance électrique varie avec la température.',
+  ir: 'Indice : le capteur doit mesurer sans toucher l’objet, à distance.'
+};
+function sensorReadings(T){
+  const dl = 12 * (T - 20);
+  const rho = 850 / (1 + 0.0011 * (T - 20));
+  const r = 100 * (1 + 0.00385 * T);
+  const u = 0.041 * (T - 20);
+  const sign = v => (v > 0.0005 ? '+' : v < -0.0005 ? '−' : '');
+  return {
+    liquid: fmt1(T) + ' °C',
+    solid: 'ΔL = ' + sign(dl) + fmt1(Math.abs(dl)) + ' µm (' + sign(dl) + fmt2(Math.abs(dl) / 1000) + ' mm)',
+    density: 'ρ ≈ ' + fmt1(rho) + ' kg/m³',
+    pt100: 'R = ' + fmt1(r) + ' Ω',
+    thermocouple: 'U = ' + sign(u) + fmt2(Math.abs(u)) + ' mV (réf. 20 °C)',
+    ir: 'T surface = ' + fmt1(T) + ' °C',
+    lcd: (T >= 35 && T <= 39) ? '≈ 37 °C (plage 35–39 °C)' : 'hors plage (35–39 °C)'
+  };
+}
+function setBath(T){
+  bathT = clamp(T, 10, 80);
+  syncBenchDom(); drawBench3();
+}
+function syncBenchDom(){
+  const rd = sensorReadings(bathT);
+  Object.keys(rd).forEach(k => $$('[data-reading="' + k + '"]').forEach(el => { el.textContent = rd[k]; }));
+  $('#bathRead').textContent = fmt1(bathT) + ' °C';
+  $('#bathK').textContent = 'Kelvin : ' + fmt2(bathT + 273.15) + ' K — T(K) = T(°C) + 273,15';
+  const unlocked = !!predictions[3];
+  ['bathMinus', 'bathPreset20', 'bathPreset37', 'bathPreset60', 'btnQuiz'].forEach(id => { $('#' + id).disabled = !unlocked; });
+  $('#bathPlus').disabled = !unlocked || bathT >= 80;
+  $('#bathMinus').disabled = !unlocked || bathT <= 10;
+  $$('.chip').forEach(c => { c.disabled = !unlocked; c.setAttribute('aria-pressed', c.dataset.sensor === selSensor ? 'true' : 'false'); });
+  $$('.qSensor').forEach(b => { b.disabled = !unlocked; b.setAttribute('aria-pressed', b.dataset.q === selQ ? 'true' : 'false'); });
+  $$('.sit').forEach(b => {
+    const k = b.dataset.sit, solved = sitSolved[k];
+    b.disabled = !unlocked || solved;
+    b.classList.toggle('ok', solved);
+    b.setAttribute('aria-pressed', (!solved && selSit === k) ? 'true' : 'false');
+  });
+  $$('.thermCard').forEach(c => c.classList.toggle('hl', c.dataset.sensor === selSensor));
+  const count = Object.values(sitSolved).filter(Boolean).length;
+  $('#quizCount').textContent = count + '/4 associations réussies';
+  const badge = $('#quizBadge');
+  badge.textContent = 'Associations : ' + count + '/4' + (count === 4 ? ' ✓' : '');
+  badge.classList.toggle('done', count === 4);
+  $('#sensorHint').textContent = unlocked
+    ? 'Thermomètre sélectionné : n°' + SENSOR_NUM[selSensor] + ' — ' + SENSOR_NAMES[selSensor] + '.'
+    : 'Prédiction en attente : les commandes sont verrouillées.';
+  const cv = $('#cv3');
+  cv.setAttribute('aria-label', 'Banc schématique : bain thermostaté à ' + fmt1(bathT) + ' degrés Celsius, sept thermomètres numérotés de 1 à 7. Thermomètre sélectionné : numéro ' + SENSOR_NUM[selSensor] + ', ' + SENSOR_NAMES[selSensor] + '.');
+}
+function sensorBadge(ctx, n, x, y, active){
+  ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2);
+  ctx.fillStyle = active ? '#b45309' : '#1b2538'; ctx.fill();
+  ctx.strokeStyle = '#fffdf6'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fffdf6'; ctx.font = '800 11px Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(n), x, y + .5);
+}
+function mixColor(c1, c2, t){
+  return 'rgb(' + Math.round(lerp(c1[0], c2[0], t)) + ',' + Math.round(lerp(c1[1], c2[1], t)) + ',' + Math.round(lerp(c1[2], c2[2], t)) + ')';
+}
+function drawBench3(){
+  const ctx = ctx3, W = cv3W, H = cv3H, T = bathT, f = (T - 10) / 70;
+  const rd = sensorReadings(T);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 17px "Trebuchet MS", "Segoe UI", sans-serif'; ctx.fillStyle = '#1b2538';
+  ctx.fillText('BANC DES THERMOMÈTRES — un bain, sept capteurs', 30, 26);
+  chipText(ctx, fmt1(T) + ' °C · ' + fmt2(T + 273.15) + ' K', 734, 12, {align: 'right', bg: '#fff3df', border: '#b45309', color: '#7c3a06'});
+
+  // --- Bain thermostaté ---
+  const bx = 36, bw = 320, by = 186, bh = 226;
+  roundRectFill(ctx, bx, by, bw, bh, 14, '#f4efe0', '#1b2538', 2.5);
+  const waterCol = mixColor([186, 214, 240], [244, 190, 140], f);
+  ctx.save(); rr(ctx, bx + 6, by + 26, bw - 12, bh - 34, 10); ctx.clip();
+  ctx.fillStyle = waterCol; ctx.fillRect(bx + 6, by + 26, bw - 12, bh - 34);
+  ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2;
+  [34, 78, 122].forEach(dy => { ctx.beginPath(); ctx.moveTo(bx + 16, by + dy); ctx.lineTo(bx + bw - 16, by + dy); ctx.stroke(); });
+  ctx.restore();
+  ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx + 6, by + 26); ctx.lineTo(bx + bw - 6, by + 26); ctx.stroke();
+  chipText(ctx, 'BAIN THERMOSTATÉ', bx + bw / 2, by + bh - 24, {align: 'center', size: 10, padX: 8, padY: 4, bg: 'rgba(255,253,246,.88)', border: 'rgba(27,37,56,.3)'});
+
+  // --- 1. Thermomètre à dilatation de liquide ---
+  const tx = 90, stemTop = 64, stemBot = 342, bulbY = 360;
+  const liqCol = mixColor([29, 100, 173], [194, 33, 47], clamp(f * 1.25, 0, 1));
+  roundRectFill(ctx, tx - 8, stemTop, 16, stemBot - stemTop, 7, '#fffdf6', '#1b2538', 2);
+  const colTop = stemBot - f * (stemBot - stemTop - 8) - 4;
+  ctx.fillStyle = liqCol; ctx.fillRect(tx - 4, colTop, 8, stemBot - colTop);
+  ctx.beginPath(); ctx.arc(tx, bulbY, 13, 0, Math.PI * 2);
+  ctx.fillStyle = liqCol; ctx.fill(); ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 1.2;
+  [20, 40, 60, 80].forEach(val => {
+    const yy = stemBot - ((val - 10) / 70) * (stemBot - stemTop - 8);
+    ctx.beginPath(); ctx.moveTo(tx + 9, yy); ctx.lineTo(tx + 15, yy); ctx.stroke();
+    ctx.fillStyle = '#4c566c'; ctx.font = '600 9px Consolas, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(val), tx + 17, yy);
+  });
+  sensorBadge(ctx, 1, 66, 54, selSensor === 'liquid');
+
+  // --- 4. Pt100 / thermistance ---
+  roundRectFill(ctx, 140, 50, 116, 54, 8, '#fff', '#1b2538', 1.8);
+  ctx.fillStyle = '#1b2538'; ctx.font = '700 10px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('Pt100', 150, 65);
+  ctx.font = '700 12px Consolas, monospace'; ctx.fillStyle = '#b45309';
+  ctx.fillText(rd.pt100, 150, 86);
+  sensorBadge(ctx, 4, 244, 58, selSensor === 'pt100');
+  ctx.strokeStyle = '#4c566c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(198, 104); ctx.lineTo(198, 170); ctx.stroke();
+  roundRectFill(ctx, 192, 170, 12, 168, 5, '#c8ccd4', '#1b2538', 1.8);
+  ctx.fillStyle = '#b45309'; ctx.fillRect(194, 306, 8, 26);
+
+  // --- 5. Thermocouple ---
+  roundRectFill(ctx, 264, 50, 110, 54, 8, '#fff', '#1b2538', 1.8);
+  ctx.fillStyle = '#1b2538'; ctx.font = '700 10px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('thermocouple', 272, 64);
+  ctx.font = '700 12px Consolas, monospace'; ctx.fillStyle = '#0f766e';
+  ctx.fillText(rd.thermocouple.replace(' (réf. 20 °C)', ''), 272, 86);
+  sensorBadge(ctx, 5, 362, 58, selSensor === 'thermocouple');
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#c2212f'; ctx.beginPath(); ctx.moveTo(298, 104); ctx.quadraticCurveTo(288, 220, 312, 330); ctx.stroke();
+  ctx.strokeStyle = '#1d64ad'; ctx.beginPath(); ctx.moveTo(322, 104); ctx.quadraticCurveTo(334, 220, 312, 330); ctx.stroke();
+  ctx.beginPath(); ctx.arc(312, 332, 5, 0, Math.PI * 2); ctx.fillStyle = '#f2c14e'; ctx.fill(); ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // --- 2. Barre métallique ---
+  const barX = 412, barY = 88, barBase = 178, barLen = barBase + f * 44;
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = '#8a93a3'; ctx.lineWidth = 1.5;
+  ctx.strokeRect(barX, barY, barBase, 16); ctx.setLineDash([]);
+  const barGrad = ctx.createLinearGradient(0, barY, 0, barY + 16);
+  barGrad.addColorStop(0, '#d7dce4'); barGrad.addColorStop(.5, '#9aa3b1'); barGrad.addColorStop(1, '#6f7888');
+  roundRectFill(ctx, barX, barY, barLen, 16, 4, barGrad, '#1b2538', 1.8);
+  roundRectFill(ctx, barX - 16, barY - 10, 16, 36, 4, '#4c566c', '#1b2538', 1.8);
+  chipText(ctx, 'barre métallique (allongement exagéré)', 432, 36, {size: 10, padX: 5, padY: 3});
+  sensorBadge(ctx, 2, 414, 59, selSensor === 'solid');
+  ctx.fillStyle = '#4c566c'; ctx.font = '600 11px Consolas, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(rd.solid, barX, barY + 36);
+  ctx.strokeStyle = '#c2212f'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(barX + barBase, barY - 8); ctx.lineTo(barX + barBase, barY - 2); ctx.stroke();
+
+  // --- 3. Densité ---
+  const cylX = 556, cylY = 146, cylW = 78, cylH = 142;
+  sensorBadge(ctx, 3, 650, 156, selSensor === 'density');
+  chipText(ctx, 'densité', 664, 146, {size: 10, padX: 5, padY: 3});
+  ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(cylX, cylY); ctx.lineTo(cylX, cylY + cylH); ctx.quadraticCurveTo(cylX + cylW / 2, cylY + cylH + 14, cylX + cylW, cylY + cylH); ctx.lineTo(cylX + cylW, cylY); ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.moveTo(cylX + 2, cylY + 24); ctx.lineTo(cylX + 2, cylY + cylH - 2); ctx.quadraticCurveTo(cylX + cylW / 2, cylY + cylH + 11, cylX + cylW - 2, cylY + cylH - 2); ctx.lineTo(cylX + cylW - 2, cylY + 24); ctx.closePath(); ctx.clip();
+  ctx.fillStyle = mixColor([150, 197, 232], [240, 178, 120], f); ctx.fillRect(cylX, cylY, cylW, cylH + 20);
+  ctx.restore();
+  const floatY = cylY + 66 + f * 28;
+  ctx.beginPath(); ctx.ellipse(cylX + cylW / 2, floatY, 13, 18, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#f2c14e'; ctx.fill(); ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.strokeStyle = '#1b2538'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cylX + cylW / 2, floatY - 18); ctx.lineTo(cylX + cylW / 2, floatY - 46); ctx.stroke();
+  ctx.fillStyle = '#4c566c'; ctx.font = '600 11px Consolas, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(rd.density, cylX, cylY + cylH + 24);
+
+  // --- 6. Infrarouge ---
+  const irX = 416, irY = 300;
+  sensorBadge(ctx, 6, 504, 300, selSensor === 'ir');
+  roundRectFill(ctx, irX, irY, 76, 36, 9, '#2f3a4e', '#1b2538', 2);
+  roundRectFill(ctx, irX - 24, irY + 8, 26, 20, 5, '#5b6474', '#1b2538', 1.8);
+  roundRectFill(ctx, irX + 52, irY - 16, 26, 24, 6, '#4c566c', '#1b2538', 1.8);
+  roundRectFill(ctx, irX + 10, irY + 6, 50, 18, 4, '#d9f2ea', '#1b2538', 1.2);
+  ctx.fillStyle = '#0a5636'; ctx.font = '700 10px Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(fmt1(T) + ' °C', irX + 35, irY + 15);
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(irX - 28, irY + 18); ctx.lineTo(376, irY + 18); ctx.stroke(); ctx.setLineDash([]);
+  arrow(ctx, 390, irY + 18, 374, irY + 18, '#b45309', 2, 7);
+  ctx.fillStyle = '#4c566c'; ctx.font = '600 10.5px Consolas, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(rd.ir, irX, irY + 54);
+  ctx.font = '700 10px "Segoe UI", Arial, sans-serif';
+  ctx.fillText('infrarouge (sans contact)', irX, irY + 72);
+
+  // --- 7. Cristaux liquides ---
+  const lcdX = 560, lcdY = 348;
+  sensorBadge(ctx, 7, 548, 350, selSensor === 'lcd');
+  chipText(ctx, 'cristaux liquides (plage 35–39 °C)', 580, 328, {size: 10, padX: 5, padY: 3});
+  roundRectFill(ctx, lcdX, lcdY, 172, 54, 8, '#f3eee1', '#1b2538', 1.8);
+  for (let k = 0; k < 5; k++){
+    const th = 35 + k, on = T >= th && T <= 39.5;
+    const col = on ? lutCss('color', clamp((th - 34) / 6, .25, .85)) : '#d8d2c4';
+    roundRectFill(ctx, lcdX + 6 + k * 32, lcdY + 8, 26, 22, 4, col, '#1b2538', 1.2);
+    ctx.fillStyle = on ? '#1b2538' : '#6f7686'; ctx.font = '700 9px Consolas, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(th), lcdX + 6 + k * 32 + 13, lcdY + 40);
+  }
+
+  // --- surbrillance du capteur sélectionné ---
+  const selRects = {
+    liquid: [56, 40, 72, 346], solid: [392, 24, 264, 110], density: [544, 136, 174, 184],
+    pt100: [132, 42, 124, 306], thermocouple: [258, 42, 124, 304], ir: [386, 272, 148, 112], lcd: [536, 324, 210, 92]
+  };
+  const r = selRects[selSensor];
+  if (r){ ctx.save(); ctx.setLineDash([7, 5]); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.5; rr(ctx, r[0], r[1], r[2], r[3], 12); ctx.stroke(); ctx.restore(); }
+}
+
+/* --- Événements étape 3 --- */
+$$('#pred3Opts .predBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predictions[3]) return;
+    const labels = {liquid: 'A — thermomètre à dilatation de liquide', ir: 'B — thermomètre à infrarouge', lcd: 'C — bande de cristaux liquides'};
+    registerPrediction(3, btn.dataset.val, labels[btn.dataset.val], 'fbPred3', 'predZone3', null);
+    syncBenchDom(); drawBench3();
+  });
+});
+$('#bathMinus').addEventListener('click', () => { if (predictions[3]) setBath(bathT - 5); });
+$('#bathPlus').addEventListener('click', () => { if (predictions[3]) setBath(bathT + 5); });
+$('#bathPreset20').addEventListener('click', () => { if (predictions[3]) setBath(20); });
+$('#bathPreset37').addEventListener('click', () => { if (predictions[3]) setBath(37); });
+$('#bathPreset60').addEventListener('click', () => { if (predictions[3]) setBath(60); });
+$$('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    if (!predictions[3]) return;
+    selSensor = chip.dataset.sensor; syncBenchDom(); drawBench3();
+  });
+});
+$$('.sit').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!predictions[3] || sitSolved[btn.dataset.sit]) return;
+    selSit = btn.dataset.sit; syncBenchDom();
+  });
+});
+$$('.qSensor').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!predictions[3]) return;
+    selQ = btn.dataset.q; syncBenchDom();
+  });
+});
+$('#btnQuiz').addEventListener('click', () => {
+  if (!predictions[3]) return;
+  const fb = $('#fbQuiz');
+  if (!selSit || !selQ){
+    fb.className = 'fb info'; fb.textContent = 'Choisis une situation puis un thermomètre avant de valider.';
+    return;
+  }
+  if (SIT_ANSWER[selSit] === selQ){
+    sitSolved[selSit] = true;
+    const sensName = SENSOR_NAMES[selQ];
+    let explain = '';
+    if (selSit === 'lcd') explain = 'La bande de cristaux liquides change de couleur autour de 37 °C : idéale pour repérer une fièvre.';
+    else if (selSit === 'thermo') explain = 'Le thermocouple est une sonde à piquer robuste : deux métaux différents produisent une tension avec la température.';
+    else if (selSit === 'pt100') explain = 'La Pt100 (ou la thermistance) voit sa résistance varier avec la température : un boîtier électronique peut réguler le chauffe-eau.';
+    else if (selSit === 'ir') explain = 'L’infrarouge capte le rayonnement émis par la surface, sans contact : parfait pour un moteur à distance.';
+    fb.className = 'fb ok'; fb.textContent = 'Exact : ' + sensName + '. ' + explain;
+    selSit = null; selQ = null;
+    const count = Object.values(sitSolved).filter(Boolean).length;
+    if (count === 4){
+      const ok = predictions[3] === 'ir';
+      const fbp = $('#fbPred3');
+      fbp.className = 'fb ' + (ok ? 'ok' : 'ko');
+      fbp.textContent = ok
+        ? 'Prédiction confirmée : pour mesurer à distance, on utilise le thermomètre à infrarouge, sans contact.'
+        : 'Prédiction contredite : pour mesurer à distance, il faut un thermomètre à infrarouge, qui capte le rayonnement sans toucher la pièce.';
+      fb.className = 'fb ok';
+      fb.textContent += ' Les 4 associations sont réussies : étape 3 terminée.';
+      completeStep(3, 'Banc des thermomètres terminé : étape 3 validée.');
+    }
+  } else {
+    fb.className = 'fb ko';
+    fb.textContent = 'Pas tout à fait. ' + (SIT_HINTS[selSit] || 'Relis la fiche du capteur choisi.');
+  }
+  syncBenchDom(); drawBench3();
+});
+syncBenchDom(); drawBench3();
+/* ============================================================
+   ÉTAPE 4 — mémo et bilan
+   ============================================================ */
+const MEMO_ANSWERS = {sens: 'vrai', atomes: 'faux', vide: 'vrai', ir: 'faux', thermo: 'vrai', equilibre: 'vrai'};
+const memoAns = {};
+$$('.stmt').forEach(stmt => {
+  $$('.vf', stmt).forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = stmt.dataset.id, val = btn.dataset.v;
+      memoAns[id] = val;
+      $$('.vf', stmt).forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      stmt.classList.remove('ko', 'ok');
+      $('.mark', stmt).textContent = '';
+      const fb = $('#fbMemo');
+      if (fb && fb.classList.contains('ko')){ fb.textContent = ''; fb.className = 'fb'; }
+    });
+  });
+});
+$('#btnMemo').addEventListener('click', () => {
+  const stmts = $$('.stmt'), fb = $('#fbMemo');
+  const missing = stmts.filter(s => !memoAns[s.dataset.id]);
+  if (missing.length){
+    fb.className = 'fb info';
+    fb.textContent = 'Réponds aux six affirmations avant de valider (il en manque ' + missing.length + ').';
+    return;
+  }
+  let wrong = 0; const wrongNums = [];
+  stmts.forEach((s, k) => {
+    const ok = memoAns[s.dataset.id] === MEMO_ANSWERS[s.dataset.id];
+    s.classList.toggle('ko', !ok); s.classList.toggle('ok', ok);
+    $('.mark', s).textContent = ok ? '✓' : '✗';
+    if (!ok){ wrong++; wrongNums.push(k + 1); }
+  });
+  const badge = $('#memoBadge');
+  if (wrong){
+    badge.textContent = (6 - wrong) + '/6 réponses justes';
+    badge.classList.remove('done');
+    fb.className = 'fb ko';
+    fb.textContent = wrong + ' réponse' + (wrong > 1 ? 's' : '') + ' à revoir (n° ' + wrongNums.join(', ') + '). Les lignes marquées ✗ sont à corriger : appuie-toi sur les observations des étapes 1 à 3.';
+    announce(wrong + ' réponse(s) à revoir dans le mémo.');
+  } else {
+    badge.textContent = '6/6 réponses justes ✓';
+    badge.classList.add('done');
+    fb.className = 'fb ok';
+    fb.textContent = 'Toutes les réponses sont justes : les 4 étapes de la séance sont validées.';
+    completeStep(4, 'Mémo réussi : les 4 étapes sont validées.');
+    $('#finalBox').classList.add('show');
+  }
+});
+$('#btnRestart').addEventListener('click', () => { window.location.reload(); });
+
+/* ============================================================
+   Boucle d'animation et démarrage
+   ============================================================ */
+function loop(){
+  if (playing1 && predictions[1] && !subDone[state1]){
+    step1CoreOnce(); checkObjectives1(); syncStep1Dom(); drawStep1();
+  }
+  if (rad.playing && predictions[2] && !rad.reached){
+    rad.phase += .02; stepRadCore(); checkRad(); syncRadDom(); drawRad();
+  }
+  requestAnimationFrame(loop);
+}
+updateHud();
+syncStep1Dom(); drawStep1();
+syncRadDom(); drawRad();
+syncBenchDom(); drawBench3();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

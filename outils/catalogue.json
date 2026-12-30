@@ -474,6 +474,158 @@
       ],
       "marque": "",
       "fichier_public": "1cap-speedmaths-multiplication-rapide.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Mecanique_Chariot_Sim.html",
+      "titre": "La charge et le chariot",
+      "theme": "Mécanique",
+      "description": "Calculer le poids de trois caisses (P = m × g, g = 10 N/kg), vérifier l'équilibre d'une charge suspendue et exploiter une chronophotographie pour calculer une vitesse moyenne (m/s et km/h). Le mouvement et le référentiel sont proposés en prolongement ; Archimède n'est pas traité (hors programme).",
+      "tags": [
+        "Mécanique",
+        "Poids",
+        "Masse",
+        "Équilibre",
+        "Vitesse",
+        "Chronophotographie"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Mecanique/simulation/CAP_Sc_Mecanique_Chariot_Sim.html",
+      "fichier_public": "cap-mecanique-charge-chariot.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Chimie_Buanderie_Sim.html",
+      "titre": "La buanderie du lycée",
+      "theme": "Chimie",
+      "description": "Identifier quatre solutions par leur pH (acide, neutre, basique), préparer 1 L de Javel diluée 10 fois avec la verrerie jaugée et appliquer les règles de sécurité : EPI, mélange Javel + acide, tri. La concentration massique et la dissolution ne sont pas traitées.",
+      "tags": [
+        "Chimie",
+        "pH",
+        "Dilution",
+        "Sécurité",
+        "EPI",
+        "Verrerie"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Chimie/simulation/CAP_Sc_Chimie_Buanderie_Sim.html",
+      "fichier_public": "cap-chimie-buanderie-ph-dilution.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Thermique_Cuisine_Sim.html",
+      "titre": "La cuisine pédagogique",
+      "theme": "Thermique",
+      "description": "Contrôler trois enceintes avec une sonde, convertir les températures en kelvins, observer l'équilibre thermique de deux eaux en contact et repérer les paliers de fusion et d'ébullition d'un corps pur avant de comparer un mélange.",
+      "tags": [
+        "Thermique",
+        "Température",
+        "Kelvin",
+        "Équilibre thermique",
+        "Changement d'état",
+        "Paliers"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Thermique/simulation/CAP_Sc_Thermique_Cuisine_Sim.html",
+      "fichier_public": "cap-thermique-cuisine-pedagogique.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Thermique_VoirChaleur_Sim.html",
+      "titre": "Voir la chaleur",
+      "theme": "Thermique",
+      "description": "Approfondissement : observer un solide, un liquide et un gaz sous trois vues (thermiques et atomique), étudier le rayonnement entre deux plaques dans le vide et comparer sept thermomètres et leur principe. Les vues atomiques, le rayonnement et les valeurs du banc sont illustratifs ou relèvent de la Seconde/Première pro.",
+      "tags": [
+        "Thermique",
+        "Thermomètres",
+        "Rayonnement",
+        "États de la matière",
+        "Vues thermiques",
+        "Approfondissement"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Thermique/simulation/CAP_Sc_Thermique_VoirChaleur_Sim.html",
+      "fichier_public": "cap-thermique-voir-la-chaleur.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Acoustique_AuditSonore_Sim.html",
+      "titre": "Audit sonore de l'atelier",
+      "theme": "Acoustique",
+      "description": "Relever le bruit de quatre machines, exploiter l'échelle en décibels et les seuils de danger, choisir une protection auditive, lire une période sur oscilloscope et régler une alarme. Les niveaux sont scénarisés.",
+      "tags": [
+        "Acoustique",
+        "Décibels",
+        "Seuils",
+        "Protections auditives",
+        "Période",
+        "Fréquence"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Acoustique/simulation/CAP_Sc_Acoustique_AuditSonore_Sim.html",
+      "fichier_public": "cap-acoustique-audit-sonore.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Acoustique_OndesAlarmes_Sim.html",
+      "titre": "Du diapason à l'alarme",
+      "theme": "Acoustique",
+      "description": "Approfondissement : propagation du son dans l'air, l'eau et l'acier, diapason 440 Hz, résonance, célérité avec deux téléphones, spectre, spectrogramme et générateur d'alarmes. Plusieurs ouvertures technologiques et culturelles sont signalées hors-BO.",
+      "tags": [
+        "Acoustique",
+        "Propagation",
+        "Célérité",
+        "Spectre",
+        "Spectrogramme",
+        "Alarmes"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Acoustique/simulation/CAP_Sc_Acoustique_OndesAlarmes_Sim.html",
+      "fichier_public": "cap-acoustique-diapason-alarme.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Optique_Reflexion_Sim.html",
+      "titre": "Le miroir de surveillance",
+      "theme": "Optique",
+      "description": "Déplacer et incliner un miroir pour diriger un rayon laser vers un capteur, lire les angles et vérifier la loi de la réflexion (i = r).",
+      "tags": [
+        "Optique",
+        "Réflexion",
+        "Loi de la réflexion",
+        "Angles",
+        "Laser"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Optique/simulation/CAP_Sc_Optique_Reflexion_Sim.html",
+      "fichier_public": "cap-optique-reflexion-miroir.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Optique_Lumiere_Sim.html",
+      "titre": "Lumière — bassin, prisme et console RVB",
+      "theme": "Optique",
+      "description": "Viser une cible à travers un bassin (réfraction), placer les domaines infrarouge, visible et ultraviolet d'un spectre et régler une console RVB pour obtenir jaune, cyan, magenta et blanc.",
+      "tags": [
+        "Optique",
+        "Réfraction",
+        "Spectre",
+        "Infrarouge",
+        "Ultraviolet",
+        "Synthèse additive"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Optique/simulation/CAP_Sc_Optique_Lumiere_Sim.html",
+      "fichier_public": "cap-optique-lumiere-bassin-prisme-rvb.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Optique_JeuLumiere_Sim.html",
+      "titre": "La ronde de la lumière",
+      "theme": "Optique",
+      "description": "Jeu de consolidation en cinq niveaux : propagation rectiligne, un puis deux miroirs, couleurs et filtres, salle enfumée infrarouge/visible/ultraviolet. Le niveau 1 est un prérequis de cycle 4 et le niveau 4 (filtres) une ouverture hors-BO.",
+      "tags": [
+        "Optique",
+        "Jeu",
+        "Réflexion",
+        "Couleurs",
+        "Infrarouge",
+        "Ultraviolet"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Optique/simulation/CAP_Sc_Optique_JeuLumiere_Sim.html",
+      "fichier_public": "cap-optique-ronde-de-la-lumiere.html"
     }
   ]
 }

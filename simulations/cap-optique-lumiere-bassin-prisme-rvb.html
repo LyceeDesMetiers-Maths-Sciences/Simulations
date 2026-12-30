@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière : bassin, prisme et console RVB — Optique 2CAP</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f3ea; --card:#fffdf6; --ink:#1c2333; --ink2:#4d5468;
+  --accent:#ad1d7c; --accent-d:#7d1259; --red:#cf2233; --green:#0f7b4f;
+  --amber:#d98e04; --orange:#e2571b;
+  --grid:rgba(23,86,170,.06); --grid2:rgba(23,86,170,.11);
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(12px,2.5vw,28px) 52px}
+header{margin-bottom:18px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;background:#fce8f5;border:2px solid var(--accent);
+  color:var(--accent-d);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .08em}
+.sub{font-size:1.03rem;color:var(--ink2);max-width:76ch;margin:0 0 12px}
+.formule-chip{
+  display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--math);
+  font-size:1.02rem;font-style:italic;background:var(--ink);color:#fffdf6;border-radius:10px;
+  padding:8px 16px;box-shadow:4px 4px 0 rgba(28,35,51,.18);
+}
+.formule-chip b{font-style:normal;font-family:var(--mono);font-size:.86rem;color:#ffd166}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.stepper li{
+  font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:flex;align-items:center;gap:8px;
+}
+.stepper li .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.78rem}
+.stepper li.active{background:#fce8f5;border-color:var(--accent)}
+.stepper li.active .n{background:var(--accent)}
+.stepper li.done{background:#e6f6ec;border-color:var(--green)}
+.stepper li.done .n{background:var(--green)}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;
+  box-shadow:7px 7px 0 rgba(28,35,51,.10);margin-bottom:20px;animation:rise .45s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.panel:nth-of-type(2){animation-delay:.06s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.phead .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-family:var(--mono);font-size:1rem;flex:none}
+.phead h2{font-family:var(--disp);font-size:1.25rem;margin:0;flex:1 1 auto}
+.status{font-size:.78rem;font-weight:700;font-family:var(--mono);padding:3px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.todo{background:#fff;color:var(--ink2)}
+.status.active{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.status.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.brief{margin:0 0 12px;color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.lockmsg{display:flex;align-items:center;gap:10px;background:#f0eee8;border:2px dashed var(--ink2);border-radius:10px;padding:14px 16px;color:var(--ink2);font-weight:600}
+.panel.locked .lockmsg{display:flex}
+.panel.locked .pbody{display:none}
+.panel:not(.locked) .lockmsg{display:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:10px 16px;box-shadow:3px 3px 0 rgba(28,35,51,.22);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.24)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.small{padding:7px 12px;font-size:.86rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600;border:2px solid transparent}
+.fb.show{display:block}
+.fb.ok{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.fb.ko{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.fb.hint{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.fb .mark{font-weight:800;margin-right:6px}
+.challenge{margin-top:14px;border:2.5px dashed var(--accent);border-radius:12px;padding:14px 16px;background:#fdf5fa}
+.challenge h3{margin:0 0 4px;font-family:var(--disp);font-size:1.05rem}
+.challenge p{margin:0 0 10px;color:var(--ink2);font-size:.93rem}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;
+  padding:10px 12px;font-weight:600;box-shadow:2px 2px 0 rgba(28,35,51,.14);transition:transform .12s,background .12s;
+}
+.opt:hover{transform:translate(-1px,-1px);background:#fdf7fb}
+.opt.ok{background:#e6f6ec;border-color:var(--green)}
+.opt.ko{background:#fdeaea;border-color:var(--red)}
+.opt.sel{background:#fce8f5;border-color:var(--accent-d)}
+.opt .k{font-family:var(--mono);font-weight:800}
+canvas{width:100%;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf6}
+canvas#bassin{touch-action:none}
+canvas#bassin.ready{cursor:grab}
+canvas#bassin.drag{cursor:grabbing}
+.scene-wrap{margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.readout{font-family:var(--mono);font-weight:700;background:#0d1b2a;color:#ffd166;border-radius:9px;padding:8px 12px}
+.align-state{font-weight:700;margin:8px 0 0;font-size:.95rem}
+.align-state.miss{color:#8f1d1d}
+.align-state.hit{color:#0b5d3b}
+.mission-card{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0;
+}
+.mission-card .mtext{font-weight:700}
+.mission-progress{font-family:var(--mono);font-size:.82rem;color:var(--ink2);font-weight:700}
+.zone-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone-btn{
+  font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  padding:10px 12px;background:#fff;box-shadow:2px 2px 0 rgba(28,35,51,.14);display:flex;align-items:center;gap:8px;
+}
+.zone-btn:hover{transform:translate(-1px,-1px)}
+.zone-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.zone-btn .zsw{width:18px;height:18px;border-radius:4px;border:2px solid var(--ink);display:inline-block;flex:none}
+.rvb-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:14px;align-items:start;margin-top:12px}
+.rvb-side{display:grid;gap:10px}
+.rvb-lamps{display:grid;gap:8px}
+.lamp{
+  font:inherit;font-weight:800;cursor:pointer;border:2.5px solid var(--ink);border-radius:12px;
+  padding:10px 12px;background:#fff;display:flex;align-items:center;gap:10px;text-align:left;
+  box-shadow:3px 3px 0 rgba(28,35,51,.15);
+}
+.lamp .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);flex:none;background:#3a3a3a}
+.lamp[data-lamp="r"] .dot{background:#e03131}
+.lamp[data-lamp="g"] .dot{background:#2f9e44}
+.lamp[data-lamp="b"] .dot{background:#1971c2}
+.lamp .lname{flex:1}
+.lamp .lstate{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.lamp[aria-pressed="true"]{border-color:var(--accent-d);box-shadow:0 0 0 3px var(--accent) inset;background:#fdf5fa}
+.lamp[aria-pressed="true"] .lstate{color:var(--accent-d)}
+.lamp:disabled{opacity:.6;cursor:default}
+.rvb-target{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px}
+.rvb-target h3{margin:0 0 8px;font-family:var(--disp);font-size:1rem}
+.swatch-row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.swatch-box{flex:1 1 110px;min-width:110px}
+.swatch-label{font-size:.78rem;font-weight:700;color:var(--ink2);display:block;margin-bottom:4px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.03em}
+.swatch{height:54px;border-radius:9px;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.86rem;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.swatch.light-txt{color:#fff}
+.swatch.dark-txt{color:#000;text-shadow:none}
+.missions{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.missions li{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;padding:6px 10px;border:2px solid #c9c4b5;border-radius:8px;background:#fff;color:var(--ink2)}
+.missions li.cur{border-color:var(--accent);background:#fdf5fa;color:var(--ink)}
+.missions li.done{border-color:var(--green);background:#f1faf4;color:#0b5d3b}
+.missions li.done::before{content:"✓";font-weight:800}
+.missions li .ms{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--ink);display:inline-block;flex:none}
+.rvb-current{margin-top:10px;font-weight:700;font-size:.94rem}
+.final{background:#0d1b2a;color:#eaf2fb;border-radius:12px;padding:16px 18px;margin-top:16px;border:2.5px solid var(--ink)}
+.final h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.final ul{margin:0 0 12px;padding-left:20px}
+.final li{margin-bottom:4px}
+.hidden{display:none!important}
+@media (max-width:820px){
+  .rvb-grid{grid-template-columns:1fr}
+  .panel{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">CAP · Sciences · Optique — 2CAP</span>
+    <h1>Lumière : le bassin, le prisme et la <span class="hl">console RVB</span></h1>
+    <p class="sub">Trois missions pour comprendre la lumière : viser une cible au fond de l'eau avec un laser, reconnaître les domaines du spectre (UV, visible, IR) et régler les projecteurs rouge, vert et bleu d'une scène.</p>
+    <div class="formule-chip">Lumière blanche = lumières colorées <b>·</b> Rouge + Vert + Bleu = Blanc</div>
+    <ol class="stepper" aria-label="Progression de l'activité">
+      <li id="nav1" class="active"><span class="n">1</span>Le bassin</li>
+      <li id="nav2"><span class="n">2</span>Le prisme</li>
+      <li id="nav3"><span class="n">3</span>La console RVB</li>
+    </ol>
+  </header>
+
+  <!-- ÉTAPE 1 -->
+  <section class="panel" id="panel1" aria-labelledby="h1s">
+    <div class="phead">
+      <span class="num">1</span>
+      <h2 id="h1s">Le bassin : viser la cible avec un laser</h2>
+      <span class="status active" id="st1">En cours</span>
+    </div>
+    <div class="pbody">
+      <p class="brief">Un laser est fixé au-dessus d'un bassin. Sa cible est posée au fond de l'eau. <strong>Faites pivoter le laser</strong> (glisser sur le laser, boutons, ou flèches du clavier) pour que le rayon touche la cible, et observez le rayon quand il entre dans l'eau.</p>
+
+      <div class="challenge" id="predBassin">
+        <h3>Avant de viser : prédisez</h3>
+        <p>Quand le rayon passe de l'air dans l'eau, il est dévié. Par rapport à la normale (la verticale au point d'entrée), le rayon dans l'eau…</p>
+        <div class="opts" id="predBassinOpts">
+          <button type="button" class="opt" data-val="ecarte"><span class="k">A.</span> s'écarte de la normale</button>
+          <button type="button" class="opt" data-val="droit"><span class="k">B.</span> continue tout droit, sans changement</button>
+          <button type="button" class="opt" data-val="rapproche"><span class="k">C.</span> se rapproche de la normale</button>
+        </div>
+        <div class="fb" id="fbPredBassin" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="bassin" width="760" height="430" tabindex="0" aria-label="Schéma d'un bassin : un laser au-dessus de l'eau peut pivoter ; une cible est posée au fond. Réglez l'inclinaison avec les boutons ou les flèches du clavier."></canvas>
+      </div>
+      <div class="bar">
+        <div class="btns" role="group" aria-label="Inclinaison du laser">
+          <button type="button" class="btn small" id="bRotL" disabled>↺ −5°</button>
+          <button type="button" class="btn small" id="bRotR" disabled>↻ +5°</button>
+        </div>
+        <span class="readout" id="bassinRead">Inclinaison du laser : 20°</span>
+      </div>
+      <p class="align-state miss" id="bassinState">Le rayon n'atteint pas la cible.</p>
+      <div class="fb" id="fbBassin" role="status" aria-live="polite"></div>
+    </div>
+    <div class="lockmsg"><span class="ico">1</span>Cette étape est la première : visez la cible au fond du bassin.</div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section class="panel locked" id="panel2" aria-labelledby="h2s">
+    <div class="phead">
+      <span class="num">2</span>
+      <h2 id="h2s">Le prisme : reconnaître les domaines du spectre</h2>
+      <span class="status todo" id="st2">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Visez d'abord la cible dans le bassin pour débloquer le prisme.</div>
+    <div class="pbody">
+      <p class="brief">La lumière blanche d'un projecteur traverse un prisme : elle est décomposée en lumières colorées. Un chef de scène te demande de <strong>placer chaque détecteur dans la bonne zone</strong> du spectre.</p>
+
+      <div class="scene-wrap">
+        <canvas id="spectre" width="760" height="330" role="img" aria-label="Un projecteur envoie une lumière blanche à travers un prisme qui la décompose en un spectre : zone ultraviolet à gauche, lumière visible au centre (du violet au rouge), zone infrarouge à droite."></canvas>
+      </div>
+
+      <div class="mission-card" id="missionCard">
+        <span class="mtext" id="missionText">Détecteur à placer : …</span>
+        <span class="mission-progress" id="missionProgress">0 / 3</span>
+      </div>
+      <div class="zone-btns" id="zoneBtns" role="group" aria-label="Zones du spectre">
+        <button type="button" class="zone-btn" data-zone="uv"><span class="zsw" style="background:#b197fc"></span>Ultraviolet (UV) — avant le violet</button>
+        <button type="button" class="zone-btn" data-zone="visible"><span class="zsw" style="background:linear-gradient(90deg,#7b2cbf,#2f9e44,#f2b705,#e03131)"></span>Lumière visible — du violet au rouge</button>
+        <button type="button" class="zone-btn" data-zone="ir"><span class="zsw" style="background:#8c2f2f"></span>Infrarouge (IR) — après le rouge</button>
+      </div>
+      <div class="fb" id="fbSpectre" role="status" aria-live="polite"></div>
+
+      <div class="challenge hidden" id="qBlancheBox">
+        <h3>Question de synthèse</h3>
+        <p>La lumière blanche qui sort du projecteur est…</p>
+        <div class="opts" id="qBlancheOpts">
+          <button type="button" class="opt" data-val="une"><span class="k">A.</span> une seule lumière colorée</button>
+          <button type="button" class="opt" data-val="melange"><span class="k">B.</span> un mélange de lumières colorées</button>
+          <button type="button" class="opt" data-val="invisible"><span class="k">C.</span> une lumière invisible</button>
+        </div>
+        <div class="fb" id="fbBlanche" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section class="panel locked" id="panel3" aria-labelledby="h3s">
+    <div class="phead">
+      <span class="num">3</span>
+      <h2 id="h3s">La console RVB de la scène</h2>
+      <span class="status todo" id="st3">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Terminez l'étape du prisme pour débloquer la console RVB.</div>
+    <div class="pbody">
+      <p class="brief">La régie éclaire la scène avec trois projecteurs : <strong>Rouge</strong>, <strong>Vert</strong> et <strong>Bleu</strong>. Superpose leurs lumières pour obtenir les couleurs demandées par le metteur en scène.</p>
+
+      <div class="challenge" id="predRvb">
+        <h3>Avant d'allumer : prédisez</h3>
+        <p>Pour obtenir du <strong>jaune</strong> en superposant deux lumières colorées, faut-il :</p>
+        <div class="opts" id="predRvbOpts">
+          <button type="button" class="opt" data-val="rg"><span class="k">A.</span> Rouge + Vert</button>
+          <button type="button" class="opt" data-val="rb"><span class="k">B.</span> Rouge + Bleu</button>
+          <button type="button" class="opt" data-val="gb"><span class="k">C.</span> Vert + Bleu</button>
+        </div>
+        <div class="fb" id="fbPredRvb" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="rvb-grid">
+        <div>
+          <canvas id="rvb" width="760" height="330" role="img" aria-label="Écran noir avec trois faisceaux lumineux : rouge, vert et bleu. Leur superposition donne les couleurs de la synthèse additive."></canvas>
+        </div>
+        <div class="rvb-side">
+          <div class="rvb-target">
+            <h3>Commande du metteur en scène</h3>
+            <div class="swatch-row">
+              <div class="swatch-box">
+                <span class="swatch-label">Couleur demandée</span>
+                <div class="swatch light-txt" id="targetSwatch">—</div>
+              </div>
+              <div class="swatch-box">
+                <span class="swatch-label">Couleur obtenue</span>
+                <div class="swatch dark-txt" id="currentSwatch">Noir</div>
+              </div>
+            </div>
+            <ol class="missions" id="missionList" aria-label="Couleurs à réaliser"></ol>
+            <p class="rvb-current" id="rvbCurrent" aria-live="polite">Couleur obtenue : noir (projecteurs éteints).</p>
+          </div>
+          <div class="rvb-lamps" role="group" aria-label="Projecteurs">
+            <button type="button" class="lamp" data-lamp="r" aria-pressed="false" disabled><span class="dot"></span><span class="lname">Projecteur rouge</span><span class="lstate">Éteint</span></button>
+            <button type="button" class="lamp" data-lamp="g" aria-pressed="false" disabled><span class="dot"></span><span class="lname">Projecteur vert</span><span class="lstate">Éteint</span></button>
+            <button type="button" class="lamp" data-lamp="b" aria-pressed="false" disabled><span class="dot"></span><span class="lname">Projecteur bleu</span><span class="lstate">Éteint</span></button>
+          </div>
+          <div class="fb" id="fbRvb" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="final hidden" id="finalBox" role="status" aria-live="polite">
+        <h3>Les trois missions sont réussies</h3>
+        <ul>
+          <li><strong>Le bassin :</strong> en passant de l'air dans l'eau, le rayon se rapproche de la normale : l'angle de réfraction r est plus petit que l'angle d'incidence i (ici i ≈ 45° et r ≈ 32°).</li>
+          <li><strong>Le prisme :</strong> la lumière blanche est un mélange de lumières colorées, du violet au rouge. Avant le violet se trouvent les ultraviolets (UV), après le rouge les infrarouges (IR) : tous deux invisibles pour l'œil.</li>
+          <li><strong>La console RVB :</strong> en synthèse additive, Rouge + Vert = Jaune, Vert + Bleu = Cyan, Rouge + Bleu = Magenta, et Rouge + Vert + Bleu = Blanc.</li>
+        </ul>
+        <button type="button" class="btn" id="btnReset">Recommencer l'activité</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fb(el, type, html){ el.className = 'fb show ' + type; el.innerHTML = html; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function rad(d){ return d * Math.PI / 180; }
+  function deg(r){ return r * 180 / Math.PI; }
+
+  /* ============================================================
+     ÉTAPE 1 — LE BASSIN (réfraction)
+     ============================================================ */
+  var B = {
+    W: 760, H: 430,
+    S: { x: 180, y: 40 }, surf: 160, L: 100, R: 700, bottom: 360,
+    T: { x: 414, y: 342 }, a: 20, pred: null, predDone: false,
+    aligned: false, iDeg: 0, rDeg: 0, dragging: false
+  };
+  var bCanvas = $('#bassin'), bCtx = bCanvas.getContext('2d');
+  var bRead = $('#bassinRead'), bState = $('#bassinState');
+  var bBtns = [$('#bRotL'), $('#bRotR')];
+  var fbPredBassin = $('#fbPredBassin'), fbBassin = $('#fbBassin');
+
+  function bassinGeom(){
+    var a = B.a;
+    var P = { x: B.S.x + (B.surf - B.S.y) * Math.tan(rad(a)), y: B.surf };
+    var sinR = Math.sin(rad(a)) / 1.33;
+    var rDeg = deg(Math.asin(clamp(sinR, -1, 1)));
+    var xAtT = P.x + (B.T.y - B.surf) * Math.tan(rad(rDeg));
+    var xEnd = P.x + (B.bottom - B.surf) * Math.tan(rad(rDeg));
+    var hit = Math.abs(xAtT - B.T.x) <= 10;
+    return { P: P, rDeg: rDeg, xAtT: xAtT, xEnd: xEnd, hit: hit };
+  }
+
+  function drawBassin(){
+    var g = bassinGeom();
+    var ctx = bCtx, W = B.W, H = B.H;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+
+    // bassin
+    ctx.fillStyle = '#e3f1fb';
+    ctx.fillRect(B.L, B.surf, B.R - B.L, B.bottom - B.surf);
+    // vagues surface
+    ctx.strokeStyle = '#3b82c4'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for(var x = B.L; x <= B.R; x += 4){
+      var yy = B.surf + Math.sin((x - B.L) / 22) * 2.2;
+      if(x === B.L) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+    // parois
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(B.L, B.surf - 4); ctx.lineTo(B.L, B.bottom); ctx.lineTo(B.R, B.bottom); ctx.lineTo(B.R, B.surf - 4);
+    ctx.stroke();
+    // étiquettes air / eau
+    ctx.fillStyle = '#4d5468'; ctx.font = '700 13px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('AIR', B.L + 12, B.surf - 16);
+    ctx.fillStyle = '#2b6ca3';
+    ctx.fillText('EAU', B.L + 12, B.bottom - 12);
+
+    // cible
+    var hitColor = g.hit || B.aligned;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(B.T.x, B.T.y, 13, 0, Math.PI * 2);
+    ctx.fillStyle = hitColor ? '#d3f9d8' : '#fff';
+    ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = hitColor ? '#0f7b4f' : '#1c2333'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(B.T.x, B.T.y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = hitColor ? '#0f7b4f' : '#1c2333'; ctx.fill();
+    ctx.font = '700 13px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = hitColor ? '#0b5d3b' : '#1c2333';
+    ctx.fillText('Cible', B.T.x, B.T.y + 34);
+    ctx.restore();
+
+    // normale au point d'entrée P
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = 'rgba(20,80,180,.75)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(g.P.x, B.surf - 70); ctx.lineTo(g.P.x, B.surf + 86); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(20,80,180,.95)'; ctx.font = 'italic 600 13px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('normale', g.P.x + 6, B.surf - 60);
+
+    // rayons
+    ctx.lineCap = 'round';
+    // air
+    ctx.strokeStyle = '#e2571b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(B.S.x, B.S.y); ctx.lineTo(g.P.x, g.P.y); ctx.stroke();
+    // eau
+    ctx.strokeStyle = B.aligned ? '#0f7b4f' : '#1c4e9c'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(g.P.x, g.P.y); ctx.lineTo(g.xEnd, B.bottom); ctx.stroke();
+    // flèche sur le rayon dans l'eau
+    ctx.fillStyle = B.aligned ? '#0f7b4f' : '#1c4e9c';
+    var mx = g.P.x + (g.xEnd - g.P.x) * 0.55, my = B.surf + (B.bottom - B.surf) * 0.55;
+    var ang = Math.atan2(B.bottom - B.surf, g.xEnd - g.P.x);
+    ctx.beginPath();
+    ctx.moveTo(mx + Math.cos(ang) * 13, my + Math.sin(ang) * 13);
+    ctx.lineTo(mx + Math.cos(ang + 2.5) * 13, my + Math.sin(ang + 2.5) * 13);
+    ctx.lineTo(mx + Math.cos(ang - 2.5) * 13, my + Math.sin(ang - 2.5) * 13);
+    ctx.closePath(); ctx.fill();
+
+    // laser (corps orienté vers le rayon)
+    ctx.save();
+    ctx.translate(B.S.x, B.S.y);
+    ctx.rotate(-rad(B.a));
+    ctx.fillStyle = '#1c2333'; ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(-13, -32, 26, 58, 6); ctx.fill();
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(-8, 16, 16, 8);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(B.S.x, B.S.y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffd166'; ctx.fill(); ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#1c2333'; ctx.font = '700 13px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Laser (pivot)', B.S.x - 24, B.S.y - 42);
+
+    // angles après alignement
+    if(B.aligned){
+      var midAir = { x: -Math.sin(rad(B.a)), y: -Math.cos(rad(B.a)) }; // direction P -> S
+      var up = { x: 0, y: -1 };
+      drawArcHalo(ctx, g.P.x, g.P.y, 40, midAir, up, '#b23a10', 'i = ' + B.iDeg + '°', 72);
+      var down = { x: 0, y: 1 };
+      var waterDir = { x: Math.sin(rad(g.rDeg)), y: Math.cos(rad(g.rDeg)) };
+      drawArcHalo(ctx, g.P.x, g.P.y, 42, down, waterDir, '#0b5d3b', 'r ≈ ' + B.rDeg + '°', 76);
+    }
+
+    // légende
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#4d5468'; ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.fillText('Indices : n(air) ≈ 1,00 · n(eau) ≈ 1,33', B.R - 8, B.bottom + 24);
+    ctx.textAlign = 'left';
+    ctx.fillText('Glissez sur le laser ou utilisez les boutons.', B.L, B.bottom + 24);
+  }
+
+  function drawArcHalo(ctx, cx, cy, radius, v1, v2, color, label, labelR){
+    var a1 = Math.atan2(v1.y, v1.x), a2 = Math.atan2(v2.y, v2.x);
+    var delta = a2 - a1;
+    while(delta > Math.PI) delta -= 2 * Math.PI;
+    while(delta < -Math.PI) delta += 2 * Math.PI;
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, a1, a1 + delta, delta < 0);
+    ctx.stroke();
+    var mid = a1 + delta / 2;
+    var lx = cx + Math.cos(mid) * labelR, ly = cy + Math.sin(mid) * labelR;
+    ctx.font = '700 15px Consolas, monospace'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,253,246,.92)';
+    ctx.strokeText(label, lx, ly);
+    ctx.fillStyle = color; ctx.fillText(label, lx, ly);
+  }
+
+  function updateBassinUI(){
+    var enabled = B.predDone && !B.aligned;
+    bBtns.forEach(function(b){ b.disabled = !enabled; });
+    bCanvas.classList.toggle('ready', enabled);
+    bCanvas.classList.toggle('drag', B.dragging);
+    bRead.textContent = 'Inclinaison du laser : ' + B.a + '°';
+  }
+
+  function checkBassin(){
+    if(B.aligned) return;
+    var g = bassinGeom();
+    if(g.hit){
+      B.aligned = true;
+      B.iDeg = B.a;
+      B.rDeg = Math.round(g.rDeg);
+      B.dragging = false;
+      bState.className = 'align-state hit';
+      bState.textContent = '✓ Le rayon atteint la cible. Mesure : i = ' + B.iDeg + '°, r ≈ ' + B.rDeg + '°.';
+      var predTxt = { ecarte: 's\'écarte de la normale', droit: 'continue tout droit', rapproche: 'se rapproche de la normale' }[B.pred];
+      if(B.pred === 'rapproche'){
+        fb(fbBassin, 'ok', '<span class="mark">✓</span>Cible touchée ! La mesure confirme votre prédiction : dans l\'eau, le rayon se rapproche de la normale (r ≈ ' + B.rDeg + '° < i = ' + B.iDeg + '°).');
+      } else {
+        fb(fbBassin, 'ok', '<span class="mark">✓</span>Cible touchée ! Votre prédiction était « ' + predTxt + ' » : la mesure la contredit, car dans l\'eau le rayon se rapproche de la normale (r ≈ ' + B.rDeg + '° < i = ' + B.iDeg + '°).');
+      }
+      setStatus('st1', 'done', 'Terminé');
+      setStatus('st2', 'active', 'En cours');
+      navDone(1);
+      unlockPanel(2);
+    }
+    drawBassin();
+    updateBassinUI();
+  }
+
+  $('#predBassinOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || B.predDone) return;
+    B.pred = btn.getAttribute('data-val');
+    B.predDone = true;
+    btn.classList.add('sel');
+    fb(fbPredBassin, 'hint', '<span class="mark">→</span>Prédiction enregistrée. Faites pivoter le laser pour viser la cible et observez le rayon dans l\'eau.');
+    updateBassinUI();
+    bCanvas.focus();
+  });
+
+  function rotateBassin(delta){
+    if(!B.predDone || B.aligned) return;
+    B.a = clamp(B.a + delta, 0, 70);
+    updateBassinUI();
+    checkBassin();
+  }
+  $('#bRotL').addEventListener('click', function(){ rotateBassin(-5); });
+  $('#bRotR').addEventListener('click', function(){ rotateBassin(5); });
+
+  function bassinPointer(ev){
+    var rect = bCanvas.getBoundingClientRect();
+    return { x: (ev.clientX - rect.left) / rect.width * B.W, y: (ev.clientY - rect.top) / rect.height * B.H };
+  }
+  bCanvas.addEventListener('pointerdown', function(ev){
+    if(!B.predDone || B.aligned) return;
+    var p = bassinPointer(ev);
+    if(Math.hypot(p.x - B.S.x, p.y - B.S.y) <= 64){
+      B.dragging = true;
+      try{ bCanvas.setPointerCapture(ev.pointerId); }catch(e){}
+      bCanvas.classList.add('drag');
+      ev.preventDefault();
+    }
+  });
+  bCanvas.addEventListener('pointermove', function(ev){
+    if(!B.dragging) return;
+    var p = bassinPointer(ev);
+    var dx = p.x - B.S.x, dy = p.y - B.S.y;
+    if(dy > 4){
+      var a = Math.round(deg(Math.atan2(dx, dy)));
+      B.a = clamp(a, 0, 70);
+      updateBassinUI(); drawBassin(); checkBassin();
+    }
+  });
+  function stopBassinDrag(){
+    if(!B.dragging) return;
+    B.dragging = false;
+    bCanvas.classList.remove('drag');
+    checkBassin();
+  }
+  bCanvas.addEventListener('pointerup', stopBassinDrag);
+  bCanvas.addEventListener('pointercancel', stopBassinDrag);
+
+  bCanvas.addEventListener('keydown', function(ev){
+    if(!B.predDone || B.aligned) return;
+    if(ev.key === 'ArrowRight'){ ev.preventDefault(); rotateBassin(1); }
+    else if(ev.key === 'ArrowLeft'){ ev.preventDefault(); rotateBassin(-1); }
+  });
+
+  /* ============================================================
+     ÉTAPE 2 — LE PRISME (spectre, UV, IR)
+     ============================================================ */
+  var spCanvas = $('#spectre'), spCtx = spCanvas.getContext('2d');
+  var MISSIONS = [
+    { id: 'remote', label: 'Télécommande de la télévision', zone: 'ir', ok: 'Une télécommande émet un rayonnement infrarouge (IR), invisible, situé après le rouge dans le spectre.' },
+    { id: 'uv', label: 'Stérilisateur d\'aquarium (lampe UV)', zone: 'uv', ok: 'Une lampe de stérilisation émet des ultraviolets (UV), invisibles, situés avant le violet dans le spectre.' },
+    { id: 'scene', label: 'Projecteur qui éclaire la scène', zone: 'visible', ok: 'Un projecteur de scène émet de la lumière visible : c\'est la seule partie du spectre perçue par l\'œil, du violet au rouge.' }
+  ];
+  var SP = { idx: 0, placed: {}, done: false, blancheDone: false };
+
+  function drawSpectre(){
+    var ctx = spCtx, W = 760;
+    ctx.clearRect(0, 0, W, 330);
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, 330);
+
+    var zx0 = 70, uvEnd = 190, visEnd = 570, zx1 = 690, y0 = 130, y1 = 210;
+    // étiquettes de zones
+    ctx.font = '700 13px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#6d28d9'; ctx.fillText('Ultraviolet (UV)', (zx0 + uvEnd) / 2, y0 - 16);
+    ctx.fillStyle = '#1c2333'; ctx.fillText('Lumière visible', (uvEnd + visEnd) / 2, y0 - 16);
+    ctx.fillStyle = '#9a1b1b'; ctx.fillText('Infrarouge (IR)', (visEnd + zx1) / 2, y0 - 16);
+    ctx.font = '600 11px "Segoe UI", sans-serif'; ctx.fillStyle = '#4d5468';
+    ctx.fillText('invisible', (zx0 + uvEnd) / 2, y1 + 18);
+    ctx.fillText('perçue par l\'œil', (uvEnd + visEnd) / 2, y1 + 18);
+    ctx.fillText('invisible', (visEnd + zx1) / 2, y1 + 18);
+
+    // zone UV (hachures violettes)
+    ctx.save();
+    ctx.beginPath(); ctx.rect(zx0, y0, uvEnd - zx0, y1 - y0); ctx.clip();
+    ctx.fillStyle = '#efe7fb'; ctx.fillRect(zx0, y0, uvEnd - zx0, y1 - y0);
+    ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 3;
+    for(var hx = zx0 - 100; hx < uvEnd + 100; hx += 14){
+      ctx.beginPath(); ctx.moveTo(hx, y1); ctx.lineTo(hx + 80, y0); ctx.stroke();
+    }
+    ctx.restore();
+    // zone visible : dégradé
+    var grad = ctx.createLinearGradient(uvEnd, 0, visEnd, 0);
+    grad.addColorStop(0, '#7b2cbf');
+    grad.addColorStop(0.18, '#3b5bdb');
+    grad.addColorStop(0.36, '#2f9e44');
+    grad.addColorStop(0.52, '#e8d900');
+    grad.addColorStop(0.68, '#f08c00');
+    grad.addColorStop(0.84, '#e03131');
+    grad.addColorStop(1, '#9a1b1b');
+    ctx.fillStyle = grad; ctx.fillRect(uvEnd, y0, visEnd - uvEnd, y1 - y0);
+    // zone IR (hachures rouges)
+    ctx.save();
+    ctx.beginPath(); ctx.rect(visEnd, y0, zx1 - visEnd, y1 - y0); ctx.clip();
+    ctx.fillStyle = '#fbe7e7'; ctx.fillRect(visEnd, y0, zx1 - visEnd, y1 - y0);
+    ctx.strokeStyle = '#e8a3a3'; ctx.lineWidth = 3;
+    for(var hx2 = visEnd - 100; hx2 < zx1 + 100; hx2 += 14){
+      ctx.beginPath(); ctx.moveTo(hx2, y1); ctx.lineTo(hx2 + 80, y0); ctx.stroke();
+    }
+    ctx.restore();
+    // bordure du spectre
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 3;
+    ctx.strokeRect(zx0, y0, zx1 - zx0, y1 - y0);
+    ctx.beginPath(); ctx.moveTo(uvEnd, y0); ctx.lineTo(uvEnd, y1); ctx.moveTo(visEnd, y0); ctx.lineTo(visEnd, y1); ctx.stroke();
+
+    // projecteur + prisme (illustration en bas)
+    ctx.fillStyle = '#1c2333'; ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(60, 268, 66, 38, 6); ctx.fill();
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(118, 278, 8, 18);
+    ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.fillStyle = '#1c2333'; ctx.textAlign = 'left';
+    ctx.fillText('Projecteur', 58, 322);
+    ctx.fillText('(lumière blanche)', 58, 338);
+    // faisceau blanc vers le prisme
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(126, 287); ctx.lineTo(300, 256); ctx.stroke();
+    // prisme
+    ctx.save();
+    ctx.fillStyle = 'rgba(200,225,255,.65)'; ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(360, 232); ctx.lineTo(316, 300); ctx.lineTo(404, 300); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+    // faisceau décomposé vers le spectre
+    var cols = ['#7b2cbf', '#3b5bdb', '#2f9e44', '#e8d900', '#f08c00', '#e03131'];
+    for(var c = 0; c < cols.length; c++){
+      ctx.strokeStyle = cols[c]; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(352 + c * 3, 246);
+      ctx.lineTo(230 + c * 36, y1 + 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#1c2333'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Prisme', 360, 320);
+
+    // détecteurs placés
+    var zc = { uv: (zx0 + uvEnd) / 2, visible: (uvEnd + visEnd) / 2, ir: (visEnd + zx1) / 2 };
+    Object.keys(SP.placed).forEach(function(zone){
+      var cx = zc[zone], cy = (y0 + y1) / 2;
+      ctx.save();
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0f7b4f'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0b5d3b'; ctx.font = '800 16px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('✓', cx, cy + 6);
+      ctx.restore();
+    });
+  }
+
+  function updateMissionUI(){
+    if(SP.done){
+      $('#missionText').textContent = 'Tous les détecteurs sont placés.';
+      $('#missionProgress').textContent = '3 / 3';
+      $$('#zoneBtns .zone-btn').forEach(function(b){ b.disabled = true; });
+      return;
+    }
+    var m = MISSIONS[SP.idx];
+    $('#missionText').textContent = 'Détecteur à placer : ' + m.label;
+    $('#missionProgress').textContent = SP.idx + ' / 3';
+  }
+
+  $('#zoneBtns').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.zone-btn');
+    if(!btn || SP.done) return;
+    var zone = btn.getAttribute('data-zone');
+    var m = MISSIONS[SP.idx];
+    var el = $('#fbSpectre');
+    if(zone === m.zone){
+      SP.placed[m.zone] = true;
+      SP.idx++;
+      if(SP.idx >= MISSIONS.length) SP.done = true;
+      fb(el, 'ok', '<span class="mark">✓</span>' + m.ok);
+      drawSpectre();
+      updateMissionUI();
+      if(SP.done){
+        setTimeout(function(){
+          $('#qBlancheBox').classList.remove('hidden');
+          $('#qBlancheBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 150);
+      }
+    } else {
+      var hints = {
+        uv: 'Cette zone est située avant le violet : on y trouve les ultraviolets. Le détecteur à placer n\'est pas un stérilisateur.',
+        visible: 'Cette zone est la lumière visible, perçue par l\'œil. Le détecteur à placer n\'éclaire pas une scène.',
+        ir: 'Cette zone est située après le rouge : on y trouve les infrarouges. Le détecteur à placer n\'est pas une télécommande.'
+      };
+      fb(el, 'ko', '<span class="mark">✗</span>' + hints[zone] + ' Essayez une autre zone.');
+    }
+  });
+
+  $('#qBlancheOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || SP.blancheDone) return;
+    var v = btn.getAttribute('data-val');
+    var el = $('#fbBlanche');
+    if(v === 'melange'){
+      btn.classList.add('ok');
+      SP.blancheDone = true;
+      fb(el, 'ok', '<span class="mark">✓</span>La lumière blanche est un mélange de lumières colorées : le prisme les sépare du violet au rouge.');
+      setStatus('st2', 'done', 'Terminé');
+      setStatus('st3', 'active', 'En cours');
+      navDone(2);
+      unlockPanel(3);
+    } else if(v === 'une'){
+      btn.classList.add('ko');
+      fb(el, 'ko', '<span class="mark">✗</span>Si la lumière blanche était une seule lumière colorée, le prisme ne pourrait pas la décomposer en plusieurs couleurs.');
+    } else {
+      btn.classList.add('ko');
+      fb(el, 'ko', '<span class="mark">✗</span>La lumière blanche du projecteur éclaire la scène : elle est bien visible. Ce sont les UV et les IR qui sont invisibles.');
+    }
+  });
+
+  /* ============================================================
+     ÉTAPE 3 — CONSOLE RVB (synthèse additive)
+     ============================================================ */
+  var RVB = { r: false, g: false, b: false, pred: null, predDone: false, idx: 0, done: false };
+  var rvbCanvas = $('#rvb'), rvbCtx = rvbCanvas.getContext('2d');
+  var COLORS = {
+    0: { name: 'noir', rgb: 'rgb(20,20,24)', dark: false },
+    4: { name: 'rouge', rgb: 'rgb(255,0,0)', dark: true },
+    2: { name: 'vert', rgb: 'rgb(0,255,0)', dark: true },
+    1: { name: 'bleu', rgb: 'rgb(0,0,255)', dark: false },
+    6: { name: 'jaune', rgb: 'rgb(255,255,0)', dark: true },
+    3: { name: 'cyan', rgb: 'rgb(0,255,255)', dark: true },
+    5: { name: 'magenta', rgb: 'rgb(255,0,255)', dark: true },
+    7: { name: 'blanc', rgb: 'rgb(255,255,255)', dark: true }
+  };
+  var RVB_MISSIONS = [
+    { mask: 6, name: 'jaune', eq: 'Jaune = Rouge + Vert' },
+    { mask: 3, name: 'cyan', eq: 'Cyan = Vert + Bleu' },
+    { mask: 5, name: 'magenta', eq: 'Magenta = Rouge + Bleu' },
+    { mask: 7, name: 'blanc', eq: 'Blanc = Rouge + Vert + Bleu' }
+  ];
+
+  function currentMask(){
+    return (RVB.r ? 4 : 0) + (RVB.g ? 2 : 0) + (RVB.b ? 1 : 0);
+  }
+
+  function drawRVB(){
+    var ctx = rvbCtx;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#0b0d12'; ctx.fillRect(0, 0, 760, 330);
+    // cadre
+    ctx.strokeStyle = '#2b3345'; ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, 724, 294);
+    // trame de scène
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+    for(var gx = 60; gx < 740; gx += 60){ ctx.beginPath(); ctx.moveTo(gx, 18); ctx.lineTo(gx, 312); ctx.stroke(); }
+    for(var gy = 60; gy < 312; gy += 60){ ctx.beginPath(); ctx.moveTo(18, gy); ctx.lineTo(742, gy); ctx.stroke(); }
+
+    // cercles en mélange additif
+    var circles = [
+      { on: RVB.r, x: 315, y: 140, col: 'rgb(255,0,0)', label: 'ROUGE', lx: 250, ly: 78 },
+      { on: RVB.g, x: 445, y: 140, col: 'rgb(0,255,0)', label: 'VERT', lx: 510, ly: 78 },
+      { on: RVB.b, x: 380, y: 225, col: 'rgb(0,0,255)', label: 'BLEU', lx: 380, ly: 300 }
+    ];
+    circles.forEach(function(c){
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath(); ctx.arc(c.x, c.y, 108, 0, Math.PI * 2);
+      if(c.on){
+        ctx.fillStyle = c.col; ctx.fill();
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.setLineDash([8, 7]);
+        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    // étiquettes des projecteurs
+    ctx.font = '800 14px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillText('ROUGE', 228, 74);
+    ctx.fillText('VERT', 532, 74);
+    ctx.fillText('BLEU', 380, 304);
+
+    // pastille de la couleur obtenue en bas à gauche
+    var mask = currentMask();
+    var info = COLORS[mask];
+    ctx.fillStyle = info.rgb;
+    ctx.beginPath(); ctx.roundRect(34, 262, 54, 36, 6); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '700 12px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Synthèse additive : la lumière s\'ajoute.', 34, 46);
+  }
+
+  function updateRVBUI(){
+    var enabled = RVB.predDone && !RVB.done;
+    $$('.lamp').forEach(function(b){ b.disabled = !enabled; });
+    var mask = currentMask();
+    var info = COLORS[mask];
+    ['r', 'g', 'b'].forEach(function(k){
+      var btn = $('.lamp[data-lamp="' + k + '"]');
+      btn.setAttribute('aria-pressed', RVB[k] ? 'true' : 'false');
+      $('.lstate', btn).textContent = RVB[k] ? 'Allumé' : 'Éteint';
+    });
+    var cur = $('#currentSwatch');
+    cur.style.background = info.rgb;
+    cur.textContent = info.name.charAt(0).toUpperCase() + info.name.slice(1);
+    cur.className = 'swatch ' + (info.dark ? 'dark-txt' : 'light-txt');
+    var on = [];
+    if(RVB.r) on.push('rouge');
+    if(RVB.g) on.push('vert');
+    if(RVB.b) on.push('bleu');
+    $('#rvbCurrent').textContent = 'Couleur obtenue : ' + info.name + (on.length ? ' (' + on.join(' + ') + ' allumés).' : ' (projecteurs éteints).');
+
+    // liste des missions (toujours reconstruite pour refléter l'état réel)
+    var ol = $('#missionList');
+    ol.innerHTML = '';
+    RVB_MISSIONS.forEach(function(mm, i){
+      var li = document.createElement('li');
+      if(RVB.done || i < RVB.idx) li.className = 'done';
+      else if(i === RVB.idx) li.className = 'cur';
+      var sw = document.createElement('span');
+      sw.className = 'ms'; sw.style.background = COLORS[mm.mask].rgb;
+      li.appendChild(sw);
+      var txt = document.createElement('span');
+      txt.textContent = 'Obtenir du ' + mm.name + (!RVB.done && i === RVB.idx ? ' (en cours)' : '');
+      li.appendChild(txt);
+      ol.appendChild(li);
+    });
+    if(RVB.done){
+      var t2 = $('#targetSwatch');
+      t2.style.background = '#e6f6ec';
+      t2.textContent = 'Terminé';
+      t2.className = 'swatch dark-txt';
+    } else {
+      var m = RVB_MISSIONS[RVB.idx];
+      var t = $('#targetSwatch');
+      t.style.background = COLORS[m.mask].rgb;
+      t.textContent = m.name.charAt(0).toUpperCase() + m.name.slice(1);
+      t.className = 'swatch ' + (COLORS[m.mask].dark ? 'dark-txt' : 'light-txt');
+    }
+    drawRVB();
+  }
+
+  $('#predRvbOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || RVB.predDone) return;
+    RVB.pred = btn.getAttribute('data-val');
+    RVB.predDone = true;
+    btn.classList.add('sel');
+    fb($('#fbPredRvb'), 'hint', '<span class="mark">→</span>Prédiction enregistrée. Allumez les projecteurs pour vérifier en réalisant les couleurs demandées.');
+    updateRVBUI();
+  });
+
+  $$('.lamp').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!RVB.predDone || RVB.done) return;
+      var k = btn.getAttribute('data-lamp');
+      RVB[k] = !RVB[k];
+      var mask = currentMask();
+      var fbEl = $('#fbRvb');
+      var m = RVB_MISSIONS[RVB.idx];
+      if(mask === m.mask){
+        RVB.idx++;
+        var extra = '';
+        if(m.name === 'jaune'){
+          if(RVB.pred === 'rg') extra = ' Votre prédiction (Rouge + Vert) est confirmée.';
+          else extra = ' Votre prédiction n\'était pas Rouge + Vert : elle est infirmée par l\'expérience.';
+        }
+        fb(fbEl, 'ok', '<span class="mark">✓</span>' + m.eq + '.' + extra);
+        if(RVB.idx >= RVB_MISSIONS.length){
+          RVB.done = true;
+          setStatus('st3', 'done', 'Terminé');
+          navDone(3);
+          $('#finalBox').classList.remove('hidden');
+          setTimeout(function(){ $('#finalBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
+        } else {
+          fbEl.className = 'fb show ok';
+        }
+      } else {
+        fbEl.className = 'fb';
+        fbEl.innerHTML = '';
+      }
+      updateRVBUI();
+    });
+  });
+
+  /* ============================================================
+     NAVIGATION / STATUTS
+     ============================================================ */
+  function setStatus(id, cls, txt){
+    var el = document.getElementById(id);
+    el.className = 'status ' + cls;
+    el.textContent = txt;
+  }
+  function navDone(n){
+    var li = document.getElementById('nav' + n);
+    li.classList.remove('active'); li.classList.add('done');
+    var next = document.getElementById('nav' + (n + 1));
+    if(next) next.classList.add('active');
+  }
+  function unlockPanel(n){
+    var p = document.getElementById('panel' + n);
+    p.classList.remove('locked');
+    p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('#btnReset').addEventListener('click', function(){ window.location.reload(); });
+
+  // init
+  drawBassin();
+  updateBassinUI();
+  drawSpectre();
+  updateMissionUI();
+  updateRVBUI();
+})();
+</script>
+</body>
+</html>

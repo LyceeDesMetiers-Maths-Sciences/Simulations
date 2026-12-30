@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le miroir de surveillance — Réflexion de la lumière (CAP)</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f6f3ea; --card:#fffdf6; --ink:#1c2333; --ink2:#4d5468;
+  --accent:#5f3dc4; --accent-d:#452b96; --red:#cf2233; --green:#0f7b4f;
+  --amber:#d98e04; --orange:#e2571b; --teal:#0f766e;
+  --grid:rgba(23,86,170,.06); --grid2:rgba(23,86,170,.11);
+  --disp:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"Consolas","SFMono-Regular",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  min-height:100vh;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:18px clamp(12px,2.5vw,28px) 52px}
+header{margin-bottom:18px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;background:#f0ebfe;border:2px solid var(--accent);
+  color:var(--accent-d);border-radius:999px;padding:3px 12px;margin-bottom:10px;
+}
+h1{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#ffe08a 58%);padding:0 .08em}
+.sub{font-size:1.03rem;color:var(--ink2);max-width:76ch;margin:0 0 12px}
+.formule-chip{
+  display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--math);
+  font-size:1.02rem;font-style:italic;background:var(--ink);color:#fffdf6;border-radius:10px;
+  padding:8px 16px;box-shadow:4px 4px 0 rgba(28,35,51,.18);
+}
+.formule-chip b{font-style:normal;font-family:var(--mono);font-size:.86rem;color:#ffd166}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.stepper li{
+  font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:flex;align-items:center;gap:8px;
+}
+.stepper li .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.78rem}
+.stepper li.active{background:#f0ebfe;border-color:var(--accent)}
+.stepper li.active .n{background:var(--accent)}
+.stepper li.done{background:#e6f6ec;border-color:var(--green)}
+.stepper li.done .n{background:var(--green)}
+.panel{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;
+  box-shadow:7px 7px 0 rgba(28,35,51,.10);margin-bottom:20px;animation:rise .45s both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.panel:nth-of-type(2){animation-delay:.06s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.phead .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-family:var(--mono);font-size:1rem;flex:none}
+.phead h2{font-family:var(--disp);font-size:1.25rem;margin:0;flex:1 1 auto}
+.status{font-size:.78rem;font-weight:700;font-family:var(--mono);padding:3px 10px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.status.todo{background:#fff;color:var(--ink2)}
+.status.active{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.status.done{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.brief{margin:0 0 12px;color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.lockmsg{display:flex;align-items:center;gap:10px;background:#f0eee8;border:2px dashed var(--ink2);border-radius:10px;padding:14px 16px;color:var(--ink2);font-weight:600}
+.panel.locked .lockmsg{display:flex}
+.panel.locked .pbody{display:none}
+.panel:not(.locked) .lockmsg{display:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{
+  font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:10px 16px;box-shadow:3px 3px 0 rgba(28,35,51,.22);
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(28,35,51,.24)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(28,35,51,.2)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.small{padding:7px 12px;font-size:.86rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600;border:2px solid transparent}
+.fb.show{display:block}
+.fb.ok{background:#e6f6ec;border-color:var(--green);color:#0b5d3b}
+.fb.ko{background:#fdeaea;border-color:var(--red);color:#8f1d1d}
+.fb.hint{background:#fff6df;border-color:var(--amber);color:#6b4300}
+.fb .mark{font-weight:800;margin-right:6px}
+.challenge{margin-top:14px;border:2.5px dashed var(--accent);border-radius:12px;padding:14px 16px;background:#f8f6fe}
+.challenge h3{margin:0 0 4px;font-family:var(--disp);font-size:1.05rem}
+.challenge p{margin:0 0 10px;color:var(--ink2);font-size:.93rem}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{
+  font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;
+  padding:10px 12px;font-weight:600;box-shadow:2px 2px 0 rgba(28,35,51,.14);transition:transform .12s,background .12s;
+}
+.opt:hover{transform:translate(-1px,-1px);background:#faf8ff}
+.opt.ok{background:#e6f6ec;border-color:var(--green)}
+.opt.ko{background:#fdeaea;border-color:var(--red)}
+.opt.sel{background:#f0ebfe;border-color:var(--accent-d)}
+.opt .k{font-family:var(--mono);font-weight:800}
+.scene-wrap{margin-top:14px}
+canvas#mirrorScene{width:100%;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fffdf6;touch-action:none;cursor:default}
+canvas#mirrorScene.drag{cursor:grabbing}
+canvas#mirrorScene.ready{cursor:grab}
+.mirror-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.mirror-controls{display:flex;flex-wrap:wrap;gap:8px}
+.readout{font-family:var(--mono);font-weight:700;background:#0d1b2a;color:#ffd166;border-radius:9px;padding:8px 12px}
+.align-state{font-weight:700;margin:8px 0 0;font-size:.95rem}
+.align-state.miss{color:#8f1d1d}
+.align-state.hit{color:#0b5d3b}
+.stmt-grid{display:grid;gap:10px;margin:10px 0}
+.stmt{
+  background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  box-shadow:3px 3px 0 rgba(28,35,51,.12);
+}
+.stmt .stext{font-weight:600;flex:1 1 280px;font-size:.93rem}
+.stmt .sbtns{display:flex;gap:6px}
+.vf{font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;background:#fff}
+.vf[aria-pressed="true"]{background:#f0ebfe;border-color:var(--accent-d)}
+.stmt.ok{border-color:var(--green);background:#f1faf4}
+.stmt.ko{border-color:var(--red);background:#fdeaea}
+.final{background:#0d1b2a;color:#eaf2fb;border-radius:12px;padding:16px 18px;margin-top:16px;border:2.5px solid var(--ink)}
+.final h3{margin:0 0 8px;font-family:var(--disp);color:#ffd166}
+.final ul{margin:0 0 12px;padding-left:20px}
+.final li{margin-bottom:4px}
+.hidden{display:none!important}
+@media (max-width:620px){
+  .mirror-bar{flex-direction:column;align-items:flex-start}
+  .panel{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">CAP · Sciences · Optique — 2CAP</span>
+    <h1>Le miroir de <span class="hl">surveillance</span></h1>
+    <p class="sub">Vous installez la sécurité d'un magasin. Un faisceau laser part de la porte vitrée : réglez le miroir du rail pour le renvoyer sur le capteur du poste de surveillance, puis appliquez la loi de la réflexion.</p>
+    <div class="formule-chip">Loi de la réflexion <b>·</b> angle incident i = angle réfléchi r</div>
+    <ol class="stepper" aria-label="Progression de l'activité">
+      <li id="nav1" class="active"><span class="n">1</span>Régler le miroir</li>
+      <li id="nav2"><span class="n">2</span>Appliquer la loi</li>
+      <li id="nav3"><span class="n">3</span>Mémo</li>
+    </ol>
+  </header>
+
+  <!-- ÉTAPE 1 -->
+  <section class="panel" id="panel1" aria-labelledby="h1s">
+    <div class="phead">
+      <span class="num">1</span>
+      <h2 id="h1s">Régler le miroir du rail</h2>
+      <span class="status active" id="st1">En cours</span>
+    </div>
+    <div class="pbody">
+      <p class="brief">Le laser part de la <strong>porte vitrée</strong> (à gauche). Le miroir coulisse sur un rail et peut pivoter. <strong>Déplacez-le</strong> (glisser sur le miroir, ou boutons) et <strong>inclinez-le</strong> pour que le rayon réfléchi atteigne le <strong>capteur du poste de surveillance</strong>.</p>
+
+      <div class="challenge" id="predBox">
+        <h3>Avant de régler : prédisez</h3>
+        <p>Quand le rayon repart du miroir, comment l'angle réfléchi r se compare-t-il à l'angle incident i (tous deux mesurés par rapport à la normale) ?</p>
+        <div class="opts" id="predOpts">
+          <button type="button" class="opt" data-val="sup"><span class="k">A.</span> r est plus grand que i</button>
+          <button type="button" class="opt" data-val="egal"><span class="k">B.</span> r est égal à i</button>
+          <button type="button" class="opt" data-val="inf"><span class="k">C.</span> r est plus petit que i</button>
+        </div>
+        <div class="fb" id="fbPred" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="scene-wrap">
+        <canvas id="mirrorScene" width="760" height="420" tabindex="0" aria-label="Vue de dessus du couloir : un laser part de la porte à gauche, un miroir coulisse sur un rail en haut et un capteur se trouve au poste de surveillance. Utilisez les boutons pour déplacer et incliner le miroir."></canvas>
+      </div>
+
+      <div class="mirror-bar">
+        <div class="mirror-controls" role="group" aria-label="Réglage du miroir">
+          <button type="button" class="btn small" id="movL" disabled>◀ Déplacer</button>
+          <button type="button" class="btn small" id="movR" disabled>Déplacer ▶</button>
+          <button type="button" class="btn small" id="rotL" disabled>↺ −5°</button>
+          <button type="button" class="btn small" id="rotR" disabled>↻ +5°</button>
+        </div>
+        <span class="readout" id="mirrorRead">Position : 330 · inclinaison : 25°</span>
+      </div>
+      <p class="align-state miss" id="alignState">Le faisceau n'atteint pas le capteur du poste de surveillance.</p>
+      <div class="fb" id="fbAlign" role="status" aria-live="polite"></div>
+    </div>
+    <div class="lockmsg"><span class="ico">1</span>Cette étape est la première : réglez le miroir.</div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section class="panel locked" id="panel2" aria-labelledby="h2s">
+    <div class="phead">
+      <span class="num">2</span>
+      <h2 id="h2s">Lire et appliquer la loi de la réflexion</h2>
+      <span class="status todo" id="st2">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Réglez d'abord le miroir pour débloquer les questions.</div>
+    <div class="pbody">
+      <div class="challenge" id="q1box">
+        <h3>1) Que remarquez-vous sur les angles mesurés ?</h3>
+        <div class="opts" id="q1opts">
+          <button type="button" class="opt" data-val="egaux"><span class="k">A.</span> L'angle réfléchi est égal à l'angle incident : i = r</button>
+          <button type="button" class="opt" data-val="double"><span class="k">B.</span> L'angle réfléchi vaut le double : r = 2 × i</button>
+          <button type="button" class="opt" data-val="comp"><span class="k">C.</span> Les deux angles sont complémentaires : i + r = 90°</button>
+        </div>
+        <div class="fb" id="fbQ1" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="q2box">
+        <h3>2) Appliquer la loi</h3>
+        <p>Un rayon arrive sur un miroir avec un angle d'incidence <strong>i = 35°</strong> (mesuré par rapport à la normale). Que vaut l'angle réfléchi r ?</p>
+        <div class="opts" id="q2opts">
+          <button type="button" class="opt" data-val="35"><span class="k">A.</span> 35°</button>
+          <button type="button" class="opt" data-val="55"><span class="k">B.</span> 55°</button>
+          <button type="button" class="opt" data-val="70"><span class="k">C.</span> 70°</button>
+        </div>
+        <div class="fb" id="fbQ2" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="challenge hidden" id="q3box">
+        <h3>3) Attention au vocabulaire</h3>
+        <p>Sur le miroir, un rayon incident fait un angle de <strong>40° avec la surface du miroir</strong>. Quel est l'angle d'incidence i, mesuré par rapport à la <strong>normale</strong> ?</p>
+        <div class="opts" id="q3opts">
+          <button type="button" class="opt" data-val="40"><span class="k">A.</span> 40°</button>
+          <button type="button" class="opt" data-val="50"><span class="k">B.</span> 50°</button>
+          <button type="button" class="opt" data-val="90"><span class="k">C.</span> 90°</button>
+        </div>
+        <div class="fb" id="fbQ3" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section class="panel locked" id="panel3" aria-labelledby="h3s">
+    <div class="phead">
+      <span class="num">3</span>
+      <h2 id="h3s">Le mémo du miroir</h2>
+      <span class="status todo" id="st3">Verrouillé</span>
+    </div>
+    <div class="lockmsg"><span class="ico">🔒</span>Répondez aux questions sur la loi pour débloquer le mémo.</div>
+    <div class="pbody">
+      <p class="brief">Pour chaque affirmation, choisissez <strong>Vrai</strong> ou <strong>Faux</strong>, puis vérifiez.</p>
+      <div class="stmt-grid" id="stmtGrid">
+        <div class="stmt" data-id="plan" data-ans="vrai">
+          <span class="stext">Le rayon incident, le rayon réfléchi et la normale sont dans un même plan.</span>
+          <span class="sbtns">
+            <button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button>
+            <button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button>
+          </span>
+        </div>
+        <div class="stmt" data-id="inferieur" data-ans="faux">
+          <span class="stext">L'angle réfléchi est toujours plus petit que l'angle incident.</span>
+          <span class="sbtns">
+            <button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button>
+            <button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button>
+          </span>
+        </div>
+        <div class="stmt" data-id="tourne" data-ans="vrai">
+          <span class="stext">Si on tourne le miroir, le rayon réfléchi change de direction.</span>
+          <span class="sbtns">
+            <button type="button" class="vf" data-v="vrai" aria-pressed="false">Vrai</button>
+            <button type="button" class="vf" data-v="faux" aria-pressed="false">Faux</button>
+          </span>
+        </div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn primary" id="btnCheckMemo">Vérifier</button></div>
+      <div class="fb" id="fbMemo" role="status" aria-live="polite"></div>
+
+      <div class="final hidden" id="finalBox" role="status" aria-live="polite">
+        <h3>Miroir réglé, loi maîtrisée</h3>
+        <ul>
+          <li><strong>Réglage :</strong> le rayon réfléchi atteint le capteur quand le miroir est bien placé et incliné ; à chaque essai, la mesure donne le même angle des deux côtés de la normale.</li>
+          <li><strong>Loi de la réflexion :</strong> le rayon incident, le rayon réfléchi et la normale sont dans un même plan ; l'angle réfléchi est égal à l'angle incident : r = i.</li>
+          <li><strong>Vocabulaire :</strong> les angles se mesurent toujours par rapport à la normale (perpendiculaire au miroir). Si un rayon fait 40° avec la surface, alors i = 90° − 40° = 50°.</li>
+        </ul>
+        <button type="button" class="btn" id="btnReset">Recommencer l'activité</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var W = 760, H = 420;
+  var RAIL_Y = 100, RAIL_MIN = 170, RAIL_MAX = 330, STEP_MOVE = 6, STEP_ROT = 5, HALF_MIRROR = 38;
+  var SRC = { x: 60, y: 260 };
+  var TGT = { x: 380, y: 260 };
+  var TOL = 5;
+
+  var S = {
+    mx: 330, theta: 25, pred: null, predDone: false,
+    aligned: false, iDeg: 0, rDeg: 0,
+    q1: false, q2: false, q3: false, memoDone: false,
+    dragging: false
+  };
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fb(el, type, html){ el.className = 'fb show ' + type; el.innerHTML = html; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function rad(deg){ return deg * Math.PI / 180; }
+
+  var canvas = $('#mirrorScene');
+  var ctx = canvas.getContext('2d');
+  var readEl = $('#mirrorRead');
+  var stateEl = $('#alignState');
+  var fbPred = $('#fbPred');
+  var fbAlign = $('#fbAlign');
+  var ctrls = [$('#movL'), $('#movR'), $('#rotL'), $('#rotR')];
+
+  function geom(){
+    var M = { x: S.mx, y: RAIL_Y };
+    var dx = M.x - SRC.x, dy = M.y - SRC.y;
+    var inv = 1 / Math.hypot(dx, dy);
+    var d = { x: dx * inv, y: dy * inv };
+    var t = rad(S.theta);
+    var n = { x: -Math.sin(t), y: Math.cos(t) };
+    var dot = d.x * n.x + d.y * n.y;
+    var r = { x: d.x - 2 * dot * n.x, y: d.y - 2 * dot * n.y };
+    var incoming = { x: -d.x, y: -d.y };
+    var cosI = clamp(incoming.x * n.x + incoming.y * n.y, -1, 1);
+    var cosR = clamp(r.x * n.x + r.y * n.y, -1, 1);
+    var vx = TGT.x - M.x, vy = TGT.y - M.y;
+    var tProj = vx * r.x + vy * r.y;
+    var perp = Math.abs(vx * r.y - vy * r.x);
+    var hit = tProj > 0 && perp < TOL;
+    return { M: M, d: d, n: n, r: r, incoming: incoming,
+      iDeg: Math.acos(cosI) * 180 / Math.PI,
+      rDeg: Math.acos(cosR) * 180 / Math.PI,
+      hit: hit };
+  }
+
+  function rayEnd(M, dir){
+    // intersection avec le cadre du couloir
+    var tx = dir.x > 0 ? (700 - M.x) / dir.x : (dir.x < 0 ? (60 - M.x) / dir.x : Infinity);
+    var ty = dir.y > 0 ? (378 - M.y) / dir.y : (dir.y < 0 ? (62 - M.y) / dir.y : Infinity);
+    var t = Math.min(tx, ty, 640);
+    return { x: M.x + dir.x * t, y: M.y + dir.y * t };
+  }
+
+  function arrow(from, to, color, width){
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width || 4;
+    ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+    var ang = Math.atan2(to.y - from.y, to.x - from.x);
+    var L = 13;
+    var mx = (from.x * 0.35 + to.x * 0.65), my = (from.y * 0.35 + to.y * 0.65);
+    ctx.beginPath();
+    ctx.moveTo(mx + Math.cos(ang) * L, my + Math.sin(ang) * L);
+    ctx.lineTo(mx + Math.cos(ang + 2.5) * L, my + Math.sin(ang + 2.5) * L);
+    ctx.lineTo(mx + Math.cos(ang - 2.5) * L, my + Math.sin(ang - 2.5) * L);
+    ctx.closePath(); ctx.fill();
+  }
+
+  function drawArc(cx, cy, radius, v1, v2, color, label, labelR){
+    var a1 = Math.atan2(v1.y, v1.x), a2 = Math.atan2(v2.y, v2.x);
+    var delta = a2 - a1;
+    while(delta > Math.PI) delta -= 2 * Math.PI;
+    while(delta < -Math.PI) delta += 2 * Math.PI;
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, a1, a1 + delta, delta < 0);
+    ctx.stroke();
+    var mid = a1 + delta / 2;
+    var lx = cx + Math.cos(mid) * (labelR || radius + 26);
+    var ly = cy + Math.sin(mid) * (labelR || radius + 26);
+    ctx.font = '700 15px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = 'rgba(255,253,246,.92)';
+    ctx.strokeText(label, lx, ly);
+    ctx.fillStyle = color;
+    ctx.fillText(label, lx, ly);
+  }
+
+  function draw(){
+    var g = geom();
+    ctx.clearRect(0, 0, W, H);
+
+    // fond
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+    // sol du couloir
+    ctx.fillStyle = '#f6f3ea';
+    ctx.fillRect(60, 62, 640, 316);
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 3;
+    ctx.strokeRect(60, 62, 640, 316);
+    // trame discrète
+    ctx.strokeStyle = 'rgba(20,80,180,.07)'; ctx.lineWidth = 1;
+    for(var gx = 100; gx < 700; gx += 60){
+      ctx.beginPath(); ctx.moveTo(gx, 62); ctx.lineTo(gx, 378); ctx.stroke();
+    }
+    for(var gy = 102; gy < 378; gy += 60){
+      ctx.beginPath(); ctx.moveTo(60, gy); ctx.lineTo(700, gy); ctx.stroke();
+    }
+
+    // rail
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(140, RAIL_Y); ctx.lineTo(430, RAIL_Y); ctx.stroke();
+    ctx.lineWidth = 2;
+    for(var rx = 140; rx <= 430; rx += 10){
+      ctx.beginPath(); ctx.moveTo(rx, RAIL_Y); ctx.lineTo(rx - 5, RAIL_Y - 10); ctx.stroke();
+    }
+    ctx.fillStyle = '#4d5468'; ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Rail du miroir', 138, RAIL_Y - 18);
+
+    // porte vitrée (source)
+    ctx.save();
+    ctx.fillStyle = '#dbeafe'; ctx.strokeStyle = '#1450b4'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.rect(54, 224, 14, 72); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1c2333';
+    ctx.beginPath(); ctx.arc(SRC.x, SRC.y, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 13px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Porte vitrée', 78, 312);
+    ctx.font = '600 12px "Segoe UI", sans-serif'; ctx.fillStyle = '#4d5468';
+    ctx.fillText('(départ du laser)', 78, 328);
+    ctx.restore();
+
+    // capteur / poste de surveillance
+    var hit = g.hit || S.aligned;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(TGT.x, TGT.y, 20, 0, Math.PI * 2);
+    ctx.fillStyle = hit ? '#e6f6ec' : '#fff';
+    ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = hit ? '#0f7b4f' : '#1c2333';
+    if(hit && !S.aligned){ ctx.lineWidth = 4.5; }
+    ctx.stroke();
+    // picto caméra
+    ctx.fillStyle = hit ? '#0f7b4f' : '#1c2333';
+    ctx.fillRect(TGT.x - 10, TGT.y - 5, 14, 10);
+    ctx.beginPath();
+    ctx.moveTo(TGT.x + 4, TGT.y - 2); ctx.lineTo(TGT.x + 12, TGT.y - 7);
+    ctx.lineTo(TGT.x + 12, TGT.y + 7); ctx.lineTo(TGT.x + 4, TGT.y + 2);
+    ctx.closePath(); ctx.fill();
+    ctx.font = '700 13px "Segoe UI", sans-serif';
+    ctx.fillStyle = hit ? '#0b5d3b' : '#1c2333';
+    ctx.textAlign = 'center';
+    ctx.fillText('Poste de surveillance', TGT.x, TGT.y + 42);
+    ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.fillStyle = hit ? '#0b5d3b' : '#4d5468';
+    ctx.fillText(hit ? '✓ capteur atteint' : 'capteur à atteindre', TGT.x, TGT.y + 58);
+    ctx.restore();
+
+    // normale (pointillés)
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = 'rgba(20,80,180,.75)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(g.M.x - g.n.x * 64, g.M.y - g.n.y * 64);
+    ctx.lineTo(g.M.x + g.n.x * 120, g.M.y + g.n.y * 120);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(20,80,180,.95)'; ctx.font = 'italic 600 13px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('normale', g.M.x + g.n.x * 124 + 6, g.M.y + g.n.y * 124 + 4);
+
+    // rayons
+    var endR = rayEnd(g.M, g.r);
+    arrow(SRC, g.M, '#e2571b', 4);
+    arrow(g.M, endR, hit ? '#0f7b4f' : '#cf2233', 4);
+    ctx.font = '700 12px "Segoe UI", sans-serif';
+    ctx.fillStyle = '#b23a10'; ctx.textAlign = 'center';
+    var midInc = { x: (SRC.x + g.M.x) / 2, y: (SRC.y + g.M.y) / 2 };
+    ctx.fillText('rayon incident', midInc.x + 8, midInc.y + 26);
+    ctx.fillStyle = hit ? '#0b5d3b' : '#a01725';
+    ctx.fillText('rayon réfléchi', Math.min(660, (g.M.x + endR.x) / 2 + 10), (g.M.y + endR.y) / 2 - 12);
+
+    // miroir
+    var t = rad(S.theta);
+    var mx = Math.cos(t), my = Math.sin(t);
+    var nx = -Math.sin(t), ny = Math.cos(t);
+    ctx.save();
+    ctx.translate(g.M.x, g.M.y);
+    ctx.rotate(t);
+    // dos du miroir (côté opposé à la normale)
+    ctx.fillStyle = '#4d5468';
+    ctx.fillRect(-HALF_MIRROR, -11, HALF_MIRROR * 2, 8);
+    // face réfléchissante
+    ctx.fillStyle = '#dff3ff';
+    ctx.strokeStyle = '#1c2333'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.rect(-HALF_MIRROR, -3, HALF_MIRROR * 2, 7); ctx.fill(); ctx.stroke();
+    // reflet
+    ctx.strokeStyle = '#7cc4e8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-HALF_MIRROR + 8, -1); ctx.lineTo(HALF_MIRROR - 14, -1); ctx.stroke();
+    ctx.restore();
+    // pivot
+    ctx.fillStyle = '#1c2333';
+    ctx.beginPath(); ctx.arc(g.M.x, g.M.y, 6, 0, Math.PI * 2); ctx.fill();
+
+    // angles après alignement
+    if(S.aligned){
+      drawArc(g.M.x, g.M.y, 46, g.incoming, g.n, '#b23a10', 'i = ' + S.iDeg + '°', 78);
+      drawArc(g.M.x, g.M.y, 46, g.n, g.r, '#0b5d3b', 'r = ' + S.rDeg + '°', 78);
+    }
+
+    // légende
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#4d5468'; ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.fillText('Les angles se mesurent par rapport à la normale (pointillés bleus).', 690, 396);
+  }
+
+  function updateControls(){
+    var enabled = S.predDone && !S.aligned;
+    ctrls.forEach(function(b){ b.disabled = !enabled; });
+    canvas.classList.toggle('ready', enabled);
+    canvas.classList.toggle('drag', S.dragging);
+    readEl.textContent = 'Position : ' + S.mx + ' · inclinaison : ' + S.theta + '°';
+  }
+
+  function checkAlignment(){
+    if(S.aligned) return;
+    var g = geom();
+    if(g.hit){
+      S.aligned = true;
+      S.iDeg = Math.round(g.iDeg);
+      S.rDeg = Math.round(g.rDeg);
+      S.dragging = false;
+      stateEl.className = 'align-state hit';
+      stateEl.textContent = '✓ Le faisceau atteint le capteur du poste de surveillance. Mesure : i = ' + S.iDeg + '°, r = ' + S.rDeg + '°.';
+      var predTxt = { sup: 'r plus grand que i', egal: 'r égal à i', inf: 'r plus petit que i' }[S.pred];
+      if(S.pred === 'egal'){
+        fb(fbAlign, 'ok', '<span class="mark">✓</span>Miroir réglé. La mesure confirme votre prédiction : i = r = ' + S.iDeg + '°.');
+      } else {
+        fb(fbAlign, 'ok', '<span class="mark">✓</span>Miroir réglé. Votre prédiction était « ' + predTxt + ' » : la mesure la contredit, car i = r = ' + S.iDeg + '°.');
+      }
+      setStatus('st1', 'done', 'Terminé');
+      setStatus('st2', 'active', 'En cours');
+      navDone(1);
+      unlockPanel(2);
+      updateControls();
+    }
+    draw();
+    updateControls();
+  }
+
+  /* prédiction */
+  $('#predOpts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.predDone) return;
+    S.pred = btn.getAttribute('data-val');
+    S.predDone = true;
+    btn.classList.add('sel');
+    fb(fbPred, 'hint', '<span class="mark">→</span>Prédiction enregistrée. Réglez maintenant le miroir pour vérifier ce que dit la mesure.');
+    updateControls();
+    canvas.focus();
+  });
+
+  /* boutons */
+  $('#movL').addEventListener('click', function(){
+    if(!S.predDone || S.aligned) return;
+    S.mx = clamp(S.mx - STEP_MOVE, RAIL_MIN, RAIL_MAX);
+    updateControls(); checkAlignment();
+  });
+  $('#movR').addEventListener('click', function(){
+    if(!S.predDone || S.aligned) return;
+    S.mx = clamp(S.mx + STEP_MOVE, RAIL_MIN, RAIL_MAX);
+    updateControls(); checkAlignment();
+  });
+  $('#rotL').addEventListener('click', function(){
+    if(!S.predDone || S.aligned) return;
+    S.theta = clamp(S.theta - STEP_ROT, -35, 35);
+    updateControls(); checkAlignment();
+  });
+  $('#rotR').addEventListener('click', function(){
+    if(!S.predDone || S.aligned) return;
+    S.theta = clamp(S.theta + STEP_ROT, -35, 35);
+    updateControls(); checkAlignment();
+  });
+
+  /* glisser sur le canvas */
+  function logical(ev){
+    var rect = canvas.getBoundingClientRect();
+    return { x: (ev.clientX - rect.left) / rect.width * W, y: (ev.clientY - rect.top) / rect.height * H };
+  }
+  canvas.addEventListener('pointerdown', function(ev){
+    if(!S.predDone || S.aligned) return;
+    var p = logical(ev);
+    if(Math.abs(p.x - S.mx) <= 56 && Math.abs(p.y - RAIL_Y) <= 55){
+      S.dragging = true;
+      try{ canvas.setPointerCapture(ev.pointerId); }catch(e){}
+      canvas.classList.add('drag');
+      ev.preventDefault();
+    }
+  });
+  canvas.addEventListener('pointermove', function(ev){
+    if(!S.dragging) return;
+    var p = logical(ev);
+    S.mx = clamp(Math.round(p.x / 2) * 2, RAIL_MIN, RAIL_MAX);
+    updateControls(); draw(); checkAlignment();
+  });
+  function stopDrag(ev){
+    if(!S.dragging) return;
+    S.dragging = false;
+    canvas.classList.remove('drag');
+    checkAlignment();
+  }
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+
+  /* clavier sur le canvas : flèches pour déplacer, PageUp/PageDown pour incliner */
+  canvas.addEventListener('keydown', function(ev){
+    if(!S.predDone || S.aligned) return;
+    if(ev.key === 'ArrowLeft'){ ev.preventDefault(); S.mx = clamp(S.mx - STEP_MOVE, RAIL_MIN, RAIL_MAX); updateControls(); checkAlignment(); }
+    else if(ev.key === 'ArrowRight'){ ev.preventDefault(); S.mx = clamp(S.mx + STEP_MOVE, RAIL_MIN, RAIL_MAX); updateControls(); checkAlignment(); }
+    else if(ev.key === 'PageUp'){ ev.preventDefault(); S.theta = clamp(S.theta + STEP_ROT, -35, 35); updateControls(); checkAlignment(); }
+    else if(ev.key === 'PageDown'){ ev.preventDefault(); S.theta = clamp(S.theta - STEP_ROT, -35, 35); updateControls(); checkAlignment(); }
+  });
+
+  /* ------------- navigation / statuts ------------- */
+  function setStatus(id, cls, txt){
+    var el = document.getElementById(id);
+    el.className = 'status ' + cls;
+    el.textContent = txt;
+  }
+  function navDone(n){
+    var li = document.getElementById('nav' + n);
+    li.classList.remove('active'); li.classList.add('done');
+    var next = document.getElementById('nav' + (n + 1));
+    if(next) next.classList.add('active');
+  }
+  function unlockPanel(n){
+    var p = document.getElementById('panel' + n);
+    p.classList.remove('locked');
+    p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ------------- ÉTAPE 2 : questions ------------- */
+  $('#q1opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.q1) return;
+    var v = btn.getAttribute('data-val');
+    if(v === 'egaux'){
+      btn.classList.add('ok'); S.q1 = true;
+      fb($('#fbQ1'), 'ok', '<span class="mark">✓</span>La mesure le confirme : l\'angle réfléchi est égal à l\'angle incident, soit r = i. C\'est la loi de la réflexion.');
+      $('#q2box').classList.remove('hidden');
+    } else if(v === 'double'){
+      btn.classList.add('ko');
+      fb($('#fbQ1'), 'ko', '<span class="mark">✗</span>Relisez la mesure affichée sur la scène : les deux angles ne sont pas dans un rapport de 1 à 2.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbQ1'), 'ko', '<span class="mark">✗</span>Deux angles complémentaires font 90° à eux deux. Comparez avec les valeurs affichées sur la scène.');
+    }
+  });
+
+  $('#q2opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.q2) return;
+    var v = btn.getAttribute('data-val');
+    if(v === '35'){
+      btn.classList.add('ok'); S.q2 = true;
+      fb($('#fbQ2'), 'ok', '<span class="mark">✓</span>r = i = 35°. La loi de la réflexion s\'applique directement : l\'angle réfléchi a la même valeur que l\'angle incident.');
+      $('#q3box').classList.remove('hidden');
+    } else if(v === '55'){
+      btn.classList.add('ko');
+      fb($('#fbQ2'), 'ko', '<span class="mark">✗</span>55° est le complément de 35° (90 − 35). Or la loi de la réflexion compare r à i, pas à son complément.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbQ2'), 'ko', '<span class="mark">✗</span>70° vaut 2 × 35 : l\'angle réfléchi n\'est pas le double de l\'angle incident.');
+    }
+  });
+
+  $('#q3opts').addEventListener('click', function(ev){
+    var btn = ev.target.closest('.opt');
+    if(!btn || S.q3) return;
+    var v = btn.getAttribute('data-val');
+    if(v === '50'){
+      btn.classList.add('ok'); S.q3 = true;
+      fb($('#fbQ3'), 'ok', '<span class="mark">✓</span>La normale est perpendiculaire au miroir (90°). L\'angle d\'incidence est donc i = 90° − 40° = 50°, et r = 50°.');
+      S.step2Done = true;
+      setStatus('st2', 'done', 'Terminé');
+      setStatus('st3', 'active', 'En cours');
+      navDone(2);
+      unlockPanel(3);
+    } else if(v === '40'){
+      btn.classList.add('ko');
+      fb($('#fbQ3'), 'ko', '<span class="mark">✗</span>40° est l\'angle avec la surface du miroir. L\'angle d\'incidence se mesure avec la normale, qui est perpendiculaire à la surface.');
+    } else {
+      btn.classList.add('ko');
+      fb($('#fbQ3'), 'ko', '<span class="mark">✗</span>90° serait un rayon rasant la surface. Réfléchissez : la normale et la surface du miroir forment un angle de 90°.');
+    }
+  });
+
+  /* ------------- ÉTAPE 3 : mémo ------------- */
+  $$('#stmtGrid .vf').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(S.memoDone) return;
+      var stmt = btn.closest('.stmt');
+      $$('.vf', stmt).forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      stmt.classList.remove('ok', 'ko');
+    });
+  });
+
+  $('#btnCheckMemo').addEventListener('click', function(){
+    if(S.memoDone) return;
+    var allPicked = true, allOk = true;
+    $$('#stmtGrid .stmt').forEach(function(stmt){
+      var picked = $('.vf[aria-pressed="true"]', stmt);
+      stmt.classList.remove('ok', 'ko');
+      if(!picked){ allPicked = false; return; }
+      if(picked.getAttribute('data-v') === stmt.getAttribute('data-ans')) stmt.classList.add('ok');
+      else { stmt.classList.add('ko'); allOk = false; }
+    });
+    var el = $('#fbMemo');
+    if(!allPicked){
+      fb(el, 'hint', '<span class="mark">→</span>Certaines affirmations n\'ont pas de réponse : choisissez Vrai ou Faux pour chacune.');
+      return;
+    }
+    if(!allOk){
+      fb(el, 'ko', '<span class="mark">✗</span>Certaines réponses sont à revoir : relisez la loi de la réflexion et le rôle de la normale.');
+      return;
+    }
+    S.memoDone = true;
+    fb(el, 'ok', '<span class="mark">✓</span>Mémo exact : rayon incident, rayon réfléchi et normale sont dans un même plan ; r = i ; tourner le miroir dévie le rayon réfléchi.');
+    $('#btnCheckMemo').disabled = true;
+    $$('#stmtGrid .vf').forEach(function(b){ b.disabled = true; });
+    setStatus('st3', 'done', 'Terminé');
+    navDone(3);
+    $('#finalBox').classList.remove('hidden');
+    $('#finalBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('#btnReset').addEventListener('click', function(){ window.location.reload(); });
+
+  // init
+  draw();
+  updateControls();
+})();
+</script>
+</body>
+</html>
