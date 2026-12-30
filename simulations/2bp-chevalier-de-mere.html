@@ -385,8 +385,14 @@ const freqOf=(pid,p)=>{
 };
 
 function playA(){
-  for(let i=0;i<4;i++) if(rnd(6)===6) return {lancers:[...Array(4)].map((_,k)=>i<=k?rnd(6):0), win:true, idx:i};
-  return {lancers:[rnd(6),rnd(6),rnd(6),rnd(6)], win:false, idx:-1};
+  const lancers=[];
+  let win=false, idx=-1;
+  for(let i=0;i<4;i++){
+    const v=rnd(6);
+    lancers.push(v);
+    if(v===6 && !win){ win=true; idx=i; }
+  }
+  return {lancers, win, idx};
 }
 function playB(){
   const lancers=[];

@@ -62,7 +62,7 @@
   ],
   "total": {
     "simulations": 26,
-    "octets": 4827700
+    "octets": 4827704
   },
   "simulations": [
     {
@@ -636,9 +636,9 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 46676,
-      "sha256": "6ec76fbd0fa571f7ed7d7ce162d22b4a4782a7e2fc0010bc48ed8f78343ed209",
-      "mtime": "2026-08-19",
+      "octets": 46680,
+      "sha256": "c145d9e9e945e72c9ee6d06388a8f51d2c5d5c85377d1ce07095c6c7bb6638a0",
+      "mtime": "2026-12-30",
       "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_ChevalierMere.webp",
       "source": "_Seconde BP/Maths/Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_ChevalierMere.html",
       "version": null
