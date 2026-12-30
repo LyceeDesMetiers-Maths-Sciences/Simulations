@@ -7,10 +7,10 @@
 ## En bref
 
 - **4 classes** : 1CAP, 2CAP, 2e Bac Pro, Terminale Bac Pro ; 1re Bac Pro en préparation.
-- **19 chapitres**, **68 niveaux**, **25 activités interactives** (23 simulations + 2 évaluations).
+- **21 chapitres**, **72 niveaux**, **26 activités interactives** (24 simulations + 2 évaluations).
 - **3 diagnostics de prérequis** : algèbre (D1), automatismes (D2), grandeurs et unités (D3), avec profil par compétence et export.
 - **9 ressources générales** hors parcours : jeux, révisions, outils.
-- **38 emplacements « Simulations à venir »** pour les contenus en préparation.
+- **36 emplacements « Simulations à venir »** pour les contenus en préparation.
 - **Espace enseignant** : application locale « Analyse des évaluations », sans login.
 
 ## Utiliser le site
@@ -35,4 +35,4 @@ Site statique (HTML/CSS/JS) hébergé sur GitHub Pages ; aucun cookie de suivi, 
 
 ## Licence et crédits
 
-Contenus sous **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr)** (usage non commercial, avec attribution). Crédits, polices et détails : [docs/README-detaille.md](docs/README-detaille.md#licence-et-crédits).
+Contenus sous **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr)** (usage non commercial, avec attribution). Attribution : **SMS — SimMathsSciences**, Lycée des Métiers — Maths & Sciences. Polices locales **Fira Sans**, **Fira Sans Condensed** et **JetBrains Mono** sous licence SIL OFL 1.1 (voir [assets/fonts/](assets/fonts/)). Crédits complets : [docs/README-detaille.md](docs/README-detaille.md#licence-et-crédits).

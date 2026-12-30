@@ -775,6 +775,91 @@
       "contient_favori": true
     },
     {
+      "id": "1cap-ma-statistique",
+      "href": "chapitres/1cap-ma-statistique.html",
+      "classe": "1CAP",
+      "classe_libelle": "CAP 1re année",
+      "classe_court": "CAP 1re",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "matiere_etiquette": "Mathématiques",
+      "titre": "Statistique à une variable",
+      "resume": "Recueillir et organiser des données brutes, calculer effectifs, fréquences et moyenne, représenter une série par un diagramme en bâtons ou circulaire et interpréter les résultats ; usage du tableur en complément.",
+      "ordre": 15,
+      "prerequis": [
+        {
+          "id": "diag-x10",
+          "slug": "automatismes-x10",
+          "href": "diagnostics/automatismes-x10.html",
+          "titre": "Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000",
+          "duree_min": 10
+        }
+      ],
+      "competences": [
+        "Recueillir et organiser des données dans un tableau",
+        "Distinguer une variable qualitative d'une variable quantitative (discrète ou continue)",
+        "Calculer des effectifs, des fréquences et des pourcentages",
+        "Représenter une série statistique par un diagramme en bâtons ou circulaire",
+        "Calculer et interpréter la moyenne d'une série statistique"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "numero": 1,
+          "titre": "Niveau 1 — Des données brutes au tableau",
+          "objectif": "Lire et organiser des données brutes, distinguer les types de variables et calculer les effectifs d'une série.",
+          "consigne": "Dans l'activité Étude statistique, choisis un secteur et observe les données brutes. Passe à l'étape « Effectifs » : trie les données, regroupe-les par classes si la variable est continue, complète le tableau des effectifs et vérifie l'effectif total.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_StatistiqueVariable_Sim",
+              "titre": "Étude statistique",
+              "href": "simulations/1cap-etude-statistique.html",
+              "vignette": "assets/vignettes/1CAP_Ma_StatistiqueVariable_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "numero": 2,
+          "titre": "Niveau 2 — Fréquences et représentation",
+          "objectif": "Calculer des fréquences et des pourcentages, puis représenter la série par un diagramme en bâtons ou circulaire.",
+          "consigne": "Poursuis avec les étapes « Fréquences » et « Représentation » : calcule les fréquences et leurs pourcentages, vérifie que le total vaut 1 (ou 100 %), puis affiche un diagramme en bâtons et un diagramme circulaire et compare-les.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_StatistiqueVariable_Sim",
+              "titre": "Étude statistique",
+              "href": "simulations/1cap-etude-statistique.html",
+              "vignette": "assets/vignettes/1CAP_Ma_StatistiqueVariable_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "numero": 3,
+          "titre": "Niveau 3 — Moyenne, interprétation et tableur",
+          "objectif": "Calculer la moyenne d'une série, interpréter les résultats et prolonger le travail avec un tableur.",
+          "consigne": "Termine par l'étape « Paramètres » : calcule la moyenne, vérifie sa cohérence avec les données et rédige une interprétation en une ou deux phrases. Complément : reproduis le tableau et les calculs dans un tableur avec la fiche Tableur ou la main courante ; l'activité ne comporte pas de tableur interactif.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_StatistiqueVariable_Sim",
+              "titre": "Étude statistique",
+              "href": "simulations/1cap-etude-statistique.html",
+              "vignette": "assets/vignettes/1CAP_Ma_StatistiqueVariable_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        }
+      ],
+      "nb_niveaux": 3,
+      "nb_activites": 1,
+      "contient_favori": false
+    },
+    {
       "id": "1cap-ma-fractions",
       "href": "chapitres/1cap-ma-fractions.html",
       "classe": "1CAP",
@@ -896,7 +981,7 @@
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
       "titre": "Proportionnalité et pourcentages",
-      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles ; modéliser un déplacement à vitesse constante avec le drone de ronde.",
+      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles et repérer des situations non proportionnelles.",
       "ordre": 25,
       "prerequis": [
         {
@@ -917,10 +1002,7 @@
       "competences": [
         "Reconnaître que deux suites de nombres sont proportionnelles et distinguer une situation non proportionnelle",
         "Calculer un coefficient de proportionnalité et une quatrième proportionnelle",
-        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur)",
-        "Modéliser un déplacement à vitesse constante (v = d ÷ t ; d = v × t ; t = d ÷ v)",
-        "Lire des coordonnées sur un repère quadrillé et fermer un contour",
-        "Modifier un programme Codablock (coordonnées, durées) et vérifier le résultat"
+        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur)"
       ],
       "niveaux": [
         {
@@ -956,27 +1038,10 @@
               "favori": false
             }
           ]
-        },
-        {
-          "id": "n3",
-          "numero": 3,
-          "titre": "Niveau 3 — Le drone de ronde : coordonnées, vitesse constante et temps",
-          "objectif": "Lire des coordonnées sur un repère quadrillé, corriger un programme Codablock pour fermer un contour, régler les durées pour obtenir une vitesse constante et calculer le temps total de la ronde.",
-          "consigne": "Ouvrir Le drone de ronde. Mission 1 : lire les coordonnées et corriger les blocs pour faire A → B → … → A. Mission 2 : à l'échelle du plan (30 px = 5 m), calculer chaque durée avec t = d ÷ v pour une vitesse constante de 20 px/s, puis le temps total. Le Défi « 5 m/s et aire » est un prolongement facultatif : l'aire relève de la Géométrie et n'est pas évaluée dans ce chapitre.",
-          "activites": [
-            {
-              "id": "1CAP_Ma_DroneRonde_Sim",
-              "titre": "Le drone de ronde",
-              "href": "simulations/1cap-drone-de-ronde.html",
-              "vignette": "assets/vignettes/1CAP_Ma_DroneRonde_Sim.webp",
-              "livrable": "Sim",
-              "favori": false
-            }
-          ]
         }
       ],
-      "nb_niveaux": 3,
-      "nb_activites": 2,
+      "nb_niveaux": 2,
+      "nb_activites": 1,
       "contient_favori": false
     },
     {
@@ -1080,6 +1145,74 @@
       "nb_niveaux": 4,
       "nb_activites": 1,
       "contient_favori": true
+    },
+    {
+      "id": "1cap-ma-algorithmique",
+      "href": "chapitres/1cap-ma-algorithmique.html",
+      "classe": "1CAP",
+      "classe_libelle": "CAP 1re année",
+      "classe_court": "CAP 1re",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "matiere_etiquette": "Mathématiques",
+      "titre": "Coordonnées et algorithmique",
+      "resume": "Lire des coordonnées sur un repère quadrillé, corriger un programme Codablock pour fermer un contour et calculer les temps de déplacement d'un drone à vitesse constante.",
+      "ordre": 35,
+      "prerequis": [
+        {
+          "id": "diag-unites",
+          "slug": "grandeurs-unites-conversions",
+          "href": "diagnostics/grandeurs-unites-conversions.html",
+          "titre": "Grandeurs, unités et conversions",
+          "duree_min": 15
+        }
+      ],
+      "competences": [
+        "Lire et interpréter des coordonnées sur un repère quadrillé",
+        "Décomposer un déplacement en étapes et corriger un programme Codablock",
+        "Utiliser l'échelle d'un plan et la relation t = d ÷ v",
+        "Calculer et vérifier le temps total d'un parcours à vitesse constante",
+        "Présenter sa démarche et vérifier le résultat"
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "numero": 1,
+          "titre": "Niveau 1 — Lire des coordonnées et fermer le contour",
+          "objectif": "Lire les coordonnées des points d'un contour sur un repère quadrillé, repérer les erreurs d'un programme Codablock et le corriger pour fermer le trajet.",
+          "consigne": "Ouvre Le drone de ronde. Mission 1 « Fermer le contour » : lis les coordonnées des points A, B, … sur le plan, repère les blocs erronés, corrige le programme Codablock pour que le trajet A → B → … → A soit fermé, puis exécute et vérifie.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_DroneRonde_Sim",
+              "titre": "Le drone de ronde",
+              "href": "simulations/1cap-drone-de-ronde.html",
+              "vignette": "assets/vignettes/1CAP_Ma_DroneRonde_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "numero": 2,
+          "titre": "Niveau 2 — Vitesse constante et temps de ronde",
+          "objectif": "Utiliser l'échelle du plan et la relation t = d ÷ v pour calculer les durées de chaque étape, puis le temps total de la ronde.",
+          "consigne": "Poursuis avec la Mission 2 « Vitesse constante » : à l'échelle du plan (30 px = 5 m), calcule la distance de chaque étape, déduis-en la durée avec t = d ÷ v pour une vitesse de 20 px/s, puis additionne pour obtenir le temps total. Le Défi « 5 m/s et aire » est un prolongement facultatif : l'aire relève de la Géométrie et n'est pas évaluée ici.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_DroneRonde_Sim",
+              "titre": "Le drone de ronde",
+              "href": "simulations/1cap-drone-de-ronde.html",
+              "vignette": "assets/vignettes/1CAP_Ma_DroneRonde_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        }
+      ],
+      "nb_niveaux": 2,
+      "nb_activites": 1,
+      "contient_favori": false
     },
     {
       "id": "1cap-sc-chimie",
@@ -1251,8 +1384,8 @@
       "matiere": "Ma",
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
-      "titre": "Résolution d'un problème du premier degré",
-      "resume": "Consolider la résolution des équations du premier degré avec la balance ÉquaQuest, en quatre niveaux.",
+      "titre": "Algèbre — reprise de la seconde",
+      "resume": "Reprendre l'algèbre de la seconde : résoudre des équations du premier degré (x+b=d, ax=d, ax+b=c, ax+b=cx+d), traduire une situation ou une figure par une équation et vérifier la solution.",
       "ordre": 60,
       "prerequis": [
         {
@@ -1265,8 +1398,8 @@
       ],
       "competences": [
         "Appliquer la même opération aux deux membres d'une équation",
-        "Isoler l'inconnue dans une équation du premier degré",
-        "Traduire une situation ou une figure par une équation",
+        "Résoudre une équation des types x+b=d, ax=d, ax+b=c et ax+b=cx+d",
+        "Traduire une situation ou une figure par une équation du premier degré",
         "Vérifier une solution",
         "Présenter ses essais et sa démarche"
       ],
@@ -1274,9 +1407,9 @@
         {
           "id": "n1",
           "numero": 1,
-          "titre": "Niveau 1 — Balance algébrique",
-          "objectif": "Revoir la règle d'or de l'algèbre et résoudre les équations du niveau 1 en gardant l'équilibre.",
-          "consigne": "Ouvrir l'onglet « Balance algébrique » pour manipuler les plateaux, puis jouer le niveau 1 du « Défi ÉquaQuest ».",
+          "titre": "Niveau 1 — Balance algébrique (reprise)",
+          "objectif": "Reprendre la règle d'or de l'algèbre et isoler x dans des équations simples (x+b=d, ax=d) en gardant l'équilibre.",
+          "consigne": "Ouvre l'onglet « Balance algébrique » : manipule les plateaux pour isoler x, puis joue les premiers niveaux du « Défi ÉquaQuest ».",
           "activites": [
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
@@ -1291,9 +1424,9 @@
         {
           "id": "n2",
           "numero": 2,
-          "titre": "Niveau 2 — Défi ÉquaQuest",
-          "objectif": "Résoudre les équations du niveau 2 en choisissant ses opérations et en notant ses essais.",
-          "consigne": "Jouer le niveau 2 du « Défi ÉquaQuest » ; utiliser l'aide en une étape si nécessaire.",
+          "titre": "Niveau 2 — Défi ÉquaQuest : équations du premier degré",
+          "objectif": "Résoudre des équations du type x+b=d, ax=d, ax+b=c et ax+b=cx+d en choisissant ses opérations et en notant ses essais.",
+          "consigne": "Joue les niveaux 1 à 4 du « Défi ÉquaQuest » ; utilise l'aide en une étape si nécessaire et note les opérations.",
           "activites": [
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
@@ -1309,8 +1442,8 @@
           "id": "n3",
           "numero": 3,
           "titre": "Niveau 3 — Mise en équation",
-          "objectif": "Traduire une situation ou une figure géométrique par une équation du premier degré.",
-          "consigne": "Jouer le niveau 3, puis ouvrir l'onglet « Mise en équation » : induction ou construction de l'équation à partir d'une figure.",
+          "objectif": "Traduire une situation ou une figure géométrique par une équation du premier degré, la résoudre et vérifier la solution.",
+          "consigne": "Ouvre l'onglet « Mise en équation » : induction ou construction de l'équation à partir d'une figure ; résous et vérifie.",
           "activites": [
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",
@@ -1326,8 +1459,8 @@
           "id": "n4",
           "numero": 4,
           "titre": "Niveau 4 — Évaluation",
-          "objectif": "Jouer le niveau 4, passer l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
-          "consigne": "Terminer par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard, avec bronze, argent ou or à la clé.",
+          "objectif": "Passer l'évaluation de 6 questions tirées au hasard et viser bronze, argent ou or.",
+          "consigne": "Termine par le niveau 4 du défi, puis l'onglet « Évaluation » : 6 questions tirées au hasard.",
           "activites": [
             {
               "id": "2CAP_Ma_ResolutionProblemePremierDegre_Sim",

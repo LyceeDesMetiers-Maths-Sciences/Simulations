@@ -5,19 +5,19 @@
   "titre": "Simulations à venir",
   "intro": "Ces espaces réservent la place de simulations en préparation pour les chapitres du programme 2026-2027. Ils ne sont pas encore jouables : ils seront activés au fur et à mesure de leur publication.",
   "note": "Les rattachements aux programmes et aux groupements sont indicatifs et peuvent évoluer. La 1re Bac Pro est en préparation ; les sciences de 2nde Bac Pro ne sont pas encore référencées. Pour le CAP, la géométrie et les calculs commerciaux ne figurent pas dans ces emplacements : leur rattachement dépend du groupement de spécialité et reste à confirmer. Aucune date de publication n'est annoncée.",
-  "total": 38,
+  "total": 36,
   "classes": [
     {
       "code": "1CAP",
       "libelle": "CAP 1re année",
       "statut": "publiee",
-      "total": 10,
+      "total": 8,
       "matieres": [
         {
           "id": "1cap-ma",
           "code": "Ma",
           "libelle": "Mathématiques",
-          "total": 4,
+          "total": 2,
           "emplacements": [
             {
               "id": "1cap-ma-fonctions",
@@ -60,33 +60,6 @@
               "ordre": 2
             },
             {
-              "id": "1cap-ma-statistique",
-              "classe": "1CAP",
-              "matiere": "Ma",
-              "chapitre": "Statistique à une variable",
-              "titre": "Statistique à une variable",
-              "theme": "Statistique",
-              "objectif": "Recueillir, organiser et représenter une série statistique ; calculer effectifs, fréquences et moyenne ; lire et interpréter des données.",
-              "modules_bo": [
-                "Statistique à une variable"
-              ],
-              "capacites": [
-                "Recueillir et organiser des données.",
-                "Calculer un effectif total, calculer des fréquences, mentalement dans quelques cas, avec une calculatrice ou un tableur dans les autres cas.",
-                "Lire et interpréter les données d’une série statistique présentées dans un tableau ou représentées graphiquement, sous forme de classes ou non.",
-                "Représenter une série statistique par un diagramme en bâtons ou circulaire, sur papier dans quelques cas simples puis à l’aide d’un logiciel.",
-                "Calculer la moyenne d’une série statistique mentalement dans quelques cas, avec une calculatrice ou un tableur dans les autres cas."
-              ],
-              "connaissances": [
-                "Regroupement par classes d’une série statistique.",
-                "Effectifs, fréquences.",
-                "Diagrammes en bâtons, diagrammes circulaires.",
-                "Moyenne."
-              ],
-              "chapitre_publie": false,
-              "ordre": 3
-            },
-            {
               "id": "1cap-ma-probabilites",
               "classe": "1CAP",
               "matiere": "Ma",
@@ -112,31 +85,6 @@
               ],
               "chapitre_publie": false,
               "ordre": 4
-            },
-            {
-              "id": "1cap-ma-algorithmique",
-              "classe": "1CAP",
-              "matiere": "Ma",
-              "chapitre": "Algorithmique et programmation",
-              "titre": "Algorithmique — parcours de ronde",
-              "theme": "Algorithmique",
-              "objectif": "Écrire, modifier et exécuter un algorithme simple (variables, boucles, conditions) dans une situation professionnelle.",
-              "modules_bo": [
-                "Algorithmique et programmation"
-              ],
-              "capacites": [
-                "Analyser un problème.",
-                "Décomposer un problème en sous-problèmes.",
-                "Écrire une séquence d’instructions.",
-                "Écrire, mettre au point (tester et corriger) et exécuter un programme en réponse à un problème donné."
-              ],
-              "connaissances": [
-                "Notion de variable.",
-                "Principe d’entrée-sortie d’un programme.",
-                "Instructions conditionnelles, boucles."
-              ],
-              "chapitre_publie": false,
-              "ordre": 5
             }
           ]
         },

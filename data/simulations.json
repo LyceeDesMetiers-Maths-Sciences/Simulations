@@ -61,8 +61,8 @@
     }
   ],
   "total": {
-    "simulations": 25,
-    "octets": 4787375
+    "simulations": 26,
+    "octets": 4827700
   },
   "simulations": [
     {
@@ -185,6 +185,36 @@
       "mtime": "2026-12-29",
       "vignette": "assets/vignettes/1CAP_Ma_Proportionnalite_Sim.webp",
       "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_Proportionnalite_Sim_v2.html",
+      "version": null
+    },
+    {
+      "id": "1CAP_Ma_StatistiqueVariable_Sim",
+      "fichier": "1CAP_Ma_StatistiqueVariable_Sim.html",
+      "fichier_public": "1cap-etude-statistique.html",
+      "href": "simulations/1cap-etude-statistique.html",
+      "titre": "Étude statistique",
+      "theme": "Statistique",
+      "description": "Étudier une série statistique à partir de données brutes : tri, effectifs, fréquences et pourcentages, diagrammes en bâtons et circulaires, moyenne et interprétation, dans des contextes professionnels variés.",
+      "tags": [
+        "Statistiques",
+        "Données",
+        "Fréquences",
+        "Moyenne",
+        "Graphiques"
+      ],
+      "niveau": "1CAP",
+      "niveau_libelle": "CAP 1re année",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 40325,
+      "sha256": "d16aee242a6c4ddc9cda126435ae76a4436304395ac616ec20b17dc99c941249",
+      "mtime": "2026-08-14",
+      "vignette": "assets/vignettes/1CAP_Ma_StatistiqueVariable_Sim.webp",
+      "source": "_1CAP/Maths/Statistique_a_une_variable/simulation/1CAP_Ma_StatistiqueVariable_Sim.html",
       "version": null
     },
     {

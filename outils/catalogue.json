@@ -139,6 +139,22 @@
       "fichier_public": "1cap-proportionnalite-pourcentages.html"
     },
     {
+      "fichier": "1CAP_Ma_StatistiqueVariable_Sim.html",
+      "titre": "Étude statistique",
+      "theme": "Statistique",
+      "description": "Étudier une série statistique à partir de données brutes : tri, effectifs, fréquences et pourcentages, diagrammes en bâtons et circulaires, moyenne et interprétation, dans des contextes professionnels variés.",
+      "tags": [
+        "Statistiques",
+        "Données",
+        "Fréquences",
+        "Moyenne",
+        "Graphiques"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Statistique_a_une_variable/simulation/1CAP_Ma_StatistiqueVariable_Sim.html",
+      "fichier_public": "1cap-etude-statistique.html"
+    },
+    {
       "fichier": "1CAP_Ma_DroneRonde_Sim.html",
       "titre": "Le drone de ronde",
       "theme": "Proportionnalité",
