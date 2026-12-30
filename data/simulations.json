@@ -62,7 +62,7 @@
   ],
   "total": {
     "simulations": 26,
-    "octets": 4827704
+    "octets": 4830168
   },
   "simulations": [
     {
@@ -546,9 +546,9 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 40330,
-      "sha256": "aeacf2a24639b553ae274218f3dc9ef77f53e6ca9debc5b895e738b9aa737b74",
-      "mtime": "2026-08-27",
+      "octets": 42390,
+      "sha256": "aace8eb96a44de005c09ce34e976069a13302735abeae64d96cb20955d7b5c03",
+      "mtime": "2026-12-30",
       "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.webp",
       "source": "Simulations/PUBLICATION_GITHUB/2BP_Ma_FluctuationsFrequence_Sim_Anniversaires.html",
       "version": null
@@ -606,9 +606,9 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 45900,
-      "sha256": "11dd77ae7b50e31e5b8df4720ed812f1568b9e534de34fb2e0e9198a51b76e69",
-      "mtime": "2026-08-19",
+      "octets": 46102,
+      "sha256": "40496a6666ff98cbc6c20bfa807cb05b236bcff4804e9c04a08970f625cf4f06",
+      "mtime": "2026-12-30",
       "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_MontyHall.webp",
       "source": "_Seconde BP/Maths/Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_MontyHall.html",
       "version": null
@@ -636,8 +636,8 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 46680,
-      "sha256": "c145d9e9e945e72c9ee6d06388a8f51d2c5d5c85377d1ce07095c6c7bb6638a0",
+      "octets": 46882,
+      "sha256": "26af4c3a8715216f347ae9b5a213eb80143498e10f724c723f96a1530ad2f26b",
       "mtime": "2026-12-30",
       "vignette": "assets/vignettes/2BP_Ma_FluctuationsFrequence_Sim_ChevalierMere.webp",
       "source": "_Seconde BP/Maths/Fluctuations_frequence_selon_les_echantillons_probabilites/simulation/2BP_Ma_FluctuationsFrequenceSelonEchantillonsProbabilites_Sim_ChevalierMere.html",

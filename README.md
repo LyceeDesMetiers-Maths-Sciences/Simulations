@@ -7,7 +7,7 @@
 ## En bref
 
 - **4 classes** : 1CAP, 2CAP, 2e Bac Pro, Terminale Bac Pro ; 1re Bac Pro en préparation.
-- **21 chapitres**, **72 niveaux**, **26 activités interactives** (24 simulations + 2 évaluations).
+- **21 chapitres**, **70 niveaux**, **26 activités interactives** (24 simulations + 2 évaluations).
 - **3 diagnostics de prérequis** : algèbre (D1), automatismes (D2), grandeurs et unités (D3), avec profil par compétence et export.
 - **9 ressources générales** hors parcours : jeux, révisions, outils.
 - **36 emplacements « Simulations à venir »** pour les contenus en préparation.

@@ -549,11 +549,10 @@
         {
           "id": "n3",
           "titre": "Niveau 3 — Probabilités simples et événements",
-          "objectif": "Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d'obtenir au moins un succès sur deux épreuves indépendantes ; observer la fréquence d'un événement « au moins un ».",
-          "consigne": "À partir des parts réelles du tableau douanier (ou de la probabilité théorique affichée par Codablock), calcule la probabilité qu'un vol tiré au hasard parte vers une destination choisie, la probabilité de l'événement contraire, et repère un événement impossible et un événement certain. Pour deux tirages indépendants avec remise, calcule la probabilité d'obtenir au moins une fois cette destination : P = 1 − (1 − p)², où p est la part (probabilité) de cette destination. Dans l'activité Le paradoxe des anniversaires, reste en modes Expérimentale/Fréquentiste pour observer la fréquence d'un événement « au moins une collision » ; n'utilise pas le mode Probabiliste ni de calcul conditionnel.",
+          "objectif": "Calculer des probabilités dans des cas simples (événements impossibles, certains, contraires) et la probabilité d'obtenir au moins un succès sur deux épreuves indépendantes à partir des données douanières.",
+          "consigne": "À partir des parts réelles du tableau douanier (ou de la probabilité théorique affichée par Codablock), calcule la probabilité qu'un vol tiré au hasard parte vers une destination choisie, la probabilité de l'événement contraire, et repère un événement impossible et un événement certain. Pour deux tirages indépendants avec remise, calcule la probabilité d'obtenir au moins une fois cette destination : P = 1 − (1 − p)², où p est la part (probabilité) de cette destination.",
           "activites": [
-            "2CAP_Ma_Probabilites_Douane_Sim",
-            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
+            "2CAP_Ma_Probabilites_Douane_Sim"
           ]
         },
         {
@@ -729,34 +728,16 @@
       "niveaux": [
         {
           "id": "n1",
-          "titre": "Niveau 1 — Expérimentale : jouer et observer",
-          "objectif": "Tirer des dates d'anniversaire, observer les collisions et la fréquence des coïncidences.",
-          "consigne": "Ouvrir l'onglet « Expérimentale » : choisir le nombre de personnages, cliquer sur « Jouer » ou « Répéter » et lire le calendrier, les statistiques et le graphe n ↦ f(n).",
+          "titre": "Niveau 1 — Le paradoxe des anniversaires (expérimenter, simuler, calculer)",
+          "objectif": "Expérimenter, simuler puis calculer la probabilité de collisions dans un groupe (paradoxe des anniversaires), et comparer intuition, fréquence observée et théorie.",
+          "consigne": "Ouvre l'activité Le paradoxe des anniversaires, qui réunit trois sous-activités complémentaires. 1) Expérimentale : tire les dates d'anniversaire de k personnes, observe les collisions et la fréquence des coïncidences. 2) Fréquentiste : répète un grand nombre de fois, observe la stabilisation de la fréquence et lis le programme Python. 3) Probabiliste : calcule la probabilité exacte par l'événement contraire « aucune collision ». Compare les trois approches pour k = 5 puis k = 23 (ou 30) et explique pourquoi le résultat est contre-intuitif.",
           "activites": [
             "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
           ]
         },
         {
           "id": "n2",
-          "titre": "Niveau 2 — Fréquentiste : simuler et mesurer",
-          "objectif": "Répéter un grand nombre de tirages et observer la convergence de la fréquence.",
-          "consigne": "Ouvrir l'onglet « Fréquentiste » : lancer un lot de tirages, suivre la convergence et lire le code Python de la simulation.",
-          "activites": [
-            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
-          ]
-        },
-        {
-          "id": "n3",
-          "titre": "Niveau 3 — Probabiliste : calculer exactement",
-          "objectif": "Calculer la probabilité exacte par l'événement contraire et la comparer à la théorie.",
-          "consigne": "Ouvrir l'onglet « Probabiliste » : animer le calcul, comparer le résultat exact à la théorie (2,7 % pour 5 personnes) et lire le code Python du calcul.",
-          "activites": [
-            "2BP_Ma_FluctuationsFrequence_Sim_Anniversaires"
-          ]
-        },
-        {
-          "id": "n4",
-          "titre": "Niveau 4 — Le jeu des 3 portes (Monty Hall)",
+          "titre": "Niveau 2 — Le jeu des 3 portes (Monty Hall)",
           "objectif": "Expérimenter le jeu des 3 portes, comparer les stratégies \"garder\" et \"changer\" et interpréter l'écart entre intuition et probabilité.",
           "consigne": "Ouvrir la simulation Monty Hall, jouer plusieurs parties en gardant puis en changeant de porte, observer les fréquences de gain et lire l'apport théorique.",
           "activites": [
@@ -764,8 +745,8 @@
           ]
         },
         {
-          "id": "n5",
-          "titre": "Niveau 5 — Le pari du Chevalier de Méré",
+          "id": "n3",
+          "titre": "Niveau 3 — Le pari du Chevalier de Méré",
           "objectif": "Simuler les paris du Chevalier de Méré, observer la convergence des fréquences et comparer les probabilités de gain.",
           "consigne": "Ouvrir la simulation, lancer des séries de paris, suivre la convergence des fréquences et lire l'apport théorique.",
           "activites": [

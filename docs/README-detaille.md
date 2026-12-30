@@ -14,7 +14,7 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
 ## Ce que propose le site
 
 - **Par classe et par matière** : CAP 1re année, CAP 2e année, 2nde Bac Pro, Terminale Bac Pro ; Maths et Sciences.
-- **21 chapitres** et **72 niveaux** progressifs (par exemple : ÉquaQuest Niveaux 1 à 4 ; Statistique 1CAP en trois niveaux ; Proportionnalité 1CAP en deux niveaux ; Coordonnées et algorithmique 1CAP en deux niveaux ; Fonctions 2CAP en deux niveaux ; Probabilités 2CAP en quatre niveaux ; Probabilités conditionnelles Niveaux 1 à 5 ; Suites Niveaux 1 à 5 ; Fonctions 2nde BP en deux niveaux ; Statistique 2nde BP en trois niveaux).
+- **21 chapitres** et **70 niveaux** progressifs (par exemple : ÉquaQuest Niveaux 1 à 4 ; Statistique 1CAP en trois niveaux ; Proportionnalité 1CAP en deux niveaux ; Coordonnées et algorithmique 1CAP en deux niveaux ; Fonctions 2CAP en deux niveaux ; Probabilités 2CAP en quatre niveaux ; Probabilités conditionnelles Niveaux 1 à 5 ; Suites Niveaux 1 à 5 ; Fonctions 2nde BP en deux niveaux ; Statistique 2nde BP en trois niveaux).
 - **Prérequis** : chaque chapitre indique les diagnostics à passer avant de commencer.
 - **3 diagnostics de prérequis** interactifs, avec profil par compétence et niveau de maîtrise :
   - D1 « Passage à l'algèbre » : priorités de calcul, relatifs, fractions, substitution, égalités et équations, mise en équation ;
@@ -32,7 +32,7 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
 - **Diagnostics en version « pilote »** : les banques d'items sont originales, fondées sur les programmes et les documents de remédiation de l'enseignant ; elles doivent être validées par l'enseignant avant un usage officiel.
 - Les simulations ne sont pas modifiées : leurs niveaux internes sont affichés et consignés dans les parcours, mais l'élève choisit le niveau dans la simulation.
 - **Limite cosmétique connue** : les simulations et l'application Analyse des évaluations ne déclarent pas d'icône ; le navigateur demande alors <code>/favicon.ico</code> à la racine du domaine, hors de ce dépôt (404 sans conséquence dans la console). Le portail, lui, déclare ses icônes et n'a pas ce 404.
-- **Simulations à venir** : les 36 emplacements réservés (dont la 1re Bac Pro en préparation) décrivent des simulations non encore publiées. La page ne contient aucun lien de simulation ni de date de publication ; elle est hors parcours et n'est pas comptée dans les 26 activités ni dans les 72 niveaux. L'inventaire et ses réserves sont tenus par l'équipe contenu dans <code>outils/emplacements.json</code>.
+- **Simulations à venir** : les 36 emplacements réservés (dont la 1re Bac Pro en préparation) décrivent des simulations non encore publiées. La page ne contient aucun lien de simulation ni de date de publication ; elle est hors parcours et n'est pas comptée dans les 26 activités ni dans les 70 niveaux. L'inventaire et ses réserves sont tenus par l'équipe contenu dans <code>outils/emplacements.json</code>.
 - **Ressources générales hors parcours** : elles ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics. La Règle à calcul — manuel interactif est conçue pour un grand écran (défilement horizontal sur mobile) ; NOVA et TRIAGE se jouent au pointeur (astuce sur la carte).
 
 ## Utiliser le site

@@ -131,6 +131,13 @@
     <span class="badge">PROJET SMS · SIMMATHSSCIENCES</span>
   </header>
 
+  <div class="card intro">
+    <h2>La situation</h2>
+    <p>Dans une classe, une file d'attente ou un groupe d'amis, combien de personnes faut-il pour que deux d'entre elles aient le même anniversaire ? Contre toute attente, <strong>23 personnes suffisent pour dépasser 50 % de chances</strong> ; pour 5 personnes, la probabilité n'est qu'environ 2,7 %.</p>
+    <p>On suppose que les 365 dates de l'année sont également probables (années bissextiles et jumeaux ignorés). Une <strong>collision</strong> est une paire de personnes nées le même jour.</p>
+    <p>Trois approches complémentaires permettent de comprendre ce résultat : <strong>1. Expérimentale</strong> (jouer et observer), <strong>2. Fréquentiste</strong> (simuler et mesurer la fréquence) et <strong>3. Probabiliste</strong> (calculer la probabilité exacte).</p>
+  </div>
+
   <div class="tabs">
     <div class="tab active" onclick="switchTab(0)">🎮 1. Expérimentale</div>
     <div class="tab" onclick="switchTab(1)">🎲 2. Fréquentiste</div>
@@ -141,6 +148,10 @@
   <div class="tab-content active" id="tab-0">
     <div class="card">
       <h2>🎮 Expérimentation — joue et observe</h2>
+      <div class="info-box">
+        <strong>1. Expérimentale — que se passe-t-il dans un petit groupe ?</strong><br>
+        On tire au hasard la date d'anniversaire de k personnes. Une collision se produit dès que deux dates sont identiques. Choisis k, lance des parties puis « Répéter » : observe le calendrier, le nombre de collisions et la fréquence. Pour k = 5, les collisions sont rares ; pour k = 23, elles deviennent fréquentes.
+      </div>
       <div class="controls">
         <div class="control-group">
           <label>Personnages (n) : <span id="expKVal" style="color:#fbbf24;font-weight:bold;">5</span></label>
@@ -209,6 +220,10 @@
   <div class="tab-content" id="tab-1">
     <div class="card">
       <h2>🎲 Fréquentiste — simuler et mesurer la fréquence</h2>
+      <div class="info-box">
+        <strong>2. Fréquentiste — estimer la probabilité par la simulation.</strong><br>
+        On répète l'expérience un grand nombre de fois pour estimer la fréquence des collisions. Cette fréquence se stabilise autour de la probabilité. Choisis k et le nombre de jours (365 pour le paradoxe classique), lance un lot et observe la convergence. Le code Python reproduit la simulation : il l'estime, il ne la démontre pas.
+      </div>
       <div class="controls">
         <div class="control-group">
           <label>Personnages (k) : <span id="freqKVal" style="color:#fbbf24;font-weight:bold;">5</span></label>
@@ -268,8 +283,8 @@
     <div class="card">
       <h2>📐 Probabiliste — calculer exactement par l'événement contraire</h2>
       <div class="info-box">
-        Calculer « <strong>au moins une collision</strong> » directement est complexe. On passe par l'<strong>événement contraire</strong> :
-        « <strong>aucune collision</strong> », plus simple, puis <strong>P(A) = 1 − P(Ā)</strong>.
+        <strong>3. Probabiliste — calculer exactement.</strong><br>
+        Pour k personnes et J jours possibles, on calcule d'abord la probabilité qu'aucune date ne soit répétée : la 1re personne a J choix, la 2e J − 1, la 3e J − 2, etc. Donc P(aucune collision) = (J/J) × ((J−1)/J) × … × ((J−k+1)/J). On en déduit P(au moins une collision) = 1 − P(aucune collision). Le calendrier et le produit ci-dessous illustrent ce calcul ; compare le résultat aux onglets Expérimentale et Fréquentiste.
       </div>
       <div class="controls">
         <div class="control-group">
