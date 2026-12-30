@@ -1,0 +1,1294 @@
+{
+  "version": 1,
+  "genere_le": "2026-12-30",
+  "titre": "Simulations à venir",
+  "intro": "Ces espaces réservent la place de simulations en préparation pour les chapitres du programme 2026-2027. Ils ne sont pas encore jouables : ils seront activés au fur et à mesure de leur publication.",
+  "note": "Les rattachements aux programmes et aux groupements sont indicatifs et peuvent évoluer. La 1re Bac Pro est en préparation ; les sciences de 2nde Bac Pro ne sont pas encore référencées. Pour le CAP, la géométrie et les calculs commerciaux ne figurent pas dans ces emplacements : leur rattachement dépend du groupement de spécialité et reste à confirmer. Aucune date de publication n'est annoncée.",
+  "sections": [
+    {
+      "id": "1cap-ma",
+      "classe": "1CAP",
+      "classe_libelle": "CAP 1re année",
+      "classe_statut": "publiee",
+      "matiere": "Ma",
+      "matiere_libelle": "Mathématiques",
+      "emplacements": [
+        {
+          "id": "1cap-ma-fonctions",
+          "classe": "1CAP",
+          "matiere": "Ma",
+          "chapitre": "Fonctions",
+          "titre": "Fonctions — lecture graphique",
+          "theme": "Fonctions",
+          "objectif": "Lire et exploiter la représentation graphique d’une fonction : image, antécédent, tableau de valeurs, variations.",
+          "modules_bo": [
+            "Fonctions"
+          ],
+          "capacites": [
+            "Obtenir l'image d'un nombre réel par une fonction donnée.",
+            "Obtenir un éventuel antécédent d'un nombre par une fonction donnée.",
+            "Obtenir un tableau de valeurs d’une fonction donnée.",
+            "Dans un plan muni d’un repère orthogonal, placer un point connaissant ses coordonnées cartésiennes.",
+            "Dans un plan muni d’un repère orthogonal, construire la représentation graphique d’une fonction donnée.",
+            "À partir de la représentation graphique, sur un intervalle [a ; b] donné, d’une fonction f, donner l’image d’un nombre réel par f.",
+            "À partir de la représentation graphique, sur un intervalle [a ; b] donné, d’une fonction f, donner un ou plusieurs antécédents éventuels d’un nombre réel par f.",
+            "À partir de la représentation graphique, sur un intervalle [a ; b] donné, d’une fonction f, décrire les variations de f avec un vocabulaire adapté.",
+            "À partir de la représentation graphique, sur un intervalle [a ; b] donné, d’une fonction f, compléter un tableau de variations.",
+            "Vérifier qu’une fonction est linéaire connaissant un des modes de représentation suivants : un tableau de valeurs, une représentation graphique, son expression algébrique.",
+            "Passer d’un mode de représentation à un autre.",
+            "Déterminer la fonction linéaire qui modélise une situation de proportionnalité."
+          ],
+          "connaissances": [
+            "Notion de fonction : notation f(x), tableau de valeurs.",
+            "Variable, fonction, antécédent, image.",
+            "Repérage dans un plan : coordonnées cartésiennes d’un point.",
+            "Courbe représentative d’une fonction.",
+            "Intervalle [a ; b], où a et b sont des réels.",
+            "Fonction croissante ou décroissante sur un intervalle donné.",
+            "Tableau de variations.",
+            "Fonction linéaire.",
+            "Lien avec une situation de proportionnalité.",
+            "Notation : f(x) = ax, où a est un nombre réel non nul, coefficient de proportionnalité."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "1cap-ma-statistique",
+          "classe": "1CAP",
+          "matiere": "Ma",
+          "chapitre": "Statistique à une variable",
+          "titre": "Statistique à une variable",
+          "theme": "Statistique",
+          "objectif": "Recueillir, organiser et représenter une série statistique ; calculer effectifs, fréquences et moyenne ; lire et interpréter des données.",
+          "modules_bo": [
+            "Statistique à une variable"
+          ],
+          "capacites": [
+            "Recueillir et organiser des données.",
+            "Calculer un effectif total, calculer des fréquences, mentalement dans quelques cas, avec une calculatrice ou un tableur dans les autres cas.",
+            "Lire et interpréter les données d’une série statistique présentées dans un tableau ou représentées graphiquement, sous forme de classes ou non.",
+            "Représenter une série statistique par un diagramme en bâtons ou circulaire, sur papier dans quelques cas simples puis à l’aide d’un logiciel.",
+            "Calculer la moyenne d’une série statistique mentalement dans quelques cas, avec une calculatrice ou un tableur dans les autres cas."
+          ],
+          "connaissances": [
+            "Regroupement par classes d’une série statistique.",
+            "Effectifs, fréquences.",
+            "Diagrammes en bâtons, diagrammes circulaires.",
+            "Moyenne."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        },
+        {
+          "id": "1cap-ma-probabilites",
+          "classe": "1CAP",
+          "matiere": "Ma",
+          "chapitre": "Probabilités",
+          "titre": "Probabilités",
+          "theme": "Probabilités",
+          "objectif": "Observer la fluctuation des fréquences et calculer des probabilités dans des cas simples (événements, contraire, issues).",
+          "modules_bo": [
+            "Probabilités"
+          ],
+          "capacites": [
+            "Expérimenter pour mettre en évidence la fluctuation des fréquences.",
+            "Observer la stabilisation des fréquences, notamment à l’aide d’une simulation informatique fournie.",
+            "Calculer des probabilités dans des cas simples."
+          ],
+          "connaissances": [
+            "Expérience aléatoire, ensemble des issues possibles, événement.",
+            "Fluctuation d’une fréquence relative à un caractère, sur des échantillons de taille n fixée.",
+            "Stabilisation des fréquences vers la probabilité de l’événement lorsque la taille de l’échantillon augmente.",
+            "Probabilité d’un événement.",
+            "La probabilité d’un événement est comprise entre 0 et 1.",
+            "Probabilités d’événements impossibles, certains, contraires."
+          ],
+          "chapitre_publie": false,
+          "ordre": 4
+        },
+        {
+          "id": "1cap-ma-algorithmique",
+          "classe": "1CAP",
+          "matiere": "Ma",
+          "chapitre": "Algorithmique et programmation",
+          "titre": "Algorithmique — parcours de ronde",
+          "theme": "Algorithmique",
+          "objectif": "Écrire, modifier et exécuter un algorithme simple (variables, boucles, conditions) dans une situation professionnelle.",
+          "modules_bo": [
+            "Algorithmique et programmation"
+          ],
+          "capacites": [
+            "Analyser un problème.",
+            "Décomposer un problème en sous-problèmes.",
+            "Écrire une séquence d’instructions.",
+            "Écrire, mettre au point (tester et corriger) et exécuter un programme en réponse à un problème donné."
+          ],
+          "connaissances": [
+            "Notion de variable.",
+            "Principe d’entrée-sortie d’un programme.",
+            "Instructions conditionnelles, boucles."
+          ],
+          "chapitre_publie": false,
+          "ordre": 5
+        }
+      ]
+    },
+    {
+      "id": "1cap-sc",
+      "classe": "1CAP",
+      "classe_libelle": "CAP 1re année",
+      "classe_statut": "publiee",
+      "matiere": "Sc",
+      "matiere_libelle": "Sciences",
+      "emplacements": [
+        {
+          "id": "1cap-sc-securite",
+          "classe": "1CAP",
+          "matiere": "Sc",
+          "chapitre": "Sécurité",
+          "titre": "Sécurité au laboratoire et au poste de travail",
+          "theme": "Sécurité",
+          "objectif": "Identifier les risques (électrique, chimique, lumineux, sonore) et appliquer les règles et protections adaptées.",
+          "modules_bo": [
+            "Sécurité : comment travailler en toute sécurité ?"
+          ],
+          "capacites": [
+            "Identifier un pictogramme sur l’étiquette d’un produit chimique de laboratoire ou d’usage domestique.",
+            "Identifier et appliquer les règles liées au tri sélectif des déchets chimiques.",
+            "Utiliser de façon raisonnée les équipements de protection individuelle adaptés à la situation expérimentale en chimie.",
+            "Justifier la présence et les caractéristiques des dispositifs permettant d’assurer la protection des matériels et des personnes (coupe-circuit, fusible, disjoncteur, disjoncteur différentiel, mise à la terre).",
+            "Identifier les dangers d’une exposition au rayonnement d’une source lumineuse dans le visible ou non : par vision directe, par réflexion.",
+            "Utiliser de façon raisonnée les équipements de protection individuelle adaptés à la situation expérimentale en optique.",
+            "Utiliser les protections adaptées à l’environnement sonore de travail."
+          ],
+          "connaissances": [
+            "Savoir que les pictogrammes et la lecture de l’étiquette d’un produit chimique renseignent sur les risques encourus et sur les moyens de s’en prévenir, sous forme de phrases de risques et de phrases de sécurité.",
+            "Connaître les équipements de protection individuelle et leurs conditions d’utilisation.",
+            "Connaître les principaux dispositifs de protection présents dans une installation électrique et leur rôle.",
+            "Connaître certaines caractéristiques de la lumière émise par une source laser (monochromaticité, puissance et divergence du faisceau laser).",
+            "Connaître l’existence de classes de laser.",
+            "Connaître les dangers, pour la santé (œil, peau), d’une exposition au rayonnement.",
+            "Connaître le seuil de dangerosité et de douleur pour l’oreille humaine (l’échelle de niveau d’intensité acoustique étant fournie)."
+          ],
+          "chapitre_publie": false,
+          "ordre": 1
+        },
+        {
+          "id": "1cap-sc-electricite",
+          "classe": "1CAP",
+          "matiere": "Sc",
+          "chapitre": "Électricité",
+          "titre": "Électricité — circuits et protections",
+          "theme": "Électricité",
+          "objectif": "Lire un schéma, réaliser un circuit, exploiter les grandeurs et lois électriques, protéger les personnes et les installations.",
+          "modules_bo": [
+            "Électricité : comment caractériser et exploiter un signal électrique ?"
+          ],
+          "capacites": [
+            "Lire et représenter un schéma électrique.",
+            "Réaliser un montage à partir d’un schéma.",
+            "Identifier les grandeurs, avec les unités et symboles associé(e)s, indiquées sur la plaque signalétique d’un appareil.",
+            "Mesurer l’intensité d’un courant électrique.",
+            "Mesurer la tension aux bornes d’un dipôle.",
+            "Utiliser la loi des nœuds, la loi des mailles dans un circuit comportant au plus deux mailles.",
+            "Identifier les grandeurs d’entrée et de sortie (avec leur unité) d’un capteur.",
+            "Réaliser et exploiter la caractéristique du dipôle électrique constitué par un capteur, modélisée par la relation U = ƒ(I).",
+            "Distinguer une tension continue d’une tension alternative.",
+            "Reconnaître une tension alternative périodique.",
+            "Déterminer graphiquement la valeur maximale et la période d’une tension alternative sinusoïdale.",
+            "Exploiter la relation entre la fréquence et la période.",
+            "Décrire un signal périodique et donner les valeurs le caractérisant (valeur efficace et valeur maximale de la tension, période, fréquence)."
+          ],
+          "connaissances": [
+            "Connaître les appareils de mesure de l’intensité et de la tension.",
+            "Connaître les unités de mesure de l’intensité et de la tension.",
+            "Connaître la relation entre U et I pour des systèmes à comportement de type ohmique.",
+            "Connaître les grandeurs permettant de décrire une tension sinusoïdale monophasée ainsi que leur unité (valeur maximale de la tension, valeur efficace de la tension, période, fréquence).",
+            "Savoir que la tension du secteur en France est alternative et sinusoïdale, de valeur efficace 230 V et de fréquence 50 Hz."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "1cap-sc-mecanique",
+          "classe": "1CAP",
+          "matiere": "Sc",
+          "chapitre": "Mécanique",
+          "titre": "Mécanique — décrire le mouvement",
+          "theme": "Mécanique",
+          "objectif": "Décrire un mouvement (référentiel, trajectoire, vitesse) et relier forces et mouvement.",
+          "modules_bo": [
+            "Mécanique : comment décrire le mouvement ?"
+          ],
+          "capacites": [
+            "Délimiter un système et choisir un référentiel adapté.",
+            "Reconnaître un état de repos ou de mouvement d’un objet par rapport à un autre objet.",
+            "Différencier trajectoire rectiligne, circulaire et quelconque pour un point donné d’un objet.",
+            "Identifier la nature d’un mouvement à partir d’un enregistrement.",
+            "Déterminer expérimentalement une vitesse moyenne dans le cas d’un mouvement rectiligne.",
+            "Utiliser la relation entre vitesse moyenne, distance parcourue et durée.",
+            "Faire l’inventaire des actions mécaniques qui s’exercent sur un solide.",
+            "Représenter et caractériser une action mécanique par une force.",
+            "Vérifier expérimentalement les conditions d’équilibre d’un solide soumis à deux forces.",
+            "Mesurer la valeur du poids d’un corps."
+          ],
+          "connaissances": [
+            "Savoir qu’un mouvement ne peut être défini que dans un référentiel choisi.",
+            "Connaître l’existence de mouvements de natures différentes : mouvement uniforme et mouvement uniformément varié (accéléré ou ralenti).",
+            "Connaître la relation entre vitesse moyenne, distance parcourue et durée.",
+            "Savoir qu’une action mécanique se modélise par une force.",
+            "Connaître les caractéristiques d’une force (droite d’action, sens et valeur en newton).",
+            "Connaître les caractéristiques du poids d’un corps (vertical, du haut vers le bas et valeur en newton).",
+            "Connaître et utiliser la relation entre le poids et la masse."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        },
+        {
+          "id": "1cap-sc-acoustique",
+          "classe": "1CAP",
+          "matiere": "Sc",
+          "chapitre": "Acoustique",
+          "titre": "Acoustique — signal sonore",
+          "theme": "Acoustique",
+          "objectif": "Caractériser un signal sonore (période, fréquence, niveau) et exploiter sa propagation.",
+          "modules_bo": [
+            "Acoustique : comment caractériser et exploiter un signal sonore ?"
+          ],
+          "capacites": [
+            "Déterminer la période ou la fréquence d’un son pur.",
+            "Caractériser un son par sa fréquence et son niveau d’intensité acoustique.",
+            "Mesurer le niveau d’intensité acoustique.",
+            "Exploiter une échelle de niveau d’intensité acoustique.",
+            "Produire et classer des sons du plus grave au plus aigu.",
+            "Comparer expérimentalement les atténuations phoniques de différents milieux traversés.",
+            "Mettre en œuvre des émetteurs et des capteurs piézoélectriques.",
+            "Mettre en œuvre une chaine de transmission d’informations par canal sonore."
+          ],
+          "connaissances": [
+            "Savoir qu’un son se caractérise par sa fréquence et son niveau d’intensité exprimé en décibels.",
+            "Connaître le seuil de dangerosité et de douleur pour l’oreille humaine (l’échelle de niveau d’intensité acoustique étant fournie).",
+            "Savoir que les isolants phoniques sont des matériaux qui absorbent une grande partie de l’énergie véhiculée par les signaux sonores.",
+            "Savoir que la transmission du son nécessite un émetteur, un milieu de propagation et un récepteur."
+          ],
+          "chapitre_publie": false,
+          "ordre": 4
+        },
+        {
+          "id": "1cap-sc-thermique",
+          "classe": "1CAP",
+          "matiere": "Sc",
+          "chapitre": "Thermique",
+          "titre": "Thermique — température et chaleur",
+          "theme": "Thermique",
+          "objectif": "Caractériser les échanges d’énergie sous forme thermique (température, chaleur, transferts).",
+          "modules_bo": [
+            "Thermique : comment caractériser les échanges d’énergie sous forme thermique ?"
+          ],
+          "capacites": [
+            "Mesurer des températures.",
+            "Utiliser un capteur de température.",
+            "Vérifier expérimentalement que deux corps en contact évoluent vers un état d’équilibre thermique.",
+            "Étudier expérimentalement l’évolution de la température d’un corps pur puis celle d’un mélange au cours de différents types de changements d’état."
+          ],
+          "connaissances": [
+            "Connaître les échelles de température : Celsius et Kelvin.",
+            "Connaître différents types de thermomètres.",
+            "Savoir que l’élévation (diminution) de température d’un corps nécessite un apport (une perte) d’énergie.",
+            "Savoir que la chaleur est un mode de transfert d’énergie (transfert thermique) entre deux corps de températures différentes.",
+            "Savoir qu’un changement d’état nécessite un transfert thermique sous forme de chaleur."
+          ],
+          "chapitre_publie": false,
+          "ordre": 5
+        },
+        {
+          "id": "1cap-sc-optique",
+          "classe": "1CAP",
+          "matiere": "Sc",
+          "chapitre": "Optique",
+          "titre": "Optique — signal lumineux",
+          "theme": "Optique",
+          "objectif": "Caractériser un signal lumineux et exploiter sa propagation (réflexion, réfraction, lentilles).",
+          "modules_bo": [
+            "Optique : comment caractériser un signal lumineux ?"
+          ],
+          "capacites": [
+            "Vérifier expérimentalement la loi de la réflexion de la lumière.",
+            "Mettre en évidence expérimentalement le phénomène de réfraction de la lumière.",
+            "Mesurer un angle d’incidence et un angle de réfraction.",
+            "Relier qualitativement l’angle de réfraction à l’indice de réfraction d’un milieu transparent.",
+            "Décomposer expérimentalement la lumière blanche.",
+            "Réaliser le spectre de la lumière visible.",
+            "Réaliser expérimentalement une synthèse additive des couleurs."
+          ],
+          "connaissances": [
+            "Connaître la loi de la réflexion de la lumière.",
+            "Savoir tracer un rayon incident, un rayon réfléchi et un rayon réfracté.",
+            "Savoir que la valeur de l’angle de réfraction dépend de l’indice du milieu.",
+            "Savoir que la lumière blanche est constituée de rayonnements de différentes couleurs.",
+            "Savoir que la lumière blanche est composée de rayonnements visibles et d’autres invisibles à l’œil nu.",
+            "Connaître l’existence des rayonnements infrarouges et ultraviolets.",
+            "Connaître les effets sur la santé d’une exposition excessive aux rayonnements infrarouges et ultraviolets.",
+            "Savoir que trois lumières colorées (rouge/vert/bleu) suffisent pour créer toutes les couleurs."
+          ],
+          "chapitre_publie": false,
+          "ordre": 6
+        }
+      ]
+    },
+    {
+      "id": "2cap-ma",
+      "classe": "2CAP",
+      "classe_libelle": "CAP 2e année",
+      "classe_statut": "publiee",
+      "matiere": "Ma",
+      "matiere_libelle": "Mathématiques",
+      "emplacements": [
+        {
+          "id": "2cap-ma-fonctions",
+          "classe": "2CAP",
+          "matiere": "Ma",
+          "chapitre": "Fonctions",
+          "titre": "Fonctions — fonction linéaire et complément affine",
+          "theme": "Fonctions",
+          "objectif": "Reconnaître une fonction linéaire, la relier à une situation de proportionnalité et déterminer son coefficient ; complément : reconnaître et représenter une fonction affine (traceur linéaire/affine).",
+          "modules_bo": [
+            "Fonctions"
+          ],
+          "capacites": [
+            "Vérifier qu’une fonction est linéaire connaissant un des modes de représentation suivants : un tableau de valeurs, une représentation graphique, son expression algébrique.",
+            "Déterminer la fonction linéaire qui modélise une situation de proportionnalité.",
+            "Complément (non certificatif) : reconnaître et représenter une fonction affine f(x)=ax+b et exploiter le lien entre sens de variation et signe de a."
+          ],
+          "connaissances": [
+            "Fonction linéaire.",
+            "Lien avec une situation de proportionnalité.",
+            "Notation : f(x) = ax, où a est un nombre réel non nul, coefficient de proportionnalité.",
+            "Complément : fonction affine f(x)=ax+b ; sens de variation ; signe de a."
+          ],
+          "chapitre_publie": true,
+          "ordre": 1,
+          "chapitre_slug": "2cap-ma-fonctions"
+        },
+        {
+          "id": "2cap-ma-proportionnalite",
+          "classe": "2CAP",
+          "matiere": "Ma",
+          "chapitre": "Résolution d’un problème relevant de la proportionnalité",
+          "titre": "Proportionnalité — situations professionnelles",
+          "theme": "Proportionnalité",
+          "objectif": "Reconnaître et résoudre un problème de proportionnalité (quatrième proportionnelle, coefficient, pourcentages).",
+          "modules_bo": [
+            "Résolution d’un problème relevant de la proportionnalité"
+          ],
+          "capacites": [
+            "Reconnaître que deux suites de nombres sont proportionnelles.",
+            "Calculer une quatrième proportionnelle.",
+            "Traiter des problèmes relatifs à deux suites proportionnelles de nombres.",
+            "Étant donné un tableau numérique incomplet lié à deux suites proportionnelles de nombres, trouver le coefficient de proportionnalité permettant de passer d’une suite à l’autre.",
+            "Étant donné un tableau numérique incomplet lié à deux suites proportionnelles de nombres, compléter le tableau.",
+            "Traiter des problèmes de pourcentages et d’échelles liés à la vie courante ou professionnelle.",
+            "Connaissant deux des données suivantes, calculer la troisième : pourcentage ou échelle, valeur initiale, valeur finale."
+          ],
+          "connaissances": [
+            "Proportionnalité : suites proportionnelles de nombres.",
+            "Proportionnalité : coefficient de proportionnalité.",
+            "Pourcentage et échelle.",
+            "Coefficients multiplicateurs."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "2cap-ma-statistique",
+          "classe": "2CAP",
+          "matiere": "Ma",
+          "chapitre": "Statistique à une variable",
+          "titre": "Statistique à une variable",
+          "theme": "Statistique",
+          "objectif": "Organiser, représenter et comparer des séries statistiques ; exploiter effectifs, fréquences et moyenne.",
+          "modules_bo": [
+            "Statistique à une variable"
+          ],
+          "capacites": [
+            "Recueillir et organiser des données.",
+            "Calculer un effectif total, calculer des fréquences, mentalement dans quelques cas, avec une calculatrice ou un tableur dans les autres cas.",
+            "Lire et interpréter les données d’une série statistique présentées dans un tableau ou représentées graphiquement, sous forme de classes ou non.",
+            "Représenter une série statistique par un diagramme en bâtons ou circulaire, sur papier dans quelques cas simples puis à l’aide d’un logiciel.",
+            "Calculer la moyenne d’une série statistique mentalement dans quelques cas, avec une calculatrice ou un tableur dans les autres cas."
+          ],
+          "connaissances": [
+            "Regroupement par classes d’une série statistique.",
+            "Effectifs, fréquences.",
+            "Diagrammes en bâtons, diagrammes circulaires.",
+            "Moyenne."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        },
+        {
+          "id": "2cap-ma-algorithmique",
+          "classe": "2CAP",
+          "matiere": "Ma",
+          "chapitre": "Algorithmique et programmation",
+          "titre": "Algorithmique — poursuite de la ronde",
+          "theme": "Algorithmique",
+          "objectif": "Concevoir et mettre au point un algorithme simple (conditions, boucles, variables) et le traduire en programme.",
+          "modules_bo": [
+            "Algorithmique et programmation"
+          ],
+          "capacites": [
+            "Analyser un problème.",
+            "Décomposer un problème en sous-problèmes.",
+            "Écrire une séquence d’instructions.",
+            "Écrire, mettre au point (tester et corriger) et exécuter un programme en réponse à un problème donné."
+          ],
+          "connaissances": [
+            "Notion de variable.",
+            "Principe d’entrée-sortie d’un programme.",
+            "Instructions conditionnelles, boucles."
+          ],
+          "chapitre_publie": false,
+          "ordre": 5
+        }
+      ]
+    },
+    {
+      "id": "2cap-sc",
+      "classe": "2CAP",
+      "classe_libelle": "CAP 2e année",
+      "classe_statut": "publiee",
+      "matiere": "Sc",
+      "matiere_libelle": "Sciences",
+      "emplacements": [
+        {
+          "id": "2cap-sc-mecanique",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Mécanique",
+          "titre": "Mécanique — mouvement et forces",
+          "theme": "Mécanique",
+          "objectif": "Décrire un mouvement et exploiter les relations entre force, masse et mouvement.",
+          "modules_bo": [
+            "Mécanique : comment décrire le mouvement ?"
+          ],
+          "capacites": [
+            "Délimiter un système et choisir un référentiel adapté.",
+            "Reconnaître un état de repos ou de mouvement d’un objet par rapport à un autre objet.",
+            "Différencier trajectoire rectiligne, circulaire et quelconque pour un point donné d’un objet.",
+            "Identifier la nature d’un mouvement à partir d’un enregistrement.",
+            "Déterminer expérimentalement une vitesse moyenne dans le cas d’un mouvement rectiligne.",
+            "Utiliser la relation entre vitesse moyenne, distance parcourue et durée.",
+            "Faire l’inventaire des actions mécaniques qui s’exercent sur un solide.",
+            "Représenter et caractériser une action mécanique par une force.",
+            "Vérifier expérimentalement les conditions d’équilibre d’un solide soumis à deux forces.",
+            "Mesurer la valeur du poids d’un corps."
+          ],
+          "connaissances": [
+            "Savoir qu’un mouvement ne peut être défini que dans un référentiel choisi.",
+            "Connaître l’existence de mouvements de natures différentes : mouvement uniforme et mouvement uniformément varié (accéléré ou ralenti).",
+            "Connaître la relation entre vitesse moyenne, distance parcourue et durée.",
+            "Savoir qu’une action mécanique se modélise par une force.",
+            "Connaître les caractéristiques d’une force (droite d’action, sens et valeur en newton).",
+            "Connaître les caractéristiques du poids d’un corps (vertical, du haut vers le bas et valeur en newton).",
+            "Connaître et utiliser la relation entre le poids et la masse."
+          ],
+          "chapitre_publie": false,
+          "ordre": 1
+        },
+        {
+          "id": "2cap-sc-chimie",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Chimie",
+          "titre": "Chimie — caractériser une solution",
+          "theme": "Chimie",
+          "objectif": "Caractériser une solution (soluté, solvant, concentration) et exploiter des mesures simples.",
+          "modules_bo": [
+            "Chimie : comment caractériser une solution ?"
+          ],
+          "capacites": [
+            "Identifier expérimentalement des espèces chimiques en solution aqueuse.",
+            "Associer les éléments à leur symbole à l’aide de la classification périodique.",
+            "Interpréter une formule chimique en termes atomiques.",
+            "Construire un modèle moléculaire à partir d’une formule chimique simple.",
+            "Reconnaître et nommer le matériel et la verrerie de laboratoire employés lors des manipulations.",
+            "Reconnaître expérimentalement le caractère acide, basique ou neutre d’une solution.",
+            "Mesurer un pH.",
+            "Réaliser expérimentalement une dilution.",
+            "Préparer une solution de concentration massique donnée, par dissolution."
+          ],
+          "connaissances": [
+            "Connaître la différence entre ion, molécule et atome.",
+            "Savoir qu’une solution acide a un pH inférieur à 7 et qu’une solution basique a un pH supérieur à 7.",
+            "Connaître les effets de la dilution sur la valeur du pH.",
+            "Connaître la notion de concentration massique d’un soluté (en g/L)."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "2cap-sc-electricite",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Électricité",
+          "titre": "Électricité — circuits et sécurité",
+          "theme": "Électricité",
+          "objectif": "Réaliser et exploiter un circuit électrique, identifier les grandeurs et appliquer les règles de sécurité.",
+          "modules_bo": [
+            "Électricité : comment caractériser et exploiter un signal électrique ?"
+          ],
+          "capacites": [
+            "Lire et représenter un schéma électrique.",
+            "Réaliser un montage à partir d’un schéma.",
+            "Identifier les grandeurs, avec les unités et symboles associé(e)s, indiquées sur la plaque signalétique d’un appareil.",
+            "Mesurer l’intensité d’un courant électrique.",
+            "Mesurer la tension aux bornes d’un dipôle.",
+            "Utiliser la loi des nœuds, la loi des mailles dans un circuit comportant au plus deux mailles.",
+            "Identifier les grandeurs d’entrée et de sortie (avec leur unité) d’un capteur.",
+            "Réaliser et exploiter la caractéristique du dipôle électrique constitué par un capteur, modélisée par la relation U = ƒ(I).",
+            "Distinguer une tension continue d’une tension alternative.",
+            "Reconnaître une tension alternative périodique.",
+            "Déterminer graphiquement la valeur maximale et la période d’une tension alternative sinusoïdale.",
+            "Exploiter la relation entre la fréquence et la période.",
+            "Décrire un signal périodique et donner les valeurs le caractérisant (valeur efficace et valeur maximale de la tension, période, fréquence)."
+          ],
+          "connaissances": [
+            "Connaître les appareils de mesure de l’intensité et de la tension.",
+            "Connaître les unités de mesure de l’intensité et de la tension.",
+            "Connaître la relation entre U et I pour des systèmes à comportement de type ohmique.",
+            "Connaître les grandeurs permettant de décrire une tension sinusoïdale monophasée ainsi que leur unité (valeur maximale de la tension, valeur efficace de la tension, période, fréquence).",
+            "Savoir que la tension du secteur en France est alternative et sinusoïdale, de valeur efficace 230 V et de fréquence 50 Hz."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        },
+        {
+          "id": "2cap-sc-securite",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Sécurité",
+          "titre": "Sécurité — risques et protections",
+          "theme": "Sécurité",
+          "objectif": "Identifier les risques et appliquer les protections adaptées en situation professionnelle.",
+          "modules_bo": [
+            "Sécurité : comment travailler en toute sécurité ?"
+          ],
+          "capacites": [
+            "Identifier un pictogramme sur l’étiquette d’un produit chimique de laboratoire ou d’usage domestique.",
+            "Identifier et appliquer les règles liées au tri sélectif des déchets chimiques.",
+            "Utiliser de façon raisonnée les équipements de protection individuelle adaptés à la situation expérimentale en chimie.",
+            "Justifier la présence et les caractéristiques des dispositifs permettant d’assurer la protection des matériels et des personnes (coupe-circuit, fusible, disjoncteur, disjoncteur différentiel, mise à la terre).",
+            "Identifier les dangers d’une exposition au rayonnement d’une source lumineuse dans le visible ou non : par vision directe, par réflexion.",
+            "Utiliser de façon raisonnée les équipements de protection individuelle adaptés à la situation expérimentale en optique.",
+            "Utiliser les protections adaptées à l’environnement sonore de travail."
+          ],
+          "connaissances": [
+            "Savoir que les pictogrammes et la lecture de l’étiquette d’un produit chimique renseignent sur les risques encourus et sur les moyens de s’en prévenir, sous forme de phrases de risques et de phrases de sécurité.",
+            "Connaître les équipements de protection individuelle et leurs conditions d’utilisation.",
+            "Connaître les principaux dispositifs de protection présents dans une installation électrique et leur rôle.",
+            "Connaître certaines caractéristiques de la lumière émise par une source laser (monochromaticité, puissance et divergence du faisceau laser).",
+            "Connaître l’existence de classes de laser.",
+            "Connaître les dangers, pour la santé (œil, peau), d’une exposition au rayonnement.",
+            "Connaître le seuil de dangerosité et de douleur pour l’oreille humaine (l’échelle de niveau d’intensité acoustique étant fournie)."
+          ],
+          "chapitre_publie": false,
+          "ordre": 4
+        },
+        {
+          "id": "2cap-sc-thermique",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Thermique",
+          "titre": "Thermique — température et transferts",
+          "theme": "Thermique",
+          "objectif": "Caractériser les échanges thermiques et exploiter une mesure de température.",
+          "modules_bo": [
+            "Thermique : comment caractériser les échanges d’énergie sous forme thermique ?"
+          ],
+          "capacites": [
+            "Mesurer des températures.",
+            "Utiliser un capteur de température.",
+            "Vérifier expérimentalement que deux corps en contact évoluent vers un état d’équilibre thermique.",
+            "Étudier expérimentalement l’évolution de la température d’un corps pur puis celle d’un mélange au cours de différents types de changements d’état."
+          ],
+          "connaissances": [
+            "Connaître les échelles de température : Celsius et Kelvin.",
+            "Connaître différents types de thermomètres.",
+            "Savoir que l’élévation (diminution) de température d’un corps nécessite un apport (une perte) d’énergie.",
+            "Savoir que la chaleur est un mode de transfert d’énergie (transfert thermique) entre deux corps de températures différentes.",
+            "Savoir qu’un changement d’état nécessite un transfert thermique sous forme de chaleur."
+          ],
+          "chapitre_publie": false,
+          "ordre": 5
+        },
+        {
+          "id": "2cap-sc-acoustique",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Acoustique",
+          "titre": "Acoustique — signal sonore et alarme",
+          "theme": "Acoustique",
+          "objectif": "Caractériser un signal sonore et exploiter sa propagation dans une situation d’alarme.",
+          "modules_bo": [
+            "Acoustique : comment caractériser et exploiter un signal sonore ?"
+          ],
+          "capacites": [
+            "Déterminer la période ou la fréquence d’un son pur.",
+            "Caractériser un son par sa fréquence et son niveau d’intensité acoustique.",
+            "Mesurer le niveau d’intensité acoustique.",
+            "Exploiter une échelle de niveau d’intensité acoustique.",
+            "Produire et classer des sons du plus grave au plus aigu.",
+            "Comparer expérimentalement les atténuations phoniques de différents milieux traversés.",
+            "Mettre en œuvre des émetteurs et des capteurs piézoélectriques.",
+            "Mettre en œuvre une chaine de transmission d’informations par canal sonore."
+          ],
+          "connaissances": [
+            "Savoir qu’un son se caractérise par sa fréquence et son niveau d’intensité exprimé en décibels.",
+            "Connaître le seuil de dangerosité et de douleur pour l’oreille humaine (l’échelle de niveau d’intensité acoustique étant fournie).",
+            "Savoir que les isolants phoniques sont des matériaux qui absorbent une grande partie de l’énergie véhiculée par les signaux sonores.",
+            "Savoir que la transmission du son nécessite un émetteur, un milieu de propagation et un récepteur."
+          ],
+          "chapitre_publie": false,
+          "ordre": 6
+        },
+        {
+          "id": "2cap-sc-optique",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Optique",
+          "titre": "Optique — signal lumineux",
+          "theme": "Optique",
+          "objectif": "Caractériser un signal lumineux et exploiter sa propagation.",
+          "modules_bo": [
+            "Optique : comment caractériser un signal lumineux ?"
+          ],
+          "capacites": [
+            "Vérifier expérimentalement la loi de la réflexion de la lumière.",
+            "Mettre en évidence expérimentalement le phénomène de réfraction de la lumière.",
+            "Mesurer un angle d’incidence et un angle de réfraction.",
+            "Relier qualitativement l’angle de réfraction à l’indice de réfraction d’un milieu transparent.",
+            "Décomposer expérimentalement la lumière blanche.",
+            "Réaliser le spectre de la lumière visible.",
+            "Réaliser expérimentalement une synthèse additive des couleurs."
+          ],
+          "connaissances": [
+            "Connaître la loi de la réflexion de la lumière.",
+            "Savoir tracer un rayon incident, un rayon réfléchi et un rayon réfracté.",
+            "Savoir que la valeur de l’angle de réfraction dépend de l’indice du milieu.",
+            "Savoir que la lumière blanche est constituée de rayonnements de différentes couleurs.",
+            "Savoir que la lumière blanche est composée de rayonnements visibles et d’autres invisibles à l’œil nu.",
+            "Connaître l’existence des rayonnements infrarouges et ultraviolets.",
+            "Connaître les effets sur la santé d’une exposition excessive aux rayonnements infrarouges et ultraviolets.",
+            "Savoir que trois lumières colorées (rouge/vert/bleu) suffisent pour créer toutes les couleurs."
+          ],
+          "chapitre_publie": false,
+          "ordre": 7
+        },
+        {
+          "id": "2cap-sc-alarme-feu",
+          "classe": "2CAP",
+          "matiere": "Sc",
+          "chapitre": "Alarme & feu",
+          "titre": "Alarme & feu — situation professionnelle",
+          "theme": "Sécurité / transversal",
+          "objectif": "Mobiliser Acoustique, Mécanique, Chimie, Sécurité et mathématiques dans une situation professionnelle d’agent de sécurité (alarme incendie).",
+          "modules_bo": [
+            "Alarme & feu — situation professionnelle d’agent de sécurité"
+          ],
+          "capacites": [
+            "Caractériser un signal sonore (forme, période, fréquence).",
+            "Exploiter la vitesse du son (d = v·t).",
+            "Identifier le danger d’une source sonore (protection auditive).",
+            "Distinguer masse et poids.",
+            "Identifier la composition de l’air et le rôle du dioxygène.",
+            "Calculer effectifs, fréquences, moyenne (tableur).",
+            "Résoudre un problème de proportionnalité (d = v·t).",
+            "Mobiliser une fonction / un algorithme (transversal)."
+          ],
+          "connaissances": [
+            "Signal sonore périodique ; relation f = 1/T ; unités.",
+            "Ordre de grandeur de la vitesse du son dans l’air (≈ 340 m/s).",
+            "Seuil de dangerosité et de douleur (≈ 85 dB).",
+            "Relation P = m·g ; unités (kg, N).",
+            "Air : ~78 % diazote, ~21 % dioxygène ; le dioxygène est un comburant.",
+            "Statistique à une variable ; proportionnalité ; algorithmique (transversal)."
+          ],
+          "chapitre_publie": false,
+          "ordre": 8
+        }
+      ]
+    },
+    {
+      "id": "2bp-ma",
+      "classe": "2BP",
+      "classe_libelle": "2nde Bac Pro",
+      "classe_statut": "publiee",
+      "matiere": "Ma",
+      "matiere_libelle": "Mathématiques",
+      "emplacements": [
+        {
+          "id": "2bp-ma-geometrie",
+          "classe": "2BP",
+          "matiere": "Ma",
+          "chapitre": "Géométrie",
+          "titre": "Géométrie — figures et solides",
+          "theme": "Géométrie",
+          "objectif": "Représenter, construire et calculer dans le plan et l’espace (figures, aires, volumes).",
+          "modules_bo": [
+            "Géométrie"
+          ],
+          "capacites": [
+            "Reconnaître, nommer un solide usuel.",
+            "Nommer les solides usuels constituant d'autres solides.",
+            "Calculer des longueurs, des mesures d’angles, des aires et des volumes dans les figures ou solides (les formules pour la pyramide, le cône et la boule sont fournies).",
+            "Déterminer les effets d’un agrandissement ou d’une réduction sur les longueurs, les aires et les volumes."
+          ],
+          "connaissances": [
+            "Solides usuels : le cube, le pavé droit, la pyramide, le cylindre droit, le cône, la boule.",
+            "Figures planes usuelles : triangle, quadrilatère, cercle.",
+            "Le théorème de Pythagore et sa réciproque.",
+            "Le théorème de Thalès dans le triangle.",
+            "Formule donnant le périmètre d’un cercle.",
+            "Somme des mesures, en degré, des angles d’un triangle.",
+            "Formule de l’aire d’un triangle, d’un carré, d'un rectangle, d’un disque.",
+            "Formule du volume du cube, du pavé droit et du cylindre.",
+            "Grandeurs proportionnelles."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "2bp-ma-algorithmique",
+          "classe": "2BP",
+          "matiere": "Ma",
+          "chapitre": "Algorithmique et programmation",
+          "titre": "Algorithmique et programmation",
+          "theme": "Algorithmique",
+          "objectif": "Analyser un problème, concevoir un algorithme/programme simple (variables, conditions, boucles).",
+          "modules_bo": [
+            "Algorithmique et programmation"
+          ],
+          "capacites": [
+            "Analyser un problème.",
+            "Décomposer un problème en sous-problèmes.",
+            "Repérer les enchaînements logiques et les traduire en instructions conditionnelles et en boucles.",
+            "Choisir ou reconnaître le type d’une variable.",
+            "Réaliser un calcul à l’aide d’une ou de plusieurs variables.",
+            "Modifier ou compléter un algorithme ou un programme.",
+            "Concevoir un algorithme ou un programme simple pour résoudre un problème.",
+            "Comprendre et utiliser des fonctions.",
+            "Compléter la définition d’une fonction.",
+            "Structurer un programme en ayant recours à des fonctions pour résoudre un problème donné."
+          ],
+          "connaissances": [
+            "Séquences d’instructions, instructions conditionnelles, boucles bornées (for) et non bornées (while).",
+            "Types de variables : entiers, flottants, chaînes de caractères, booléens.",
+            "Affectation d’une variable.",
+            "Arguments d’une fonction.",
+            "Valeur(s) renvoyée(s) par une fonction."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        }
+      ]
+    },
+    {
+      "id": "1bp-ma",
+      "classe": "1BP",
+      "classe_libelle": "1re Bac Pro",
+      "classe_statut": "en_preparation",
+      "matiere": "Ma",
+      "matiere_libelle": "Mathématiques",
+      "emplacements": [
+        {
+          "id": "1bp-ma-statistiques-deux-variables",
+          "classe": "1BP",
+          "matiere": "Ma",
+          "chapitre": "Statistiques à deux variables",
+          "titre": "Statistiques à deux variables — nuage et ajustement affine",
+          "theme": "Statistique",
+          "objectif": "Représenter un nuage de points, réaliser un ajustement affine, interpoler/extrapoler et évaluer la pertinence du modèle.",
+          "modules_bo": [
+            "Statistique à deux variables quantitatives"
+          ],
+          "capacites": [
+            "Représenter graphiquement à l’aide d’outils numériques un nuage de points associé à une série statistique à deux variables quantitatives.",
+            "Réaliser un ajustement affine, à l’aide des outils numériques.",
+            "Déterminer l’équation réduite d’une droite d’ajustement par la méthode des moindres carrés, à l’aide d’outils numériques.",
+            "Interpoler ou extrapoler des valeurs inconnues.",
+            "Déterminer le coefficient de détermination d’une série statistique à deux variables quantitatives à l’aide d’outils numériques.",
+            "Évaluer la pertinence d’un ajustement affine."
+          ],
+          "connaissances": [
+            "Nuage de points associé à une série statistique à deux variables quantitatives.",
+            "Ajustement affine par la méthode des moindres carrés.",
+            "Coefficient de détermination R2."
+          ],
+          "chapitre_publie": false,
+          "ordre": 1
+        },
+        {
+          "id": "1bp-ma-probabilites",
+          "classe": "1BP",
+          "matiere": "Ma",
+          "chapitre": "Probabilités",
+          "titre": "Probabilités conditionnelles — tests, alarmes et théorème de Bayes",
+          "theme": "Probabilités",
+          "objectif": "Calculer une probabilité conditionnelle, exploiter tableaux croisés et arbres, appliquer Bayes à un test de dépistage ou de fiabilité.",
+          "modules_bo": [
+            "Probabilités"
+          ],
+          "capacites": [
+            "Calculer la probabilité d’un événement par addition des probabilités d’événements élémentaires.",
+            "Calculer la probabilité d’un événement contraire.",
+            "Calculer la probabilité de la réunion d’événements incompatibles.",
+            "Compléter ou exploiter des représentations : tableaux croisés d’effectifs, diagrammes.",
+            "Calculer la probabilité de la réunion, de l’intersection de deux événements.",
+            "Utiliser la relation entre la probabilité de A ⋃ B et de A ⋂ B.",
+            "Calculer des fréquences conditionnelles à partir de tableaux croisés d’effectifs.",
+            "Déterminer une probabilité conditionnelle."
+          ],
+          "connaissances": [
+            "Probabilité d’un événement dans un univers fini : événements élémentaires équiprobables.",
+            "Probabilité d’un événement dans un univers fini : événements élémentaires non équiprobables.",
+            "Événements incompatibles, événements contraires.",
+            "Probabilité de l’événement contraire Ā d’un événement A.",
+            "Réunion et intersection d’événements.",
+            "Probabilité de la réunion, de l’intersection de deux événements.",
+            "P(A ⋃ B) = P(A) + P(B) - P(A ⋂ B).",
+            "Fréquence conditionnelle.",
+            "Probabilité conditionnelle.",
+            "Définition : PA(B) = P(A∩B) / P(A) où A et B sont deux événements, avec P(A) ≠ 0."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "1bp-ma-derivation",
+          "classe": "1BP",
+          "matiere": "Ma",
+          "chapitre": "Dérivation",
+          "titre": "Dérivation — nombre dérivé, tangente et variations",
+          "theme": "Dérivation",
+          "objectif": "Relier nombre dérivé, tangente et variations ; dériver une fonction polynôme de degré ≤ 2 et dresser un tableau de variations.",
+          "modules_bo": [
+            "Fonction dérivée et étude des variations d’une fonction"
+          ],
+          "capacites": [
+            "Construire en un point la tangente à la courbe représentative d’une fonction ƒ à l’aide d’outils numériques.",
+            "Déterminer, par une lecture graphique, lorsqu’il existe, le nombre dérivé d’une fonction ƒ en l’abscisse d’un point de la courbe représentative de cette fonction.",
+            "Construire en un point la tangente à la courbe représentative d’une fonction ƒ connaissant le nombre dérivé en ce point.",
+            "Écrire l’équation réduite de la tangente à une courbe en un point lorsqu’elle existe.",
+            "Utiliser les formules et les règles de dérivation pour déterminer la dérivée d’une fonction polynôme de degré inférieur ou égal à 2.",
+            "Étudier, sur un intervalle donné, les variations d’une fonction à partir du calcul et de l’étude du signe de sa dérivée.",
+            "Dresser son tableau de variations.",
+            "Déterminer un extremum d’une fonction sur un intervalle donné à partir de son sens de variation.",
+            "Dresser le tableau de variations d’une fonction polynôme de degré inférieur ou égal à 2.",
+            "Étudier la fonction inverse : dérivée, variations, représentation graphique."
+          ],
+          "connaissances": [
+            "Sécantes à une courbe passant par un point.",
+            "Tangente à une courbe en un point.",
+            "Nombre dérivé.",
+            "Équation réduite de la tangente à une courbe en un point.",
+            "Fonction dérivée d’une fonction dérivable sur un intervalle.",
+            "Notation ƒ’.",
+            "Fonctions dérivées des fonctions affines et carré.",
+            "Règles de dérivation : dérivée du produit d’une fonction dérivable par une constante, dérivée de la somme de deux fonctions dérivables.",
+            "Lien entre signe de la dérivée d’une fonction sur un intervalle et sens de variation de cette fonction sur cet intervalle.",
+            "Extremum d’une fonction sur un intervalle donné.",
+            "Extremum local et extremum global.",
+            "Fonction polynôme de degré inférieur ou égal à 2.",
+            "Fonction inverse."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        },
+        {
+          "id": "1bp-ma-fonctions",
+          "classe": "1BP",
+          "matiere": "Ma",
+          "chapitre": "Fonctions",
+          "titre": "Fonctions — image, antécédent et seuil",
+          "theme": "Fonctions",
+          "objectif": "Lire graphiquement image, antécédent et seuil d’une fonction ; résoudre graphiquement une équation ou une inéquation.",
+          "modules_bo": [
+            "Fonctions polynômes de degré 2",
+            "Résolution graphique d’équations et d’inéquations"
+          ],
+          "capacites": [
+            "Visualiser, à partir de la représentation graphique d’une fonction polynôme ƒ de degré 2, le nombre possible de solution(s) de l’équation ƒ(x) = 0.",
+            "Donner l’allure de la représentation graphique d’une fonction polynôme de degré 2 donnée sous forme factorisée.",
+            "Associer une parabole à une expression algébrique de degré 2 donnée.",
+            "Tester si un nombre réel est racine d’un polynôme de degré 2.",
+            "Factoriser un polynôme de degré 2 donné dont les racines réelles sont connues.",
+            "Déterminer les racines et le signe d’un polynôme de degré 2 donné sous forme factorisée.",
+            "Déterminer la deuxième solution d’une équation du second degré possédant deux solutions dont une solution est connue.",
+            "Résoudre graphiquement ou à l’aide d’un outil numérique des équations de la forme ƒ(x) = g(x) où ƒ et g sont des fonctions.",
+            "Résoudre graphiquement ou à l’aide d’un outil numérique des inéquations de la forme ƒ(x) ⩾ g(x) où ƒ et g sont des fonctions."
+          ],
+          "connaissances": [
+            "Fonction polynôme de degré 2 à coefficients réels.",
+            "Nombre de solutions réelles de l’équation ƒ(x) = 0 où ƒ est une fonction polynôme de degré 2.",
+            "Représentation graphique d’une fonction polynôme de degré 2 donnée sous la forme a(x – x1)(x – x2).",
+            "Éléments caractéristiques : signe de a, sommet, ordonnée à l’origine, axe de symétrie.",
+            "Racine réelle d’un polynôme de degré 2.",
+            "Racine(s) et signe d’un polynôme de degré 2 donné sous forme factorisée.",
+            "Résolution graphique d’équations de la forme ƒ(x) = g(x) où ƒ et g sont des fonctions.",
+            "Résolution graphique d’inéquations de la forme ƒ(x) ⩾ g(x) où ƒ et g sont des fonctions."
+          ],
+          "chapitre_publie": false,
+          "ordre": 4
+        },
+        {
+          "id": "1bp-ma-algorithmique",
+          "classe": "1BP",
+          "matiere": "Ma",
+          "chapitre": "Algorithmique et programmation",
+          "titre": "Algorithmique — calculer une suite par une boucle",
+          "theme": "Algorithmique",
+          "objectif": "Analyser un problème, écrire un algorithme/programme simple (boucle, variables) et le modifier.",
+          "modules_bo": [
+            "Algorithmique et programmation"
+          ],
+          "capacites": [
+            "Analyser un problème.",
+            "Décomposer un problème en sous-problèmes.",
+            "Repérer les enchaînements logiques et les traduire en instructions conditionnelles et en boucles.",
+            "Choisir ou reconnaître le type d’une variable.",
+            "Réaliser un calcul à l’aide d’une ou de plusieurs variables.",
+            "Modifier ou compléter un algorithme ou un programme.",
+            "Concevoir un algorithme ou un programme simple pour résoudre un problème.",
+            "Comprendre et utiliser des fonctions.",
+            "Compléter la définition d’une fonction.",
+            "Structurer un programme en ayant recours à des fonctions pour résoudre un problème donné.",
+            "Générer une liste.",
+            "Manipuler des éléments d’une liste (ajouter, supprimer, extraire…).",
+            "Parcourir une liste.",
+            "Itérer une ou plusieurs instructions sur les éléments d’une liste."
+          ],
+          "connaissances": [
+            "Séquences d’instructions, instructions conditionnelles, boucles bornées (for) et non bornées (while).",
+            "Types de variables : entiers, flottants, chaînes de caractères, booléens.",
+            "Affectation d’une variable.",
+            "Arguments d’une fonction.",
+            "Valeur(s) renvoyée(s) par une fonction.",
+            "Liste."
+          ],
+          "chapitre_publie": false,
+          "ordre": 5
+        }
+      ]
+    },
+    {
+      "id": "1bp-sc",
+      "classe": "1BP",
+      "classe_libelle": "1re Bac Pro",
+      "classe_statut": "en_preparation",
+      "matiere": "Sc",
+      "matiere_libelle": "Sciences",
+      "emplacements": [
+        {
+          "id": "1bp-sc-chimie-ph",
+          "classe": "1BP",
+          "matiere": "Sc",
+          "chapitre": "Chimie — pH",
+          "titre": "Chimie — pH et dosage pH-métrique",
+          "theme": "Chimie",
+          "objectif": "Caractériser une solution aqueuse par son pH, exploiter la relation pH/[H3O+] et réaliser un dosage pH-métrique.",
+          "modules_bo": [
+            "Caractériser quantitativement une solution aqueuse"
+          ],
+          "capacites": [
+            "Réaliser une solution de concentration en quantité de matière donnée par dilution ou dissolution.",
+            "Calculer une masse molaire moléculaire à partir des masses molaires atomiques et de la formule chimique de la molécule.",
+            "Calculer la concentration en masse d’un soluté à partir de sa concentration en quantité de matière et de sa masse molaire moléculaire.",
+            "Déterminer une quantité de matière présente en solution par une méthode de titrage basée sur le repérage d’une équivalence, à l’aide de relations fournies."
+          ],
+          "connaissances": [
+            "Connaître les définitions d’une solution, d’un solvant, d’un soluté.",
+            "Connaître les relations entre la masse molaire, la masse d’un échantillon et la quantité de matière (n = m/M).",
+            "Connaître la relation entre la concentration en quantité de matière de soluté, la quantité de matière et le volume de la solution (C = n/V).",
+            "Connaître la définition de la concentration en masse d’un soluté dans une solution.",
+            "Savoir que le point d’équivalence d’un titrage peut se repérer par un changement de couleur de la solution dû à la présence d’un indicateur coloré ou par étude de la pente d’une courbe de titrage."
+          ],
+          "chapitre_publie": false,
+          "ordre": 1
+        },
+        {
+          "id": "1bp-sc-electricite",
+          "classe": "1BP",
+          "matiere": "Sc",
+          "chapitre": "Électricité",
+          "titre": "Électricité — pile, accumulateur et énergie stockée",
+          "theme": "Électricité",
+          "objectif": "Étudier une pile et un accumulateur (transformations, tension, capacité, énergie stockée).",
+          "modules_bo": [
+            "Distinguer énergie et puissance électrique",
+            "Transporter l’énergie sous forme électrique"
+          ],
+          "capacites": [
+            "Mesurer la puissance électrique reçue et l’énergie électrique reçue pendant une durée donnée par un appareil utilisé en régime continu.",
+            "Calculer la puissance électrique reçue et l’énergie électrique reçue pendant une durée donnée par un appareil utilisé en régime continu.",
+            "Établir expérimentalement la relation entre la puissance électrique reçue, la valeur de la tension et celle de l’intensité en régime continu.",
+            "Représenter le schéma simplifié d’un réseau de distribution d’énergie électrique à l’échelle d’un pays et d’une installation domestique.",
+            "Justifier l’intérêt du transport d’énergie électrique à grande distance sous haute tension.",
+            "Mettre en évidence expérimentalement le rôle d’abaisseur ou d’élévateur de tension d’un transformateur."
+          ],
+          "connaissances": [
+            "Connaître la relation entre l’énergie électrique reçue, la puissance et la durée (E = P.t).",
+            "Connaître la relation entre la puissance électrique, la tension et l’intensité en régime continu (P = U.I).",
+            "Savoir que le joule est l’unité d’énergie du système international et connaître d’autres unités, dont le kilowattheure (kWh).",
+            "Connaître la relation reliant puissance électrique dissipée par effet Joule, résistance et valeur efficace de l’intensité ou de la tension.",
+            "Savoir que l’effet Joule est responsable des pertes en ligne dans le transport et la distribution de l’électricité.",
+            "Connaître le rôle des transformateurs dans les réseaux de distribution d’énergie électrique ou dans les appareils électriques d’utilisation courante."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        },
+        {
+          "id": "1bp-sc-mecanique",
+          "classe": "1BP",
+          "matiere": "Sc",
+          "chapitre": "Mécanique",
+          "titre": "Mécanique — pression et poussée d’Archimède",
+          "theme": "Mécanique",
+          "objectif": "Étudier la pression dans un fluide au repos et la poussée d’Archimède.",
+          "modules_bo": [
+            "Caractériser la pression dans un fluide immobile",
+            "Distinguer pression et force pressante"
+          ],
+          "capacites": [
+            "Déterminer expérimentalement à l’aide d’un capteur adapté les variations de pression au sein d’un fluide à l’équilibre.",
+            "Illustrer expérimentalement le principe de fonctionnement d’une presse ou d’un vérin hydraulique.",
+            "Exploiter la relation de Pascal.",
+            "Mesurer la pression en un point d’un fluide.",
+            "Calculer une pression et la convertir dans une unité adaptée à la situation.",
+            "Vérifier expérimentalement la loi de Boyle-Mariotte."
+          ],
+          "connaissances": [
+            "Connaître la relation de Pascal liant les variations de pression aux variations d’altitude dans un fluide incompressible à l’équilibre.",
+            "Connaître le principe de la presse hydraulique.",
+            "Connaître les définitions de la pression, de la surface pressée et de la force pressante.",
+            "Savoir que la pression se mesure à l’aide d’un manomètre.",
+            "Connaître l’unité de la pression dans le système international et d’autres unités utilisées couramment.",
+            "Connaître la relation entre pression, surface pressée et force pressante (P = F/S).",
+            "Connaître l’ordre de grandeur de la pression atmosphérique.",
+            "Pour un gaz considéré comme parfait, connaître la relation entre la pression, le volume, la quantité de matière et la température : loi de Boyle-Mariotte."
+          ],
+          "chapitre_publie": false,
+          "ordre": 3
+        },
+        {
+          "id": "1bp-sc-signaux",
+          "classe": "1BP",
+          "matiere": "Sc",
+          "chapitre": "Signaux",
+          "titre": "Signaux — transmission, affaiblissement et bruit",
+          "theme": "Signaux",
+          "objectif": "Caractériser la transmission d’un signal (affaiblissement, bruit) et exploiter une chaîne de transmission.",
+          "modules_bo": [
+            "Caractériser la propagation d’un signal sonore",
+            "Caractériser une onde électromagnétique"
+          ],
+          "capacites": [
+            "Calculer le niveau d’intensité acoustique (en dB) à partir de la pression acoustique ou de l’intensité acoustique en utilisant une relation donnée.",
+            "Déterminer expérimentalement la vitesse de propagation d’un son dans l’air ou dans l’eau.",
+            "Exploiter la relation liant la vitesse de propagation, la longueur d’onde et la fréquence d’une onde sonore.",
+            "Mesurer une pression acoustique et le niveau d’intensité acoustique associé à l’aide d’un sonomètre ou d’un capteur.",
+            "Mettre en évidence expérimentalement la nécessité d’un milieu matériel pour la propagation d’un son.",
+            "Étudier expérimentalement l’atténuation de l’intensité acoustique d’une onde sonore en fonction de la distance de propagation.",
+            "Identifier des sources et détecteurs d’ondes électromagnétiques dans les objets de la vie courante.",
+            "Identifier le domaine spectral d’un rayonnement électromagnétique à partir de sa longueur d’onde dans le vide."
+          ],
+          "connaissances": [
+            "Connaître la relation qui lie la longueur d’onde, la vitesse de propagation et la période d’une onde sonore (λ = cson.T).",
+            "Connaître les ordres de grandeur des vitesses de propagation du son dans l’air et dans l’eau.",
+            "Savoir que la propagation d’un son nécessite un milieu matériel.",
+            "Savoir que la vitesse du son dépend du milieu de propagation.",
+            "Savoir que l’exposition à une intensité acoustique élevée a des effets néfastes sur l’oreille.",
+            "Savoir que l’oreille humaine peut détecter des sons dont la fréquence se situe approximativement entre 20 Hz et 20 kHz.",
+            "Savoir qu’il existe une échelle de niveau d’intensité acoustique.",
+            "Savoir qu’un microphone mesure la pression acoustique.",
+            "Savoir qu’un signal sonore transporte de l’énergie et que l’intensité sonore est la puissance moyenne transportée par l’onde par unité de surface.",
+            "Savoir qu’une onde sonore s’accompagne d’une variation locale de la pression du milieu dont l’amplitude est appelée pression acoustique.",
+            "Savoir qu’une onde sonore s’atténue en se propageant, même dans un milieu n’absorbant pas les ondes sonores.",
+            "Connaître la relation entre longueur d’onde dans le vide, vitesse de la lumière dans le vide et fréquence (λ = c/f).",
+            "Connaître le domaine de longueurs d’onde perceptibles par l’œil humain.",
+            "Connaître les différents domaines du spectre électromagnétique : rayonnements gamma, X, UV, visible, IR, micro-ondes, ondes hertziennes.",
+            "Connaître les domaines de longueurs d’onde des ondes électromagnétiques utilisées dans la vie courante (réseau wifi, réseau de téléphone cellulaire, RFID...).",
+            "Savoir qu’une onde électromagnétique permet de transmettre des informations."
+          ],
+          "chapitre_publie": false,
+          "ordre": 4
+        },
+        {
+          "id": "1bp-sc-thermique",
+          "classe": "1BP",
+          "matiere": "Sc",
+          "chapitre": "Thermique",
+          "titre": "Thermique — transferts et refroidissement",
+          "theme": "Thermique",
+          "objectif": "Identifier les modes de transfert thermique et exploiter la diminution de température d’un corps.",
+          "modules_bo": [
+            "Distinguer les trois modes de transfert thermique",
+            "Minimiser les transferts thermiques pour économiser l’énergie"
+          ],
+          "capacites": [
+            "Mettre en évidence expérimentalement les trois modes de transfert thermique.",
+            "Décrire qualitativement les trois modes de transfert thermique en citant des exemples.",
+            "Comparer expérimentalement de façon qualitative les propriétés de plusieurs matériaux vis-à-vis de la conduction thermique.",
+            "Comparer expérimentalement la conductivité thermique de deux matériaux.",
+            "Déterminer la conductance thermique d’une plaque plane constituée d’un seul matériau à partir de données fournies.",
+            "Déterminer la puissance thermique traversant une plaque plane à partir de données fournies."
+          ],
+          "connaissances": [
+            "Savoir qu’un transfert thermique se fait spontanément du corps le plus chaud vers le corps le plus froid.",
+            "Connaître les trois modes de transfert thermique et leurs caractéristiques principales.",
+            "Connaître des exemples de matériaux bons conducteurs thermiques et de matériaux isolants thermiques.",
+            "Savoir que la puissance thermique traversant une plaque plane est proportionnelle à la différence de température entre les faces de la plaque et que le facteur de proportionnalité est sa conductance thermique.",
+            "Connaître la relation entre la conductance thermique d’une plaque plane, sa surface, son épaisseur et la conductivité thermique du matériau qui la constitue.",
+            "Connaître l’unité de conductance thermique dans le système international."
+          ],
+          "chapitre_publie": false,
+          "ordre": 5
+        }
+      ]
+    },
+    {
+      "id": "termbp-ma",
+      "classe": "TermBP",
+      "classe_libelle": "Terminale Bac Pro",
+      "classe_statut": "publiee",
+      "matiere": "Ma",
+      "matiere_libelle": "Mathématiques",
+      "emplacements": [
+        {
+          "id": "termbp-ma-fonctions-polynomes-degre-3",
+          "classe": "TermBP",
+          "matiere": "Ma",
+          "chapitre": "Fonctions polynômes de degré 3",
+          "titre": "Fonctions polynômes de degré 3 — étude et optimisation",
+          "theme": "Fonctions / Dérivation",
+          "objectif": "Étudier une fonction polynôme de degré ≤ 3 (dérivée, variations, tableau) et résoudre un problème d’optimisation ou l’équation f(x) = c.",
+          "modules_bo": [
+            "Fonctions polynômes de degré 3"
+          ],
+          "capacites": [
+            "Étudier la fonction cube : dérivée, variations, représentation graphique.",
+            "Utiliser les formules et les règles de dérivation pour déterminer la dérivée d’une fonction polynôme de degré inférieur ou égal à 3.",
+            "Dresser, à partir du signe de la dérivée, le tableau de variations d’une fonction polynôme de degré inférieur ou égal à 3.",
+            "Exploiter le tableau de variations d’une fonction polynôme ƒ de degré inférieur ou égal à 3 pour déterminer le nombre des solutions de l’équation ƒ(x) = c, où c est un nombre réel.",
+            "Exploiter le tableau de variations d’une fonction polynôme ƒ de degré inférieur ou égal à 3 pour déterminer les éventuels extremums locaux de la fonction ƒ."
+          ],
+          "connaissances": [
+            "Fonction cube.",
+            "Dérivée de la fonction cube.",
+            "Fonction polynôme de degré 3."
+          ],
+          "chapitre_publie": false,
+          "ordre": 1
+        },
+        {
+          "id": "termbp-ma-statistiques-deux-variables",
+          "classe": "TermBP",
+          "matiere": "Ma",
+          "chapitre": "Statistiques à deux variables",
+          "titre": "Statistiques à deux variables — ajustement affine",
+          "theme": "Statistique",
+          "objectif": "Réaliser un ajustement affine d’un nuage de points, déterminer la droite des moindres carrés et interpoler/extrapoler.",
+          "modules_bo": [
+            "Statistiques à deux variables"
+          ],
+          "capacites": [
+            "À l’aide d’outils numériques, choisir un modèle adapté pour réaliser un ajustement d’un nuage de points associé à une série statistique à deux variables.",
+            "À l’aide d’outils numériques, utiliser un ajustement pour interpoler ou extrapoler des valeurs inconnues."
+          ],
+          "connaissances": [
+            "Ajustement d’un nuage de points associé à une série statistique à deux variables quantitatives."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        }
+      ]
+    },
+    {
+      "id": "termbp-sc",
+      "classe": "TermBP",
+      "classe_libelle": "Terminale Bac Pro",
+      "classe_statut": "publiee",
+      "matiere": "Sc",
+      "matiere_libelle": "Sciences",
+      "emplacements": [
+        {
+          "id": "termbp-sc-thermique-transferts-effet-de-serre",
+          "classe": "TermBP",
+          "matiere": "Sc",
+          "chapitre": "Thermique — transferts et effet de serre",
+          "titre": "Thermique — transferts thermiques et effet de serre",
+          "theme": "Thermique",
+          "objectif": "Distinguer les modes de transfert thermique, exploiter le rayonnement thermique et expliquer l’effet de serre.",
+          "modules_bo": [
+            "Thermique : Comment utiliser et contrôler les transferts thermiques ? — Distinguer les trois modes de transfert thermique",
+            "Rayonnement thermique et effet de serre"
+          ],
+          "capacites": [
+            "Mettre en évidence expérimentalement les trois modes de transfert thermique.",
+            "Décrire qualitativement les trois modes de transfert thermique en citant des exemples.",
+            "Comparer expérimentalement de façon qualitative les propriétés de plusieurs matériaux vis-à-vis de la conduction thermique.",
+            "Montrer expérimentalement qu’un objet peut se réchauffer sous l’effet d’un rayonnement.",
+            "Exploiter des images enregistrées par une caméra thermique.",
+            "Illustrer expérimentalement l’absorption du rayonnement infrarouge par différents matériaux.",
+            "Expliquer le principe de l’effet de serre en s’appuyant sur une ressource documentaire."
+          ],
+          "connaissances": [
+            "Un transfert thermique se fait spontanément du corps le plus chaud vers le corps le plus froid.",
+            "Les trois modes de transfert thermique et leurs caractéristiques principales.",
+            "Exemples de matériaux bons conducteurs thermiques et de matériaux isolants thermiques.",
+            "Savoir que tous les objets émettent un rayonnement thermique dont les caractéristiques (puissance, répartition spectrale) dépendent de leur température.",
+            "Savoir que le rayonnement thermique n’est visible que lorsque le corps a une température très élevée et que, dans les domaines de températures usuels, il appartient au domaine infrarouge (IR).",
+            "Savoir que les gaz à effet de serre présents dans l’atmosphère absorbent le rayonnement thermique infrarouge émis par la Terre, mais pas le rayonnement visible provenant du soleil.",
+            "Savoir que l’effet de serre atmosphérique augmente l’énergie que la surface de la Terre reçoit par transfert radiatif, ce qui tend à faire augmenter sa température.",
+            "Connaître les principaux gaz à effet de serre (GES) : vapeur d’eau, dioxyde de carbone, méthane et protoxyde d’azote.",
+            "Savoir que l’effet de serre est amplifié par le rejet de GES, notamment de dioxyde de carbone dans l’atmosphère du fait de l’activité humaine."
+          ],
+          "chapitre_publie": false,
+          "ordre": 1
+        },
+        {
+          "id": "termbp-sc-chimie-materiaux-savons-detergents",
+          "classe": "TermBP",
+          "matiere": "Sc",
+          "chapitre": "Chimie — matériaux, savons et détergents",
+          "titre": "Chimie — matériaux plastiques, savons et détergents",
+          "theme": "Chimie",
+          "objectif": "Identifier les matières plastiques recyclables, synthétiser un polymère, expliquer l’action d’un savon et d’un détergent (molécules tensio-actives).",
+          "modules_bo": [
+            "Chimie — Synthétiser et identifier les matières plastiques recyclables",
+            "Déterminer l’action d’un détergent ou d’un savon"
+          ],
+          "capacites": [
+            "Identifier des matières plastiques recyclables à l’aide de tests spécifiques.",
+            "Synthétiser expérimentalement un polymère.",
+            "Synthétiser expérimentalement une matière plastique biodégradable.",
+            "Décrire qualitativement l’action d’un savon et d’un détergent sur une salissure.",
+            "Schématiser une molécule tensio-active avec sa partie hydrophobe et sa partie hydrophile."
+          ],
+          "connaissances": [
+            "Matières plastiques recyclables les plus courantes (exemples : PET, PVC…).",
+            "Un polymère est une macromolécule issue d’un assemblage répété de monomères.",
+            "Une matière plastique est composée de plusieurs polymères (les réactions de polymérisation ne sont pas exigibles).",
+            "Savoir qu’un détergent et un savon contiennent des molécules tensio-actives qui améliorent leurs propriétés lavantes.",
+            "Savoir qu’un détergent et un savon n’ont pas la même efficacité face à la dureté de l’eau (pouvoir mouillant, pouvoir dispersant, pouvoir moussant).",
+            "Savoir que les molécules tensio-actives sont constituées d’une partie hydrophobe et d’une partie hydrophile différente pour les savons et les détergents.",
+            "Savoir que les polyphosphates contenus dans les détergents engendrent une pollution du milieu aquatique."
+          ],
+          "chapitre_publie": false,
+          "ordre": 2
+        }
+      ]
+    }
+  ]
+}

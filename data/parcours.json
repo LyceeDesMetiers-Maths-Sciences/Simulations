@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "genere_le": "2026-12-29",
+  "genere_le": "2026-12-30",
   "classes": [
     {
       "code": "1CAP",
@@ -697,7 +697,7 @@
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
       "titre": "Automatismes",
-      "resume": "Entretenir le calcul mental et les automatismes numériques, puis vérifier ses acquis.",
+      "resume": "Entretenir le calcul mental et les automatismes numériques, découvrir la multiplication rapide par la méthode des cercles, puis vérifier ses acquis.",
       "ordre": 10,
       "prerequis": [
         {
@@ -714,7 +714,8 @@
         "Multiplier et diviser par 10, 100, 1000",
         "Reconnaître et simplifier des fractions",
         "Lire l'heure et calculer des durées",
-        "Écrire et calculer avec les puissances de 10"
+        "Écrire et calculer avec les puissances de 10",
+        "Multiplier rapidement deux nombres proches d'une référence (méthode des cercles)"
       ],
       "niveaux": [
         {
@@ -737,7 +738,24 @@
         {
           "id": "n2",
           "numero": 2,
-          "titre": "Niveau 2 — Évaluation",
+          "titre": "Niveau 2 — Multiplication rapide (méthode des cercles)",
+          "objectif": "Découvrir et appliquer la multiplication rapide par la méthode des cercles autour d'une référence (10, 20, 50, 100, 200, 500, 1000) : calculer les écarts, le produit croisé et le résultat, puis s'entraîner.",
+          "consigne": "Ouvrir la simulation, choisir une référence (10, 20, 50, 100…) et un cas (++, +−, −−) ; suivre d'abord la « Démo animée » pour voir les étapes (écarts, croisé, produits croisés, total), puis passer en mode « Jouer » et remplir les champs avant de cliquer sur « Vérifier ». Le score et la série s'affichent en haut.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_SpeedMaths_Sim",
+              "titre": "Multiplication rapide — méthode des cercles",
+              "href": "simulations/1cap-speedmaths-multiplication-rapide.html",
+              "vignette": "assets/vignettes/1CAP_Ma_SpeedMaths_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "numero": 3,
+          "titre": "Niveau 3 — Évaluation",
           "objectif": "Passer l'évaluation de 10 questions (QCM et réponses ouvertes) et exporter sa copie.",
           "consigne": "Ouvrir le module « Évaluation », saisir prénom, nom et classe, répondre aux 10 questions sans quitter la page, puis exporter la copie en JSON.",
           "activites": [
@@ -752,8 +770,8 @@
           ]
         }
       ],
-      "nb_niveaux": 2,
-      "nb_activites": 1,
+      "nb_niveaux": 3,
+      "nb_activites": 2,
       "contient_favori": true
     },
     {

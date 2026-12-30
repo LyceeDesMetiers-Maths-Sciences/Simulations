@@ -3167,31 +3167,31 @@ print(n)       # 10    (après 10 étapes, le reste est 1/1024)</pre>
     }
 
     if (variant === 3) {
-      const correct = simplifyToString(n + d, d);
+      const correct = `${n}/${d} + 1`;
       return {
-        q: 'Que vaut q sous forme fractionnaire ?',
+        q: 'Quelle expression posée correspond à q ?',
         code: DIAMANT_HEAD + `q = Fraction(${n}, ${d}) + 1`,
         options: makeOptions(correct, [
-          simplifyToString(n + 1, d),
-          simplifyToString(n, d + 1),
-          p
+          `${n}/${d + 1} + 1`,
+          `${n}/${d} + 1/${d}`,
+          `1/(1 + ${n}/${d})`
         ]),
         correct,
-        hint: `Écris 1 sous la forme ${d}/${d}, puis additionne les numérateurs — jamais les dénominateurs.`
+        hint: `La ligne q = Fraction(…, …) + 1 ajoute l’entier 1 à la fraction. Écris l’addition posée avec la fraction et 1, sans la calculer.`
       };
     }
 
-    const correct = simplifyToString(d, n + d);
+    const correct = `1/(1 + ${n}/${d})`;
     return {
-      q: 'Que vaut r sous forme fractionnaire ?',
+      q: 'Quelle expression posée correspond à r ?',
       code: DIAMANT_HEAD + `p = Fraction(${n}, ${d})\nr = Fraction(1, 1 + p)`,
       options: makeOptions(correct, [
-        simplifyToString(n + d, d),
-        simplifyToString(n + 1, d),
-        simplifyToString(n, d + 1)
+        `1/(1 + ${d}/${n})`,
+        `1/(${d} + ${n}/${d})`,
+        `1 + ${n}/${d}`
       ]),
       correct,
-      hint: `Calcule d’abord 1 + p, puis prends l’inverse du résultat. Plat, c’est mieux qu’imbriqué : on calcule en deux lignes.`
+      hint: `La ligne r = Fraction(1, 1 + p) calcule 1 divisé par (1 + p). Remplace p par sa fraction et écris le quotient posé, sans le calculer.`
     };
   }
 
@@ -3203,45 +3203,47 @@ print(n)       # 10    (après 10 étapes, le reste est 1/1024)</pre>
     const variant = randInt(0, 3);
 
     if (variant === 0) {
-      const q1 = simplifyToString(d, d + n);
-      const r1 = simplifyToString(d + n, 2 * d + n);
+      const correct = `1/(1 + 1/(1 + ${n}/${d}))`;
       return {
-        q: 'Que vaut r sous forme fractionnaire ?',
+        q: 'Quelle expression posée correspond à r ?',
         code: DIAMANT_HEAD + `p = Fraction(${n}, ${d})\nq = Fraction(1, 1 + p)\nr = Fraction(1, 1 + q)`,
-        options: makeOptions(r1, [
-          q1,
-          simplifyToString(d + n, d),
-          simplifyToString(d, 2 * d + n)
+        options: makeOptions(correct, [
+          `1/(1 + ${n}/${d})`,
+          `1/(1 + 1/(1 + 1/(1 + ${n}/${d})))`,
+          `1/(1 + 1/(1 + ${d}/${n}))`
         ]),
-        correct: r1,
-        hint: `Ligne 1 : p = ${n}/${d}. Ligne 2 : q = 1/(1 + p). Ligne 3 : r = 1/(1 + q) — calcule ligne par ligne, de haut en bas.`
+        correct,
+        hint: `Ligne 1 : p = n/d. Ligne 2 : q = 1/(1 + p). Ligne 3 : r = 1/(1 + q). Remplace p, puis q, par leurs expressions, sans calculer.`
       };
     }
 
     if (variant === 1) {
-      const correct = simplifyToString(n + 1, d);
+      const correct = `${n}/${d} + 1/${d}`;
       return {
-        q: 'Que vaut r sous forme fractionnaire ?',
+        q: 'Quelle expression posée correspond à r ?',
         code: DIAMANT_HEAD + `p = Fraction(${n}, ${d})\nq = Fraction(1, ${d})\nr = p + q`,
         options: makeOptions(correct, [
-          simplifyToString(n, 2 * d),
-          simplifyToString(n + 1, 2 * d),
-          `${n}/${d}`
+          `${n}/${d} + 1`,
+          `${n}/${d} + 1/${d + d}`,
+          `${n}/${d} + 1/${n + d}`
         ]),
         correct,
-        hint: `Même dénominateur ${d} : additionne les numérateurs, le dénominateur ne change pas.`
+        hint: `Ligne 1 : p = n/d. Ligne 2 : q = 1/d. Ligne 3 : r = p + q. Remplace p et q par leurs fractions et écris la somme posée, sans la calculer.`
       };
     }
 
     if (variant === 2) {
-      const a1 = simplifyToString(d, d + n);
-      const a2 = simplifyToString(d + n, 2 * d + n);
+      const correct = `1/(1 + 1/(1 + ${n}/${d}))`;
       return {
-        q: 'Que vaut a après ces trois lignes ?',
+        q: 'Quelle expression posée correspond à a après ces trois lignes ?',
         code: DIAMANT_HEAD + `a = Fraction(${n}, ${d})\na = Fraction(1, 1 + a)\na = Fraction(1, 1 + a)`,
-        options: makeOptions(a2, [a1, `${n}/${d}`, simplifyToString(d + n, d)]),
-        correct: a2,
-        hint: `Chaque affectation écrase la valeur précédente de la boîte a : suis les lignes dans l’ordre.`
+        options: makeOptions(correct, [
+          `1/(1 + ${n}/${d})`,
+          `1/(1 + 1/(1 + 1/(1 + ${n}/${d})))`,
+          `1/(1 + 1/(1 + ${d}/${n}))`
+        ]),
+        correct,
+        hint: `Les deux dernières lignes remplacent a par le quotient 1/(1 + a). Suis les trois lignes dans l’ordre et remplace a progressivement, sans calculer.`
       };
     }
 

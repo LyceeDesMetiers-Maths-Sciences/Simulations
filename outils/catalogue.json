@@ -442,6 +442,22 @@
       ],
       "marque": "favori",
       "fichier_public": "termbp-piles-energie-electrique.html"
+    },
+    {
+      "fichier": "1CAP_Ma_SpeedMaths_Sim.html",
+      "titre": "Multiplication rapide — méthode des cercles",
+      "theme": "Automatismes",
+      "description": "S'entraîner à la multiplication rapide avec la méthode des cercles autour d'une référence (10, 20, 50, 100, 200, 500, 1000) : démo animée pas à pas, mode Jouer avec trois cas (++, +−, −−), vérification des écarts, du produit croisé et du résultat, score et série.",
+      "tags": [
+        "Calcul mental",
+        "Multiplication",
+        "Méthode des cercles",
+        "Référence",
+        "Automatismes",
+        "Entraînement"
+      ],
+      "marque": "",
+      "fichier_public": "1cap-speedmaths-multiplication-rapide.html"
     }
   ]
 }

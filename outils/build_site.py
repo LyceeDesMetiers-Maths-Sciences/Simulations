@@ -36,6 +36,7 @@ RACINE = Path(__file__).resolve().parent.parent
 CHEMIN_CATALOGUE = RACINE / "outils" / "catalogue.json"
 CHEMIN_PARCOURS = RACINE / "outils" / "parcours.json"
 CHEMIN_RESSOURCES = RACINE / "outils" / "ressources.json"
+CHEMIN_EMPLACEMENTS = RACINE / "outils" / "emplacements.json"
 DOSSIER_DIAGNOSTICS = RACINE / "outils" / "diagnostics"
 SOURCE_DEFAUT = Path("/home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB")
 LYCEE_DEFAUT = Path("/home/jeanpat/Documents/LycéePro/2026-2027")
@@ -1275,11 +1276,12 @@ def entete_html(ctx: dict, page: str, prefixe: str) -> str:
         href_parcours = prefixe + "index.html#parcours"
         href_diags = prefixe + "index.html#diagnostics"
     section = {"accueil": "parcours", "chapitre": "parcours", "activites": "activites",
-               "diagnostic": "diagnostics", "ressources": "ressources",
+               "avenir": "avenir", "diagnostic": "diagnostics", "ressources": "ressources",
                "enseignant": "enseignant"}.get(page, "")
     items = [
         ("parcours", href_parcours, "Parcours", False),
         ("activites", prefixe + "activites.html", "Activités", False),
+        ("avenir", prefixe + "simulations-a-venir.html", "À venir", False),
         ("diagnostics", href_diags, "Diagnostics", False),
         ("ressources", prefixe + "ressources.html", ctx.get("nav_ressources") or "Ressources générales", False),
         ("enseignant", prefixe + "enseignant/index.html", "Espace enseignant", False),
@@ -1343,6 +1345,7 @@ def pied_html(ctx: dict, prefixe: str) -> str:
       <ul class="pied__liens">
         <li><a href="{e(prefixe + "index.html#parcours")}">Parcours par classe</a></li>
         <li><a href="{e(prefixe + "activites.html")}">Toutes les activités</a></li>
+        <li><a href="{e(prefixe + "simulations-a-venir.html")}">Simulations à venir</a></li>
         <li><a href="{e(prefixe + "index.html#diagnostics")}">Diagnostics de prérequis</a></li>
         <li><a href="{e(prefixe + "ressources.html")}">{e(ctx.get("nav_ressources") or "Ressources générales")}</a></li>
         <li><a href="{e(prefixe + "enseignant/index.html")}">Espace enseignant</a></li>
@@ -1729,9 +1732,11 @@ def construire_accueil(ctx: dict, donnees: dict) -> str:
 </section>'''
 
     rs = donnees.get("ressources")
+    emplacements = donnees.get("emplacements")
+    teaser_avenir = (construire_teaser_avenir(ctx, emplacements) + "\n") if emplacements else ""
     teaser = (construire_teaser_ressources(ctx, rs) + "\n") if rs else ""
 
-    contenu = hero + "\n" + parcours + "\n" + diagnostics_section + "\n" + teaser + guide
+    contenu = hero + "\n" + parcours + "\n" + diagnostics_section + "\n" + teaser_avenir + teaser + guide
 
     jsonld = {
         "@context": "https://schema.org",
@@ -1755,19 +1760,29 @@ def construire_accueil(ctx: dict, donnees: dict) -> str:
             ],
         },
     }
+    parts = []
+    if emplacements:
+        parts.append({
+            "@type": "CollectionPage",
+            "name": emplacements["titre"],
+            "url": url_absolue(ctx, "simulations-a-venir.html"),
+        })
     if rs:
-        jsonld["hasPart"] = [{
+        parts.append({
             "@type": "CollectionPage",
             "name": rs["page"]["titre"],
             "url": url_absolue(ctx, "ressources.html"),
-        }]
+        })
+    if parts:
+        jsonld["hasPart"] = parts
     titre_page = f"{site['nom']} · {site['baseline']}"
     description = (
         f"{site['slogan']} {nb_chapitres} chapitres, {nb_diags} diagnostics de prérequis et "
         f"{nb_sims} simulations interactives pour le CAP et le Bac Pro."
     )
     return coquille(ctx, "index.html", page="accueil", titre_page=titre_page,
-                    description=description, contenu=contenu, jsonld=jsonld)
+                    description=description, contenu=contenu, jsonld=jsonld,
+                    css=["assets/avenir.css"])
 
 
 
@@ -2964,6 +2979,358 @@ def afficher_chemin(p: Path) -> str:
         return str(p)
 
 
+
+# ---------------------------------------------------------------------------
+# Simulations à venir (emplacements réservés, hors parcours)
+# ---------------------------------------------------------------------------
+
+RE_EMPLACEMENT_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+def valider_emplacements(emp, ids_chapitres: set[str]) -> list[str]:
+    """Valide outils/emplacements.json (page « Simulations à venir »)."""
+    errs: list[str] = []
+    ou = "outils/emplacements.json"
+    if not isinstance(emp, dict):
+        return [f"{ou} : objet JSON attendu"]
+    for cle in ("version", "genere_le", "titre", "intro", "note", "sections"):
+        if cle not in emp:
+            errs.append(f"{ou} : champ « {cle} » manquant")
+    if errs:
+        return errs
+    for cle in ("titre", "intro", "note"):
+        if not isinstance(emp[cle], str) or not emp[cle].strip():
+            errs.append(f"{ou}.{cle} : chaîne non vide attendue")
+    if not isinstance(emp["sections"], list) or not emp["sections"]:
+        errs.append(f"{ou}.sections : liste non vide attendue")
+        return errs
+    ids: set[str] = set()
+    ids_sections: set[str] = set()
+    for i, section in enumerate(emp["sections"]):
+        ous = f"{ou}.sections[{i}]"
+        if not isinstance(section, dict):
+            errs.append(f"{ous} : objet attendu")
+            continue
+        for cle in ("id", "classe", "classe_libelle", "classe_statut", "matiere", "matiere_libelle", "emplacements"):
+            if cle not in section:
+                errs.append(f"{ous}.{cle} : champ manquant")
+        sid = section.get("id")
+        if not isinstance(sid, str) or not RE_EMPLACEMENT_ID.match(sid):
+            errs.append(f"{ous}.id : identifiant en minuscules, chiffres et tirets attendu")
+        elif sid in ids_sections:
+            errs.append(f"{ous}.id : identifiant « {sid} » en double")
+        else:
+            ids_sections.add(sid)
+        if section.get("matiere") not in ("Ma", "Sc"):
+            errs.append(f"{ous}.matiere : code Ma ou Sc attendu")
+        if section.get("classe_statut") not in ("publiee", "en_preparation"):
+            errs.append(f"{ous}.classe_statut : publiee ou en_preparation attendu")
+        for cle in ("classe", "classe_libelle", "matiere_libelle"):
+            if not isinstance(section.get(cle), str) or not section.get(cle, "").strip():
+                errs.append(f"{ous}.{cle} : chaîne non vide attendue")
+        emps = section.get("emplacements")
+        if not isinstance(emps, list) or not emps:
+            errs.append(f"{ous}.emplacements : liste non vide attendue")
+            continue
+        for j, x in enumerate(emps):
+            oux = f"{ous}.emplacements[{j}]"
+            if not isinstance(x, dict):
+                errs.append(f"{oux} : objet attendu")
+                continue
+            for cle in ("id", "classe", "matiere", "chapitre", "titre", "theme", "objectif", "modules_bo", "capacites", "connaissances", "ordre"):
+                if cle not in x:
+                    errs.append(f"{oux}.{cle} : champ manquant")
+            xid = x.get("id")
+            if not isinstance(xid, str) or not RE_EMPLACEMENT_ID.match(xid):
+                errs.append(f"{oux}.id : identifiant en minuscules, chiffres et tirets attendu")
+            elif xid in ids:
+                errs.append(f"{oux}.id : identifiant « {xid} » en double")
+            else:
+                ids.add(xid)
+            for cle in ("chapitre", "titre", "theme", "objectif"):
+                if not isinstance(x.get(cle), str) or not x.get(cle, "").strip():
+                    errs.append(f"{oux}.{cle} : chaîne non vide attendue")
+            if x.get("classe") != section.get("classe"):
+                errs.append(f"{oux}.classe : doit correspondre à la section ({section.get('classe')!r})")
+            if x.get("matiere") != section.get("matiere"):
+                errs.append(f"{oux}.matiere : doit correspondre à la section ({section.get('matiere')!r})")
+            for cle in ("modules_bo", "capacites", "connaissances"):
+                val = x.get(cle)
+                if not isinstance(val, list) or not val or not all(isinstance(v, str) and v.strip() for v in val):
+                    errs.append(f"{oux}.{cle} : liste non vide de chaînes non vides attendue")
+            if not isinstance(x.get("ordre"), int) or isinstance(x.get("ordre"), bool):
+                errs.append(f"{oux}.ordre : entier attendu")
+            cp = x.get("chapitre_publie", False)
+            if not isinstance(cp, bool):
+                errs.append(f"{oux}.chapitre_publie : booléen attendu")
+            slug = x.get("chapitre_slug")
+            if cp:
+                if not isinstance(slug, str) or not slug.strip():
+                    errs.append(f"{oux}.chapitre_slug : requis quand chapitre_publie est vrai")
+                elif slug not in ids_chapitres:
+                    errs.append(f"{oux}.chapitre_slug : chapitre inconnu « {slug} »")
+            elif slug:
+                errs.append(f"{oux}.chapitre_slug : sans objet quand chapitre_publie est faux")
+    return errs
+
+
+def structurer_emplacements(emp: dict) -> dict:
+    """Regroupe les sections par classe (ordre d'apparition) et calcule les compteurs."""
+    classes: list[dict] = []
+    par_classe: dict[str, dict] = {}
+    for section in emp["sections"]:
+        code = section["classe"]
+        if code not in par_classe:
+            par_classe[code] = {
+                "code": code,
+                "libelle": section["classe_libelle"],
+                "statut": section["classe_statut"],
+                "matieres": [],
+                "total": 0,
+            }
+            classes.append(par_classe[code])
+        classe = par_classe[code]
+        if section["classe_statut"] == "en_preparation":
+            classe["statut"] = "en_preparation"
+        n = len(section["emplacements"])
+        classe["matieres"].append({
+            "id": section["id"],
+            "code": section["matiere"],
+            "libelle": section["matiere_libelle"],
+            "total": n,
+            "emplacements": section["emplacements"],
+        })
+        classe["total"] += n
+    par_matiere = {"Ma": 0, "Sc": 0}
+    for section in emp["sections"]:
+        par_matiere[section["matiere"]] = par_matiere.get(section["matiere"], 0) + len(section["emplacements"])
+    total = sum(c["total"] for c in classes)
+    return {
+        **emp,
+        "classes": classes,
+        "total": total,
+        "nb_classes": len(classes),
+        "nb_sections": len(emp["sections"]),
+        "par_matiere": par_matiere,
+        "nb_en_preparation": sum(1 for c in classes if c["statut"] == "en_preparation"),
+    }
+
+
+def html_carte_avenir(x: dict) -> str:
+    """Carte inactive « Espace réservé » : aucun lien vers une simulation inexistante."""
+    titre_id = "avenir-titre-" + x["id"]
+    matiere_badge = badge_matiere(x["matiere"], {"Ma": "Maths", "Sc": "Sciences"}.get(x["matiere"], x["matiere"]))
+    capacites = "".join(f"<li>{e(c)}</li>" for c in x["capacites"])
+    connaissances = "".join(f"<li>{e(c)}</li>" for c in x["connaissances"])
+    modules = ", ".join(x["modules_bo"])
+    lien = ""
+    if x.get("chapitre_publie") and x.get("chapitre_slug"):
+        lien = (
+            f'<p class="avenir-carte__lien"><a class="lien-fleche" href="chapitres/{e(x["chapitre_slug"])}.html">'
+            f'Voir le chapitre {e(x["chapitre"])}{icone("fleche")}</a></p>'
+        )
+    return f'''<article class="avenir-carte" data-classe="{e(x["classe"])}" data-matiere="{e(x["matiere"])}" aria-labelledby="{e(titre_id)}">
+  <div class="avenir-carte__entete">
+    <span class="badge badge--reserve">Espace réservé<span class="sr-only"> : simulation non encore publiée, non jouable</span></span>
+    {matiere_badge}
+  </div>
+  <h4 class="avenir-carte__titre" id="{e(titre_id)}">{e(x["titre"])}</h4>
+  <p class="avenir-carte__meta"><span>Chapitre : <strong>{e(x["chapitre"])}</strong></span><span aria-hidden="true">·</span><span>Thème : {e(x["theme"])}</span></p>
+  <p class="avenir-carte__objectif">{e(x["objectif"])}</p>
+  {lien}
+  <details class="avenir-carte__details">
+    <summary>Capacités et connaissances<span class="avenir-carte__compte-details">{len(x["capacites"])} capacité{"s" if len(x["capacites"]) > 1 else ""} · {len(x["connaissances"])} connaissance{"s" if len(x["connaissances"]) > 1 else ""}</span></summary>
+    <div class="avenir-carte__details-corps">
+      <h5>Capacités</h5>
+      <ul class="avenir-carte__liste">{capacites}</ul>
+      <h5>Connaissances</h5>
+      <ul class="avenir-carte__liste">{connaissances}</ul>
+      <p class="avenir-carte__bo"><strong>Modules du programme :</strong> {e(modules)}</p>
+    </div>
+  </details>
+</article>'''
+
+
+def construire_avenir(ctx: dict, emp: dict) -> str:
+    site = ctx["site"]
+    total = emp["total"]
+    classes = emp["classes"]
+    par = emp["par_matiere"]
+
+    # Sommaire des classes (ancres) — masqué par le filtre si une classe disparaît.
+    lignes_sommaire = []
+    for c in classes:
+        prep = '<span class="avenir-sommaire__prep">en préparation</span>' if c["statut"] == "en_preparation" else ""
+        lignes_sommaire.append(
+            f'<a class="avenir-sommaire__lien" href="#classe-{e(c["code"].lower())}" data-classe="{e(c["code"])}">'
+            f'<span class="avenir-sommaire__code">{e(c["code"])}</span>'
+            f'<span class="avenir-sommaire__nom">{e(c["libelle"])}</span>'
+            f'<strong data-compte-sommaire data-total="{c["total"]}">{c["total"]}</strong>{prep}</a>'
+        )
+    sommaire = "".join(lignes_sommaire)
+
+    # Blocs par classe puis par matière.
+    blocs = []
+    for i, c in enumerate(classes):
+        prep = c["statut"] == "en_preparation"
+        badge_prep = '<span class="badge badge--prepa">En préparation</span>' if prep else ""
+        note_prep = (
+            '<p class="avenir-classe__prepa">Classe en préparation : les emplacements et leurs rattachements sont indicatifs et peuvent évoluer.</p>'
+            if prep else ""
+        )
+        matieres_html = []
+        for s in c["matieres"]:
+            cartes = "".join(html_carte_avenir(x) for x in s["emplacements"])
+            matieres_html.append(f'''<div class="avenir-matiere" id="avenir-{e(s["id"])}" data-matiere="{e(s["code"])}">
+  <header class="avenir-matiere__entete">
+    <h3 class="avenir-matiere__titre" id="avenir-titre-{e(s["id"])}">{e(s["libelle"])}</h3>
+    <p class="avenir-matiere__compte">{s["total"]} espace{"s" if s["total"] > 1 else ""} réservé{"s" if s["total"] > 1 else ""}</p>
+  </header>
+  <div class="grille avenir-grille">{cartes}</div>
+</div>''')
+        blocs.append(f'''<section class="avenir-classe" id="classe-{e(c["code"].lower())}" data-classe="{e(c["code"])}" aria-labelledby="avenir-titre-classe-{e(c["code"].lower())}">
+  <header class="avenir-classe__entete">
+    <span class="avenir-classe__index" aria-hidden="true">{i + 1:02d}</span>
+    <div class="avenir-classe__texte">
+      <h2 class="avenir-classe__titre" id="avenir-titre-classe-{e(c["code"].lower())}">{e(c["libelle"])}</h2>
+      <p class="avenir-classe__meta"><span class="avenir-classe__code">{e(c["code"])}</span><span aria-hidden="true">·</span><span data-compte-classe data-total="{c["total"]}">{c["total"]} espace{"s" if c["total"] > 1 else ""} réservé{"s" if c["total"] > 1 else ""}</span><span aria-hidden="true">·</span><span>{len(c["matieres"])} matière{"s" if len(c["matieres"]) > 1 else ""}</span></p>
+    </div>
+    {badge_prep}
+  </header>
+  {note_prep}
+  {"".join(matieres_html)}
+</section>''')
+
+    # Filtres par matière.
+    boutons = [
+        f'<button type="button" class="filtre" data-filtre="matiere" data-valeur="" aria-pressed="true">Toutes <span class="filtre__compte" aria-hidden="true">{total}</span></button>'
+    ]
+    for code, libelle in (("Ma", "Mathématiques"), ("Sc", "Sciences")):
+        n = par.get(code, 0)
+        if not n:
+            continue
+        boutons.append(
+            f'<button type="button" class="filtre filtre--{code.lower()}" data-filtre="matiere" data-valeur="{code}" aria-pressed="false">'
+            f'<span class="filtre__puce" aria-hidden="true"></span>{e(libelle)} <span class="filtre__compte" aria-hidden="true">{n}</span></button>'
+        )
+    prep_libelles = ", ".join(c["libelle"] for c in classes if c["statut"] == "en_preparation")
+
+    meta_chips = [
+        f'<li><strong>{total}</strong> espace{"s" if total > 1 else ""} réservé{"s" if total > 1 else ""}</li>',
+        f'<li><strong>{emp["nb_classes"]}</strong> classe{"s" if emp["nb_classes"] > 1 else ""}</li>',
+        f'<li><strong>{par.get("Ma", 0)}</strong> en mathématiques</li>',
+        f'<li><strong>{par.get("Sc", 0)}</strong> en sciences</li>',
+    ]
+    if emp["nb_en_preparation"]:
+        meta_chips.append(f'<li><strong>{emp["nb_en_preparation"]}</strong> classe{"s" if emp["nb_en_preparation"] > 1 else ""} en préparation</li>')
+
+    hero = f'''<section class="hero-avenir" aria-labelledby="titre-avenir">
+  <div class="conteneur">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Hors parcours · Inventaire</p>
+    <h1 class="hero-avenir__titre" id="titre-avenir">{e(emp["titre"])}</h1>
+    <p class="hero-avenir__intro">{e(emp["intro"])}</p>
+    <ul class="hero-ressources__meta avenir-meta" aria-label="En chiffres">{"".join(meta_chips)}</ul>
+    <nav class="avenir-sommaire" aria-label="Aller aux classes">{sommaire}</nav>
+  </div>
+</section>
+<div class="avenir-note-enveloppe">
+  <div class="conteneur">
+    <aside class="guide__note avenir-note" aria-label="À savoir">
+      <span class="guide__note-icone" aria-hidden="true">{icone("horloge", "ico ico--grand")}</span>
+      <div>
+        <p class="guide__note-titre">À savoir</p>
+        <p>{e(emp["note"])}</p>
+        <p class="avenir-note__date">Inventaire établi le <time datetime="{e(emp["genere_le"])}">{e(date_fr(emp["genere_le"]))}</time>.</p>
+      </div>
+    </aside>
+  </div>
+</div>'''
+
+    catalogue = f'''<section class="avenir-catalogue" aria-label="Emplacements réservés">
+  <div class="conteneur">
+    <div class="outils avenir-outils" id="avenir-filtres">
+      <div class="outils__ligne">
+        <div class="filtre-groupe" role="group" aria-labelledby="avenir-etiquette-matiere">
+          <span class="filtre-groupe__etiquette" id="avenir-etiquette-matiere">Matière</span>
+          <div class="filtre-groupe__boutons">{"".join(boutons)}</div>
+        </div>
+        <p class="avenir-compteur" role="status" aria-live="polite"><strong id="avenir-compteur-nb">{total}</strong> <span id="avenir-compteur-texte">espace{"s" if total > 1 else ""} réservé{"s" if total > 1 else ""} affiché{"s" if total > 1 else ""}</span></p>
+      </div>
+    </div>
+    <p class="avenir-avertissement">Toutes les cartes de cette page sont inactives : aucune simulation n'est encore publiée pour ces emplacements. Elles ne sont donc pas jouables et ne contiennent aucun lien vers une simulation.</p>
+    <noscript><p class="note-noscript">Le filtre par matière nécessite JavaScript ; les {total} emplacements sont tous affichés ci-dessous.</p></noscript>
+    <div id="avenir-liste">{"".join(blocs)}</div>
+    <div class="vide avenir-vide" id="avenir-vide" hidden>
+      <p class="vide__dessin" aria-hidden="true">?</p>
+      <h2 class="vide__titre">Aucun espace réservé</h2>
+      <p class="vide__texte">Aucun emplacement ne correspond à ce filtre.</p>
+      <button type="button" class="btn btn--principal" id="avenir-reinitialiser-vide">Afficher toutes les matières</button>
+    </div>
+  </div>
+</section>'''
+
+    contenu = hero + "\n" + catalogue
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": emp["titre"],
+        "description": emp["intro"],
+        "url": url_absolue(ctx, "simulations-a-venir.html"),
+        "inLanguage": "fr",
+        "dateModified": emp["genere_le"],
+        "isPartOf": {"@type": "WebSite", "name": site["nom"], "url": ctx["url_base"]},
+        "mainEntity": {
+            "@type": "ItemList",
+            "name": f"{total} espaces réservés",
+            "numberOfItems": total,
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": pos,
+                    "name": x["titre"],
+                    "description": x["objectif"],
+                }
+                for pos, x in enumerate(
+                    [x for c in classes for s in c["matieres"] for x in s["emplacements"]], start=1
+                )
+            ],
+        },
+    }
+    titre_page = f"{emp['titre']} · {site['nom']}"
+    description = (
+        f"{total} espaces réservés aux simulations en préparation, par classe et par matière : "
+        "objectifs, capacités et connaissances. Emplacements inactifs, non jouables ; aucune date de publication annoncée."
+    )
+    return coquille(ctx, "simulations-a-venir.html", page="avenir", titre_page=titre_page,
+                    description=description, contenu=contenu, jsonld=jsonld,
+                    css=["assets/avenir.css"], scripts=["assets/avenir.js"])
+
+
+def construire_teaser_avenir(ctx: dict, emp: dict) -> str:
+    total = emp["total"]
+    prep = ""
+    if emp["nb_en_preparation"]:
+        prep = " La 1re Bac Pro est en préparation."
+    return f'''<section class="teaser-avenir" id="a-venir" aria-labelledby="titre-teaser-avenir">
+  <div class="conteneur">
+    <div class="teaser-avenir__carte">
+      <div class="teaser-avenir__texte">
+        <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>Hors parcours</p>
+        <h2 class="section__titre" id="titre-teaser-avenir">Simulations <em>à venir</em></h2>
+        <p class="section__intro">{e(f"{total} espaces réservés dans {emp['nb_classes']} classes, pour les mathématiques et les sciences : les emplacements des simulations qui ne sont pas encore publiées.{prep}")} Ils ne sont pas encore jouables ; aucune date de publication n'est annoncée.</p>
+        <p class="teaser-avenir__actions"><a class="btn btn--principal btn--grand" href="simulations-a-venir.html">Voir les simulations à venir{icone("fleche")}</a><span class="teaser-avenir__mention">Emplacements inactifs, non jouables.</span></p>
+      </div>
+      <div class="teaser-avenir__chiffre" aria-hidden="true">
+        <strong>{total}</strong>
+        <span>espaces réservés</span>
+        <small>{emp["nb_classes"]} classes · {emp["nb_sections"]} sections</small>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
 def executer_build(args) -> int:
     date_iso = args.date
     if date_iso:
@@ -3010,6 +3377,11 @@ def executer_build(args) -> int:
     parcours_brut = charger_json(chemin_parcours, "outils/parcours.json")
     parcours = charger_parcours(parcours_brut, sims, diags, cat)
     classes, matieres, chapitres = parcours["classes"], parcours["matieres"], parcours["chapitres"]
+    emplacements_bruts = charger_json(CHEMIN_EMPLACEMENTS, "outils/emplacements.json")
+    errs_emp = valider_emplacements(emplacements_bruts, {ch["id"] for ch in chapitres})
+    if errs_emp:
+        raise ErreurBuild("Erreurs dans outils/emplacements.json :\n  - " + "\n  - ".join(errs_emp))
+    emplacements = structurer_emplacements(emplacements_bruts)
     ressources_brutes = charger_json(chemin_ressources, "outils/ressources.json")
     rs = resoudre_ressources(ressources_brutes, lycee_root)
     ctx = construire_contexte(cat["site"], date_iso)
@@ -3023,6 +3395,7 @@ def executer_build(args) -> int:
         "cat_niveaux": cat["niveaux"],
         "cat_livrables": cat["livrables"],
         "ressources": rs,
+        "emplacements": emplacements,
     }
 
     # --- Copie des simulations, des ressources et de l'application
@@ -3035,6 +3408,7 @@ def executer_build(args) -> int:
     pages["index.html"] = construire_accueil(ctx, donnees)
     pages["activites.html"] = construire_activites(ctx, donnees)
     pages["ressources.html"] = construire_ressources(ctx, rs)
+    pages["simulations-a-venir.html"] = construire_avenir(ctx, emplacements)
     for ch in chapitres:
         pages[ch["href"]] = construire_chapitre(ctx, ch)
     for d in diags:
@@ -3071,9 +3445,38 @@ def executer_build(args) -> int:
         "total": rs["total"],
         "ressources": [ressource_publique(r) for r in rs["records"]],
     }
+    data_emplacements = {
+        "version": 1,
+        "genere_le": date_iso,
+        "source": "outils/emplacements.json",
+        "titre": emplacements["titre"],
+        "intro": emplacements["intro"],
+        "note": emplacements["note"],
+        "total": emplacements["total"],
+        "classes": [
+            {
+                "code": c["code"],
+                "libelle": c["libelle"],
+                "statut": c["statut"],
+                "total": c["total"],
+                "matieres": [
+                    {
+                        "id": s["id"],
+                        "code": s["code"],
+                        "libelle": s["libelle"],
+                        "total": s["total"],
+                        "emplacements": s["emplacements"],
+                    }
+                    for s in c["matieres"]
+                ],
+            }
+            for c in emplacements["classes"]
+        ],
+    }
     ecrire_json(DOSSIER_DATA / "simulations.json", data_simulations)
     ecrire_json(DOSSIER_DATA / "parcours.json", data_parcours)
     ecrire_json(DOSSIER_DATA / "ressources.json", data_ressources)
+    ecrire_json(DOSSIER_DATA / "emplacements.json", data_emplacements)
 
     # --- Récapitulatif
     total_octets = sum(s["octets"] for s in sims)
@@ -3084,7 +3487,8 @@ def executer_build(args) -> int:
     print(f"  {len(chapitres)} chapitres, {sum(len(ch['niveaux']) for ch in chapitres)} niveaux, {len(diags)} diagnostics, {len(classes)} classes")
     nb_vignettes_rs = sum(1 for r in rs["records"] if r["vignette"])
     print(f"  {len(rs['records'])} ressources générales ({rs['total']['octets']} octets, {nb_vignettes_rs} vignette(s), {sum(1 for r in rs['records'] if r['remplacements'])} fichier(s) avec remplacement, {rs['nb_polices']} avec polices Google optionnelles)")
-    print(f"  pages : index.html, activites.html, ressources.html, {len(chapitres)} page(s) chapitre, {len(diags)} page(s) diagnostic")
+    print(f"  pages : index.html, activites.html, ressources.html, simulations-a-venir.html, {len(chapitres)} page(s) chapitre, {len(diags)} page(s) diagnostic")
+    print(f"  simulations à venir : {emplacements['total']} emplacements réservés, {emplacements['nb_classes']} classes, {emplacements['nb_sections']} sections, {emplacements['nb_en_preparation']} classe(s) en préparation")
     print(f"  application Analyse_Evaluations : {msg_app}")
     if supprimes_sims:
         print(f"  simulations obsolètes supprimées : {', '.join(supprimes_sims)}")
@@ -3094,7 +3498,7 @@ def executer_build(args) -> int:
         print(f"  pages diagnostic obsolètes supprimées : {', '.join(supprimes_diags)}")
     if supprimes_ressources:
         print(f"  ressources obsolètes supprimées : {', '.join(supprimes_ressources)}")
-    print(f"  données : {afficher_chemin(DOSSIER_DATA / 'simulations.json')}, {afficher_chemin(DOSSIER_DATA / 'parcours.json')}, {afficher_chemin(DOSSIER_DATA / 'ressources.json')}")
+    print(f"  données : {afficher_chemin(DOSSIER_DATA / 'simulations.json')}, {afficher_chemin(DOSSIER_DATA / 'parcours.json')}, {afficher_chemin(DOSSIER_DATA / 'ressources.json')}, {afficher_chemin(DOSSIER_DATA / 'emplacements.json')}")
     return 0
 
 
