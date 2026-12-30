@@ -950,63 +950,6 @@
       ]
     },
     {
-      "id": "termbp-ma",
-      "classe": "TermBP",
-      "classe_libelle": "Terminale Bac Pro",
-      "classe_statut": "publiee",
-      "matiere": "Ma",
-      "matiere_libelle": "Mathématiques",
-      "emplacements": [
-        {
-          "id": "termbp-ma-fonctions-polynomes-degre-3",
-          "classe": "TermBP",
-          "matiere": "Ma",
-          "chapitre": "Fonctions polynômes de degré 3",
-          "titre": "Fonctions polynômes de degré 3 — étude et optimisation",
-          "theme": "Fonctions / Dérivation",
-          "objectif": "Étudier une fonction polynôme de degré ≤ 3 (dérivée, variations, tableau) et résoudre un problème d’optimisation ou l’équation f(x) = c.",
-          "modules_bo": [
-            "Fonctions polynômes de degré 3"
-          ],
-          "capacites": [
-            "Étudier la fonction cube : dérivée, variations, représentation graphique.",
-            "Utiliser les formules et les règles de dérivation pour déterminer la dérivée d’une fonction polynôme de degré inférieur ou égal à 3.",
-            "Dresser, à partir du signe de la dérivée, le tableau de variations d’une fonction polynôme de degré inférieur ou égal à 3.",
-            "Exploiter le tableau de variations d’une fonction polynôme ƒ de degré inférieur ou égal à 3 pour déterminer le nombre des solutions de l’équation ƒ(x) = c, où c est un nombre réel.",
-            "Exploiter le tableau de variations d’une fonction polynôme ƒ de degré inférieur ou égal à 3 pour déterminer les éventuels extremums locaux de la fonction ƒ."
-          ],
-          "connaissances": [
-            "Fonction cube.",
-            "Dérivée de la fonction cube.",
-            "Fonction polynôme de degré 3."
-          ],
-          "chapitre_publie": false,
-          "ordre": 1
-        },
-        {
-          "id": "termbp-ma-statistiques-deux-variables",
-          "classe": "TermBP",
-          "matiere": "Ma",
-          "chapitre": "Statistiques à deux variables",
-          "titre": "Statistiques à deux variables — ajustement affine",
-          "theme": "Statistique",
-          "objectif": "Réaliser un ajustement affine d’un nuage de points, déterminer la droite des moindres carrés et interpoler/extrapoler.",
-          "modules_bo": [
-            "Statistiques à deux variables"
-          ],
-          "capacites": [
-            "À l’aide d’outils numériques, choisir un modèle adapté pour réaliser un ajustement d’un nuage de points associé à une série statistique à deux variables.",
-            "À l’aide d’outils numériques, utiliser un ajustement pour interpoler ou extrapoler des valeurs inconnues."
-          ],
-          "connaissances": [
-            "Ajustement d’un nuage de points associé à une série statistique à deux variables quantitatives."
-          ],
-          "chapitre_publie": false,
-          "ordre": 2
-        }
-      ]
-    },
-    {
       "id": "termbp-sc",
       "classe": "TermBP",
       "classe_libelle": "Terminale Bac Pro",

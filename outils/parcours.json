@@ -1141,6 +1141,94 @@
       ]
     },
     {
+      "id": "termbp-ma-statistiques-deux-variables",
+      "classe": "TermBP",
+      "matiere": "Ma",
+      "titre": "Statistiques à deux variables",
+      "resume": "Choisir un modèle adapté à un nuage de points (affine, carré, cubique, polynômes de degré 2 ou 3, exponentielle, logarithme décimal, a^x), l'ajuster avec un outil numérique, lire R², interpoler ou extrapoler et vérifier la cohérence du modèle.",
+      "ordre": 125,
+      "prerequis": [
+        "diag-algebre",
+        "diag-x10"
+      ],
+      "competences": [
+        "À l'aide d'outils numériques, choisir un modèle adapté pour ajuster un nuage de points associé à une série statistique à deux variables.",
+        "Utiliser un ajustement pour interpoler ou extrapoler des valeurs inconnues.",
+        "Lire et interpréter le coefficient de détermination R².",
+        "Mettre en œuvre un changement de variable adapté (logarithme, puissance, exponentielle) pour revenir à un ajustement affine.",
+        "Contrôler la cohérence d'un modèle (signe, sens de variation, domaine)."
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Choisir un modèle, ajuster et prévoir",
+          "objectif": "Choisir un modèle adapté à un nuage de points, l'ajuster avec un outil numérique, lire R², calculer une image ou un antécédent et vérifier la cohérence du modèle.",
+          "consigne": "Ouvre l'activité Statistiques à deux variables. Choisis une situation, observe le nuage en axes linéaires, puis sélectionne un modèle parmi les huit proposés : affine, carré, cubique, polynôme de degré 2, polynôme de degré 3, exponentielle a·exp(bx)+c, logarithme décimal a·log10(x)+b et a^x. Ajuste-le, lis le coefficient de détermination R², calcule une image ou un antécédent, puis vérifie la cohérence (signe, variation, domaine) avant de retenir un modèle.",
+          "activites": [
+            "TermBP_Ma_StatistiquesDeuxVariables_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-ma-fonctions-polynomes-degre-3",
+      "classe": "TermBP",
+      "matiere": "Ma",
+      "titre": "Fonctions polynômes de degré 3",
+      "resume": "Étudier une fonction polynôme de degré 3 f(x)=ax³+bx²+cx+d : coefficients, dérivée, signe de la dérivée, tableau de variation, extremums et résolution de f(x)=c à la calculatrice.",
+      "ordre": 127,
+      "prerequis": [
+        "diag-algebre"
+      ],
+      "competences": [
+        "Étudier la fonction cube : dérivée, variations, représentation graphique.",
+        "Utiliser les formules et les règles de dérivation pour déterminer la dérivée d'une fonction polynôme de degré inférieur ou égal à 3.",
+        "Dresser, à partir du signe de la dérivée, le tableau de variations d'une fonction polynôme de degré inférieur ou égal à 3.",
+        "Exploiter le tableau de variations pour déterminer le nombre de solutions de f(x)=c et les éventuels extremums locaux.",
+        "Résoudre f(x)=c à l'aide de la calculatrice (racine ou valeur approchée) et vérifier le résultat."
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Étudier une fonction polynôme de degré 3 et résoudre f(x)=c",
+          "objectif": "Lire les coefficients d'une fonction polynôme de degré 3, calculer sa dérivée, dresser son tableau de variation, déterminer ses extremums et résoudre f(x)=c à la calculatrice (racine ou valeur approchée).",
+          "consigne": "Ouvre l'activité Fonctions polynômes de degré 3. Choisis une situation (boîte sans couvercle, fonction cube ou fonction personnalisée), lis les coefficients, calcule f'(x), dresse le tableau de variation à partir du signe de f', détermine les extremums, puis résous f(x)=c à la calculatrice et vérifie le nombre de solutions et la valeur approchée.",
+          "activites": [
+            "TermBP_Ma_FonctionsPolynomesDegre3_Sim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termbp-ma-bac-plus",
+      "classe": "TermBP",
+      "matiere": "Ma",
+      "titre": "Bac + — Logarithme décimal et exponentielle de base 10",
+      "resume": "Explorer le logarithme décimal et l'exponentielle de base 10, leurs propriétés et leurs équations dans des situations réelles : perception du temps, échelle de l'Univers, pH et niveau sonore en décibels.",
+      "ordre": 129,
+      "prerequis": [
+        "diag-algebre",
+        "diag-x10"
+      ],
+      "competences": [
+        "Représenter graphiquement la fonction logarithme décimal et la fonction exponentielle de base 10.",
+        "Utiliser les propriétés opératoires de log10 et de 10^x pour transformer des écritures numériques ou littérales.",
+        "Résoudre par le calcul, graphiquement ou avec un outil numérique des équations du type log10(x)=a et 10^x=b.",
+        "Interpréter des situations réelles à l'échelle logarithmique (perception du temps, échelle de l'Univers, pH, décibels)."
+      ],
+      "niveaux": [
+        {
+          "id": "n1",
+          "titre": "Niveau 1 — Logarithme décimal et exponentielle de base 10",
+          "objectif": "Explorer la fonction logarithme décimal et la fonction exponentielle de base 10, utiliser leurs propriétés et résoudre des équations du type log10(x)=a et 10^x=b dans des contextes réels.",
+          "consigne": "Ouvre l'activité Bac +. Parcours les situations (perception du temps, échelle de l'Univers, pH, niveau sonore en dB), manipule log10 et 10^x, utilise les propriétés log10(ab), log10(a/b), log10(a^n), 10^{a+b}, puis résous les équations proposées et vérifie tes réponses avec la calculatrice.",
+          "activites": [
+            "TermBP_Ma_BacPlusLogExpBase10_Sim"
+          ]
+        }
+      ]
+    },
+    {
       "id": "termbp-sc-electricite",
       "classe": "TermBP",
       "matiere": "Sc",

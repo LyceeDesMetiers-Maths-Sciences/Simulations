@@ -626,6 +626,57 @@
       "marque": "",
       "source": "_2CAP/Sciences/Optique/simulation/CAP_Sc_Optique_JeuLumiere_Sim.html",
       "fichier_public": "cap-optique-ronde-de-la-lumiere.html"
+    },
+    {
+      "fichier": "TermBP_Ma_StatistiquesDeuxVariables_Sim.html",
+      "titre": "Statistiques à deux variables — modèles et prédictions",
+      "theme": "Statistiques",
+      "description": "Choisir un modèle adapté à un nuage de points (affine, carré, cubique, polynômes de degré 2 ou 3, exponentielle, logarithme décimal, a^x), l'ajuster, lire R², interpoler ou extrapoler et vérifier la cohérence du modèle.",
+      "tags": [
+        "Statistiques",
+        "Deux variables",
+        "Modélisation",
+        "R²",
+        "Prédiction",
+        "Éoliennes"
+      ],
+      "marque": "",
+      "source": "_Terminale BP/Maths/Statistiques_a_deux_variables/simulation/TermBP_Ma_StatistiquesDeuxVariables_Sim.html",
+      "fichier_public": "termbp-statistiques-deux-variables.html"
+    },
+    {
+      "fichier": "TermBP_Ma_FonctionsPolynomesDegre3_Sim.html",
+      "titre": "Étude d'une fonction polynôme de degré 3",
+      "theme": "Fonctions",
+      "description": "Étudier f(x)=ax³+bx²+cx+d : coefficients, dérivée, signe de la dérivée, tableau de variation, extremums et résolution de f(x)=c à la calculatrice.",
+      "tags": [
+        "Fonctions",
+        "Degré 3",
+        "Dérivée",
+        "Variations",
+        "Extremums",
+        "Calculatrice"
+      ],
+      "marque": "",
+      "source": "_Terminale BP/Maths/Fonctions_polynomes_de_degre_3/simulation/TermBP_Ma_FonctionsPolynomesDegre3_Sim.html",
+      "fichier_public": "termbp-fonctions-polynomes-degre-3.html"
+    },
+    {
+      "fichier": "TermBP_Ma_BacPlusLogExpBase10_Sim.html",
+      "titre": "Bac + — Logarithme décimal et exponentielle de base 10",
+      "theme": "Fonctions",
+      "description": "Explorer le logarithme décimal et l'exponentielle de base 10, leurs propriétés et des situations réelles : perception du temps, échelle de l'Univers, pH et décibels.",
+      "tags": [
+        "Logarithme décimal",
+        "Exponentielle de base 10",
+        "Bac +",
+        "pH",
+        "Décibels",
+        "Échelle logarithmique"
+      ],
+      "marque": "",
+      "source": "_Terminale BP/Maths/HORS PROGRAMMES/Fonctions_exponentielles_et_logarithme_decimal/simulation/TermBP_Ma_BacPlusLogExpBase10_Sim.html",
+      "fichier_public": "termbp-bac-plus-log-exp-base-10.html"
     }
   ]
 }

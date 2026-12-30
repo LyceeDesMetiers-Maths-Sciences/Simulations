@@ -61,8 +61,8 @@
     }
   ],
   "total": {
-    "simulations": 35,
-    "octets": 5455280
+    "simulations": 38,
+    "octets": 5744301
   },
   "simulations": [
     {
@@ -1042,6 +1042,99 @@
       "mtime": "2026-12-16",
       "vignette": "assets/vignettes/TermBP_Ma_SuitesNumeriques_Sim.webp",
       "source": "Simulations/PUBLICATION_GITHUB/TermBP_Ma_SuitesNumeriques_Sim.html",
+      "version": null
+    },
+    {
+      "id": "TermBP_Ma_StatistiquesDeuxVariables_Sim",
+      "fichier": "TermBP_Ma_StatistiquesDeuxVariables_Sim.html",
+      "fichier_public": "termbp-statistiques-deux-variables.html",
+      "href": "simulations/termbp-statistiques-deux-variables.html",
+      "titre": "Statistiques à deux variables — modèles et prédictions",
+      "theme": "Statistiques",
+      "description": "Choisir un modèle adapté à un nuage de points (affine, carré, cubique, polynômes de degré 2 ou 3, exponentielle, logarithme décimal, a^x), l'ajuster, lire R², interpoler ou extrapoler et vérifier la cohérence du modèle.",
+      "tags": [
+        "Statistiques",
+        "Deux variables",
+        "Modélisation",
+        "R²",
+        "Prédiction",
+        "Éoliennes"
+      ],
+      "niveau": "TermBP",
+      "niveau_libelle": "Terminale Bac Pro",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 122744,
+      "sha256": "3bb4c6eae97e88e84aa89c4feeeb48dca3b0de4d98f60d00f792506b1b2d9c9b",
+      "mtime": "2026-12-30",
+      "vignette": "assets/vignettes/TermBP_Ma_StatistiquesDeuxVariables_Sim.webp",
+      "source": "_Terminale BP/Maths/Statistiques_a_deux_variables/simulation/TermBP_Ma_StatistiquesDeuxVariables_Sim.html",
+      "version": null
+    },
+    {
+      "id": "TermBP_Ma_FonctionsPolynomesDegre3_Sim",
+      "fichier": "TermBP_Ma_FonctionsPolynomesDegre3_Sim.html",
+      "fichier_public": "termbp-fonctions-polynomes-degre-3.html",
+      "href": "simulations/termbp-fonctions-polynomes-degre-3.html",
+      "titre": "Étude d'une fonction polynôme de degré 3",
+      "theme": "Fonctions",
+      "description": "Étudier f(x)=ax³+bx²+cx+d : coefficients, dérivée, signe de la dérivée, tableau de variation, extremums et résolution de f(x)=c à la calculatrice.",
+      "tags": [
+        "Fonctions",
+        "Degré 3",
+        "Dérivée",
+        "Variations",
+        "Extremums",
+        "Calculatrice"
+      ],
+      "niveau": "TermBP",
+      "niveau_libelle": "Terminale Bac Pro",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 70962,
+      "sha256": "76af0ccd3ee27b5bafb2a97c038cb9f80732c0d8f9c407480a0f7cd6dcce026a",
+      "mtime": "2026-12-30",
+      "vignette": "assets/vignettes/TermBP_Ma_FonctionsPolynomesDegre3_Sim.webp",
+      "source": "_Terminale BP/Maths/Fonctions_polynomes_de_degre_3/simulation/TermBP_Ma_FonctionsPolynomesDegre3_Sim.html",
+      "version": null
+    },
+    {
+      "id": "TermBP_Ma_BacPlusLogExpBase10_Sim",
+      "fichier": "TermBP_Ma_BacPlusLogExpBase10_Sim.html",
+      "fichier_public": "termbp-bac-plus-log-exp-base-10.html",
+      "href": "simulations/termbp-bac-plus-log-exp-base-10.html",
+      "titre": "Bac + — Logarithme décimal et exponentielle de base 10",
+      "theme": "Fonctions",
+      "description": "Explorer le logarithme décimal et l'exponentielle de base 10, leurs propriétés et des situations réelles : perception du temps, échelle de l'Univers, pH et décibels.",
+      "tags": [
+        "Logarithme décimal",
+        "Exponentielle de base 10",
+        "Bac +",
+        "pH",
+        "Décibels",
+        "Échelle logarithmique"
+      ],
+      "niveau": "TermBP",
+      "niveau_libelle": "Terminale Bac Pro",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 95315,
+      "sha256": "93e443bde4a4b6fdd67623f1fecc88a3a86be8596b681ffb40643838ea78b657",
+      "mtime": "2026-12-30",
+      "vignette": "assets/vignettes/TermBP_Ma_BacPlusLogExpBase10_Sim.webp",
+      "source": "_Terminale BP/Maths/HORS PROGRAMMES/Fonctions_exponentielles_et_logarithme_decimal/simulation/TermBP_Ma_BacPlusLogExpBase10_Sim.html",
       "version": null
     },
     {

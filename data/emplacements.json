@@ -5,7 +5,7 @@
   "titre": "Simulations à venir",
   "intro": "Ces espaces réservent la place de simulations en préparation pour les chapitres du programme 2026-2027. Ils ne sont pas encore jouables : ils seront activés au fur et à mesure de leur publication.",
   "note": "Les rattachements aux programmes et aux groupements sont indicatifs et peuvent évoluer. La 1re Bac Pro est en préparation ; les sciences de 2nde Bac Pro ne sont pas encore référencées. Pour le CAP, la géométrie et les calculs commerciaux ne figurent pas dans ces emplacements : leur rattachement dépend du groupement de spécialité et reste à confirmer. Aucune date de publication n'est annoncée.",
-  "total": 31,
+  "total": 29,
   "classes": [
     {
       "code": "1CAP",
@@ -973,63 +973,8 @@
       "code": "TermBP",
       "libelle": "Terminale Bac Pro",
       "statut": "publiee",
-      "total": 4,
+      "total": 2,
       "matieres": [
-        {
-          "id": "termbp-ma",
-          "code": "Ma",
-          "libelle": "Mathématiques",
-          "total": 2,
-          "emplacements": [
-            {
-              "id": "termbp-ma-fonctions-polynomes-degre-3",
-              "classe": "TermBP",
-              "matiere": "Ma",
-              "chapitre": "Fonctions polynômes de degré 3",
-              "titre": "Fonctions polynômes de degré 3 — étude et optimisation",
-              "theme": "Fonctions / Dérivation",
-              "objectif": "Étudier une fonction polynôme de degré ≤ 3 (dérivée, variations, tableau) et résoudre un problème d’optimisation ou l’équation f(x) = c.",
-              "modules_bo": [
-                "Fonctions polynômes de degré 3"
-              ],
-              "capacites": [
-                "Étudier la fonction cube : dérivée, variations, représentation graphique.",
-                "Utiliser les formules et les règles de dérivation pour déterminer la dérivée d’une fonction polynôme de degré inférieur ou égal à 3.",
-                "Dresser, à partir du signe de la dérivée, le tableau de variations d’une fonction polynôme de degré inférieur ou égal à 3.",
-                "Exploiter le tableau de variations d’une fonction polynôme ƒ de degré inférieur ou égal à 3 pour déterminer le nombre des solutions de l’équation ƒ(x) = c, où c est un nombre réel.",
-                "Exploiter le tableau de variations d’une fonction polynôme ƒ de degré inférieur ou égal à 3 pour déterminer les éventuels extremums locaux de la fonction ƒ."
-              ],
-              "connaissances": [
-                "Fonction cube.",
-                "Dérivée de la fonction cube.",
-                "Fonction polynôme de degré 3."
-              ],
-              "chapitre_publie": false,
-              "ordre": 1
-            },
-            {
-              "id": "termbp-ma-statistiques-deux-variables",
-              "classe": "TermBP",
-              "matiere": "Ma",
-              "chapitre": "Statistiques à deux variables",
-              "titre": "Statistiques à deux variables — ajustement affine",
-              "theme": "Statistique",
-              "objectif": "Réaliser un ajustement affine d’un nuage de points, déterminer la droite des moindres carrés et interpoler/extrapoler.",
-              "modules_bo": [
-                "Statistiques à deux variables"
-              ],
-              "capacites": [
-                "À l’aide d’outils numériques, choisir un modèle adapté pour réaliser un ajustement d’un nuage de points associé à une série statistique à deux variables.",
-                "À l’aide d’outils numériques, utiliser un ajustement pour interpoler ou extrapoler des valeurs inconnues."
-              ],
-              "connaissances": [
-                "Ajustement d’un nuage de points associé à une série statistique à deux variables quantitatives."
-              ],
-              "chapitre_publie": false,
-              "ordre": 2
-            }
-          ]
-        },
         {
           "id": "termbp-sc",
           "code": "Sc",

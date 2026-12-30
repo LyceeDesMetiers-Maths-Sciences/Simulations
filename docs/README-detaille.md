@@ -14,15 +14,15 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
 ## Ce que propose le site
 
 - **Par classe et par matière** : CAP 1re année, CAP 2e année, 2nde Bac Pro, Terminale Bac Pro ; Maths et Sciences.
-- **26 chapitres** et **79 niveaux** progressifs (par exemple : ÉquaQuest Niveaux 1 à 4 ; Statistique 1CAP en trois niveaux ; Proportionnalité 1CAP en deux niveaux ; Coordonnées et algorithmique 1CAP en deux niveaux ; Fonctions 2CAP en deux niveaux ; Probabilités 2CAP en quatre niveaux ; **sciences 2CAP en cinq chapitres** — mécanique, chimie, thermique, acoustique, optique ; Probabilités conditionnelles Niveaux 1 à 5 ; Suites Niveaux 1 à 5 ; Fonctions 2nde BP en deux niveaux ; Statistique 2nde BP en trois niveaux).
+- **29 chapitres** et **82 niveaux** progressifs (par exemple : ÉquaQuest Niveaux 1 à 4 ; Statistique 1CAP en trois niveaux ; Proportionnalité 1CAP en deux niveaux ; Coordonnées et algorithmique 1CAP en deux niveaux ; Fonctions 2CAP en deux niveaux ; Probabilités 2CAP en quatre niveaux ; **sciences 2CAP en cinq chapitres** — mécanique, chimie, thermique, acoustique, optique ; **Terminale BP Maths en six chapitres** — dérivation, suites, probabilités, statistiques à deux variables, polynômes de degré 3, Bac + logarithme décimal et exponentielle de base 10 ; Probabilités conditionnelles Niveaux 1 à 5 ; Suites Niveaux 1 à 5 ; Fonctions 2nde BP en deux niveaux ; Statistique 2nde BP en trois niveaux).
 - **Prérequis** : chaque chapitre indique les diagnostics à passer avant de commencer.
 - **3 diagnostics de prérequis** interactifs, avec profil par compétence et niveau de maîtrise :
   - D1 « Passage à l'algèbre » : priorités de calcul, relatifs, fractions, substitution, égalités et équations, mise en équation ;
   - D2 « Automatismes — ×10, ×100, ×1000 et ÷10, ÷100, ÷1000 » : décalage de virgule, ordres de grandeur, puissances de 10, applications aux unités et à la chimie ;
   - D3 « Grandeurs, unités et conversions » : distinguer grandeur, unité et valeur ; symboles et unités usuelles ; préfixes ; conversions simples et composées ; cohérence et ordre de grandeur.
-- **35 activités interactives** (33 simulations et 2 évaluations) de la sélection, dont Fonctions Partie 1 dans sa version la plus récente (v11GLM53). Chaque simulation s'ouvre dans un nouvel onglet et fonctionne en ligne ; elle peut aussi être téléchargée pour travailler hors connexion.
+- **38 activités interactives** (36 simulations et 2 évaluations) de la sélection, dont Fonctions Partie 1 dans sa version la plus récente (v11GLM53). Chaque simulation s'ouvre dans un nouvel onglet et fonctionne en ligne ; elle peut aussi être téléchargée pour travailler hors connexion.
 - **9 ressources générales** (hors parcours) : 6 activités — NOVA, TRIAGE, Menteurs & probabilités, Douane bayésienne, Jeu de la vie, Probabilités conditionnelles — révisions — et 3 outils — boulier soroban, règle à calcul (manuel interactif et missions). Page dédiée, sans classe ni chapitre ; 4 d'entre elles chargent des polices Google Fonts de façon facultative (sans réseau, polices système).
-- **31 simulations à venir** (hors parcours) : une page « Simulations à venir » présente les emplacements réservés aux simulations non encore publiées, par classe et par matière — objectifs, capacités et connaissances, sans lien de simulation. Ces emplacements ne sont pas jouables et aucune date de publication n'est annoncée ; voir la section dédiée ci-dessous.
+- **29 simulations à venir** (hors parcours) : une page « Simulations à venir » présente les emplacements réservés aux simulations non encore publiées, par classe et par matière — objectifs, capacités et connaissances, sans lien de simulation. Ces emplacements ne sont pas jouables et aucune date de publication n'est annoncée ; voir la section dédiée ci-dessous.
 - **Espace enseignant sans login** : l'application locale [Analyse des évaluations](../enseignant/analyse-evaluations.html) est déployée sur le site ; les diagnostics exportent le format de copie qu'elle sait analyser (profil, positionnement, évolution, assistant LLM optionnel).
 
 ### Limites assumées de la Phase 1
@@ -32,7 +32,7 @@ Ce dépôt remplace la première tentative, [SimMathsSciences](https://github.co
 - **Diagnostics en version « pilote »** : les banques d'items sont originales, fondées sur les programmes et les documents de remédiation de l'enseignant ; elles doivent être validées par l'enseignant avant un usage officiel.
 - Les simulations ne sont pas modifiées : leurs niveaux internes sont affichés et consignés dans les parcours, mais l'élève choisit le niveau dans la simulation.
 - **Limite cosmétique connue** : les simulations et l'application Analyse des évaluations ne déclarent pas d'icône ; le navigateur demande alors <code>/favicon.ico</code> à la racine du domaine, hors de ce dépôt (404 sans conséquence dans la console). Le portail, lui, déclare ses icônes et n'a pas ce 404.
-- **Simulations à venir** : les 31 emplacements réservés (dont la 1re Bac Pro en préparation) décrivent des simulations non encore publiées. La page ne contient aucun lien de simulation ni de date de publication ; elle est hors parcours et n'est pas comptée dans les 35 activités ni dans les 79 niveaux. L'inventaire et ses réserves sont tenus par l'équipe contenu dans <code>outils/emplacements.json</code>.
+- **Simulations à venir** : les 29 emplacements réservés (dont la 1re Bac Pro en préparation) décrivent des simulations non encore publiées. La page ne contient aucun lien de simulation ni de date de publication ; elle est hors parcours et n'est pas comptée dans les 38 activités ni dans les 82 niveaux. L'inventaire et ses réserves sont tenus par l'équipe contenu dans <code>outils/emplacements.json</code>.
 - **Ressources générales hors parcours** : elles ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics. La Règle à calcul — manuel interactif est conçue pour un grand écran (défilement horizontal sur mobile) ; NOVA et TRIAGE se jouent au pointeur (astuce sur la carte).
 
 ## Utiliser le site
@@ -62,7 +62,7 @@ Le portail et les diagnostics n'utilisent ni cookie de suivi, ni traceur, ni req
     simulations-a-venir.html           emplacements réservés aux simulations non encore publiées (inactifs)
     chapitres/<id>.html                page d'un chapitre : prérequis, niveaux, activités, compétences
     diagnostics/<slug>.html            page d'un diagnostic : test, résultats, export
-    simulations/*.html                 les 35 simulations publiées sous noms propres (sources non modifiées)
+    simulations/*.html                 les 38 simulations publiées sous noms propres (sources non modifiées)
     simulations/pictos/*.svg           9 pictogrammes GHS utilisés par la simulation Chimie CAP
     ressources/*.html                  les 9 ressources générales (copies des sources, remplacements locaux)
     enseignant/index.html              espace enseignant (mode d'emploi)
@@ -92,7 +92,7 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
 
 ### Sources des simulations
 
-- La **sélection publiée** est la liste des 35 activités de <code>outils/catalogue.json</code> ; par défaut le build prend leur fichier à la racine de :
+- La **sélection publiée** est la liste des 38 activités de <code>outils/catalogue.json</code> ; par défaut le build prend leur fichier à la racine de :
   /home/jeanpat/Documents/LycéePro/2026-2027/Simulations/PUBLICATION_GITHUB
   Les sous-dossiers <code>bad/</code> et <code>Retravailler/</code> ne sont pas publiés. Le README.md et le MANIFESTE.json de ce dossier décrivent l'inventaire complet (70 fichiers) et ne reflètent pas le tri : ne pas s'y fier.
 - Chaque simulation du catalogue peut pointer une **source** précise (champ <code>source</code>, relatif à la racine LycéePro 2026-2027) et une **version** ; sinon le build prend le fichier racine PUBLICATION_GITHUB. Fonctions Partie 1 pointe ainsi la dernière version de travail <code>_Seconde BP/Maths/Fonctions_Partie1_Lecture_graphique/simulation reviewer/2BP_Ma_Fonctions_Partie1LectureGraphique_Sim_v11GLM53.html</code> (version <code>v11GLM53</code>), publiée sous son nom public propre <code>2bp-fonctions-lecture-graphique.html</code>.
@@ -104,6 +104,7 @@ Le dossier **tests/** (recette locale Playwright, captures, rapports, veille) n'
 - La simulation **2CAP Fonctions — Lire une courbe, pas à pas** pointe <code>_2CAP/Maths/Fonctions/simulation/2CAP_Ma_Fonctions_LectureGraphique_Sim.html</code> (chapitre 2CAP Fonctions, n1/n2 ; distincte des fonctions 2nde BP).
 - La simulation **Douane — vols sous contrôle** pointe <code>_2CAP/Maths/Probabilites/simulation/2CAP_Ma_Probabilites_Douane_Sim.html</code> (chapitre 2CAP Probabilités, n2/n3 ; données réelles Eurostat 2024 et contexte DIPA 2024, contrôles modélisés). Le chapitre 2CAP Probabilités réemploie en fréquences les simulations 2BP **Anniversaires**, **Monty Hall** et **Chevalier de Méré** (sources <code>_Seconde BP/Maths/</code> inchangées).
 - Les **cinq chapitres de sciences 2CAP** (Mécanique 70, Chimie 72, Thermique 74, Acoustique 76, Optique 78 ; 9 niveaux, une activité par niveau) pointent neuf sources refondues <code>_2CAP/Sciences/&lt;Module&gt;/simulation/CAP_Sc_*_Sim.html</code> via le champ <code>source</code> (variante A : IDs internes <code>2CAP_Sc_*_Sim</code>, noms de sources <code>CAP_Sc_*_Sim</code> ; le build publie neuf noms propres <code>cap-*.html</code>). Le détail des consignes, des ouvertures hors BO et des réserves (Thermique n2 et Acoustique n2 en approfondissement, Optique n3 en consolidation ; Mécanique sans Archimède ni référentiel évalué) figure dans <code>tests/sciences-integration-textes.md</code> (document de travail non versionné). 2CAP Sciences conserve trois emplacements « À venir » : électricité, sécurité, alarme &amp; feu.
+- Les trois chapitres **Terminale BP Maths** (Statistiques à deux variables 125, Fonctions polynômes de degré 3 127, Bac + — logarithme décimal et exponentielle de base 10 129 ; un niveau chacun) pointent trois sources dans <code>_Terminale BP/Maths/</code> : <code>Statistiques_a_deux_variables/simulation/TermBP_Ma_StatistiquesDeuxVariables_Sim.html</code>, <code>Fonctions_polynomes_de_degre_3/simulation/TermBP_Ma_FonctionsPolynomesDegre3_Sim.html</code> et <code>HORS PROGRAMMES/Fonctions_exponentielles_et_logarithme_decimal/simulation/TermBP_Ma_BacPlusLogExpBase10_Sim.html</code>. Le titre « Bac + » est conservé à la demande ; le contenu (fonctions exponentielles et logarithme décimal) figure au BO de Terminale. Les sciences Terminale BP restent aux ordres 130/140/150.
 - Les autres HTML trouvés dans l'arbre (versions de travail, Tmp, BAD) sont recensés par la veille mais **ne sont pas publiés** sans validation. Les 6 activités de <code>CANDIDATES Novembre 2026</code> et 3 outils de <code>GOOD</code> sont publiés séparément comme **ressources générales** (voir ci-dessous).
 - La simulation **Chimie CAP** référence des pictogrammes GHS (<code>pictos/GHS-pictogram-*.svg</code>) ; les 9 SVG sont versionnés dans <code>simulations/pictos/</code>, copiés depuis <code>Simulations/GOOD/CAP_Chimie-A/pictos/</code> (LycéePro). Si le dossier <code>simulations/</code> est recréé de zéro, les recopier depuis cette source.
 
@@ -145,6 +146,9 @@ Les sources gardent leur nomenclature (niveau, matière, séquence, livrable) ; 
 | TermBP_Ma_DerivationNbreDerive_Sim.html | termbp-derivation-montagne-aux-formules.html |
 | TermBP_Ma_Probabilites_Sim.html | termbp-probabilites-conditionnelles.html |
 | TermBP_Ma_SuitesNumeriques_Sim.html | termbp-suites-geometriques.html |
+| TermBP_Ma_StatistiquesDeuxVariables_Sim.html | termbp-statistiques-deux-variables.html |
+| TermBP_Ma_FonctionsPolynomesDegre3_Sim.html | termbp-fonctions-polynomes-degre-3.html |
+| TermBP_Ma_BacPlusLogExpBase10_Sim.html | termbp-bac-plus-log-exp-base-10.html |
 | TermBP_Sc_ChimiePH_Sim.html | termbp-dosage-ph-metrique.html |
 | TermBP_Sc_ChimieSynthesesOrganiques_Sim.html | termbp-esterification-saponification-analyse.html |
 | TermBP_Sc_ElectriciteEnergieElectrique_Sim.html | termbp-piles-energie-electrique.html |
@@ -177,7 +181,7 @@ Compare les sources retenues aux autres HTML de l'arbre LycéePro (dossiers simu
 
 ### Simulations à venir (emplacements réservés)
 
-- Source : <code>outils/emplacements.json</code> (tenu par l'équipe contenu ; le build ne le modifie pas). Il décrit 31 emplacements dans 9 sections (5 classes : 1CAP, 2CAP, 2BP, 1BP en préparation, TermBP) avec titre, objectif, modules du BO, capacités, connaissances et, le cas échéant, <code>chapitre_publie</code> / <code>chapitre_slug</code>. Seul l'emplacement <code>2cap-ma-fonctions</code> pointe vers un chapitre publié. Après l'activation des cinq chapitres de sciences 2CAP (task-40/41), il reste trois emplacements 2CAP Sciences (électricité, sécurité, alarme &amp; feu) et six emplacements 1CAP Sciences.
+- Source : <code>outils/emplacements.json</code> (tenu par l'équipe contenu ; le build ne le modifie pas). Il décrit 29 emplacements dans 8 sections (5 classes : 1CAP, 2CAP, 2BP, 1BP en préparation, TermBP) avec titre, objectif, modules du BO, capacités, connaissances et, le cas échéant, <code>chapitre_publie</code> / <code>chapitre_slug</code>. Seul l'emplacement <code>2cap-ma-fonctions</code> pointe vers un chapitre publié. Après l'activation des cinq chapitres de sciences 2CAP (task-40/41), il reste trois emplacements 2CAP Sciences (électricité, sécurité, alarme &amp; feu) et six emplacements 1CAP Sciences. Les deux emplacements Terminale BP Maths ont été retirés (section <code>termbp-ma</code> supprimée) ; il reste deux emplacements Terminale BP Sciences.
 - Le build valide ce fichier (identifiants, classes, matières, listes, chapitre publié existant), génère <code>simulations-a-venir.html</code> et le manifeste <code>data/emplacements.json</code>, et ajoute les liens depuis la navigation, le pied de page et un encart de l'accueil. Les cartes sont inactives (« Espace réservé »), sans lien vers une simulation ; un filtre Maths/Sciences et des ancres par classe facilitent la lecture. La page n'entre pas dans <code>outils/parcours.json</code>.
 - Mise à jour : éditer <code>outils/emplacements.json</code> puis relancer le build (procédure ci-dessus). Le champ <code>note</code> porte les réserves (groupements CAP, 1re Bac Pro en préparation, 2nde Bac Pro Sciences non référencée, aucune date de publication). Retirer un emplacement de ce fichier dès qu'une simulation est publiée.
 
@@ -194,7 +198,7 @@ Les vignettes sont facultatives : si <code>assets/vignettes/&lt;id&gt;.webp</cod
 - Catalogue : <code>outils/ressources.json</code> (groupes Activités générales / Outils, titres, descriptions, tags, niveaux, sources, remplacements, astuces).
 - Sources : <code>Simulations/CANDIDATES Novembre 2026/</code> (NOVA, TRIAGE, Menteurs & probabilités, Douane bayésienne, Jeu de la vie, Probas conditionnelles — révisions) et <code>Simulations/GOOD/</code> (Boulier, Règle à calcul 01 et 02), relatives à la racine LycéePro.
 - Le build copie chaque source dans <code>ressources/&lt;fichier&gt;</code> en appliquant les remplacements éventuels (Douane : CDN Tailwind → <code>assets/vendor/tailwind-play.js</code>), génère <code>data/ressources.json</code> et <code>ressources.html</code>. Les vignettes sont <code>assets/vignettes/ressources/&lt;id&gt;.webp</code> (720×450), sinon le visuel de repli s'affiche.
-- À ne pas confondre avec les 35 activités du parcours : les ressources générales ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics.
+- À ne pas confondre avec les 38 activités du parcours : les ressources générales ne sont rattachées à aucun chapitre et ne sont pas suivies par les diagnostics.
 
 ### Application Analyse des évaluations
 

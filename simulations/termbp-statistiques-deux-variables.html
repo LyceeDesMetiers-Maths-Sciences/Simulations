@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Statistiques à deux variables — modèles et prédictions · Terminale Bac Pro</title>
+<meta name="description" content="Simulation de mathématiques Terminale Bac Pro : choisir une situation, observer un nuage de points, ajuster huit modèles par moindres carrés, lire R², prédire une image ou un antécédent et contrôler la cohérence.">
+<style>
+/* Statistiques à deux variables · Terminale Bac Pro
+   Thème « Affiche éditoriale » (B) : blanc, encre noire, vermillon, coins carrés,
+   aucune ombre, aucun beige, aucune ressource externe. */
+
+:root {
+  --papier: #ffffff;
+  --blanc: #ffffff;
+  --encre: #111111;
+  --texte: #111111;
+  --doux: #4b4b4b;
+  --gris: #f3f3f3;
+  --gris-2: #e7e7e7;
+  --gris-3: #c2c2c2;
+  --bleu: #1f4bff;
+  --vert: #007a5a;
+  --rouge: #b3260e;
+  --vermillon: #b3260e;
+  --vermillon-vif: #ff5a36;
+  --vermillon-clair: #fff2ed;
+  --or-vif: #ff5a36;
+  --trait: rgba(17, 17, 17, 0.22);
+  --trait-fort: rgba(17, 17, 17, 0.62);
+  --police-titre: "Fira Sans Condensed", "Arial Narrow", "Arial", sans-serif;
+  --police-texte: "Fira Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  --largeur: 1180px;
+  --gouttiere: clamp(16px, 4vw, 40px);
+  --focus: #b3260e;
+  --radius: 0px;
+  --ombre: none;
+  --grille-papier: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, figure, fieldset { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+ul, ol { padding-left: 1.2em; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+table { border-collapse: collapse; }
+img, svg { max-width: 100%; }
+a { color: var(--vermillon); text-underline-offset: 3px; }
+a:hover { color: var(--encre); }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+input[type="radio"] { accent-color: var(--vermillon); }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+.mono { font-family: var(--police-mono); }
+
+/* --- Lien d'évitement (dans l'en-tête) --- */
+.lien-evitement {
+  position: absolute; left: 12px; top: -90px; z-index: 80;
+  padding: 10px 14px; background: var(--encre); color: var(--blanc);
+  font-family: var(--police-mono); font-size: .72rem; font-weight: 700;
+  text-decoration: none; text-transform: uppercase; letter-spacing: .05em;
+}
+.lien-evitement:focus { top: 8px; color: var(--blanc); }
+
+/* --- En-tête --- */
+.entete { position: relative; border-bottom: 2px solid var(--encre); background: var(--blanc); }
+.entete__barre {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px 24px; padding-block: 11px;
+}
+.marque { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.marque__nom {
+  font-family: var(--police-titre); font-weight: 800; font-size: 1.5rem;
+  line-height: 1; letter-spacing: -0.015em;
+}
+.marque__sous {
+  font-family: var(--police-mono); font-size: .61rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--doux);
+  overflow-wrap: anywhere;
+}
+
+/* --- Héros --- */
+.hero { padding-block: clamp(22px, 3vw, 34px) clamp(18px, 2.4vw, 26px); border-bottom: 2px solid var(--encre); }
+.surtitre {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
+  font-family: var(--police-mono); font-size: .65rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--doux);
+}
+.surtitre__trait { display: inline-block; width: 24px; height: 4px; background: var(--vermillon-vif); flex: none; }
+.titre {
+  margin-top: 10px;
+  font-family: var(--police-titre); font-weight: 800;
+  font-size: clamp(2.25rem, 4.3vw, 3.8rem);
+  line-height: .92; letter-spacing: -0.03em;
+  max-width: 17ch; overflow-wrap: anywhere;
+}
+.titre em { font-style: italic; font-weight: 800; color: var(--vermillon); }
+.chapeau {
+  margin-top: 12px; max-width: 72ch;
+  font-size: clamp(.98rem, 1.15vw, 1.08rem); line-height: 1.55; color: #2c2c2c;
+}
+/* --- Fil des étapes --- */
+.deroule { margin-top: clamp(16px, 2.4vw, 24px); }
+.deroule__liste {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 2px solid var(--encre); border-bottom: 1px solid var(--trait);
+}
+.deroule__item { min-width: 0; border-right: 1px solid var(--trait); }
+.deroule__item:last-child { border-right: 0; }
+.etape-lien {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
+  width: 100%; min-height: 68px; padding: 11px 10px;
+  background: var(--blanc); border: 0; color: var(--encre);
+  text-align: left; font-family: var(--police-mono); line-height: 1.25;
+}
+.etape-lien__num { font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: var(--doux); }
+.etape-lien__texte { font-size: .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.etape-lien:hover:not(:disabled) { background: var(--gris); }
+.etape-lien[aria-current="step"]:hover { background: var(--encre); color: var(--blanc); }
+.etape-lien[aria-current="step"] { background: var(--encre); color: var(--blanc); }
+.etape-lien[aria-current="step"] .etape-lien__num { color: var(--vermillon-vif); }
+.etape-lien:disabled { background: var(--gris); color: #5a5a5a; }
+.etape-lien:disabled .etape-lien__num { color: #5a5a5a; }
+
+/* --- Sections d'étape --- */
+.etape { padding-block: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--trait); }
+.etape:last-of-type { border-bottom: 0; }
+.etape__entete { max-width: 80ch; margin-bottom: clamp(16px, 2.4vw, 26px); }
+.etape__numero {
+  font-family: var(--police-mono); font-size: .64rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--vermillon);
+}
+.etape h2 {
+  margin-top: 6px;
+  font-family: var(--police-titre); font-weight: 800;
+  font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.02; letter-spacing: -0.02em;
+}
+.etape h2:focus { outline-offset: 4px; }
+.etape__intro { margin-top: 10px; color: #303030; max-width: 78ch; }
+.etape h3 {
+  font-family: var(--police-titre); font-weight: 800;
+  font-size: clamp(1.24rem, 1.8vw, 1.5rem); line-height: 1.08; letter-spacing: -0.01em;
+}
+
+/* --- Boutons --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 44px; padding: 0.68rem 1rem;
+  border: 2px solid var(--encre); background: var(--blanc); color: var(--encre);
+  font-family: var(--police-mono); font-size: .7rem; font-weight: 700;
+  letter-spacing: .05em; line-height: 1.25; text-align: center; text-transform: uppercase;
+  text-decoration: none; border-radius: 0;
+}
+.btn:hover:not(:disabled) { background: var(--encre); color: var(--blanc); }
+.btn:disabled { background: var(--gris); border-color: var(--gris-3); color: #5a5a5a; }
+.btn--primaire { background: var(--encre); color: var(--blanc); }
+.btn--primaire:hover:not(:disabled) { background: var(--vermillon); border-color: var(--vermillon); color: var(--blanc); }
+.btn--plein { width: 100%; }
+.btn--discret { border-width: 1.5px; min-height: 38px; padding: 0.45rem 0.7rem; font-size: .64rem; }
+
+/* --- Panneaux et mises en page --- */
+.panneau {
+  min-width: 0; padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--trait-fort); background: var(--blanc);
+}
+.panneau--gris { background: var(--gris); }
+.panneau > :first-child { margin-top: 0; }
+.panneau h3 { margin-bottom: 10px; }
+.panneau > * + * { margin-top: 12px; }
+.atelier {
+  display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(260px, .78fr);
+  gap: clamp(16px, 2.4vw, 28px); align-items: start;
+}
+.atelier + .panneau, .panneau + .panneau, .panneau + .navigation, .atelier + .navigation { margin-top: clamp(16px, 2.2vw, 24px); }
+.navigation {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12px; margin-top: clamp(18px, 2.5vw, 26px);
+  padding-top: 16px; border-top: 1px solid var(--trait);
+}
+
+/* --- Situations --- */
+.situations {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+.situation {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  padding: 16px; border: 1px solid var(--trait-fort); background: var(--blanc);
+}
+.situation--choisie { border-color: var(--vermillon); }
+.situation__entete {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+}
+.situation__code {
+  font-family: var(--police-mono); font-size: .66rem; font-weight: 700;
+  letter-spacing: .1em; color: var(--doux);
+}
+.situation__retenu, .situation__selection {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  padding: 2px 6px; border: 1px solid var(--trait-fort);
+  font-family: var(--police-mono); font-size: .58rem; font-weight: 700; line-height: 1.4;
+  letter-spacing: .03em; text-transform: uppercase;
+}
+.situation__retenu { background: var(--gris); color: var(--encre); }
+.situation__selection { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+.situation h3 { margin-top: 2px; font-size: clamp(1.35rem, 1.6vw, 1.55rem); }
+.situation__contexte { font-size: .88rem; line-height: 1.45; color: var(--doux); }
+.situation__meta { font-size: .76rem; line-height: 1.4; color: var(--doux); }
+.situation .btn { margin-top: auto; }
+.situation .tableau { margin-top: 2px; }
+
+/* --- Tableaux --- */
+.tableau {
+  width: 100%; border-collapse: collapse; font-size: .84rem; line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.tableau caption {
+  caption-side: top; text-align: left; padding-bottom: 6px;
+  font-family: var(--police-mono); font-size: .6rem; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--doux);
+}
+.tableau thead th {
+  padding: 5px 7px; border-bottom: 2px solid var(--encre);
+  font-family: var(--police-mono); font-size: .62rem; font-weight: 700;
+  letter-spacing: 0; text-align: left; vertical-align: bottom;
+}
+.tableau tbody th, .tableau tbody td {
+  padding: 5px 7px; border-bottom: 1px solid var(--trait); vertical-align: top;
+}
+.tableau tbody tr:last-child th, .tableau tbody tr:last-child td { border-bottom: 0; }
+.tableau tbody th { font-weight: 600; text-align: left; }
+.tableau--donnees tbody th { font-family: var(--police-mono); font-size: .68rem; color: var(--doux); }
+.tableau--donnees th:nth-child(n+2), .tableau--donnees td:nth-child(n+2) {
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+.tableau--comparaison thead th:nth-child(2),
+.tableau--comparaison tbody td:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+.tableau--comparaison tbody th { min-width: 9rem; }
+.tableau--comparaison tbody tr.est-modele-actif th { color: var(--vermillon); }
+
+/* --- Étape 2 : bascule et graphique --- */
+.barre-outils {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 18px; margin-bottom: 14px;
+}
+.bascule { display: inline-flex; border: 2px solid var(--encre); border-radius: 0; }
+.bascule .btn { border: 0; border-radius: 0; min-height: 40px; padding: .5rem .8rem; }
+.bascule .btn + .btn { border-left: 2px solid var(--encre); }
+.bascule .btn:hover { background: var(--gris); color: var(--encre); }
+.bascule .btn[aria-pressed="true"] { background: var(--encre); color: var(--blanc); }
+.bascule .btn[aria-pressed="true"]:hover { background: var(--encre); color: var(--blanc); }
+.compteur-points {
+  font-family: var(--police-mono); font-size: .64rem; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--doux);
+}
+.graphique { min-width: 0; }
+.graphique svg { display: block; width: 100%; height: auto; }
+.graphe__grille { stroke: var(--gris-2); stroke-width: 1; }
+.graphe__axe { stroke: var(--encre); stroke-width: 1.5; }
+.graphe__tick { fill: #333333; font-family: var(--police-mono); font-size: 11px; }
+.graphe__titre-axe { fill: var(--encre); font-family: var(--police-texte); font-size: 12px; font-weight: 600; }
+.graphe__point { fill: var(--encre); stroke: var(--blanc); stroke-width: 1.5; }
+.graphe__etiquette {
+  fill: var(--encre); font-family: var(--police-texte); font-size: 10px;
+  paint-order: stroke; stroke: var(--blanc); stroke-width: 3px; stroke-linejoin: round;
+}
+.graphe__courbe {
+  fill: none; stroke: var(--vermillon); stroke-width: 2.5;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.legende {
+  list-style: none; padding: 0; margin: 12px 0 0;
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  font-size: .8rem; line-height: 1.4; color: #333333;
+}
+.legende li { display: inline-flex; align-items: center; gap: 8px; }
+.legende__point { width: 9px; height: 9px; background: var(--encre); flex: none; }
+.legende__ligne { width: 24px; height: 0; border-top: 3px solid var(--vermillon); flex: none; }
+.legende__vide { color: var(--doux); }
+.infos { display: grid; gap: 8px; margin: 0; }
+.infos > div { display: grid; gap: 1px; }
+.infos dt {
+  font-family: var(--police-mono); font-size: .58rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--doux);
+}
+.infos dd { margin: 0; font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
+.liste-aide { margin-top: 8px; padding-left: 1.1em; display: grid; gap: 6px; font-size: .88rem; line-height: 1.45; }
+.liste-aide li::marker { color: var(--vermillon); }
+
+/* --- Formulaires --- */
+.groupe-choix {
+  margin: 0; padding: 14px 16px; border: 1px solid var(--trait);
+}
+.groupe-choix > legend, .legende-section {
+  padding-inline: .35rem;
+  font-family: var(--police-mono); font-size: .66rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--encre);
+}
+.choix-ligne {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: .92rem; line-height: 1.45; cursor: pointer;
+}
+.choix-ligne + .choix-ligne { margin-top: 8px; }
+.choix-ligne input {
+  width: 1.1rem; height: 1.1rem; margin: .18rem 0 0; flex: none; accent-color: var(--vermillon);
+}
+.champ { margin-top: 16px; }
+.champ > label, .champ-label {
+  display: block; margin-bottom: 4px;
+  font-weight: 600; line-height: 1.35;
+}
+.champ__ligne {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-top: 8px;
+}
+.champ__ligne input { flex: 1 1 190px; max-width: 360px; }
+input[type="text"], textarea {
+  display: block; width: 100%; padding: .62rem .7rem;
+  border: 2px solid var(--encre); border-radius: 0; background: var(--blanc);
+  color: var(--encre); font-size: 1rem; line-height: 1.4;
+  font-family: var(--police-mono);
+}
+textarea { font-family: var(--police-texte); resize: vertical; min-height: 5.5rem; }
+input[type="text"]:focus-visible, textarea:focus-visible { outline-offset: 2px; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--vermillon); }
+.aide, .note { font-size: .82rem; line-height: 1.5; color: var(--doux); }
+.champ .aide { margin-top: 3px; }
+.champ__ligne .btn { flex: 0 0 auto; }
+.choix-modeles {
+  margin: 0 0 clamp(18px, 2.5vw, 26px); padding: 14px 16px 16px;
+  border: 1px solid var(--trait);
+}
+.choix-modeles > p { margin: 4px 0 12px; }
+.modeles {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 8px; margin-top: 10px;
+}
+.modele {
+  display: flex; align-items: flex-start; gap: 9px;
+  min-width: 0; padding: 10px 11px; border: 1.5px solid var(--trait-fort);
+  background: var(--blanc); cursor: pointer;
+}
+.modele:hover { border-color: var(--encre); }
+.modele input {
+  width: 1.05rem; height: 1.05rem; margin: .15rem 0 0; flex: none; accent-color: var(--vermillon);
+}
+.modele__corps { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.modele__nom { font-weight: 600; line-height: 1.3; }
+.modele__formule {
+  font-family: var(--police-mono); font-size: .7rem; line-height: 1.4;
+  color: var(--doux); overflow-wrap: anywhere;
+}
+.modele--choisi, .modele:has(input:checked) { border-color: var(--vermillon); background: var(--vermillon-clair); }
+
+/* --- Messages, résultats, cohérence --- */
+.message {
+  padding: 10px 12px; border: 1px solid var(--trait-fort); border-left: 4px solid var(--encre);
+  background: var(--blanc); font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+.message strong { font-weight: 700; }
+.message--erreur { border-left-color: var(--vermillon); background: var(--vermillon-clair); }
+.message--avertissement { border-left-color: var(--vermillon); background: var(--vermillon-clair); }
+.resultat-ajustement > * + *, .resultat-prediction > * + * { margin-top: 10px; }
+.resultat__modele {
+  font-family: var(--police-mono); font-size: .64rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--doux);
+}
+.equation {
+  font-family: var(--police-mono); font-weight: 700; line-height: 1.55;
+  font-size: clamp(1.04rem, 1.5vw, 1.22rem); overflow-wrap: anywhere;
+}
+.coefficients { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+.coefficients > div { display: flex; align-items: baseline; gap: 5px; }
+.coefficients dt {
+  font-family: var(--police-mono); font-size: .76rem; color: var(--doux);
+}
+.coefficients dd { margin: 0; font-family: var(--police-mono); font-size: .84rem; font-weight: 600; }
+.r2 { font-size: 1rem; line-height: 1.5; }
+.r2 strong { font-family: var(--police-mono); font-size: 1.16rem; }
+.precision { border-top: 1px solid var(--trait); padding-top: 8px; }
+.precision > summary {
+  cursor: pointer; font-family: var(--police-mono); font-size: .66rem;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--doux);
+}
+.precision > * + * { margin-top: 8px; }
+.precision .coefficients dd { font-size: .78rem; }
+.rappel-equation {
+  font-family: var(--police-mono); font-weight: 700; font-size: .94rem; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rappel-r2 { font-size: .88rem; line-height: 1.45; }
+.resultat-prediction {
+  margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--encre);
+}
+.resultat-prediction .resultat__titre {
+  font-family: var(--police-mono); font-size: .64rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--doux);
+}
+.resultat__valeur { font-size: 1.03rem; line-height: 1.5; overflow-wrap: anywhere; }
+.resultat__valeur strong { font-family: var(--police-mono); font-size: 1.04rem; }
+.solutions { margin-top: 8px; display: grid; gap: 8px; padding-left: 1.35em; }
+.solutions li { line-height: 1.5; overflow-wrap: anywhere; }
+.solutions .pastille { margin-left: 2px; }
+.raison-statut { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.45; color: var(--doux); }
+.pastille {
+  display: inline-flex; align-items: center; padding: 1px 7px;
+  border: 1px solid var(--trait-fort); background: var(--blanc); color: var(--encre);
+  font-family: var(--police-mono); font-size: .6rem; font-weight: 700; line-height: 1.5;
+  letter-spacing: .03em; text-transform: uppercase; vertical-align: baseline;
+}
+.pastille--extrapolation { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+.pastille--hors-domaine { border-color: var(--vermillon); color: var(--vermillon); }
+.controles { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--trait); }
+.controle { padding: 15px 0; border-bottom: 1px solid var(--trait); }
+.controle:last-child { border-bottom: 0; padding-bottom: 0; }
+.controle__entete {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 12px; margin-bottom: 6px;
+}
+.controle h3 { font-size: 1.04rem; font-family: var(--police-texte); font-weight: 700; letter-spacing: 0; line-height: 1.35; margin: 0; }
+.controle p { font-size: .9rem; line-height: 1.5; color: #2f2f2f; overflow-wrap: anywhere; }
+.statut {
+  display: inline-flex; align-items: center; min-height: 1.6rem; padding: 2px 8px;
+  border: 1.5px solid var(--encre); background: var(--blanc); color: var(--encre);
+  font-family: var(--police-mono); font-size: .6rem; font-weight: 700; line-height: 1.25;
+  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+}
+.statut--coherent { background: var(--encre); color: var(--blanc); }
+.statut--a-verifier { border-style: dashed; }
+.statut--incoherent { background: var(--vermillon); border-color: var(--vermillon); color: var(--blanc); }
+.retenu-actuel { font-size: .88rem; line-height: 1.5; }
+.retenu-actuel p + p { margin-top: 6px; }
+.citation {
+  padding-left: 10px; border-left: 3px solid var(--vermillon);
+  font-style: italic; overflow-wrap: anywhere;
+}
+.badge {
+  display: inline-flex; align-items: center; margin-left: 5px; padding: 1px 5px;
+  border: 1px solid var(--trait-fort); background: var(--gris);
+  font-family: var(--police-mono); font-size: .54rem; font-weight: 700;
+  letter-spacing: .03em; text-transform: uppercase;
+}
+.comparaison { margin-top: 14px; }
+.comparaison .tableau { margin-top: 2px; }
+.statut-retenu { margin-top: 8px; font-size: .86rem; line-height: 1.45; color: var(--encre); overflow-wrap: anywhere; }
+.resultat__note { font-size: .82rem; line-height: 1.5; color: var(--doux); }
+.pt-valeur { font-family: var(--police-mono); font-weight: 600; }
+
+/* --- Pied de page --- */
+.pied { margin-top: clamp(36px, 5vw, 60px); border-top: 2px solid var(--encre); background: var(--gris); }
+.pied__interieur {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  padding-block: 22px 26px;
+}
+.pied p { max-width: 92ch; font-size: .78rem; line-height: 1.5; color: #333333; }
+.pied .btn { min-height: 36px; padding: .45rem .65rem; font-size: .6rem; }
+
+/* --- Adaptations --- */
+@media (max-width: 920px) {
+  .atelier { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .situations { grid-template-columns: minmax(0, 1fr); }
+  .modele { padding: 9px 10px; }
+  .reperes li { padding-right: 10px; }
+  .reperes li + li { padding-left: 10px; }
+  .etape-lien { padding: 10px 6px; min-height: 64px; }
+  .etape-lien__texte { font-size: .55rem; }
+  .navigation .btn { flex: 1 1 100%; }
+  .pied__interieur { align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .marque__nom { font-size: 1.3rem; }
+  .etape-lien__num { font-size: .6rem; }
+  .etape-lien__texte { font-size: .5rem; letter-spacing: .02em; }
+  .choix-modeles, .groupe-choix { padding: 12px; }
+  .situation { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="entete">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="conteneur entete__barre">
+    <div class="marque">
+      <span class="marque__nom">Terminale Bac Pro</span>
+      <span class="marque__sous">Mathématiques · Statistiques à deux variables</span>
+    </div>
+    <button class="btn btn--discret" id="btn-recommencer" type="button">Recommencer</button>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+  <noscript><div class="conteneur"><p class="message">Cette simulation a besoin de JavaScript pour afficher les situations et calculer les ajustements.</p></div></noscript>
+  <section class="hero" aria-labelledby="titre-principal">
+    <div class="conteneur">
+      <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span> Modéliser · Ajuster · Prévoir</p>
+      <h1 class="titre" id="titre-principal">Statistiques à <em>deux variables</em></h1>
+      <p class="chapeau">Choisis une situation, observe le nuage, ajuste un modèle, prévois et vérifie la cohérence. Huit situations et huit modèles, en cinq étapes.</p>
+      <nav class="deroule" aria-label="Étapes du parcours">
+        <ol class="deroule__liste">
+          <li class="deroule__item"><button type="button" class="etape-lien" data-etape="1" aria-current="step"><span class="sr-only">Étape 1 : </span><span class="etape-lien__num">01</span><span class="etape-lien__texte">Situation</span></button></li>
+          <li class="deroule__item"><button type="button" class="etape-lien" data-etape="2" disabled><span class="sr-only">Étape 2 : </span><span class="etape-lien__num">02</span><span class="etape-lien__texte">Nuage</span></button></li>
+          <li class="deroule__item"><button type="button" class="etape-lien" data-etape="3" disabled><span class="sr-only">Étape 3 : </span><span class="etape-lien__num">03</span><span class="etape-lien__texte">Modèle</span></button></li>
+          <li class="deroule__item"><button type="button" class="etape-lien" data-etape="4" disabled><span class="sr-only">Étape 4 : </span><span class="etape-lien__num">04</span><span class="etape-lien__texte">Prédiction</span></button></li>
+          <li class="deroule__item"><button type="button" class="etape-lien" data-etape="5" disabled><span class="sr-only">Étape 5 : </span><span class="etape-lien__num">05</span><span class="etape-lien__texte">R² et cohérence</span></button></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="etape" id="etape-1" aria-labelledby="titre-etape-1" data-section-etape="1">
+    <div class="conteneur">
+      <div class="etape__entete">
+        <p class="etape__numero">Étape 1 sur 5</p>
+        <h2 id="titre-etape-1" tabindex="-1">Choisir une situation</h2>
+        <p class="etape__intro">Chaque carte présente un contexte, les unités et toutes les données. Choisis une situation : tu pourras en changer plus tard. Aucun modèle n'est imposé.</p>
+      </div>
+      <ul class="situations" id="situations"></ul>
+    </div>
+  </section>
+
+  <section class="etape" id="etape-2" aria-labelledby="titre-etape-2" data-section-etape="2" hidden>
+    <div class="conteneur">
+      <div class="etape__entete">
+        <p class="etape__numero">Étape 2 sur 5</p>
+        <h2 id="titre-etape-2" tabindex="-1">Observer le nuage de points</h2>
+        <p class="etape__intro">Regarde d'abord la forme du nuage, sans transformer les données : les axes sont linéaires et l'échelle s'adapte automatiquement aux valeurs.</p>
+      </div>
+      <div class="atelier">
+        <div class="panneau">
+          <div class="barre-outils">
+            <div class="bascule" role="group" aria-label="Affichage des données">
+              <button type="button" class="btn" id="btn-vue-nuage" aria-pressed="true">Nuage de points</button>
+              <button type="button" class="btn" id="btn-vue-tableau" aria-pressed="false">Tableau des valeurs</button>
+            </div>
+            <span class="compteur-points" id="compteur-2"></span>
+          </div>
+          <div id="vue-nuage-2">
+            <div class="graphique" id="graphique-2"></div>
+            <ul class="legende" id="legende-2" aria-label="Légende du graphique"></ul>
+          </div>
+          <div id="vue-tableau-2" hidden>
+            <div id="tableau-valeurs-2"></div>
+          </div>
+        </div>
+        <div class="panneau panneau--gris">
+          <h3>Ce qu'il faut regarder</h3>
+          <div id="infos-situation-2"></div>
+          <p class="note" id="note-echelle-2"></p>
+          <ul class="liste-aide">
+            <li>Les points sont nommés M<sub>1</sub>, M<sub>2</sub>, … dans le même ordre que le tableau.</li>
+            <li>Un nuage qui monte de plus en plus vite, qui s'aplatit ou qui change de sens donne un indice sur le modèle à essayer.</li>
+            <li>Les axes sont linéaires : aucune transformation logarithmique n'est appliquée à cette étape.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="navigation">
+        <button type="button" class="btn" id="btn-et2-precedent">← Revenir aux situations</button>
+        <button type="button" class="btn btn--primaire" id="btn-et2-suivant">Continuer vers le modèle →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="etape" id="etape-3" aria-labelledby="titre-etape-3" data-section-etape="3" hidden>
+    <div class="conteneur">
+      <div class="etape__entete">
+        <p class="etape__numero">Étape 3 sur 5</p>
+        <h2 id="titre-etape-3" tabindex="-1">Ajuster un modèle</h2>
+        <p class="etape__intro">Sélectionne l'un des huit modèles. L'ajustement par moindres carrés est calculé immédiatement. En mode ajustement, les coefficients ne se règlent pas à la main.</p>
+      </div>
+      <fieldset class="choix-modeles">
+        <legend class="legende-section">Choisis un modèle</legend>
+        <p class="aide">L'équation, les coefficients, le R² et la courbe s'affichent dès que le modèle est calculable. Un modèle peut être non applicable à la situation.</p>
+        <div class="modeles" id="liste-modeles"></div>
+      </fieldset>
+      <div class="atelier">
+        <div class="panneau">
+          <h3>Nuage et modèle ajusté</h3>
+          <div class="graphique" id="graphique-3"></div>
+          <ul class="legende" id="legende-3" aria-label="Légende du graphique"></ul>
+        </div>
+        <div class="panneau panneau--gris">
+          <h3>Ajustement</h3>
+          <div class="resultat-ajustement" id="resultat-ajustement" role="status" aria-live="polite">
+            <p class="note">Aucun modèle sélectionné. Choisis un modèle pour lancer l'ajustement.</p>
+          </div>
+        </div>
+      </div>
+      <div class="navigation">
+        <button type="button" class="btn" id="btn-et3-precedent">← Revenir au nuage</button>
+        <button type="button" class="btn btn--primaire" id="btn-et3-suivant" disabled>Continuer vers la prédiction →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="etape" id="etape-4" aria-labelledby="titre-etape-4" data-section-etape="4" hidden>
+    <div class="conteneur">
+      <div class="etape__entete">
+        <p class="etape__numero">Étape 4 sur 5</p>
+        <h2 id="titre-etape-4" tabindex="-1">Prédire une image ou un antécédent</h2>
+        <p class="etape__intro">Utilise le modèle ajusté pour calculer une valeur. Une interpolation reste dans la plage des observations ; une extrapolation en sort.</p>
+      </div>
+      <div class="atelier">
+        <div class="panneau">
+          <h3>Calculer une valeur</h3>
+          <form id="form-prediction" novalidate>
+            <fieldset class="groupe-choix">
+              <legend>Type de calcul</legend>
+              <label class="choix-ligne"><input type="radio" name="mode-prediction" value="image" checked> Image : trouver y à partir de x</label>
+              <label class="choix-ligne"><input type="radio" name="mode-prediction" value="antecedent"> Antécédent : trouver x à partir de y</label>
+            </fieldset>
+            <div class="champ">
+              <label for="champ-prediction" id="etiquette-prediction">Valeur de x</label>
+              <p class="aide" id="aide-prediction"></p>
+              <div class="champ__ligne">
+                <input type="text" id="champ-prediction" name="valeur-prediction" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="30" aria-describedby="aide-prediction erreur-prediction">
+                <button type="submit" class="btn btn--primaire">Calculer</button>
+              </div>
+              <p class="message message--erreur" id="erreur-prediction" role="alert" hidden></p>
+            </div>
+          </form>
+          <div class="resultat-prediction" id="resultat-prediction" role="status" aria-live="polite" tabindex="-1">
+            <p class="note">Choisis un type de calcul, saisis une valeur puis clique sur « Calculer ».</p>
+          </div>
+        </div>
+        <div class="panneau panneau--gris">
+          <h3>Modèle ajusté</h3>
+          <div id="rappel-modele-4"></div>
+          <p class="note">Interpolation : x compris dans la plage des observations. Extrapolation : x hors de cette plage.</p>
+        </div>
+      </div>
+      <div class="navigation">
+        <button type="button" class="btn" id="btn-et4-precedent">← Revenir au modèle</button>
+        <button type="button" class="btn btn--primaire" id="btn-et4-suivant">Continuer vers R² et cohérence →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="etape" id="etape-5" aria-labelledby="titre-etape-5" data-section-etape="5" hidden>
+    <div class="conteneur">
+      <div class="etape__entete">
+        <p class="etape__numero">Étape 5 sur 5</p>
+        <h2 id="titre-etape-5" tabindex="-1">Lire R² et contrôler la cohérence</h2>
+        <p class="etape__intro">Le R² est calculé sur les y d'origine. Il ne suffit pas : vérifie aussi les signes, le sens de variation, le domaine et les extrapolations avant de justifier ton choix.</p>
+      </div>
+      <div class="atelier">
+        <div class="panneau">
+          <h3>Cohérence du modèle</h3>
+          <p class="aide">Quatre contrôles pour t'aider à justifier. Aucun verdict automatique n'est prononcé : c'est toi qui décides.</p>
+          <ul class="controles" id="controles-coherence"></ul>
+        </div>
+        <div class="panneau panneau--gris">
+          <h3>Retenir ce modèle</h3>
+          <div id="rappel-modele-5"></div>
+          <div class="champ">
+            <label for="justification">Justification courte</label>
+            <p class="aide" id="aide-justification">Explique en une phrase pourquoi ce modèle est cohérent avec la situation, en citant un signe, une variation, un domaine ou le R².</p>
+            <textarea id="justification" rows="3" maxlength="400" aria-describedby="aide-justification erreur-justification"></textarea>
+            <p class="message message--erreur" id="erreur-justification" role="alert" hidden></p>
+            <div class="champ__ligne">
+              <button type="button" class="btn btn--primaire" id="btn-retenir">Retenir ce modèle</button>
+            </div>
+            <p class="statut-retenu" id="statut-retenu" role="status" aria-live="polite"></p>
+            <div class="retenu-actuel" id="retenu-actuel"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panneau">
+        <h3>Comparer les R² des 8 modèles</h3>
+        <p class="aide">Comparaison facultative. Les R² sont recalculés sur les y d'origine pour cette situation ; un R² plus élevé ne garantit pas un modèle cohérent. À qualité proche, préfère le modèle le plus simple qui respecte le contexte.</p>
+        <button type="button" class="btn" id="btn-comparer" aria-expanded="false" aria-controls="comparaison-contenu">Comparer les 8 modèles</button>
+        <div class="comparaison" id="comparaison-contenu" hidden></div>
+      </div>
+      <div class="navigation">
+        <button type="button" class="btn" id="btn-et5-precedent">← Revenir à la prédiction</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="pied">
+  <div class="conteneur pied__interieur">
+    <p>Simulation de mathématiques · Terminale Bac Pro — Statistiques à deux variables. Les ajustements sont calculés par moindres carrés et le R² est toujours calculé sur les y observés. Les modèles retenus restent dans ce navigateur : aucune donnée n'est envoyée.</p>
+    <button type="button" class="btn btn--discret" id="btn-effacer-retenus">Effacer les modèles retenus</button>
+    <p class="note" id="statut-effacement" role="status" aria-live="polite"></p>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================================
+     Données et modèles
+     ========================================================================= */
+
+  const SITUATIONS = [
+    {
+      id: 'S1', nom: 'Éoliennes', contexte: 'Puissance d’une petite éolienne',
+      x: { variable: 'v', grandeur: 'Vitesse du vent', unite: 'm/s' },
+      y: { variable: 'P', grandeur: 'Puissance', unite: 'kW' },
+      points: [[5, 14.6], [6, 26.4], [7, 40.1], [8, 62.8], [9, 86.0], [10, 122.5], [11, 157.2]],
+      xZeroPossible: true,
+      ancre: { x: 0, y: 0, condition: 'P(0) = 0', phrase: 'la puissance doit être nulle à vitesse nulle' }
+    },
+    {
+      id: 'S2', nom: 'Freinage', contexte: 'Distance de freinage d’un véhicule',
+      x: { variable: 'v', grandeur: 'Vitesse', unite: 'km/h' },
+      y: { variable: 'd', grandeur: 'Distance de freinage', unite: 'm' },
+      points: [[40, 10.1], [50, 14.7], [60, 22.3], [70, 28.6], [80, 39.2], [90, 48.1], [100, 61.0]],
+      xZeroPossible: true,
+      ancre: { x: 0, y: 0, condition: 'd(0) = 0', phrase: 'la distance de freinage doit être nulle à vitesse nulle' }
+    },
+    {
+      id: 'S3', nom: 'Location', contexte: 'Location d’un groupe électrogène',
+      x: { variable: 'j', grandeur: 'Durée', unite: 'jours' },
+      y: { variable: 'C', grandeur: 'Coût', unite: '€' },
+      points: [[2, 148], [3, 187], [4, 218], [5, 258], [6, 288], [7, 328], [8, 357]],
+      xZeroPossible: true
+    },
+    {
+      id: 'S4', nom: 'Consommation', contexte: 'Consommation d’un véhicule de flotte',
+      x: { variable: 'v', grandeur: 'Vitesse', unite: 'km/h' },
+      y: { variable: 'C', grandeur: 'Consommation', unite: 'L/100 km' },
+      points: [[40, 6.3], [50, 5.6], [60, 5.7], [70, 5.6], [80, 6.4], [90, 6.8], [100, 8.2], [110, 9.2], [120, 11.2], [130, 12.8]],
+      xZeroPossible: true
+    },
+    {
+      id: 'S5', nom: 'Cuve', contexte: 'Volume d’une cuve (volume mort ≈ 1 m³)',
+      x: { variable: 'h', grandeur: 'Hauteur', unite: 'dm' },
+      y: { variable: 'V', grandeur: 'Volume', unite: 'm³' },
+      points: [[0, 1.1], [1, 3.2], [2, 5.0], [3, 6.9], [4, 8.4], [5, 9.6], [6, 11.5], [7, 13.0], [8, 15.1], [9, 17.7], [10, 21.2]],
+      xZeroPossible: true
+    },
+    {
+      id: 'S6', nom: 'Refroidissement', contexte: 'Refroidissement d’un composant',
+      x: { variable: 't', grandeur: 'Temps', unite: 'min' },
+      y: { variable: 'T', grandeur: 'Température', unite: '°C' },
+      points: [[0, 75.4], [2, 63.0], [4, 54.3], [6, 46.4], [8, 41.0], [10, 36.9], [12, 32.8], [15, 29.4]],
+      xZeroPossible: true
+    },
+    {
+      id: 'S7', nom: 'Niveau sonore', contexte: 'Niveau sonore d’un groupe électrogène',
+      x: { variable: 'P', grandeur: 'Puissance acoustique', unite: 'W' },
+      y: { variable: 'L', grandeur: 'Niveau sonore', unite: 'dB' },
+      points: [[0.001, 90.3], [0.005, 96.6], [0.02, 103.0], [0.1, 109.8], [0.5, 117.2], [2, 122.8], [10, 130.2], [50, 137.1]],
+      xZeroPossible: false
+    },
+    {
+      id: 'S8', nom: 'Culture bactérienne', contexte: 'Culture bactérienne (contrôle qualité)',
+      x: { variable: 't', grandeur: 'Temps', unite: 'h' },
+      y: { variable: 'N', grandeur: 'Population', unite: 'millions' },
+      points: [[0, 1.02], [1, 1.97], [2, 4.05], [3, 7.92], [4, 16.1], [5, 31.8], [6, 64.4]],
+      xZeroPossible: true
+    }
+  ];
+
+  const MODELES = [
+    { id: 'affine', nom: 'Affine', formule: 'y = a·x + b' },
+    { id: 'carre', nom: 'Carré', formule: 'y = a·x²' },
+    { id: 'cubique', nom: 'Cubique', formule: 'y = a·x³' },
+    { id: 'poly2', nom: 'Polynôme de degré 2', formule: 'y = a·x² + b·x + c' },
+    { id: 'poly3', nom: 'Polynôme de degré 3', formule: 'y = a·x³ + b·x² + c·x + d' },
+    { id: 'exp', nom: 'Exponentielle', formule: 'y = a·exp(b·x) + c' },
+    { id: 'log', nom: 'Logarithme décimal', formule: 'y = a·log10(x) + b' },
+    { id: 'ax', nom: 'Puissance a^x', formule: 'y = a^x' }
+  ];
+
+  const MODELE_PAR_ID = Object.fromEntries(MODELES.map(function (m) { return [m.id, m]; }));
+  const SITUATION_PAR_ID = Object.fromEntries(SITUATIONS.map(function (s) { return [s.id, s]; }));
+  const CLE_RETENUS = 'simhtml.stats2var.retenus.v1';
+
+  const ORDRE_COEFFICIENTS = {
+    affine: ['a', 'b'], carre: ['a'], cubique: ['a'],
+    poly2: ['a', 'b', 'c'], poly3: ['a', 'b', 'c', 'd'],
+    exp: ['a', 'b', 'c'], log: ['a', 'b'], ax: ['a']
+  };
+
+  const SUPERSCRIPT = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '−': '⁻', '-': '⁻' };
+  const NF_LIBRE = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 6, useGrouping: false });
+  const NF_2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+  const NF_4 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 4, maximumFractionDigits: 4, useGrouping: false });
+  const NF_PCT = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+
+  /* =========================================================================
+     Utilitaires d'affichage et de lecture
+     ========================================================================= */
+
+  function tiret(texte) { return String(texte).replace(/-/g, '−'); }
+  function fmtData(v) { return Number.isFinite(v) ? tiret(NF_LIBRE.format(v)) : '—'; }
+  function fmtPred(v) { return Number.isFinite(v) ? tiret(NF_2.format(v)) : '—'; }
+  function fmtR2(v) { return Number.isFinite(v) ? tiret(NF_4.format(v)) : '—'; }
+  function fmtPct(v) { return Number.isFinite(v) ? tiret(NF_PCT.format(v * 100)) : '—'; }
+  function fmtR2Complet(v) { return fmtR2(v) + ' (' + fmtPct(v) + ' %)'; }
+  function exposant(n) { return String(n).split('').map(function (c) { return SUPERSCRIPT[c] || c; }).join(''); }
+
+  function fmtCoeff(v, sig) {
+    sig = sig || 4;
+    if (!Number.isFinite(v)) return '—';
+    if (v === 0) return '0';
+    const negatif = v < 0;
+    const av = Math.abs(v);
+    let texte = av.toPrecision(sig);
+    let exp = null;
+    if (texte.indexOf('e') !== -1) {
+      const morceaux = texte.split('e');
+      texte = morceaux[0];
+      exp = Number(morceaux[1]);
+    } else if (av >= 1e6 || av < 1e-4) {
+      exp = Math.floor(Math.log10(av));
+      texte = (av / Math.pow(10, exp)).toPrecision(sig);
+      if (Math.abs(Number(texte)) >= 10) {
+        exp += 1;
+        texte = (av / Math.pow(10, exp)).toPrecision(sig);
+      }
+    }
+    texte = texte.replace('.', ',');
+    let sortie = texte;
+    if (exp !== null) sortie += ' × 10' + exposant(exp);
+    return (negatif ? '−' : '') + sortie;
+  }
+
+  function fmtCoeffAbs(v, sig) { return fmtCoeff(Math.abs(v), sig); }
+
+  function arrondirGrille(v) { return Math.abs(v) < 1e-12 ? 0 : v; }
+
+  function echapper(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function $(selecteur, racine) { return (racine || document).querySelector(selecteur); }
+  function $$(selecteur, racine) { return Array.prototype.slice.call((racine || document).querySelectorAll(selecteur)); }
+
+  function lireValeurNumerique(champ) {
+    let brut = String(champ.value || '').trim().replace(/\u2212/g, '-').replace(/[\u00A0\u202F]/g, '');
+    if (brut === '') return { ok: false, message: 'Saisis une valeur numérique.' };
+    brut = brut.replace(/\s+/g, '');
+    if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(brut)) {
+      return { ok: false, message: 'Saisie invalide : entre un nombre, avec une virgule ou un point décimal (exemple : 8,5).' };
+    }
+    const valeur = Number(brut.replace(',', '.'));
+    if (!Number.isFinite(valeur)) return { ok: false, message: 'Ce nombre est trop grand pour être calculé.' };
+    return { ok: true, valeur: valeur };
+  }
+
+  /* =========================================================================
+     Outils mathématiques
+     ========================================================================= */
+
+  function moyenne(liste) {
+    let s = 0;
+    for (let i = 0; i < liste.length; i++) s += liste[i];
+    return s / liste.length;
+  }
+
+  function compterValeursDistinctes(liste) {
+    const vues = new Set();
+    for (let i = 0; i < liste.length; i++) vues.add(String(liste[i]));
+    return vues.size;
+  }
+
+  function resoudreGauss(A, b) {
+    const n = b.length;
+    for (let i = 0; i < n; i++) {
+      let pivot = i;
+      for (let r = i + 1; r < n; r++) {
+        if (Math.abs(A[r][i]) > Math.abs(A[pivot][i])) pivot = r;
+      }
+      if (!Number.isFinite(A[pivot][i]) || Math.abs(A[pivot][i]) < 1e-18) return null;
+      if (pivot !== i) {
+        const tempA = A[i]; A[i] = A[pivot]; A[pivot] = tempA;
+        const tempB = b[i]; b[i] = b[pivot]; b[pivot] = tempB;
+      }
+      for (let r = i + 1; r < n; r++) {
+        const facteur = A[r][i] / A[i][i];
+        if (!Number.isFinite(facteur)) return null;
+        A[r][i] = 0;
+        for (let c = i + 1; c < n; c++) A[r][c] -= facteur * A[i][c];
+        b[r] -= facteur * b[i];
+      }
+    }
+    const x = new Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) {
+      let s = b[i];
+      for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c];
+      x[i] = s / A[i][i];
+      if (!Number.isFinite(x[i])) return null;
+    }
+    return x;
+  }
+
+  function olsSimple(xs, ys) {
+    const n = xs.length;
+    const mx = moyenne(xs), my = moyenne(ys);
+    let num = 0, den = 0;
+    for (let i = 0; i < n; i++) {
+      const dx = xs[i] - mx;
+      num += dx * (ys[i] - my);
+      den += dx * dx;
+    }
+    if (!(den > 0) || !Number.isFinite(den)) return null;
+    const a = num / den;
+    const b = my - a * mx;
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+    return { a: a, b: b };
+  }
+
+  function olsPolynome(xs, ys, degre) {
+    const n = degre + 1;
+    const A = Array.from({ length: n }, function () { return new Array(n).fill(0); });
+    const b = new Array(n).fill(0);
+    for (let i = 0; i < xs.length; i++) {
+      const x = xs[i];
+      const puissances = [1];
+      for (let p = 1; p <= 2 * degre; p++) puissances.push(puissances[p - 1] * x);
+      for (let r = 0; r < n; r++) {
+        b[r] += puissances[r] * ys[i];
+        for (let c = 0; c < n; c++) A[r][c] += puissances[r + c];
+      }
+    }
+    return resoudreGauss(A, b);
+  }
+
+  function qualite(xs, ys, evaluerFn) {
+    const my = moyenne(ys);
+    let sst = 0;
+    for (let i = 0; i < ys.length; i++) sst += (ys[i] - my) * (ys[i] - my);
+    if (!(sst > 0) || !Number.isFinite(sst)) return null;
+    let sse = 0;
+    for (let i = 0; i < xs.length; i++) {
+      const yh = evaluerFn(xs[i]);
+      if (!Number.isFinite(yh)) return null;
+      sse += (ys[i] - yh) * (ys[i] - yh);
+    }
+    if (!Number.isFinite(sse)) return null;
+    const r2 = 1 - sse / sst;
+    if (!Number.isFinite(r2)) return null;
+    return { r2: r2, sse: sse, sst: sst };
+  }
+
+  function evaluer(modeleId, c, x) {
+    switch (modeleId) {
+      case 'affine': return c.a * x + c.b;
+      case 'carre': return c.a * x * x;
+      case 'cubique': return c.a * x * x * x;
+      case 'poly2': return (c.a * x + c.b) * x + c.c;
+      case 'poly3': return ((c.a * x + c.b) * x + c.c) * x + c.d;
+      case 'exp': return c.a * Math.exp(c.b * x) + c.c;
+      case 'log': return c.a * Math.log10(x) + c.b;
+      case 'ax': return Math.pow(c.a, x);
+      default: return NaN;
+    }
+  }
+
+  function derivee(modeleId, c, x) {
+    switch (modeleId) {
+      case 'affine': return c.a;
+      case 'carre': return 2 * c.a * x;
+      case 'cubique': return 3 * c.a * x * x;
+      case 'poly2': return 2 * c.a * x + c.b;
+      case 'poly3': return (3 * c.a * x + 2 * c.b) * x + c.c;
+      case 'exp': return c.a * c.b * Math.exp(c.b * x);
+      case 'log': return c.a / (x * Math.LN10);
+      case 'ax': return Math.log(c.a) * Math.pow(c.a, x);
+      default: return NaN;
+    }
+  }
+
+  function inapplicable(raison) {
+    return { ok: false, raison: 'Modèle non applicable : ' + raison };
+  }
+
+  function equationModele(modeleId, coeffs, situation) {
+    const xv = situation.x.variable, yv = situation.y.variable;
+    const signePremier = function (c) { return c < 0 ? '−' : ''; };
+    const suite = function (c) { return c < 0 ? ' − ' : ' + '; };
+
+    if (modeleId === 'affine') {
+      let t = signePremier(coeffs.a) + fmtCoeffAbs(coeffs.a) + '·' + xv;
+      t += suite(coeffs.b) + fmtCoeffAbs(coeffs.b);
+      return yv + ' ≈ ' + t;
+    }
+    if (modeleId === 'carre') return yv + ' ≈ ' + signePremier(coeffs.a) + fmtCoeffAbs(coeffs.a) + '·' + xv + '²';
+    if (modeleId === 'cubique') return yv + ' ≈ ' + signePremier(coeffs.a) + fmtCoeffAbs(coeffs.a) + '·' + xv + '³';
+
+    if (modeleId === 'poly2' || modeleId === 'poly3') {
+      const termes = modeleId === 'poly2'
+        ? [[coeffs.a, 2], [coeffs.b, 1], [coeffs.c, 0]]
+        : [[coeffs.a, 3], [coeffs.b, 2], [coeffs.c, 1], [coeffs.d, 0]];
+      let t = '';
+      for (let i = 0; i < termes.length; i++) {
+        const coef = termes[i][0], deg = termes[i][1];
+        if (coef === 0) continue;
+        let corps;
+        if (deg === 0) corps = fmtCoeffAbs(coef);
+        else if (deg === 1) corps = fmtCoeffAbs(coef) + '·' + xv;
+        else corps = fmtCoeffAbs(coef) + '·' + xv + SUPERSCRIPT[String(deg)];
+        if (t === '') t = signePremier(coef) + corps;
+        else t += suite(coef) + corps;
+      }
+      if (t === '') t = '0';
+      return yv + ' ≈ ' + t;
+    }
+
+    if (modeleId === 'exp') {
+      let t = signePremier(coeffs.a) + fmtCoeffAbs(coeffs.a) + '·exp(' + fmtCoeff(coeffs.b) + '·' + xv + ')';
+      t += suite(coeffs.c) + fmtCoeffAbs(coeffs.c);
+      return yv + ' ≈ ' + t;
+    }
+
+    if (modeleId === 'log') {
+      let t = signePremier(coeffs.a) + fmtCoeffAbs(coeffs.a) + '·log10(' + xv + ')';
+      t += suite(coeffs.b) + fmtCoeffAbs(coeffs.b);
+      return yv + ' ≈ ' + t;
+    }
+
+    if (modeleId === 'ax') {
+      let base = fmtCoeff(coeffs.a);
+      if (base.charAt(0) === '−') base = '(' + base + ')';
+      return yv + ' ≈ ' + base + '^' + xv;
+    }
+    return '';
+  }
+
+  function listeCoefficients(modeleId, coeffs, sig) {
+    return ORDRE_COEFFICIENTS[modeleId].map(function (nom) {
+      return { nom: nom, texte: fmtCoeff(coeffs[nom], sig || 4) };
+    });
+  }
+
+  /* --- Exponential fit : balayage de b puis raffinement --- */
+
+  function ajustementExponentielPourB(xs, ys, xbar, ybar, sst, b) {
+    if (!Number.isFinite(b) || Math.abs(b) < 1e-8) return null;
+    const n = xs.length;
+    const p = new Array(n);
+    let maxP = 0;
+    for (let i = 0; i < n; i++) {
+      const v = Math.exp(b * (xs[i] - xbar));
+      if (!Number.isFinite(v) || v <= 0) return null;
+      p[i] = v;
+      if (v > maxP) maxP = v;
+    }
+    if (!(maxP > 0) || !Number.isFinite(maxP)) return null;
+    let qbar = 0;
+    for (let i = 0; i < n; i++) qbar += p[i] / maxP;
+    qbar /= n;
+    let cov = 0, varQ = 0;
+    for (let i = 0; i < n; i++) {
+      const q = p[i] / maxP;
+      const dq = q - qbar;
+      cov += dq * (ys[i] - ybar);
+      varQ += dq * dq;
+    }
+    if (!(varQ > 1e-24) || !Number.isFinite(varQ)) return null;
+    const Aq = cov / varQ;
+    const c = ybar - Aq * qbar;
+    if (!Number.isFinite(Aq) || !Number.isFinite(c)) return null;
+    const logExposant = -Math.log(maxP) - b * xbar;
+    if (!Number.isFinite(logExposant) || logExposant > 700 || logExposant < -700) return null;
+    const a = Aq * Math.exp(logExposant);
+    if (!Number.isFinite(a) || a === 0) return null;
+    let sse = 0;
+    for (let i = 0; i < n; i++) {
+      const yh = Aq * (p[i] / maxP) + c;
+      if (!Number.isFinite(yh)) return null;
+      sse += (ys[i] - yh) * (ys[i] - yh);
+    }
+    if (!Number.isFinite(sse)) return null;
+    const r2 = 1 - sse / sst;
+    if (!Number.isFinite(r2)) return null;
+    return { a: a, b: b, c: c, r2: r2 };
+  }
+
+  function ajusterExponentielle(xs, ys) {
+    const n = xs.length;
+    if (n < 3) return null;
+    const xbar = moyenne(xs), ybar = moyenne(ys);
+    let sst = 0;
+    for (let i = 0; i < n; i++) sst += (ys[i] - ybar) * (ys[i] - ybar);
+    if (!(sst > 0)) return null;
+
+    let meilleur = null;
+    const bmin = -5, bmax = 5, nbPas = 1000;
+    for (let i = 0; i <= nbPas; i++) {
+      const b = bmin + (bmax - bmin) * i / nbPas;
+      const r = ajustementExponentielPourB(xs, ys, xbar, ybar, sst, b);
+      if (r && (!meilleur || r.r2 > meilleur.r2)) meilleur = r;
+    }
+    if (!meilleur) return null;
+
+    let span = (bmax - bmin) / nbPas / 2;
+    for (let niveau = 0; niveau < 5; niveau++) {
+      const b0 = meilleur.b;
+      for (let k = -10; k <= 10; k++) {
+        const b = b0 + span * k / 10;
+        const r = ajustementExponentielPourB(xs, ys, xbar, ybar, sst, b);
+        if (r && r.r2 > meilleur.r2) meilleur = r;
+      }
+      span /= 10;
+    }
+    return meilleur;
+  }
+
+  /* =========================================================================
+     Ajustements par modèle
+     ========================================================================= */
+
+  function ajusterModele(situation, modeleId) {
+    try {
+      const xs = situation.points.map(function (p) { return p[0]; });
+      const ys = situation.points.map(function (p) { return p[1]; });
+      const n = xs.length;
+
+      if (modeleId === 'log') {
+        const mauvais = xs.filter(function (x) { return !(x > 0); });
+        if (mauvais.length > 0) {
+          const detail = mauvais.length === 1
+            ? 'la valeur x = ' + fmtData(mauvais[0])
+            : 'des valeurs x ≤ 0';
+          return inapplicable('le logarithme décimal n’est défini que pour x > 0 ; la situation ' + situation.id + ' contient ' + detail + '.');
+        }
+      }
+      if (modeleId === 'ax' && ys.some(function (y) { return !(y > 0); })) {
+        return inapplicable('la fonction a^x n’est définie que pour des valeurs y strictement positives ; la situation ' + situation.id + ' contient y ≤ 0.');
+      }
+
+      const besoins = { affine: 2, carre: 2, cubique: 2, poly2: 3, poly3: 4, exp: 3, log: 2, ax: 2 };
+      const nbDistincts = compterValeursDistinctes(xs);
+      if (nbDistincts < besoins[modeleId]) {
+        return inapplicable('il faut au moins ' + besoins[modeleId] + ' valeurs distinctes de x pour ce modèle ; la situation n’en contient que ' + nbDistincts + '.');
+      }
+
+      let coeffs = null;
+      let q = null;
+
+      if (modeleId === 'affine') {
+        coeffs = olsSimple(xs, ys);
+        if (!coeffs) return inapplicable('l’ajustement affine est impossible.');
+        if (Math.abs(coeffs.a) < 1e-15) return inapplicable('le coefficient directeur a est nul : la droite est horizontale et ne peut pas être inversée.');
+        q = qualite(xs, ys, function (x) { return evaluer('affine', coeffs, x); });
+      } else if (modeleId === 'carre') {
+        let den = 0, num = 0;
+        for (let i = 0; i < n; i++) {
+          const x2 = xs[i] * xs[i];
+          den += x2 * x2;
+          num += x2 * ys[i];
+        }
+        if (!(den > 0)) return inapplicable('tous les x sont nuls : a = Σx²y / Σx⁴ est indéfini.');
+        const a = num / den;
+        if (!Number.isFinite(a) || Math.abs(a) < 1e-15) return inapplicable('le coefficient a est nul : le modèle y = a·x² est constant.');
+        coeffs = { a: a };
+        q = qualite(xs, ys, function (x) { return evaluer('carre', coeffs, x); });
+      } else if (modeleId === 'cubique') {
+        let den = 0, num = 0;
+        for (let i = 0; i < n; i++) {
+          const x3 = xs[i] * xs[i] * xs[i];
+          den += x3 * x3;
+          num += x3 * ys[i];
+        }
+        if (!(den > 0)) return inapplicable('tous les x sont nuls : a = Σx³y / Σx⁶ est indéfini.');
+        const a = num / den;
+        if (!Number.isFinite(a) || Math.abs(a) < 1e-15) return inapplicable('le coefficient a est nul : le modèle y = a·x³ est constant.');
+        coeffs = { a: a };
+        q = qualite(xs, ys, function (x) { return evaluer('cubique', coeffs, x); });
+      } else if (modeleId === 'poly2' || modeleId === 'poly3') {
+        const degre = modeleId === 'poly2' ? 2 : 3;
+        const cVect = olsPolynome(xs, ys, degre);
+        if (!cVect) return inapplicable('le système des équations normales n’a pas de solution (valeurs de x trop peu distinctes ou mal conditionnées).');
+        if (!Number.isFinite(cVect[degre]) || Math.abs(cVect[degre]) < 1e-15) {
+          return inapplicable('le coefficient a est nul : le polynôme n’est pas de degré ' + degre + '.');
+        }
+        coeffs = modeleId === 'poly2'
+          ? { a: cVect[2], b: cVect[1], c: cVect[0] }
+          : { a: cVect[3], b: cVect[2], c: cVect[1], d: cVect[0] };
+        q = qualite(xs, ys, function (x) { return evaluer(modeleId, coeffs, x); });
+      } else if (modeleId === 'log') {
+        const lx = xs.map(function (x) { return Math.log10(x); });
+        if (compterValeursDistinctes(lx) < 2) return inapplicable('les valeurs de log10(x) sont toutes égales : l’ajustement logarithmique est impossible.');
+        const fit = olsSimple(lx, ys);
+        if (!fit) return inapplicable('l’ajustement y = a·log10(x) + b est impossible.');
+        if (Math.abs(fit.a) < 1e-15) return inapplicable('le coefficient a est nul : le modèle logarithmique est constant.');
+        coeffs = { a: fit.a, b: fit.b };
+        q = qualite(xs, ys, function (x) { return evaluer('log', coeffs, x); });
+      } else if (modeleId === 'ax') {
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) {
+          num += xs[i] * Math.log(ys[i]);
+          den += xs[i] * xs[i];
+        }
+        if (!(den > 0)) return inapplicable('tous les x sont nuls : la base a de a^x n’est pas identifiable.');
+        const logBase = num / den;
+        if (!Number.isFinite(logBase)) return inapplicable('le calcul de la base a de a^x n’aboutit pas.');
+        if (Math.abs(logBase) < 1e-15) return inapplicable('la base a vaut 1 : la fonction a^x est constante.');
+        const base = Math.exp(logBase);
+        if (!Number.isFinite(base) || base <= 0) return inapplicable('la base a calculée n’est pas strictement positive.');
+        coeffs = { a: base };
+        q = qualite(xs, ys, function (x) { return evaluer('ax', coeffs, x); });
+      } else if (modeleId === 'exp') {
+        const fit = ajusterExponentielle(xs, ys);
+        if (!fit) return inapplicable('aucun ajustement de la forme a·exp(b·x) + c avec a ≠ 0 et b ≠ 0 n’a été trouvé.');
+        if (Math.abs(fit.b) < 1e-6) return inapplicable('le coefficient b du modèle exponentiel est proche de 0 : le modèle dégénère en droite affine.');
+        if (Math.abs(fit.a) < 1e-12 * Math.max(1, Math.abs(fit.c))) return inapplicable('le coefficient a du modèle exponentiel est nul : le modèle est constant.');
+        coeffs = { a: fit.a, b: fit.b, c: fit.c };
+        q = qualite(xs, ys, function (x) { return evaluer('exp', coeffs, x); });
+      }
+
+      if (!coeffs || !q) return inapplicable('le calcul de l’ajustement n’a pas abouti pour cette situation.');
+      return {
+        ok: true, modele: modeleId, situation: situation.id, n: n,
+        coeffs: coeffs, r2: q.r2, sse: q.sse, sst: q.sst
+      };
+    } catch (e) {
+      return inapplicable('le calcul n’a pas abouti pour ce modèle.');
+    }
+  }
+
+
+  /* =========================================================================
+     Résolution numérique de polynômes et antécédents
+     ========================================================================= */
+
+  function evalPoly(coeffs, x) {
+    let s = 0;
+    for (let i = coeffs.length - 1; i >= 0; i--) s = s * x + coeffs[i];
+    return s;
+  }
+
+  function dedupRoots(racines) {
+    const propres = racines.filter(function (x) { return Number.isFinite(x); }).sort(function (a, b) { return a - b; });
+    const sortie = [];
+    for (let i = 0; i < propres.length; i++) {
+      if (!sortie.length || Math.abs(propres[i] - sortie[sortie.length - 1]) > 1e-7 * Math.max(1, Math.abs(propres[i]))) {
+        sortie.push(propres[i]);
+      }
+    }
+    return sortie;
+  }
+
+  function bissection(p, a, b, fa, fb) {
+    for (let i = 0; i < 90; i++) {
+      const m = (a + b) / 2;
+      const fm = evalPoly(p, m);
+      if (fm === 0 || Math.abs(b - a) < 1e-13 * (1 + Math.abs(m))) return m;
+      if (fa * fm < 0) { b = m; fb = fm; }
+      else { a = m; fa = fm; }
+    }
+    return (a + b) / 2;
+  }
+
+  function racinesReelles(coeffs) {
+    let p = coeffs.slice();
+    let maxAbs = 0;
+    for (let i = 0; i < p.length; i++) maxAbs = Math.max(maxAbs, Math.abs(p[i]));
+    if (!Number.isFinite(maxAbs) || maxAbs === 0) return [];
+    p = p.map(function (v) { return v / maxAbs; });
+    while (p.length > 1 && Math.abs(p[p.length - 1]) < 1e-14) p.pop();
+    const n = p.length - 1;
+    if (n < 1) return [];
+    if (n === 1) {
+      const x = -p[0] / p[1];
+      return Number.isFinite(x) ? [padZero(x)] : [];
+    }
+    if (n === 2) {
+      const c = p[0], b = p[1], a = p[2];
+      const D = b * b - 4 * a * c;
+      const echelle = Math.max(Math.abs(b * b), Math.abs(4 * a * c), 1e-300);
+      const eps = 1e-12 * echelle;
+      if (D < -eps) return [];
+      if (Math.abs(D) <= eps) return [padZero(-b / (2 * a))];
+      const sq = Math.sqrt(Math.max(0, D));
+      const q = -0.5 * (b + (b >= 0 ? sq : -sq));
+      let r1, r2;
+      if (q !== 0) {
+        r1 = q / a;
+        r2 = c / q;
+      } else {
+        r1 = (-b - sq) / (2 * a);
+        r2 = (-b + sq) / (2 * a);
+      }
+      return dedupRoots([r1, r2]);
+    }
+
+    const deriveePoly = p.slice(1).map(function (v, i) { return v * (i + 1); });
+    const critiques = racinesReelles(deriveePoly);
+    const lead = p[n];
+    let R = 0;
+    for (let i = 0; i < n; i++) R = Math.max(R, Math.abs(p[i] / lead));
+    R = R + 1;
+    if (!Number.isFinite(R)) return [];
+    const points = [-R];
+    for (let i = 0; i < critiques.length; i++) {
+      if (Number.isFinite(critiques[i]) && critiques[i] > -R && critiques[i] < R) points.push(critiques[i]);
+    }
+    points.push(R);
+    points.sort(function (u, v) { return u - v; });
+    const pointsU = [];
+    for (let i = 0; i < points.length; i++) {
+      const x = points[i];
+      if (!pointsU.length || Math.abs(x - pointsU[pointsU.length - 1]) > 1e-12 * Math.max(1, Math.abs(x))) pointsU.push(x);
+    }
+    const racines = [];
+    const fMin = evalPoly(p, -R), fMax = evalPoly(p, R);
+    const reference = Math.max(1, Math.abs(fMin), Math.abs(fMax));
+    const tolZero = 1e-9 * reference;
+    for (let i = 0; i < pointsU.length - 1; i++) {
+      const a = pointsU[i], b = pointsU[i + 1];
+      const fa = evalPoly(p, a), fb = evalPoly(p, b);
+      if (!Number.isFinite(fa) || !Number.isFinite(fb)) continue;
+      // Un point critique où f est numériquement nulle est une racine multiple :
+      // on l'ajoute plus bas, sans lancer de dichotomie sur un pseudo-changement de signe.
+      const aNul = Math.abs(fa) <= tolZero;
+      const bNul = Math.abs(fb) <= tolZero;
+      if (!aNul && !bNul && fa * fb < 0) racines.push(bissection(p, a, b, fa, fb));
+    }
+    for (let i = 0; i < critiques.length; i++) {
+      const x = critiques[i];
+      if (!Number.isFinite(x) || x <= -R || x >= R) continue;
+      const fx = evalPoly(p, x);
+      if (Number.isFinite(fx) && Math.abs(fx) < tolZero) racines.push(x);
+    }
+    return dedupRoots(racines);
+  }
+
+  function padZero(x) { return Math.abs(x) < 1e-15 ? 0 : x; }
+
+  function solutionsAntecedent(situation, modeleId, coeffs, y) {
+    let solutions = [];
+    let message = '';
+    if (modeleId === 'affine') {
+      solutions = [(y - coeffs.b) / coeffs.a];
+    } else if (modeleId === 'carre') {
+      const t = y / coeffs.a;
+      if (!(t >= 0)) return { solutions: [], message: 'x² = y/a est strictement négatif : le carré d’un nombre réel ne peut pas être négatif.' };
+      const racine = Math.sqrt(t);
+      if (racine > 0) {
+        solutions = [racine];
+        message = 'La racine négative −' + fmtPred(racine) + ' ' + situation.x.unite + ' est écartée : on retient x ≥ 0.';
+      } else {
+        solutions = [0];
+      }
+    } else if (modeleId === 'cubique') {
+      solutions = [Math.cbrt(y / coeffs.a)];
+    } else if (modeleId === 'poly2') {
+      solutions = racinesReelles([coeffs.c - y, coeffs.b, coeffs.a]);
+      if (!solutions.length) return { solutions: [], message: 'Le discriminant est négatif : aucune solution réelle.' };
+    } else if (modeleId === 'poly3') {
+      solutions = racinesReelles([coeffs.d - y, coeffs.c, coeffs.b, coeffs.a]);
+      if (!solutions.length) return { solutions: [], message: 'Aucune racine réelle n’a été trouvée.' };
+    } else if (modeleId === 'exp') {
+      const ratio = (y - coeffs.c) / coeffs.a;
+      if (!(ratio > 0)) {
+        return { solutions: [], message: '(y − c)/a ≤ 0 : la fonction a·exp(b·x) + c ne prend jamais cette valeur (elle est toujours du signe de a par rapport à c).' };
+      }
+      const x = Math.log(ratio) / coeffs.b;
+      if (!Number.isFinite(x)) return { solutions: [], message: 'La valeur calculée dépasse la capacité de calcul.' };
+      solutions = [x];
+    } else if (modeleId === 'log') {
+      const x = Math.pow(10, (y - coeffs.b) / coeffs.a);
+      if (!Number.isFinite(x)) return { solutions: [], message: 'La valeur calculée dépasse la capacité de calcul.' };
+      if (!(x > 0)) return { solutions: [], message: 'Le logarithme décimal exige x > 0.' };
+      solutions = [x];
+    } else if (modeleId === 'ax') {
+      if (!(y > 0)) return { solutions: [], message: 'a^x est toujours strictement positif : aucune solution pour y ≤ 0.' };
+      const x = Math.log(y) / Math.log(coeffs.a);
+      if (!Number.isFinite(x)) return { solutions: [], message: 'La valeur calculée dépasse la capacité de calcul.' };
+      solutions = [x];
+    }
+    solutions = solutions.filter(Number.isFinite).sort(function (u, v) { return u - v; });
+    return { solutions: solutions, message: message };
+  }
+
+  /* =========================================================================
+     Cohérence du modèle
+     ========================================================================= */
+
+  function bornesX(situation) {
+    const xs = situation.points.map(function (p) { return p[0]; });
+    return { min: Math.min.apply(null, xs), max: Math.max.apply(null, xs) };
+  }
+
+  function bornesY(situation) {
+    const ys = situation.points.map(function (p) { return p[1]; });
+    return { min: Math.min.apply(null, ys), max: Math.max.apply(null, ys) };
+  }
+
+  function tendanceDepuisSignes(signes) {
+    if (!signes.length) return 'constante';
+    let changements = 0;
+    for (let i = 1; i < signes.length; i++) if (signes[i] !== signes[i - 1]) changements++;
+    if (changements === 0) return signes[0] > 0 ? 'croissante' : 'decroissante';
+    if (changements === 1) return signes[0] < 0 ? 'decroissante-croissante' : 'croissante-decroissante';
+    return 'non-monotone';
+  }
+
+  function tendanceObservee(situation) {
+    const ys = situation.points.map(function (p) { return p[1]; });
+    let ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    const tol = Math.max(1e-12, 0.02 * (ymax - ymin));
+    const signes = [];
+    for (let i = 1; i < ys.length; i++) {
+      const d = ys[i] - ys[i - 1];
+      if (d > tol) signes.push(1);
+      else if (d < -tol) signes.push(-1);
+    }
+    return tendanceDepuisSignes(signes);
+  }
+
+  function tendanceModele(modeleId, coeffs, situation) {
+    const b = bornesX(situation);
+    const n = 260;
+    const valeurs = [];
+    let maxAbs = 0;
+    for (let i = 0; i <= n; i++) {
+      const x = b.min + (b.max - b.min) * i / n;
+      if (modeleId === 'log' && x <= 0) continue;
+      const d = derivee(modeleId, coeffs, x);
+      if (!Number.isFinite(d)) continue;
+      valeurs.push(d);
+      if (Math.abs(d) > maxAbs) maxAbs = Math.abs(d);
+    }
+    const eps = 1e-12 * Math.max(1, maxAbs);
+    const signes = [];
+    for (let i = 0; i < valeurs.length; i++) {
+      if (valeurs[i] > eps) signes.push(1);
+      else if (valeurs[i] < -eps) signes.push(-1);
+    }
+    return tendanceDepuisSignes(signes);
+  }
+
+  function directionModele(modeleId, coeffs) {
+    switch (modeleId) {
+      case 'affine':
+      case 'carre':
+      case 'cubique':
+      case 'poly2':
+      case 'poly3': return Math.sign(coeffs.a);
+      case 'exp': return Math.sign(coeffs.a * coeffs.b);
+      case 'log': return Math.sign(coeffs.a);
+      case 'ax': return Math.sign(Math.log(coeffs.a));
+      default: return 0;
+    }
+  }
+
+  function directionObservee(situation) {
+    const ys = situation.points.map(function (p) { return p[1]; });
+    return Math.sign(ys[ys.length - 1] - ys[0]);
+  }
+
+  const DESC_OBSERVE = {
+    'croissante': 'augmentent', 'decroissante': 'diminuent',
+    'decroissante-croissante': 'diminuent puis augmentent',
+    'croissante-decroissante': 'augmentent puis diminuent',
+    'non-monotone': 'varient avec plusieurs changements de sens',
+    'constante': 'ne varient pas'
+  };
+  const DESC_MODELE = {
+    'croissante': 'croissant', 'decroissante': 'décroissant',
+    'decroissante-croissante': 'décroissant puis croissant',
+    'croissante-decroissante': 'croissant puis décroissant',
+    'non-monotone': 'non monotone (plusieurs changements de sens)',
+    'constante': 'constant'
+  };
+
+  function signeTexte(v) {
+    if (v > 0) return '> 0';
+    if (v < 0) return '< 0';
+    return '= 0';
+  }
+
+  function estZero(v) { return Math.abs(v) < 1e-15; }
+
+  function messageSignes(modeleId, coeffs, situation) {
+    const xv = situation.x.variable;
+    const b = bornesX(situation);
+    if (modeleId === 'affine') {
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + ' ; b = ' + fmtCoeff(coeffs.b) + ' ' + signeTexte(coeffs.b) + '. La droite est ' + (coeffs.a > 0 ? 'croissante' : 'décroissante') + '.';
+    }
+    if (modeleId === 'carre') {
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + '. y = a·x² est ' + (coeffs.a > 0 ? 'croissante' : 'décroissante') + ' sur x ≥ 0 ; y(0) = 0.';
+    }
+    if (modeleId === 'cubique') {
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + '. y = a·x³ est ' + (coeffs.a > 0 ? 'croissante' : 'décroissante') + ' sur x ≥ 0 ; la courbe passe par l’origine (y(0) = 0).';
+    }
+    if (modeleId === 'poly2') {
+      const sommet = -coeffs.b / (2 * coeffs.a);
+      const dans = sommet >= b.min - 1e-9 && sommet <= b.max + 1e-9;
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + ' ; b = ' + fmtCoeff(coeffs.b) + ' ' + signeTexte(coeffs.b) + ' ; c = ' + fmtCoeff(coeffs.c) + ' ' + signeTexte(coeffs.c) + '. Parabole ouverte vers le ' + (coeffs.a > 0 ? 'haut' : 'bas') + ' ; sommet en ' + xv + ' ≈ ' + fmtCoeff(sommet) + ' ' + situation.x.unite + ' (' + (dans ? 'dans' : 'hors de') + ' la plage [' + fmtData(b.min) + ' ; ' + fmtData(b.max) + '] ' + situation.x.unite + ').';
+    }
+    if (modeleId === 'poly3') {
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + ' ; b = ' + fmtCoeff(coeffs.b) + ' ' + signeTexte(coeffs.b) + ' ; c = ' + fmtCoeff(coeffs.c) + ' ' + signeTexte(coeffs.c) + ' ; d = ' + fmtCoeff(coeffs.d) + ' ' + signeTexte(coeffs.d) + '. En +∞, la branche dominante est ' + (coeffs.a > 0 ? 'croissante' : 'décroissante') + '.';
+    }
+    if (modeleId === 'exp') {
+      const asymptote = coeffs.c;
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + ' ; b = ' + fmtCoeff(coeffs.b) + ' ' + signeTexte(coeffs.b) + ' ; c = ' + fmtCoeff(coeffs.c) + ' ' + signeTexte(coeffs.c) + '. ' + (coeffs.b < 0 ? 'b < 0 : la fonction tend vers l’asymptote c = ' + fmtCoeff(asymptote) + ' ' + situation.y.unite + ' en +∞' : 'b > 0 : la fonction tend vers l’asymptote c = ' + fmtCoeff(asymptote) + ' ' + situation.y.unite + ' en −∞') + ' ; elle est ' + (coeffs.a * coeffs.b > 0 ? 'croissante' : 'décroissante') + '.';
+    }
+    if (modeleId === 'log') {
+      return 'a = ' + fmtCoeff(coeffs.a) + ' ' + signeTexte(coeffs.a) + ' ; b = ' + fmtCoeff(coeffs.b) + ' ' + signeTexte(coeffs.b) + '. Le logarithme décimal est ' + (coeffs.a > 0 ? 'croissant' : 'décroissant') + ' sur x > 0.';
+    }
+    if (modeleId === 'ax') {
+      return 'a = ' + fmtCoeff(coeffs.a) + ' (a > 0). ' + (coeffs.a > 1 ? 'a > 1 : la fonction a^x est croissante.' : '0 < a < 1 : la fonction a^x est décroissante.');
+    }
+    return '';
+  }
+
+  function evaluerCoherence(situation, modeleId, fit) {
+    const controles = [];
+    const c = fit.coeffs;
+    const xb = bornesX(situation), yb = bornesY(situation);
+    const xVar = situation.x.variable, yVar = situation.y.variable;
+    const dirObs = directionObservee(situation);
+    const dirMod = directionModele(modeleId, c);
+    const dirTexte = dirObs > 0 ? 'croissantes' : dirObs < 0 ? 'décroissantes' : 'sans tendance nette';
+
+    /* 1. Signe des coefficients */
+    let statutSignes = 'coherent';
+    let complementSignes = '';
+    if (estZero(dirMod)) {
+      statutSignes = 'incoherent';
+      complementSignes = 'Un coefficient essentiel est nul : le modèle ne peut pas représenter la variation observée.';
+    } else if (dirObs === 0) {
+      statutSignes = 'a-verifier';
+      complementSignes = 'La tendance d’ensemble des données n’est pas nette ; le signe des coefficients ne permet pas de conclure.';
+    } else if (dirMod === dirObs) {
+      complementSignes = 'Le signe des coefficients est compatible avec la tendance d’ensemble des valeurs de ' + yVar + ' (globalement ' + dirTexte + ').';
+    } else if (modeleId === 'poly2' || modeleId === 'poly3') {
+      statutSignes = 'a-verifier';
+      complementSignes = 'La branche dominante du polynôme à l’infini est ' + (dirMod > 0 ? 'croissante' : 'décroissante') + ' alors que les valeurs observées sont globalement ' + dirTexte + ' : à vérifier en extrapolation.';
+    } else {
+      statutSignes = 'incoherent';
+      complementSignes = 'Contradiction : le modèle est ' + (dirMod > 0 ? 'croissant' : 'décroissant') + ' alors que les valeurs observées sont globalement ' + dirTexte + '.';
+    }
+    controles.push({
+      cle: 'signe', titre: 'Signe des coefficients', statut: statutSignes,
+      texte: messageSignes(modeleId, c, situation) + ' ' + complementSignes
+    });
+
+    /* 2. Sens de variation */
+    const obs = tendanceObservee(situation);
+    const mod = tendanceModele(modeleId, c, situation);
+    let statutVariation = 'coherent';
+    let complementVariation = '';
+    if (obs === 'constante' || mod === 'constante') {
+      if (obs === mod) {
+        statutVariation = 'a-verifier';
+        complementVariation = 'Ni les données ni le modèle ne varient : le R² n’est pas interprétable.';
+      } else {
+        statutVariation = 'incoherent';
+        complementVariation = 'Un des deux ne varie pas alors que l’autre varie.';
+      }
+    } else if (obs === mod) {
+      complementVariation = 'Même sens de variation sur la plage observée.';
+    } else if ((obs === 'croissante' && mod === 'decroissante') || (obs === 'decroissante' && mod === 'croissante')) {
+      statutVariation = 'incoherent';
+      complementVariation = 'Contradiction de sens : les variations du modèle et des données sont opposées.';
+    } else if ((obs === 'decroissante-croissante' && mod === 'croissante-decroissante') || (obs === 'croissante-decroissante' && mod === 'decroissante-croissante')) {
+      statutVariation = 'incoherent';
+      complementVariation = 'Le modèle prévoit une courbe en cloche ou en creux opposée à celle des données.';
+    } else if ((obs === 'decroissante-croissante' || obs === 'croissante-decroissante') && (mod === 'croissante' || mod === 'decroissante')) {
+      statutVariation = 'a-verifier';
+      complementVariation = 'Le modèle est monotone et ne reproduit pas le changement de sens observé.';
+    } else if ((mod === 'decroissante-croissante' || mod === 'croissante-decroissante') && (obs === 'croissante' || obs === 'decroissante')) {
+      statutVariation = 'a-verifier';
+      complementVariation = 'Le modèle change de sens dans la plage alors que les données sont monotones.';
+    } else {
+      statutVariation = 'a-verifier';
+      complementVariation = 'Les profils de variation ne coïncident pas exactement ; compare les deux allures.';
+    }
+    let precisionVariation = '';
+    if (modeleId === 'poly2' && Math.abs(c.a) > 0) {
+      const sommet = -c.b / (2 * c.a);
+      if (sommet >= xb.min && sommet <= xb.max) {
+        precisionVariation = ' Le modèle admet un ' + (c.a > 0 ? 'minimum' : 'maximum') + ' en ' + xVar + ' ≈ ' + fmtCoeff(sommet) + ' ' + situation.x.unite + '.';
+      }
+    }
+    controles.push({
+      cle: 'variation', titre: 'Sens de variation', statut: statutVariation,
+      texte: 'Sur la plage observée [' + fmtData(xb.min) + ' ; ' + fmtData(xb.max) + '] ' + situation.x.unite + ', les valeurs de ' + yVar + ' ' + DESC_OBSERVE[obs] + '. Le modèle est ' + DESC_MODELE[mod] + '.' + precisionVariation + ' ' + complementVariation
+    });
+
+    /* 3. Domaine et restrictions */
+    let statutDomaine = 'coherent';
+    let morceauxDomaine = [];
+    const ancre = situation.ancre || null;
+
+    if (modeleId === 'log') {
+      morceauxDomaine.push('Le logarithme décimal n’est défini que pour x > 0.');
+      if (ancre) {
+        statutDomaine = 'incoherent';
+        morceauxDomaine.push('Or le contexte impose que ' + ancre.phrase + ' (' + ancre.condition + ') : le modèle n’est pas défini en x = 0.');
+      } else if (situation.xZeroPossible) {
+        if (statutDomaine !== 'incoherent') statutDomaine = 'a-verifier';
+        morceauxDomaine.push('Or la grandeur ' + xVar + ' peut être nulle dans ce contexte : le modèle ne peut pas décrire cette valeur.');
+      } else {
+        morceauxDomaine.push('Ici la puissance acoustique ' + xVar + ' est strictement positive : le domaine convient.');
+      }
+    } else {
+      morceauxDomaine.push('Le modèle est défini sur ℝ.');
+    }
+
+    if (ancre && modeleId !== 'log') {
+      const y0 = evaluer(modeleId, c, ancre.x);
+      const tolAncre = Math.max(1e-9, 0.005 * (yb.max - yb.min));
+      if (!Number.isFinite(y0)) {
+        statutDomaine = 'incoherent';
+        morceauxDomaine.push('Le contexte impose que ' + ancre.phrase + ' (' + ancre.condition + ') ; or le modèle n’est pas calculable en x = 0.');
+      } else if (Math.abs(y0 - ancre.y) > tolAncre) {
+        statutDomaine = 'incoherent';
+        morceauxDomaine.push('Or le contexte impose que ' + ancre.phrase + ' (' + ancre.condition + ') ; le modèle donne ' + yVar + '(0) ≈ ' + fmtCoeff(y0) + ' ' + situation.y.unite + '.');
+      } else {
+        morceauxDomaine.push('Le modèle respecte la contrainte du contexte : ' + ancre.phrase + ' (' + ancre.condition + ') ; ' + yVar + '(0) ≈ ' + fmtCoeff(y0) + ' ' + situation.y.unite + '.');
+      }
+    }
+
+    if (modeleId !== 'a-verifier') {
+      // (placeholder never reached) — la vérification de positivité suit.
+    }
+    const debut = modeleId === 'log' ? xb.min : (situation.xZeroPossible ? 0 : xb.min);
+    const fin = xb.max;
+    let minY = Infinity, minX = null, nonDefini = false;
+    for (let i = 0; i <= 260; i++) {
+      const x = debut + (fin - debut) * i / 260;
+      if (modeleId === 'log' && x <= 0) continue;
+      const yv = evaluer(modeleId, c, x);
+      if (!Number.isFinite(yv)) { nonDefini = true; break; }
+      if (yv < minY) { minY = yv; minX = x; }
+    }
+    if (nonDefini) {
+      statutDomaine = 'incoherent';
+      morceauxDomaine.push('Le modèle n’est pas calculable sur toute la plage physique.');
+    } else if (Number.isFinite(minY)) {
+      const tolNeg = 1e-9 * Math.max(1, yb.max - yb.min);
+      if (minY < -tolNeg) {
+        statutDomaine = 'incoherent';
+        morceauxDomaine.push('Le modèle prédit des valeurs négatives sur le domaine physique (minimum ≈ ' + fmtCoeff(minY) + ' ' + situation.y.unite + ' en ' + xVar + ' = ' + fmtData(minX) + ' ' + situation.x.unite + '), ce qui est incompatible avec cette grandeur positive.');
+      } else {
+        morceauxDomaine.push('Les prédictions restent positives sur [' + fmtData(debut) + ' ; ' + fmtData(fin) + '] ' + situation.x.unite + '.');
+      }
+    }
+
+    if (modeleId === 'ax') {
+      morceauxDomaine.push('a^x > 0 pour tout x réel et la base a est strictement positive.');
+    }
+    controles.push({
+      cle: 'domaine', titre: 'Domaine et restrictions', statut: statutDomaine,
+      texte: morceauxDomaine.join(' ')
+    });
+
+    /* 4. Extrapolation et R² */
+    let statutR2 = 'coherent';
+    let phraseR2;
+    if (fit.r2 >= 0.95) {
+      phraseR2 = 'Le R² est élevé : le modèle ajuste très bien les y observés.';
+    } else if (fit.r2 >= 0.8) {
+      statutR2 = 'a-verifier';
+      phraseR2 = 'Le R² est moyen : le modèle laisse une part notable de la variabilité non expliquée.';
+    } else {
+      statutR2 = 'incoherent';
+      phraseR2 = fit.r2 < 0
+        ? 'Le R² est négatif : le modèle fait moins bien qu’une prédiction constante égale à la moyenne des y.'
+        : 'Le R² est faible : le modèle explique mal les y observés.';
+    }
+    let texteR2 = 'R² = ' + fmtR2Complet(fit.r2) + ', calculé sur les ' + fit.n + ' valeurs de ' + yVar + ' observées : R² = 1 − SSE/SST. ' + phraseR2;
+    texteR2 += ' Toute prédiction hors de la plage [' + fmtData(xb.min) + ' ; ' + fmtData(xb.max) + '] ' + situation.x.unite + ' est une extrapolation : elle reste incertaine, même si le R² est élevé.';
+    if (modeleId === 'exp' && c.b < 0) {
+      const plageY = yb.max - yb.min;
+      if (c.c < yb.min - plageY || c.c > yb.max + plageY) {
+        if (statutR2 === 'coherent') statutR2 = 'a-verifier';
+        texteR2 += ' L’asymptote c = ' + fmtCoeff(c.c) + ' ' + situation.y.unite + ' est très éloignée des valeurs observées [' + fmtData(yb.min) + ' ; ' + fmtData(yb.max) + '] ' + situation.y.unite + ' : l’extrapolation à long terme est peu plausible.';
+      }
+    }
+    controles.push({ cle: 'r2', titre: 'Extrapolation et R²', statut: statutR2, texte: texteR2 });
+
+    return controles;
+  }
+
+
+  /* =========================================================================
+     État, persistance locale, cartes et graphiques
+     ========================================================================= */
+
+  const etat = {
+    etape: 1, situationId: null, modeleId: null, fit: null,
+    modePrediction: 'image', vue2: 'nuage', comparaisonOuverte: false,
+    justificationTouchee: false
+  };
+  let retenus = chargerRetenus();
+
+  function chargerRetenus() {
+    try {
+      const brut = window.localStorage.getItem(CLE_RETENUS);
+      if (!brut) return {};
+      const obj = JSON.parse(brut);
+      if (!obj || typeof obj !== 'object') return {};
+      const sortie = {};
+      SITUATIONS.forEach(function (s) {
+        const rec = obj[s.id];
+        if (rec && typeof rec === 'object' && typeof rec.modele === 'string' &&
+            Object.prototype.hasOwnProperty.call(MODELE_PAR_ID, rec.modele) &&
+            typeof rec.justification === 'string' && rec.justification.trim().length >= 10) {
+          sortie[s.id] = { modele: rec.modele, justification: rec.justification.trim().slice(0, 400) };
+        }
+      });
+      return sortie;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function enregistrerRetenus() {
+    try {
+      window.localStorage.setItem(CLE_RETENUS, JSON.stringify(retenus));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fitValide() { return !!(etat.fit && etat.fit.ok); }
+  function itemRetenu(situationId) { return retenus[situationId] || null; }
+
+  function htmlTableauDonnees(situation, legendeVisible) {
+    const lignes = situation.points.map(function (p, i) {
+      return '<tr><th scope="row">M' + (i + 1) + '</th><td>' + fmtData(p[0]) + '</td><td>' + fmtData(p[1]) + '</td></tr>';
+    }).join('');
+    const caption = legendeVisible
+      ? '<caption>Tableau des valeurs — ' + echapper(situation.id + ' ' + situation.nom) + '</caption>'
+      : '<caption class="sr-only">Situation ' + situation.id + ' — ' + echapper(situation.nom) + ' : ' + echapper(situation.x.grandeur) + ' et ' + echapper(situation.y.grandeur) + '</caption>';
+    return '<table class="tableau tableau--donnees">' + caption +
+      '<thead><tr><th scope="col">Point</th><th scope="col">' + echapper(situation.x.variable + ' (' + situation.x.unite + ')') + '</th><th scope="col">' + echapper(situation.y.variable + ' (' + situation.y.unite + ')') + '</th></tr></thead>' +
+      '<tbody>' + lignes + '</tbody></table>';
+  }
+
+  function rendreCartesSituations() {
+    const ul = $('#situations');
+    ul.innerHTML = SITUATIONS.map(function (s) {
+      return '<li class="situation" data-situation="' + s.id + '">' +
+        '<div class="situation__entete">' +
+          '<span class="situation__code">' + s.id + '</span>' +
+          '<span class="situation__retenu" data-retenu-situation="' + s.id + '" hidden></span>' +
+        '</div>' +
+        '<span class="situation__selection" data-selection-situation="' + s.id + '" hidden>Situation sélectionnée</span>' +
+        '<h3>' + echapper(s.nom) + '</h3>' +
+        '<p class="situation__contexte">' + echapper(s.contexte) + '</p>' +
+        '<p class="situation__meta">x : ' + echapper(s.x.grandeur.toLowerCase() + ' ' + s.x.variable + ' (' + s.x.unite + ')') + ' · y : ' + echapper(s.y.grandeur.toLowerCase() + ' ' + s.y.variable + ' (' + s.y.unite + ')') + '</p>' +
+        htmlTableauDonnees(s, false) +
+        '<button type="button" class="btn btn--plein" data-choisir="' + s.id + '" aria-label="Choisir ' + s.id + ' — ' + echapper(s.nom) + '">Choisir ' + s.id + '</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function majCartesSelection() {
+    $$('.situation').forEach(function (li) {
+      const id = li.getAttribute('data-situation');
+      const actif = id === etat.situationId;
+      li.classList.toggle('situation--choisie', actif);
+      const badgeSelection = $('[data-selection-situation="' + id + '"]', li);
+      if (badgeSelection) badgeSelection.hidden = !actif;
+      const bouton = $('[data-choisir="' + id + '"]', li);
+      if (bouton) {
+        bouton.disabled = actif;
+        bouton.textContent = actif ? 'Situation choisie' : 'Choisir ' + id;
+        bouton.setAttribute('aria-label', actif
+          ? 'Situation choisie — ' + id
+          : 'Choisir ' + id + ' — ' + (SITUATION_PAR_ID[id] ? SITUATION_PAR_ID[id].nom : ''));
+      }
+    });
+  }
+
+  function majBadgesRetenus() {
+    SITUATIONS.forEach(function (s) {
+      const badge = $('[data-retenu-situation="' + s.id + '"]');
+      if (!badge) return;
+      const rec = itemRetenu(s.id);
+      badge.hidden = !rec;
+      if (rec) badge.textContent = 'Modèle retenu : ' + MODELE_PAR_ID[rec.modele].nom;
+    });
+    const bouton = $('#btn-effacer-retenus');
+    if (bouton) bouton.disabled = Object.keys(retenus).length === 0;
+  }
+
+  function rendreModeles() {
+    $('#liste-modeles').innerHTML = MODELES.map(function (m) {
+      return '<label class="modele" data-modele="' + m.id + '">' +
+        '<input type="radio" name="modele" id="modele-' + m.id + '" value="' + m.id + '">' +
+        '<span class="modele__corps"><span class="modele__nom">' + echapper(m.nom) + '</span><span class="modele__formule">' + echapper(m.formule) + '</span></span>' +
+      '</label>';
+    }).join('');
+  }
+
+  function majModelesSelection() {
+    $$('input[name="modele"]').forEach(function (radio) {
+      radio.checked = radio.value === etat.modeleId;
+      const label = radio.closest('.modele');
+      if (label) label.classList.toggle('modele--choisi', radio.checked);
+    });
+  }
+
+  /* --- Graphiques SVG accessibles --- */
+
+  function pasJoli(plage, cible) {
+    if (!(plage > 0) || !Number.isFinite(plage)) return 1;
+    const brut = plage / Math.max(1, cible);
+    const e = Math.floor(Math.log10(brut));
+    const fraction = brut / Math.pow(10, e);
+    let facteur;
+    if (fraction <= 1) facteur = 1;
+    else if (fraction <= 2) facteur = 2;
+    else if (fraction <= 2.5) facteur = 2.5;
+    else if (fraction <= 5) facteur = 5;
+    else facteur = 10;
+    return facteur * Math.pow(10, e);
+  }
+
+  function ticksJolis(min, max, step) {
+    const resultat = [];
+    const i0 = Math.ceil(min / step - 1e-10);
+    const i1 = Math.floor(max / step + 1e-10);
+    for (let i = i0; i <= i1 && resultat.length < 80; i++) resultat.push(arrondirGrille(i * step));
+    return resultat;
+  }
+
+  function formatTick(value) {
+    return tiret(new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 8, useGrouping: false }).format(value));
+  }
+
+  function dessinerGraphique(conteneur, situation, fit, idGraphe) {
+    if (!conteneur) return;
+    const largeur = Math.floor(conteneur.clientWidth);
+    if (!(largeur > 0)) return;
+    const etroit = largeur < 520;
+    const hauteur = etroit ? 310 : 400;
+    const mh = etroit ? 16 : 20;
+    const mg = etroit ? 50 : 64;
+    const md = 16;
+    const mb = etroit ? 54 : 60;
+    const lP = largeur - mg - md;
+    const hP = hauteur - mh - mb;
+    if (!(lP > 10) || !(hP > 10)) return;
+
+    const points = situation.points;
+    const xs = points.map(function (p) { return p[0]; });
+    const ys = points.map(function (p) { return p[1]; });
+    const xMinData = Math.min.apply(null, xs), xMaxData = Math.max.apply(null, xs);
+    const fitOk = !!(fit && fit.ok);
+    const cv = { a: null };
+    const courbe = [];
+    const yValeurs = ys.slice();
+    if (fitOk) {
+      for (let i = 0; i <= 260; i++) {
+        const x = xMinData + (xMaxData - xMinData) * i / 260;
+        if (fit.modele === 'log' && x <= 0) continue;
+        const y = evaluer(fit.modele, fit.coeffs, x);
+        if (Number.isFinite(y)) {
+          courbe.push([x, y]);
+          yValeurs.push(y);
+        }
+      }
+    }
+    let yMin = Math.min.apply(null, yValeurs), yMax = Math.max.apply(null, yValeurs);
+    if (!Number.isFinite(yMin) || !Number.isFinite(yMax)) { yMin = 0; yMax = 1; }
+    const plageX = xMaxData - xMinData;
+    const plageY = yMax - yMin;
+    const padX = plageX > 0 ? plageX * 0.06 : 1;
+    const padY = plageY > 0 ? plageY * 0.06 : 1;
+    const xLow = xMinData - padX, xHigh = xMaxData + padX;
+    const yLow = yMin - padY, yHigh = yMax + padY;
+
+    const cibleX = Math.max(4, Math.min(7, Math.round(lP / 85)));
+    const cibleY = Math.max(4, Math.min(6, Math.round(hP / 70)));
+    const stepX = pasJoli(xHigh - xLow, cibleX);
+    const stepY = pasJoli(yHigh - yLow, cibleY);
+    let ticksX = ticksJolis(xLow, xHigh, stepX);
+    if (xMinData >= 0) ticksX = ticksX.filter(function (t) { return t >= 0; });
+    const ticksY = ticksJolis(yLow, yHigh, stepY);
+    if (!ticksX.length) ticksX = [xMinData, xMaxData];
+    if (!ticksY.length) ticksY = [yMin, yMax];
+
+    const px = function (x) { return mg + (x - xLow) / (xHigh - xLow) * lP; };
+    const py = function (y) { return mh + (yHigh - y) / (yHigh - yLow) * hP; };
+
+    const titreGraphe = 'Nuage' + (fitOk ? ' et modèle ajusté' : ' de points') + ' — ' + situation.id + ' ' + situation.nom;
+    const desc = 'Situation ' + situation.id + ' — ' + situation.nom + ' : ' + points.length + ' points M1 à M' + points.length + ', en axes linéaires, échelle automatique. Abscisse : ' + situation.x.grandeur + ' ' + situation.x.variable + ' en ' + situation.x.unite + ' ; ordonnée : ' + situation.y.grandeur + ' ' + situation.y.variable + ' en ' + situation.y.unite + '. ' +
+      (fitOk ? 'La courbe du modèle ' + MODELE_PAR_ID[fit.modele].nom + ' est superposée aux points.' : 'Aucune courbe de modèle n’est superposée.');
+    const idTitre = 'titre-graphe-' + idGraphe;
+    const idDesc = 'desc-graphe-' + idGraphe;
+
+    let s = '<svg viewBox="0 0 ' + largeur + ' ' + hauteur + '" width="' + largeur + '" height="' + hauteur + '" role="img" aria-labelledby="' + idTitre + ' ' + idDesc + '" focusable="false">';
+    s += '<title id="' + idTitre + '">' + echapper(titreGraphe) + '</title>';
+    s += '<desc id="' + idDesc + '">' + echapper(desc) + '</desc>';
+    s += '<rect x="0" y="0" width="' + largeur + '" height="' + hauteur + '" fill="#ffffff"></rect>';
+
+    for (let i = 0; i < ticksX.length; i++) {
+      const x = px(ticksX[i]);
+      if (x < mg - 0.5 || x > mg + lP + 0.5) continue;
+      s += '<line class="graphe__grille" x1="' + x.toFixed(2) + '" y1="' + mh + '" x2="' + x.toFixed(2) + '" y2="' + (mh + hP) + '"></line>';
+    }
+    for (let i = 0; i < ticksY.length; i++) {
+      const y = py(ticksY[i]);
+      if (y < mh - 0.5 || y > mh + hP + 0.5) continue;
+      s += '<line class="graphe__grille" x1="' + mg + '" y1="' + y.toFixed(2) + '" x2="' + (mg + lP) + '" y2="' + y.toFixed(2) + '"></line>';
+    }
+
+    s += '<line class="graphe__axe" x1="' + mg + '" y1="' + (mh + hP) + '" x2="' + (mg + lP) + '" y2="' + (mh + hP) + '"></line>';
+    s += '<line class="graphe__axe" x1="' + mg + '" y1="' + mh + '" x2="' + mg + '" y2="' + (mh + hP) + '"></line>';
+
+    for (let i = 0; i < ticksX.length; i++) {
+      const x = px(ticksX[i]);
+      if (x < mg - 0.5 || x > mg + lP + 0.5) continue;
+      s += '<line class="graphe__axe" x1="' + x.toFixed(2) + '" y1="' + (mh + hP) + '" x2="' + x.toFixed(2) + '" y2="' + (mh + hP + 5) + '"></line>';
+      s += '<text class="graphe__tick" x="' + x.toFixed(2) + '" y="' + (mh + hP + 19) + '" text-anchor="middle">' + echapper(formatTick(ticksX[i])) + '</text>';
+    }
+    for (let i = 0; i < ticksY.length; i++) {
+      const y = py(ticksY[i]);
+      if (y < mh - 0.5 || y > mh + hP + 0.5) continue;
+      s += '<line class="graphe__axe" x1="' + (mg - 5) + '" y1="' + y.toFixed(2) + '" x2="' + mg + '" y2="' + y.toFixed(2) + '"></line>';
+      s += '<text class="graphe__tick" x="' + (mg - 9) + '" y="' + (y + 4).toFixed(2) + '" text-anchor="end">' + echapper(formatTick(ticksY[i])) + '</text>';
+    }
+    s += '<text class="graphe__titre-axe" x="' + (mg + lP / 2).toFixed(2) + '" y="' + (hauteur - 8) + '" text-anchor="middle">' + echapper(situation.x.variable + ' (' + situation.x.unite + ')') + '</text>';
+    s += '<text class="graphe__titre-axe" x="14" y="' + (mh + hP / 2).toFixed(2) + '" text-anchor="middle" transform="rotate(-90 14 ' + (mh + hP / 2).toFixed(2) + ')">' + echapper(situation.y.variable + ' (' + situation.y.unite + ')') + '</text>';
+
+    if (fitOk && courbe.length > 1) {
+      let d = '';
+      for (let i = 0; i < courbe.length; i++) {
+        d += (i === 0 ? 'M' : ' L') + px(courbe[i][0]).toFixed(2) + ' ' + py(courbe[i][1]).toFixed(2);
+      }
+      s += '<path class="graphe__courbe" d="' + d + '"></path>';
+    }
+
+    for (let i = 0; i < points.length; i++) {
+      const X = px(points[i][0]), Y = py(points[i][1]);
+      s += '<circle class="graphe__point" cx="' + X.toFixed(2) + '" cy="' + Y.toFixed(2) + '" r="4.2"><title>M' + (i + 1) + ' : ' + situation.x.variable + ' = ' + fmtData(points[i][0]) + ' ' + echapper(situation.x.unite) + ' ; ' + situation.y.variable + ' = ' + fmtData(points[i][1]) + ' ' + echapper(situation.y.unite) + '</title></circle>';
+      if (largeur >= 520) {
+        const aDroite = X > mg + lP - 38;
+        const enHaut = Y < mh + 22;
+        s += '<text class="graphe__etiquette" x="' + (X + (aDroite ? -7 : 7)).toFixed(2) + '" y="' + (Y + (enHaut ? 15 : -8)).toFixed(2) + '" text-anchor="' + (aDroite ? 'end' : 'start') + '">M' + (i + 1) + '</text>';
+      }
+    }
+    s += '</svg>';
+    conteneur.innerHTML = s;
+  }
+
+  function rendreGraphique2() {
+    if (!etat.situationId) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    dessinerGraphique($('#graphique-2'), sit, null, '2');
+    $('#legende-2').innerHTML = '<li><span class="legende__point" aria-hidden="true"></span>Points observés (' + sit.points.length + ')</li>';
+  }
+
+  function rendreGraphique3() {
+    if (!etat.situationId) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    const fit = fitValide() ? etat.fit : null;
+    dessinerGraphique($('#graphique-3'), sit, fit, '3');
+    let legende = '<li><span class="legende__point" aria-hidden="true"></span>Points observés</li>';
+    if (fit) {
+      const m = MODELE_PAR_ID[fit.modele];
+      legende += '<li><span class="legende__ligne" aria-hidden="true"></span>Courbe du modèle ajusté : ' + echapper(m.nom) + '</li>';
+    }
+    $('#legende-3').innerHTML = legende;
+  }
+
+  /* --- Étape 2 --- */
+
+  function majVue2() {
+    if (!etat.situationId) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    const nuage = etat.vue2 === 'nuage';
+    $('#btn-vue-nuage').setAttribute('aria-pressed', String(nuage));
+    $('#btn-vue-tableau').setAttribute('aria-pressed', String(!nuage));
+    $('#vue-nuage-2').hidden = !nuage;
+    $('#vue-tableau-2').hidden = nuage;
+    if (nuage) {
+      rendreGraphique2();
+    } else {
+      $('#tableau-valeurs-2').innerHTML = htmlTableauDonnees(sit, true);
+    }
+  }
+
+  function rendreEtape2() {
+    if (!etat.situationId) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    const xb = bornesX(sit), yb = bornesY(sit);
+    $('#compteur-2').textContent = sit.points.length + ' points';
+    $('#infos-situation-2').innerHTML = '<dl class="infos">' +
+      '<div><dt>Situation</dt><dd>' + sit.id + ' — ' + echapper(sit.nom) + '</dd></div>' +
+      '<div><dt>Contexte</dt><dd>' + echapper(sit.contexte) + '</dd></div>' +
+      '<div><dt>Grandeurs</dt><dd>' + echapper(sit.x.grandeur) + ' ' + sit.x.variable + ' (' + echapper(sit.x.unite) + ') ; ' + echapper(sit.y.grandeur) + ' ' + sit.y.variable + ' (' + echapper(sit.y.unite) + ')</dd></div>' +
+      '<div><dt>Plage observée</dt><dd>' + sit.x.variable + ' de ' + fmtData(xb.min) + ' à ' + fmtData(xb.max) + ' ' + echapper(sit.x.unite) + ' ; ' + sit.y.variable + ' de ' + fmtData(yb.min) + ' à ' + fmtData(yb.max) + ' ' + echapper(sit.y.unite) + '</dd></div>' +
+      '</dl>';
+    let note = 'L’échelle est automatique et les axes restent linéaires.';
+    if (xb.min > 0 && xb.max / xb.min > 50) {
+      const ratio = new Intl.NumberFormat('fr-FR').format(xb.max / xb.min);
+      note = 'Les valeurs de ' + sit.x.variable + ' s’étendent de ' + fmtData(xb.min) + ' à ' + fmtData(xb.max) + ' ' + sit.x.unite + ', soit un rapport d’environ ' + ratio + ' : en axes linéaires, les petites valeurs sont écrasées près de l’axe vertical. C’est normal : aucune transformation n’est appliquée à cette étape.';
+    }
+    $('#note-echelle-2').textContent = note;
+    majVue2();
+  }
+
+  /* --- Étape 3 --- */
+
+  function htmlRappelModele(fit, situation) {
+    const nom = MODELE_PAR_ID[fit.modele].nom;
+    return '<p class="rappel-equation">' + echapper(equationModele(fit.modele, fit.coeffs, situation)) + '</p>' +
+      '<p class="rappel-r2">Modèle ' + echapper(nom) + ' · R² = ' + fmtR2Complet(fit.r2) + '</p>' +
+      '<p class="note">' + echapper(situation.x.grandeur) + ' ' + situation.x.variable + ' en ' + echapper(situation.x.unite) + ' ; ' + echapper(situation.y.grandeur) + ' ' + situation.y.variable + ' en ' + echapper(situation.y.unite) + '.' + '</p>';
+  }
+
+  function htmlDetailsPrecision(fit, situation) {
+    const lignes = listeCoefficients(fit.modele, fit.coeffs, 6).map(function (cc) {
+      return '<div><dt>' + cc.nom + ' =</dt><dd>' + cc.texte + '</dd></div>';
+    }).join('');
+    return '<details class="precision"><summary>Valeurs précises et détail du calcul</summary>' +
+      '<dl class="coefficients">' + lignes + '</dl>' +
+      '<p class="note">SSE = ' + fmtCoeff(fit.sse, 6) + ' ; SST = ' + fmtCoeff(fit.sst, 6) + ' ; R² = 1 − SSE/SST. Les prédictions utilisent les valeurs non arrondies.</p>' +
+      '</details>';
+  }
+
+  function rendreResultatAjustement() {
+    const zone = $('#resultat-ajustement');
+    if (!etat.situationId) {
+      zone.innerHTML = '<p class="note">Aucun modèle sélectionné. Choisis un modèle pour lancer l’ajustement.</p>';
+      return;
+    }
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    if (!etat.modeleId) {
+      zone.innerHTML = '<p class="note">Aucun modèle sélectionné. Choisis un modèle pour lancer l’ajustement.</p>';
+      return;
+    }
+    const m = MODELE_PAR_ID[etat.modeleId];
+    if (!fitValide()) {
+      zone.innerHTML = '<p class="message message--erreur">' + echapper(etat.fit && etat.fit.raison ? etat.fit.raison : 'Modèle non applicable.') + '</p>' +
+        '<p class="note">Aucun ajustement ni courbe ne sont affichés pour ce modèle dans cette situation.</p>';
+      return;
+    }
+    const fit = etat.fit;
+    const eq = equationModele(fit.modele, fit.coeffs, sit);
+    const coefs = listeCoefficients(fit.modele, fit.coeffs, 4).map(function (cc) {
+      return '<div><dt>' + cc.nom + ' =</dt><dd>' + cc.texte + '</dd></div>';
+    }).join('');
+    zone.innerHTML = '<p class="resultat__modele">Modèle ' + echapper(m.nom) + '</p>' +
+      '<p class="equation"><span class="sr-only">Équation ajustée : </span>' + echapper(eq) + '</p>' +
+      '<dl class="coefficients" aria-label="Coefficients du modèle">' + coefs + '</dl>' +
+      '<p class="r2">R² = <strong>' + fmtR2(fit.r2) + '</strong> <span>(' + fmtPct(fit.r2) + ' %)</span></p>' +
+      '<p class="note">R² calculé sur les ' + fit.n + ' valeurs de ' + sit.y.variable + ' observées, et non sur une régression linéarisée. Coefficients arrondis à 4 chiffres significatifs.</p>' +
+      htmlDetailsPrecision(fit, sit);
+  }
+
+  function rendreEtape3() {
+    if (!etat.situationId) return;
+    majModelesSelection();
+    rendreResultatAjustement();
+    rendreGraphique3();
+  }
+
+  /* --- Navigation entre étapes --- */
+
+  function etapeAccessible(n) {
+    if (n === 1) return true;
+    if (n === 2 || n === 3) return !!etat.situationId;
+    if (n === 4 || n === 5) return !!(etat.situationId && fitValide());
+    return false;
+  }
+
+  function majNavigation() {
+    $$('.etape-lien').forEach(function (bouton) {
+      const n = Number(bouton.getAttribute('data-etape'));
+      bouton.disabled = !etapeAccessible(n);
+      if (n === etat.etape) bouton.setAttribute('aria-current', 'step');
+      else bouton.removeAttribute('aria-current');
+    });
+    const btn2 = $('#btn-et2-suivant'); if (btn2) btn2.disabled = !etat.situationId;
+    const btn3 = $('#btn-et3-suivant'); if (btn3) btn3.disabled = !fitValide();
+    const btn4 = $('#btn-et4-suivant'); if (btn4) btn4.disabled = !fitValide();
+    const btnComp = $('#btn-retenir'); if (btnComp) btnComp.disabled = !fitValide();
+  }
+
+  function afficherEtape(n, avecFocus) {
+    if (!etapeAccessible(n)) return;
+    etat.etape = n;
+    $$('[data-section-etape]').forEach(function (section) {
+      section.hidden = Number(section.getAttribute('data-section-etape')) !== n;
+    });
+    majNavigation();
+    if (n === 2) rendreEtape2();
+    else if (n === 3) rendreEtape3();
+    else if (n === 4) rendreEtape4();
+    else if (n === 5) rendreEtape5();
+    if (avecFocus) {
+      const titre = $('#titre-etape-' + n);
+      if (titre) titre.focus();
+    }
+  }
+
+  /* --- Raccourcis d'étapes --- */
+
+  function choisirSituation(id) {
+    const sit = SITUATION_PAR_ID[id];
+    if (!sit) return;
+    etat.situationId = id;
+    etat.modeleId = null;
+    etat.fit = null;
+    etat.vue2 = 'nuage';
+    etat.comparaisonOuverte = false;
+    etat.justificationTouchee = false;
+    reinitialiserPrevision();
+    reinitialiserJustification();
+    viderComparaison();
+    majCartesSelection();
+    majModelesSelection();
+    majNavigation();
+    afficherEtape(2, true);
+  }
+
+  function reinitialiserParcours() {
+    etat.situationId = null;
+    etat.modeleId = null;
+    etat.fit = null;
+    etat.vue2 = 'nuage';
+    etat.comparaisonOuverte = false;
+    etat.justificationTouchee = false;
+    reinitialiserPrevision();
+    reinitialiserJustification();
+    viderComparaison();
+    majCartesSelection();
+    majModelesSelection();
+    majNavigation();
+    afficherEtape(1, true);
+  }
+
+
+  /* --- Étape 4 : prédiction --- */
+
+  function masquerErreurPrediction() {
+    const zone = $('#erreur-prediction');
+    if (zone) { zone.hidden = true; zone.textContent = ''; }
+    const champ = $('#champ-prediction');
+    if (champ) champ.removeAttribute('aria-invalid');
+  }
+
+  function placeholderPrevision(mode) {
+    if (!etat.situationId) return '';
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    const i = Math.floor(sit.points.length / 2);
+    return 'Ex. : ' + fmtData(mode === 'image' ? sit.points[i][0] : sit.points[i][1]);
+  }
+
+  function synchroniserChampPrediction() {
+    const label = $('#etiquette-prediction');
+    const aide = $('#aide-prediction');
+    const champ = $('#champ-prediction');
+    if (!label || !aide || !champ) return;
+    if (!etat.situationId) {
+      label.textContent = 'Valeur à saisir';
+      aide.textContent = 'Choisis d’abord une situation et un modèle.';
+      champ.placeholder = '';
+      return;
+    }
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    if (etat.modePrediction === 'image') {
+      label.textContent = 'Valeur de ' + sit.x.variable + ' (en ' + sit.x.unite + ')';
+      aide.textContent = 'Calcule l’image : ' + sit.y.variable + ' = f(' + sit.x.variable + '). Entre un nombre décimal, avec une virgule ou un point.';
+    } else {
+      label.textContent = 'Valeur de ' + sit.y.variable + ' (en ' + sit.y.unite + ')';
+      aide.textContent = 'Résous f(' + sit.x.variable + ') = ' + sit.y.variable + ' : trouve les antécédents dans le domaine du modèle.';
+    }
+    champ.placeholder = placeholderPrevision(etat.modePrediction);
+  }
+
+  function viderValeurPrevision() {
+    const champ = $('#champ-prediction');
+    if (champ) champ.value = '';
+    masquerErreurPrediction();
+    const resultat = $('#resultat-prediction');
+    if (resultat) resultat.innerHTML = '<p class="note">Choisis un type de calcul, saisis une valeur puis clique sur « Calculer ».</p>';
+    synchroniserChampPrediction();
+  }
+
+  function reinitialiserPrevision() {
+    const form = $('#form-prediction');
+    if (form) form.reset();
+    etat.modePrediction = 'image';
+    const champ = $('#champ-prediction');
+    if (champ) champ.value = '';
+    masquerErreurPrediction();
+    const resultat = $('#resultat-prediction');
+    if (resultat) resultat.innerHTML = '<p class="note">Choisis un type de calcul, saisis une valeur puis clique sur « Calculer ».</p>';
+    synchroniserChampPrediction();
+  }
+
+  function reponseErreurPrevision(message) {
+    const zone = $('#erreur-prediction');
+    if (zone) { zone.textContent = message; zone.hidden = false; }
+    const champ = $('#champ-prediction');
+    if (champ) { champ.setAttribute('aria-invalid', 'true'); champ.focus(); }
+    const resultat = $('#resultat-prediction');
+    if (resultat) resultat.innerHTML = '<p class="note">Aucun calcul effectué.</p>';
+  }
+
+  function domainephysiqueTexte(sit) {
+    return sit.x.variable + ' ' + (sit.xZeroPossible ? '≥ 0' : '> 0');
+  }
+
+  function dansDomainePhysique(x, sit) {
+    return sit.xZeroPossible ? x >= 0 : x > 0;
+  }
+
+  function dansPlageX(x, sit) {
+    const b = bornesX(sit);
+    return x >= b.min - 1e-12 && x <= b.max + 1e-12;
+  }
+
+  function statutPlage(x, sit) {
+    const b = bornesX(sit);
+    const dedans = dansPlageX(x, sit);
+    if (dedans) {
+      return {
+        dedans: true, label: 'Interpolation', mot: 'interpolation',
+        raison: 'La valeur est dans la plage des observations [' + fmtData(b.min) + ' ; ' + fmtData(b.max) + '] ' + sit.x.unite + '.'
+      };
+    }
+    const dessous = x < b.min;
+    return {
+      dedans: false, label: 'Extrapolation', mot: 'extrapolation',
+      raison: (dessous ? 'La valeur est inférieure à ' : 'La valeur est supérieure à ') + (dessous ? fmtData(b.min) : fmtData(b.max)) + ' ' + sit.x.unite + ', borne de la plage observée [' + fmtData(b.min) + ' ; ' + fmtData(b.max) + '] ' + sit.x.unite + '.'
+    };
+  }
+
+  function ordonnerSolutionsAffichage(solutions, sit) {
+    return solutions.slice().sort(function (u, v) {
+      const du = dansPlageX(u, sit) ? 0 : 1;
+      const dv = dansPlageX(v, sit) ? 0 : 1;
+      if (du !== dv) return du - dv;
+      return u - v;
+    });
+  }
+
+  function htmlPastillePlage(statut) {
+    return '<span class="pastille ' + (statut.dedans ? 'pastille--interpolation' : 'pastille--extrapolation') + '">' + (statut.dedans ? 'Interpolation' : 'Extrapolation') + '</span>';
+  }
+
+  function construireResultatImage(sit, fit, x) {
+    if (etat.modeleId === 'log' && !(x > 0)) {
+      return { ok: false, message: 'Le logarithme décimal n’est défini que pour x > 0. Ici, ' + sit.x.variable + ' = ' + fmtData(x) + ' ' + sit.x.unite + '.' };
+    }
+    const y = evaluer(etat.modeleId, fit.coeffs, x);
+    if (!Number.isFinite(y)) return { ok: false, message: 'Le résultat dépasse les capacités de calcul : essaie une valeur moins extrême.' };
+    const statut = statutPlage(x, sit);
+    let html = '<p class="resultat__titre">Image</p>' +
+      '<p class="resultat__valeur">Pour ' + sit.x.variable + ' = ' + fmtData(x) + ' ' + sit.x.unite + ' : <strong>' + sit.y.variable + ' ≈ ' + fmtPred(y) + ' ' + echapper(sit.y.unite) + '</strong>.</p>' +
+      '<p>' + htmlPastillePlage(statut) + '<span class="raison-statut">' + echapper(statut.raison) + '</span></p>';
+    if (!dansDomainePhysique(x, sit)) {
+      html += '<p class="message message--avertissement">Hors domaine physique : il faut ' + echapper(domainephysiqueTexte(sit)) + '. Ce résultat mathématique est donné à titre indicatif.</p>';
+    }
+    return { ok: true, html: html };
+  }
+
+  function construireResultatAntecedent(sit, fit, y) {
+    const res = solutionsAntecedent(sit, etat.modeleId, fit.coeffs, y);
+    let html = '<p class="resultat__titre">Antécédent</p>';
+    if (res.solutions.length === 0) {
+      html += '<p class="resultat__valeur">Pour ' + sit.y.variable + ' = ' + fmtData(y) + ' ' + echapper(sit.y.unite) + ' : <strong>aucune solution</strong>.</p>';
+      if (res.message) html += '<p class="message message--avertissement">' + echapper(res.message) + '</p>';
+      return { ok: true, html: html };
+    }
+    const solutions = ordonnerSolutionsAffichage(res.solutions, sit);
+    const n = solutions.length;
+    html += '<p class="resultat__valeur">Pour ' + sit.y.variable + ' = ' + fmtData(y) + ' ' + echapper(sit.y.unite) + ' : <strong>' + n + (n > 1 ? ' solutions' : ' solution') + '</strong>.</p>';
+    html += '<ol class="solutions">';
+    solutions.forEach(function (x) {
+      const statut = statutPlage(x, sit);
+      const hors = !dansDomainePhysique(x, sit);
+      html += '<li><strong>' + sit.x.variable + ' ≈ ' + fmtPred(x) + ' ' + echapper(sit.x.unite) + '</strong> ' + htmlPastillePlage(statut) +
+        (hors ? ' <span class="pastille pastille--hors-domaine">Hors domaine physique</span>' : '') +
+        '<span class="raison-statut">' + echapper(statut.raison) + (hors ? ' Hors domaine physique : il faut ' + domainephysiqueTexte(sit) + '.' : '') + '</span></li>';
+    });
+    html += '</ol>';
+    if (res.message) html += '<p class="message message--avertissement">' + echapper(res.message) + '</p>';
+    return { ok: true, html: html };
+  }
+
+  function rendreEtape4() {
+    if (!etat.situationId || !fitValide()) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    $('#rappel-modele-4').innerHTML = htmlRappelModele(etat.fit, sit);
+    synchroniserChampPrediction();
+  }
+
+  /* --- Étape 5 : cohérence, comparaison, modèle retenu --- */
+
+  function masquerErreurJustification() {
+    const zone = $('#erreur-justification');
+    if (zone) { zone.hidden = true; zone.textContent = ''; }
+    const champ = $('#justification');
+    if (champ) champ.removeAttribute('aria-invalid');
+  }
+
+  function afficherErreurJustification(message) {
+    const zone = $('#erreur-justification');
+    if (zone) { zone.textContent = message; zone.hidden = false; }
+    const champ = $('#justification');
+    if (champ) { champ.setAttribute('aria-invalid', 'true'); champ.focus(); }
+  }
+
+  function reinitialiserJustification() {
+    const champ = $('#justification');
+    if (champ) champ.value = '';
+    masquerErreurJustification();
+    const statut = $('#statut-retenu');
+    if (statut) statut.textContent = '';
+    etat.justificationTouchee = false;
+    rendreRetenuActuel();
+  }
+
+  function rendreRetenuActuel() {
+    const zone = $('#retenu-actuel');
+    if (!zone) return;
+    if (!etat.situationId) { zone.innerHTML = ''; return; }
+    const rec = itemRetenu(etat.situationId);
+    if (!rec) {
+      zone.innerHTML = '<p class="note">Aucun modèle retenu pour cette situation pour l’instant.</p>';
+      return;
+    }
+    const m = MODELE_PAR_ID[rec.modele];
+    let html = '<p><strong>Modèle retenu pour cette situation :</strong> ' + echapper(m.nom) + '.</p>';
+    html += '<p class="citation">« ' + echapper(rec.justification) + ' »</p>';
+    if (etat.modeleId && rec.modele !== etat.modeleId) {
+      html += '<p class="note">Le modèle affiché actuellement est différent. Tu peux le retenir à la place.</p>';
+    }
+    zone.innerHTML = html;
+  }
+
+  function libelleStatut(statut) {
+    return statut === 'coherent' ? 'Cohérent' : statut === 'a-verifier' ? 'À vérifier' : 'Incohérent';
+  }
+
+  function rendreEtape5() {
+    if (!etat.situationId || !fitValide()) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    const fit = etat.fit;
+    $('#rappel-modele-5').innerHTML = htmlRappelModele(fit, sit);
+    const controles = evaluerCoherence(sit, etat.modeleId, fit);
+    $('#controles-coherence').innerHTML = controles.map(function (c) {
+      return '<li class="controle"><div class="controle__entete"><h3>' + echapper(c.titre) + '</h3><span class="statut statut--' + c.statut + '">' + libelleStatut(c.statut) + '</span></div><p>' + echapper(c.texte) + '</p></li>';
+    }).join('');
+    masquerErreurJustification();
+    const champ = $('#justification');
+    const rec = itemRetenu(etat.situationId);
+    if (champ && !etat.justificationTouchee) {
+      champ.value = rec && rec.modele === etat.modeleId ? rec.justification : '';
+    }
+    const statutRetenu = $('#statut-retenu');
+    if (statutRetenu) statutRetenu.textContent = '';
+    rendreRetenuActuel();
+    majBadgesRetenus();
+    rendreComparaison();
+  }
+
+  function viderComparaison() {
+    etat.comparaisonOuverte = false;
+    const bouton = $('#btn-comparer');
+    if (bouton) {
+      bouton.setAttribute('aria-expanded', 'false');
+      bouton.textContent = 'Comparer les 8 modèles';
+    }
+    const zone = $('#comparaison-contenu');
+    if (zone) { zone.hidden = true; zone.innerHTML = ''; }
+  }
+
+  function rendreComparaison() {
+    const bouton = $('#btn-comparer');
+    const zone = $('#comparaison-contenu');
+    if (!bouton || !zone) return;
+    bouton.setAttribute('aria-expanded', etat.comparaisonOuverte ? 'true' : 'false');
+    bouton.textContent = etat.comparaisonOuverte ? 'Masquer la comparaison' : 'Comparer les 8 modèles';
+    if (!etat.comparaisonOuverte) { zone.hidden = true; zone.innerHTML = ''; return; }
+    if (!etat.situationId) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    const lignes = MODELES.map(function (m) {
+      const fit = ajusterModele(sit, m.id);
+      const actif = m.id === etat.modeleId;
+      const r2 = fit.ok ? fmtR2(fit.r2) : '—';
+      const etatTexte = fit.ok ? 'Applicable' : fit.raison;
+      return '<tr' + (actif ? ' class="est-modele-actif"' : '') + '><th scope="row">' + echapper(m.nom) + (actif ? ' <span class="badge">sélectionné</span>' : '') + '</th><td>' + r2 + '</td><td>' + echapper(etatTexte) + '</td></tr>';
+    }).join('');
+    zone.innerHTML = '<table class="tableau tableau--comparaison">' +
+      '<caption>R² des 8 modèles pour la situation ' + sit.id + ' — calculés sur les y d’origine</caption>' +
+      '<thead><tr><th scope="col">Modèle</th><th scope="col">R²</th><th scope="col">Applicabilité</th></tr></thead>' +
+      '<tbody>' + lignes + '</tbody></table>';
+    zone.hidden = false;
+  }
+
+  function retenirModeleCourant() {
+    if (!etat.situationId || !etat.modeleId || !fitValide()) return;
+    const champ = $('#justification');
+    const texte = champ ? champ.value.trim() : '';
+    if (texte.length < 10) {
+      afficherErreurJustification('Écris une justification d’au moins 10 caractères pour retenir ce modèle.');
+      return;
+    }
+    if (texte.length > 400) {
+      afficherErreurJustification('La justification doit tenir en 400 caractères au maximum.');
+      return;
+    }
+    masquerErreurJustification();
+    etat.justificationTouchee = true;
+    retenus[etat.situationId] = { modele: etat.modeleId, justification: texte };
+    const stocke = enregistrerRetenus();
+    const nom = MODELE_PAR_ID[etat.modeleId].nom;
+    const statut = $('#statut-retenu');
+    if (statut) {
+      statut.textContent = 'Modèle retenu pour la situation ' + etat.situationId + ' : ' + nom + (stocke ? '. Enregistré dans ce navigateur.' : '. Stockage local indisponible : conservé pour cette session.');
+    }
+    const effacement = $('#statut-effacement');
+    if (effacement) effacement.textContent = '';
+    majBadgesRetenus();
+    rendreRetenuActuel();
+  }
+
+  function effacerTousLesRetenus() {
+    retenus = {};
+    try { window.localStorage.removeItem(CLE_RETENUS); } catch (e) { /* stockage indisponible */ }
+    majBadgesRetenus();
+    rendreRetenuActuel();
+    const effacement = $('#statut-effacement');
+    if (effacement) effacement.textContent = 'Modèles retenus effacés du navigateur.';
+    const statut = $('#statut-retenu');
+    if (statut) statut.textContent = '';
+  }
+
+
+  /* =========================================================================
+     Interactions
+     ========================================================================= */
+
+  function selectionnerModele(id) {
+    if (!etat.situationId || !MODELE_PAR_ID[id]) return;
+    const sit = SITUATION_PAR_ID[etat.situationId];
+    etat.modeleId = id;
+    etat.fit = ajusterModele(sit, id);
+    etat.comparaisonOuverte = false;
+    etat.justificationTouchee = false;
+    reinitialiserPrevision();
+    reinitialiserJustification();
+    viderComparaison();
+    majModelesSelection();
+    rendreResultatAjustement();
+    rendreGraphique3();
+    majNavigation();
+  }
+
+  function attacherEvenements() {
+    $$('.etape-lien').forEach(function (bouton) {
+      bouton.addEventListener('click', function () {
+        afficherEtape(Number(bouton.getAttribute('data-etape')), true);
+      });
+    });
+
+    $('#btn-et2-precedent').addEventListener('click', function () { afficherEtape(1, true); });
+    $('#btn-et2-suivant').addEventListener('click', function () { afficherEtape(3, true); });
+    $('#btn-et3-precedent').addEventListener('click', function () { afficherEtape(2, true); });
+    $('#btn-et3-suivant').addEventListener('click', function () { afficherEtape(4, true); });
+    $('#btn-et4-precedent').addEventListener('click', function () { afficherEtape(3, true); });
+    $('#btn-et4-suivant').addEventListener('click', function () { afficherEtape(5, true); });
+    $('#btn-et5-precedent').addEventListener('click', function () { afficherEtape(4, true); });
+
+    $('#situations').addEventListener('click', function (e) {
+      const bouton = e.target.closest ? e.target.closest('[data-choisir]') : null;
+      if (!bouton || bouton.disabled) return;
+      choisirSituation(bouton.getAttribute('data-choisir'));
+    });
+
+    $('#btn-vue-nuage').addEventListener('click', function () {
+      etat.vue2 = 'nuage';
+      majVue2();
+    });
+    $('#btn-vue-tableau').addEventListener('click', function () {
+      etat.vue2 = 'tableau';
+      majVue2();
+    });
+
+    $('#liste-modeles').addEventListener('change', function (e) {
+      const cible = e.target;
+      if (!cible || cible.name !== 'modele' || !cible.checked) return;
+      selectionnerModele(cible.value);
+    });
+
+    $$('input[name="mode-prediction"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        etat.modePrediction = radio.value;
+        viderValeurPrevision();
+      });
+    });
+
+    $('#form-prediction').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!etat.situationId || !fitValide()) return;
+      const champ = $('#champ-prediction');
+      const lecture = lireValeurNumerique(champ);
+      if (!lecture.ok) {
+        reponseErreurPrevision(lecture.message);
+        return;
+      }
+      masquerErreurPrediction();
+      const coche = $('input[name="mode-prediction"]:checked');
+      const mode = coche ? coche.value : etat.modePrediction;
+      etat.modePrediction = mode;
+      const sit = SITUATION_PAR_ID[etat.situationId];
+      const resultat = mode === 'image'
+        ? construireResultatImage(sit, etat.fit, lecture.valeur)
+        : construireResultatAntecedent(sit, etat.fit, lecture.valeur);
+      if (!resultat.ok) {
+        reponseErreurPrevision(resultat.message);
+        return;
+      }
+      $('#resultat-prediction').innerHTML = resultat.html;
+    });
+
+    $('#justification').addEventListener('input', function () {
+      etat.justificationTouchee = true;
+    });
+    $('#btn-retenir').addEventListener('click', retenirModeleCourant);
+
+    $('#btn-comparer').addEventListener('click', function () {
+      etat.comparaisonOuverte = !etat.comparaisonOuverte;
+      rendreComparaison();
+    });
+
+    $('#btn-recommencer').addEventListener('click', function () {
+      reinitialiserParcours();
+    });
+
+    $('#btn-effacer-retenus').addEventListener('click', function () {
+      effacerTousLesRetenus();
+    });
+
+    let frameResize = null;
+    window.addEventListener('resize', function () {
+      if (frameResize !== null) cancelAnimationFrame(frameResize);
+      frameResize = requestAnimationFrame(function () {
+        frameResize = null;
+        if (etat.etape === 2 && etat.vue2 === 'nuage') rendreGraphique2();
+        else if (etat.etape === 3) rendreGraphique3();
+      });
+    });
+  }
+
+  function initialiser() {
+    rendreCartesSituations();
+    rendreModeles();
+    reinitialiserPrevision();
+    majCartesSelection();
+    majModelesSelection();
+    majBadgesRetenus();
+    attacherEvenements();
+    afficherEtape(1, false);
+    majNavigation();
+  }
+
+  initialiser();
+})();
+
+</script>
+</body>
+</html>

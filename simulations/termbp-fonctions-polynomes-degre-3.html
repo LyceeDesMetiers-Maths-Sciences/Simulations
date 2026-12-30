@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fonctions polynômes de degré 3 · Terminale Bac Pro — Maths</title>
+<meta name="description" content="Activité interactive : étudier une fonction polynôme de degré 3 (coefficients, dérivée, signe, tableau de variation, extremums) et résoudre f(x)=c à la calculatrice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M4 25 16 6l12 19z' fill='%23ff5a36'/%3E%3C/svg%3E">
+<style>
+/* Terminale Bac Pro — Maths · Fonctions polynômes de degré 3
+   Thème B : fond clair, encre noire, accent vermillon, coins carrés, sans beige.
+   Page autonome : CSS et JavaScript intégrés, aucune requête externe. */
+:root {
+  --blanc: #ffffff;
+  --encre: #111111;
+  --encre-2: #242424;
+  --doux: #555555;
+  --gris: #f3f3f3;
+  --gris-2: #e7e7e7;
+  --vermillon: #b3260e;
+  --vermillon-vif: #ff5a36;
+  --vert: #007a5a;
+  --trait: rgba(17, 17, 17, 0.22);
+  --trait-fort: rgba(17, 17, 17, 0.58);
+  --police-titre: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --police-texte: "Fira Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --largeur: 1180px;
+  --gouttiere: clamp(14px, 4vw, 40px);
+  --focus: #b3260e;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--blanc);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, ol, dl, dd, dt, figure, form, fieldset { margin: 0; }
+ul, ol { padding-left: 1.2em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--vermillon); text-underline-offset: 3px; }
+a:hover { color: var(--encre); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus:not(:focus-visible), input:focus:not(:focus-visible), select:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: static;
+  display: inline-block;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+  vertical-align: middle;
+}
+.conteneur { width: 100%; max-width: var(--largeur); margin-inline: auto; padding-inline: var(--gouttiere); }
+.lien-evitement {
+  position: absolute; left: 12px; top: -80px; z-index: 60;
+  padding: 10px 14px; background: var(--encre); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.lien-evitement:focus { top: 10px; color: #fff; }
+
+/* En-tête */
+.entete { border-bottom: 2px solid var(--encre); background: var(--blanc); }
+.entete__barre { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 12px; }
+.marque { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.marque__nom { font-family: var(--police-titre); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
+.marque__sous { font-family: var(--police-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--doux); }
+.badge { border: 2px solid var(--encre); padding: 6px 9px; font-family: var(--police-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--gris); }
+
+/* Bandeau d'accueil */
+.hero { padding-block: clamp(28px, 5vw, 54px) clamp(18px, 3vw, 30px); }
+.surtitre { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; font-family: var(--police-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--doux); }
+.surtitre__trait { display: inline-block; width: 22px; height: 4px; background: var(--vermillon-vif); flex: none; }
+.surtitre__sep { color: var(--vermillon); }
+h1 { margin-top: 12px; font-family: var(--police-titre); font-weight: 800; font-size: clamp(2.25rem, 5.9vw, 4.4rem); line-height: 0.95; letter-spacing: -0.03em; max-width: 22ch; overflow-wrap: anywhere; }
+.chapeau { margin-top: 16px; max-width: 74ch; color: #2a2a2a; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.6; }
+.parcours { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.parcours li { border: 1px solid var(--trait-fort); padding: 6px 10px; font-family: var(--police-mono); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+.parcours li b { color: var(--vermillon); }
+
+/* Sections */
+.section { border-top: 2px solid var(--encre); padding-block: clamp(24px, 3.5vw, 40px); }
+.section__tete { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 16px; }
+.section__num { font-family: var(--police-titre); font-size: clamp(2.1rem, 3.6vw, 3.3rem); font-weight: 800; line-height: 0.78; letter-spacing: -0.04em; color: var(--vermillon); }
+.section__tete h2 { margin-top: 4px; font-family: var(--police-titre); font-size: clamp(1.55rem, 3.1vw, 2.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.intro { max-width: 76ch; margin-bottom: 16px; color: #2a2a2a; }
+h3 { font-family: var(--police-titre); font-weight: 800; font-size: 1.17rem; line-height: 1.15; margin-bottom: 8px; }
+h4 { font-family: var(--police-titre); font-size: 1rem; font-weight: 800; margin: 0 0 6px; }
+
+/* Grilles */
+.grille-2 { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(16px, 2.4vw, 28px); align-items: start; }
+.grille-2--egale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grille-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.encadre { border: 2px solid var(--encre); padding: clamp(14px, 2vw, 20px); background: var(--blanc); min-width: 0; }
+.encadre--gris { background: var(--gris); }
+.encadre + .encadre { margin-top: 14px; }
+@media (max-width: 880px) {
+  .grille-2, .grille-2--egale, .grille-3 { grid-template-columns: 1fr; }
+}
+
+/* Situations */
+.situation-groupe { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-block: 14px 16px; }
+.btn-situation {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  min-height: 66px; padding: 11px 12px; text-align: left;
+  border: 2px solid var(--encre); border-radius: 0; background: #fff; color: var(--encre);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.btn-situation:hover { background: var(--gris); }
+.btn-situation[aria-pressed="true"] { background: var(--encre); color: #fff; }
+.btn-situation__titre { font-weight: 700; line-height: 1.2; }
+.btn-situation__sub { font-family: var(--police-mono); font-size: 0.64rem; line-height: 1.35; color: var(--doux); }
+.btn-situation[aria-pressed="true"] .btn-situation__sub { color: #d7d7d7; }
+
+/* Formulaires */
+.champs-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 12px; margin-block: 12px; }
+.champ { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+label, .etiquette { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+input[type="text"], input[type="number"], select {
+  width: 100%; max-width: 100%; min-height: 44px; padding: 9px 10px;
+  border: 2px solid var(--encre); border-radius: 0; background: #fff; color: var(--encre);
+  font-variant-numeric: tabular-nums;
+}
+select { cursor: pointer; }
+input[type="text"]::placeholder { color: #777; opacity: 1; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 10px 16px;
+  border: 2px solid var(--encre); border-radius: 0; background: var(--encre); color: #fff;
+  font-weight: 700; line-height: 1.2; text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.btn:hover { background: var(--vermillon); border-color: var(--vermillon); color: #fff; }
+.btn--secondaire { background: #fff; color: var(--encre); }
+.btn--secondaire:hover { background: var(--encre); color: #fff; border-color: var(--encre); }
+.btn--accent { background: var(--vermillon); border-color: var(--vermillon); color: #fff; }
+.btn--accent:hover { background: var(--encre); border-color: var(--encre); }
+.btn--petit { min-height: 36px; padding: 7px 11px; font-size: 0.78rem; }
+.barre-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.message { margin-top: 10px; min-height: 1.4em; font-weight: 700; line-height: 1.45; }
+.message.ok { color: var(--vert); }
+.message.ko { color: var(--vermillon); }
+.message:empty { min-height: 0; }
+.note { font-size: 0.82rem; line-height: 1.5; color: var(--doux); }
+.note strong { color: var(--encre); }
+
+/* Affichage de la fonction */
+.fonction { font-family: var(--police-mono); font-size: clamp(1.05rem, 2vw, 1.32rem); font-weight: 700; overflow-wrap: anywhere; line-height: 1.45; }
+.coefs { margin-top: 8px; font-family: var(--police-mono); font-size: 0.83rem; line-height: 1.55; overflow-wrap: anywhere; }
+.formule { font-family: var(--police-mono); font-weight: 700; font-size: 1rem; margin-top: 6px; overflow-wrap: anywhere; }
+.encadre--fonction { border-left: 6px solid var(--vermillon); }
+
+/* Tableaux */
+.table-enveloppe { max-width: 100%; overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+caption { caption-side: top; text-align: left; padding-bottom: 7px; font-size: 0.8rem; line-height: 1.4; color: var(--doux); }
+th, td { border: 1px solid var(--trait-fort); padding: 8px 10px; text-align: center; vertical-align: middle; }
+th { font-weight: 700; }
+.tableau-variation { min-width: 420px; }
+.tableau-variation th[scope="row"] { width: 3.6em; background: var(--gris); font-family: var(--police-mono); font-size: 0.86rem; text-align: right; white-space: nowrap; }
+.tableau-variation td { min-width: 58px; }
+.tableau-variation td.vide { background: #fafafa; }
+.tableau-variation td.signe { font-size: 1.15rem; font-weight: 800; }
+.tableau-variation td.pos { color: var(--vert); }
+.tableau-variation td.neg { color: var(--vermillon); }
+.tableau-variation td.fleche { font-size: 1.5rem; line-height: 1; }
+.tableau-verif { min-width: 360px; }
+
+/* Listes de résultats */
+.liste-extremums { margin-top: 4px; }
+.liste-extremums li { margin-bottom: 5px; }
+.encadre ul { margin-block: 4px; }
+.encadre li { margin-bottom: 4px; }
+
+/* Bilan */
+.recap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin-block: 4px 0; }
+.recap dt { font-family: var(--police-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--doux); padding-top: 4px; }
+.recap dd { min-width: 0; overflow-wrap: anywhere; }
+.legende { margin-top: 8px; font-size: 0.78rem; line-height: 1.5; color: var(--doux); }
+.legende span { white-space: nowrap; }
+.puce { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+.puce--courbe { background: var(--encre); }
+.puce--extremum { background: var(--vermillon); }
+.puce--droite { background: var(--vermillon-vif); }
+
+/* Graphique */
+.figure-graphe { border: 2px solid var(--encre); padding: 10px; background: #fff; margin: 0; min-width: 0; }
+.graphe { display: block; width: 100%; height: auto; }
+.graphe text { font-family: var(--police-mono); fill: #333333; font-size: 17px; }
+.graphe .axe-label { fill: var(--encre); font-size: 18px; font-weight: 700; }
+.graphe .point-label { font-family: var(--police-texte); fill: var(--encre); font-size: 16px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.graphe .droite-label { font-family: var(--police-mono); fill: var(--vermillon); font-size: 16px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Détails (calculatrice, questions) */
+details { border-top: 1px solid var(--trait); margin-top: 12px; padding-top: 10px; }
+details:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+summary { display: flex; align-items: center; min-height: 42px; cursor: pointer; font-weight: 700; }
+summary:hover { color: var(--vermillon); }
+details ol, details ul { margin-block: 6px 2px; }
+details li { margin-bottom: 4px; }
+.pied { border-top: 2px solid var(--encre); padding-block: 20px; margin-top: 10px; }
+.pied p { max-width: 82ch; color: var(--doux); font-size: 0.78rem; line-height: 1.5; }
+@media (max-width: 560px) {
+  .section__tete { gap: 10px; }
+  .parcours li { font-size: 0.6rem; }
+  .recap { grid-template-columns: 1fr; gap: 2px; }
+  .recap dt { padding-top: 8px; }
+}
+</style>
+</head>
+<body id="haut">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <div class="marque">
+      <span class="marque__nom">Terminale Bac Pro · Maths</span>
+      <span class="marque__sous">Simulation · Fonctions polynômes de degré 3</span>
+    </div>
+    <span class="badge">Activité interactive</span>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero" aria-labelledby="titre-page">
+    <div class="conteneur">
+      <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span> Fonctions <span class="surtitre__sep" aria-hidden="true">/</span> Terminale Bac Pro</p>
+      <h1 id="titre-page">Fonctions polynômes de degré 3</h1>
+      <p class="chapeau">Choisis une fonction, calcule sa dérivée, dresse son tableau de variation, repère ses extremums, puis résous <strong>f(x) = c</strong> à la calculatrice. Les corrections n'apparaissent qu'après tes validations.</p>
+      <ol class="parcours">
+        <li><b>1</b> Choisir la fonction</li>
+        <li><b>2</b> Dériver</li>
+        <li><b>3</b> Variations et extremums</li>
+        <li><b>4</b> Résoudre f(x) = c</li>
+        <li><b>5</b> Bilan et graphique</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="etape-fonction" aria-labelledby="titre-fonction">
+    <div class="conteneur">
+      <div class="section__tete">
+        <span class="section__num" aria-hidden="true">1</span>
+        <h2 id="titre-fonction">Choisir la fonction</h2>
+      </div>
+      <p class="intro">Trois situations d'étude et une fonction personnalisée. Une fonction polynôme de degré 3 s'écrit <strong>f(x) = ax³ + bx² + cx + d</strong> avec <strong>a ≠ 0</strong>.</p>
+      <div class="situation-groupe" role="group" aria-label="Situations d'étude">
+        <button type="button" class="btn-situation" id="btn-sit-a" data-sit="A" aria-pressed="true">
+          <span class="btn-situation__titre">A — Boîte sans couvercle</span>
+          <span class="btn-situation__sub">4x³ − 40x² + 100x · [0 ; 5]</span>
+        </button>
+        <button type="button" class="btn-situation" id="btn-sit-b" data-sit="B" aria-pressed="false">
+          <span class="btn-situation__titre">B — Fonction cube</span>
+          <span class="btn-situation__sub">x³ · [−2 ; 2]</span>
+        </button>
+        <button type="button" class="btn-situation" id="btn-sit-c" data-sit="C" aria-pressed="false">
+          <span class="btn-situation__titre">C — Bénéfice (illustratif)</span>
+          <span class="btn-situation__sub">x³ − 6x² + 9x + 1 · [0 ; 4]</span>
+        </button>
+        <button type="button" class="btn-situation" id="btn-sit-perso" data-sit="perso" aria-pressed="false">
+          <span class="btn-situation__titre">Personnalisée</span>
+          <span class="btn-situation__sub">Coefficients et intervalle au choix</span>
+        </button>
+      </div>
+      <p class="message" id="feedback-fonction" role="status" aria-live="polite"></p>
+
+      <div class="grille-2">
+        <div class="encadre encadre--fonction">
+          <h3>Fonction d'étude</h3>
+          <p class="fonction" id="fonction-affichee">f(x) = 4x³ − 40x² + 100x</p>
+          <p class="coefs" id="coefs-affiches"></p>
+          <p class="note" id="contexte-affiche"></p>
+          <p class="note" id="intervalle-affiche"></p>
+        </div>
+
+        <form class="encadre" id="form-perso" novalidate hidden>
+          <h3>Fonction personnalisée</h3>
+          <p class="note">Saisis des nombres réels. Le coefficient <strong>a</strong> doit être différent de 0 et l'intervalle doit vérifier <strong>xmin &lt; xmax</strong>.</p>
+          <div class="champs-grille">
+            <div class="champ"><label for="perso-a">a</label><input type="text" id="perso-a" inputmode="decimal" autocomplete="off" value="1"></div>
+            <div class="champ"><label for="perso-b">b</label><input type="text" id="perso-b" inputmode="decimal" autocomplete="off" value="0"></div>
+            <div class="champ"><label for="perso-c">c</label><input type="text" id="perso-c" inputmode="decimal" autocomplete="off" value="-3"></div>
+            <div class="champ"><label for="perso-d">d</label><input type="text" id="perso-d" inputmode="decimal" autocomplete="off" value="0"></div>
+            <div class="champ"><label for="perso-xmin">xmin</label><input type="text" id="perso-xmin" inputmode="decimal" autocomplete="off" value="-3"></div>
+            <div class="champ"><label for="perso-xmax">xmax</label><input type="text" id="perso-xmax" inputmode="decimal" autocomplete="off" value="3"></div>
+          </div>
+          <div class="barre-actions">
+            <button type="submit" class="btn btn--accent" id="btn-appliquer-perso">Appliquer cette fonction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="etape-derivee" aria-labelledby="titre-derivee">
+    <div class="conteneur">
+      <div class="section__tete">
+        <span class="section__num" aria-hidden="true">2</span>
+        <h2 id="titre-derivee">Dériver</h2>
+      </div>
+      <p class="intro">Calcule la dérivée de <strong>f(x) = ax³ + bx² + cx + d</strong>, puis complète les trois coefficients de <strong>f'(x)</strong>.</p>
+      <div class="grille-2">
+        <form class="encadre" id="form-derivee" novalidate>
+          <h3>f'(x) = … x² + … x + …</h3>
+          <p class="formule">Rappel : (x³)' = 3x², (x²)' = 2x, (x)' = 1.</p>
+          <div class="champs-grille">
+            <div class="champ">
+              <label for="deriv-x2">Coefficient de x²</label>
+              <input type="text" id="deriv-x2" inputmode="decimal" autocomplete="off" placeholder="ex. 12">
+            </div>
+            <div class="champ">
+              <label for="deriv-x1">Coefficient de x</label>
+              <input type="text" id="deriv-x1" inputmode="decimal" autocomplete="off" placeholder="ex. −80">
+            </div>
+            <div class="champ">
+              <label for="deriv-x0">Constante</label>
+              <input type="text" id="deriv-x0" inputmode="decimal" autocomplete="off" placeholder="ex. 100">
+            </div>
+          </div>
+          <div class="barre-actions">
+            <button type="submit" class="btn btn--accent" id="btn-valider-derivee">Valider f'(x)</button>
+          </div>
+          <p class="message" id="feedback-derivee" role="status" aria-live="polite"></p>
+        </form>
+        <div class="encadre encadre--gris" id="bloc-derivee" hidden>
+          <h3>Dérivée validée</h3>
+          <p class="formule" id="derivee-affichee"></p>
+          <p class="note">Tu peux maintenant étudier le signe de f' et construire le tableau de variation.</p>
+        </div>
+      </div>
+      <p class="note" id="aide-derivee">La correction n'est pas affichée tant que la dérivée n'est pas juste. Baisse les yeux, recompte les exposants !</p>
+    </div>
+  </section>
+
+  <section class="section" id="etape-variations" aria-labelledby="titre-variations" hidden>
+    <div class="conteneur">
+      <div class="section__tete">
+        <span class="section__num" aria-hidden="true">3</span>
+        <h2 id="titre-variations">Variations et extremums</h2>
+      </div>
+      <p class="intro">On étudie le signe de <strong>f'(x) = 3ax² + 2bx + c</strong> sur l'intervalle d'étude, puis on construit le tableau de variation de <strong>f</strong>.</p>
+      <h3>Signe de f'</h3>
+      <div id="racines-derivee" class="formule"></div>
+      <p id="signe-derivee" class="note"></p>
+      <h3 style="margin-top:16px">Tableau de variation</h3>
+      <div class="table-enveloppe" tabindex="0" role="group" aria-label="Tableau de variation de f">
+        <table id="tableau-variation" class="tableau-variation"></table>
+      </div>
+      <h3 style="margin-top:18px">Extremums et bornes</h3>
+      <div id="extremums"></div>
+    </div>
+  </section>
+
+  <section class="section" id="etape-equation" aria-labelledby="titre-equation" hidden>
+    <div class="conteneur">
+      <div class="section__tete">
+        <span class="section__num" aria-hidden="true">4</span>
+        <h2 id="titre-equation">Résoudre f(x) = c</h2>
+      </div>
+      <p class="intro">Saisis la valeur de <strong>c</strong>, déduis le nombre de solutions dans l'intervalle d'étude grâce au tableau de variation, puis vérifie les valeurs avec la calculatrice.</p>
+      <div class="grille-2">
+        <div class="encadre">
+          <h3>Valeur de c</h3>
+          <div class="champs-grille">
+            <div class="champ">
+              <label for="champ-c">c</label>
+              <input type="text" id="champ-c" inputmode="decimal" autocomplete="off" placeholder="ex. 50">
+            </div>
+          </div>
+          <p class="note">L'intervalle d'étude est celui de la fonction choisie. Toute valeur réelle de c est acceptée.</p>
+          <div id="bloc-nombre">
+            <div class="champ" style="margin-top:12px">
+              <label for="select-nombre">Nombre de solutions de f(x) = c dans l'intervalle d'étude</label>
+              <select id="select-nombre">
+                <option value="">Choisis un nombre…</option>
+                <option value="0">0 solution</option>
+                <option value="1">1 solution</option>
+                <option value="2">2 solutions</option>
+                <option value="3">3 solutions</option>
+              </select>
+            </div>
+            <div class="barre-actions">
+              <button type="button" class="btn btn--accent" id="btn-valider-nombre">Valider le nombre de solutions</button>
+            </div>
+          </div>
+          <p class="message" id="feedback-nombre" role="status" aria-live="polite"></p>
+
+          <div id="bloc-racines" hidden>
+            <h3 style="margin-top:14px">Valeurs approchées</h3>
+            <p class="note">Saisis une valeur par solution, dans l'ordre que tu veux. Tolérance acceptée : <strong>± 0,01</strong>. Virgule ou point décimal acceptés.</p>
+            <div class="champs-grille" id="champs-racines"></div>
+            <div class="barre-actions">
+              <button type="button" class="btn btn--accent" id="btn-valider-racines">Valider les valeurs</button>
+            </div>
+            <p class="message" id="feedback-racines" role="status" aria-live="polite"></p>
+            <div id="verif-tentative" hidden></div>
+          </div>
+
+          <div id="bloc-solutionneur" hidden>
+            <details>
+              <summary>Solutionneur intégré (secours si tu n'as pas de calculatrice)</summary>
+              <p class="note">Le solutionneur utilise les intervalles de monotonie et une dichotomie. Il n'affiche que des valeurs arrondies au millième : vérifie-les avec f(x) − c.</p>
+              <div class="barre-actions">
+                <button type="button" class="btn btn--secondaire btn--petit" id="btn-solutionneur">Afficher les valeurs approchées</button>
+              </div>
+              <p id="solutionneur-resultat" class="message"></p>
+            </details>
+          </div>
+
+          <div id="resultat-equation" hidden>
+            <h3 style="margin-top:14px">Bilan de l'équation</h3>
+            <p id="solutions-attendues" class="message ok"></p>
+            <div id="verif-solutions"></div>
+            <p id="solutions-hors" class="note"></p>
+          </div>
+        </div>
+
+        <aside class="encadre encadre--gris" aria-labelledby="titre-calculatrice">
+          <h3 id="titre-calculatrice">Mode d'emploi de la calculatrice</h3>
+          <p class="note">Trace la courbe de f et la droite d'équation y = c, ou pose g(x) = f(x) − c et cherche les racines de g. Vérifie toujours que f(x) ≈ c.</p>
+          <details>
+            <summary>Casio (menu GRAPH / G-Solv)</summary>
+            <ol>
+              <li>Ouvre le menu <strong>GRAPH</strong>.</li>
+              <li>Saisis f(x) dans Y1 (ou g(x) = f(x) − c dans Y1).</li>
+              <li>Pour l'intersection : saisis c dans Y2, puis <strong>DRAW</strong>.</li>
+              <li>Appuie sur <strong>G-Solv</strong> (F5) puis <strong>ISCT</strong> (intersection) ou <strong>ROOT</strong> (racine de g).</li>
+              <li>Utilise les flèches pour passer d'une solution à l'autre et note les valeurs.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Numworks (Grapheur)</summary>
+            <ol>
+              <li>Ouvre le <strong>Grapheur</strong> et saisis f(x).</li>
+              <li>Trace la courbe, puis utilise l'outil <strong>Intersection</strong> avec la droite y = c, ou l'outil de résolution d'équation.</li>
+              <li>Sinon, ouvre un <strong>tableau de valeurs</strong> avec un pas adapté, encadre la solution, puis affine.</li>
+              <li>Vérifie la valeur affichée en calculant f(x) − c.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Sans solveur adapté</summary>
+            <p class="note">Utilise le tableau de valeurs de la calculatrice avec un pas de 0,1 pour encadrer chaque solution, puis resserre autour de l'encadrement. La tolérance de l'activité est ± 0,01.</p>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="etape-bilan" aria-labelledby="titre-bilan" hidden>
+    <div class="conteneur">
+      <div class="section__tete">
+        <span class="section__num" aria-hidden="true">5</span>
+        <h2 id="titre-bilan">Bilan et graphique</h2>
+      </div>
+      <div class="grille-2">
+        <div>
+          <figure class="figure-graphe">
+            <svg id="graphique" class="graphe" viewBox="0 0 620 400" role="img" aria-labelledby="graph-titre graph-desc"></svg>
+            <figcaption class="legende" id="legende-graphe"></figcaption>
+          </figure>
+        </div>
+        <div class="encadre" id="bilan-texte"></div>
+      </div>
+      <details>
+        <summary>Questions de contrôle</summary>
+        <p><strong>1. Dans la situation A, pourquoi x = 5 n'est-il pas compté comme extremum local dans l'intervalle [0 ; 5] ?</strong></p>
+        <p class="note">Dans l'intervalle d'étude, x = 5 est une borne. Un extremum local se repère à l'intérieur de l'intervalle, de part et d'autre d'un point où f' change de signe. On garde néanmoins la valeur f(5) dans le tableau.</p>
+        <p style="margin-top:8px"><strong>2. Pourquoi la fonction cube n'a-t-elle pas d'extremum alors que f'(0) = 0 ?</strong></p>
+        <p class="note">f'(x) = 3x² est positive à gauche et à droite de 0 : f' ne change pas de signe. La tangente en 0 est horizontale, mais la fonction continue de croître.</p>
+        <p style="margin-top:8px"><strong>3. Comment déterminer le nombre de solutions de f(x) = c sans calculatrice ?</strong></p>
+        <p class="note">On compare c aux valeurs du tableau de variation, puis on compte les passages de f sur chaque intervalle de monotonie. Il faut aussi penser aux tangences (une solution double) et aux bornes de l'intervalle.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <p>Activité autonome de mathématiques — Terminale Bac Pro. Fonctions polynômes de degré 3 : dérivée, tableau de variation, extremums et résolution de f(x) = c. Aucune donnée personnelle n'est collectée et aucune ressource externe n'est chargée.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const SITUATIONS = {
+    A: {
+      a: 4, b: -40, c: 100, d: 0, xmin: 0, xmax: 5,
+      nom: 'A — Boîte sans couvercle',
+      contexte: 'Une plaque carrée de 10 cm de côté : on découpe un carré de côté x aux quatre coins, puis on plie pour former une boîte sans couvercle. x en cm, f(x) = volume en cm³.',
+      unite: 'cm³'
+    },
+    B: {
+      a: 1, b: 0, c: 0, d: 0, xmin: -2, xmax: 2,
+      nom: 'B — Fonction cube',
+      contexte: 'Fonction de référence du programme, étudiée sur [−2 ; 2].',
+      unite: ''
+    },
+    C: {
+      a: 1, b: -6, c: 9, d: 1, xmin: 0, xmax: 4,
+      nom: 'C — Bénéfice (illustratif)',
+      contexte: 'Situation illustrative : x quantité (centaines d’unités), f(x) bénéfice (centaines d’euros).',
+      unite: 'centaines d’euros'
+    }
+  };
+
+  const state = {
+    a: 4, b: -40, c: 100, d: 0, xmin: 0, xmax: 5,
+    nom: '', contexte: '', unite: '', sit: 'A',
+    derivativeOK: false,
+    cValue: null,
+    equationDone: false,
+    showLine: false,
+    showRoots: false,
+    solutions: [],
+    outsideRoots: [],
+    expectedRoots: [],
+    expectedCount: null,
+    info: null
+  };
+
+  let eqCountOK = false;
+
+  const byId = (id) => document.getElementById(id);
+
+  function parseNumberFR(raw) {
+    let s = String(raw == null ? '' : raw).trim();
+    if (!s) return NaN;
+    s = s.replace(/\s+/g, '').replace(/−/g, '-').replace(/–/g, '-').replace(/,/g, '.');
+    if (!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(s)) return NaN;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function niceNum(value, digits = 3) {
+    if (!Number.isFinite(value)) return '—';
+    let v = value;
+    if (Math.abs(v) < 1e-12) v = 0;
+    const d = typeof digits === 'number' ? digits : 3;
+    let s = v.toFixed(d);
+    if (d > 0) s = s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    else s = s.replace(/\.0+$/, '');
+    return s.replace('-', '−').replace('.', ',');
+  }
+
+  function formatPoly(a, b, c, d) {
+    const terms = [];
+    function add(coef, power) {
+      if (Math.abs(coef) < 1e-12) return;
+      const abs = Math.abs(coef);
+      const sign = coef < 0 ? '−' : '+';
+      let cs = '';
+      if (power === 0 || Math.abs(abs - 1) > 1e-12) cs = niceNum(abs, 4);
+      let vs = '';
+      if (power === 3) vs = 'x³';
+      else if (power === 2) vs = 'x²';
+      else if (power === 1) vs = 'x';
+      terms.push({ sign: sign, cs: cs, vs: vs });
+    }
+    add(a, 3);
+    add(b, 2);
+    add(c, 1);
+    add(d, 0);
+    let out = '';
+    terms.forEach(function (t, i) {
+      if (i === 0) out += (t.sign === '−' ? '−' : '') + t.cs + t.vs;
+      else out += ' ' + t.sign + ' ' + t.cs + t.vs;
+    });
+    return out || '0';
+  }
+
+  function formatDeriv(a, b, c) {
+    return formatPoly(3 * a, 2 * b, c, 0);
+  }
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { const t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+
+  function fractionLabel(value, maxDen = 12) {
+    if (Math.abs(value) < 1e-10) return '0';
+    for (let q = 1; q <= maxDen; q++) {
+      const p = Math.round(value * q);
+      if (Math.abs(value - p / q) <= 1e-8 && gcd(Math.abs(p), q) === 1) {
+        if (q === 1) return String(p).replace('-', '−') + '';
+        return (p < 0 ? '−' : '') + Math.abs(p) + '/' + q;
+      }
+    }
+    return null;
+  }
+
+  function rootLabel(value) {
+    const fr = fractionLabel(value);
+    if (fr !== null) return fr;
+    return '≈ ' + niceNum(value, 3);
+  }
+
+  function rootLabelApprox(value) {
+    const fr = fractionLabel(value);
+    if (fr !== null && fr.indexOf('/') !== -1) return fr + ' ≈ ' + niceNum(value, 3);
+    if (fr !== null) return fr;
+    return '≈ ' + niceNum(value, 3);
+  }
+
+  function evalF(f, x) { return ((f.a * x + f.b) * x + f.c) * x + f.d; }
+  function evalFPrime(f, x) { return (3 * f.a * x + 2 * f.b) * x + f.c; }
+
+  function derivInfo(f) {
+    const A2 = 3 * f.a;
+    const A1 = 2 * f.b;
+    const A0 = f.c;
+    const disc = A1 * A1 - 4 * A2 * A0;
+    const scale = Math.max(1, Math.abs(A1 * A1), Math.abs(4 * A2 * A0));
+    const eps = 1e-12 * scale;
+    let deltaSign = 0;
+    let roots = [];
+    if (disc > eps) {
+      deltaSign = 1;
+      const sq = Math.sqrt(disc);
+      roots = [(-A1 - sq) / (2 * A2), (-A1 + sq) / (2 * A2)].sort(function (x, y) { return x - y; });
+    } else if (disc < -eps) {
+      deltaSign = -1;
+    } else {
+      deltaSign = 0;
+      roots = [-A1 / (2 * A2)];
+    }
+    roots = roots.map(function (r) { return Math.abs(r) < 1e-12 ? 0 : r; });
+    return { A2: A2, A1: A1, A0: A0, disc: disc, deltaSign: deltaSign, roots: roots };
+  }
+
+  function tablePoints(f, info) {
+    const eps = Math.max(1e-9, (f.xmax - f.xmin) * 1e-9);
+    const raw = [f.xmin, f.xmax];
+    info.roots.forEach(function (r) {
+      if (r > f.xmin + eps && r < f.xmax - eps) raw.push(r);
+      else if (Math.abs(r - f.xmin) <= eps * 10) raw.push(f.xmin);
+      else if (Math.abs(r - f.xmax) <= eps * 10) raw.push(f.xmax);
+    });
+    raw.sort(function (x, y) { return x - y; });
+    const out = [];
+    raw.forEach(function (v) {
+      if (!out.length || Math.abs(v - out[out.length - 1]) > eps * 100) out.push(v);
+    });
+    return out;
+  }
+
+  function isRootOfDerivativeAt(f, info, p) {
+    const eps = 1e-7 * Math.max(1, Math.abs(p));
+    return info.roots.some(function (r) { return Math.abs(r - p) <= eps; });
+  }
+
+  function signAt(f, x) {
+    const v = evalFPrime(f, x);
+    if (v > 0) return 1;
+    if (v < 0) return -1;
+    return 0;
+  }
+
+  function extremesOf(f, info) {
+    const pts = tablePoints(f, info);
+    const out = [];
+    info.roots.forEach(function (r) {
+      if (!(r > f.xmin + 1e-9 && r < f.xmax - 1e-9)) return;
+      const i = pts.findIndex(function (p) { return Math.abs(p - r) <= 1e-7 * Math.max(1, Math.abs(p)); });
+      if (i <= 0 || i >= pts.length - 1) return;
+      const sL = signAt(f, (pts[i - 1] + pts[i]) / 2);
+      const sR = signAt(f, (pts[i] + pts[i + 1]) / 2);
+      if (sL !== sR) {
+        out.push({ x: r, y: evalF(f, r), type: sL > 0 ? 'maximum' : 'minimum' });
+      }
+    });
+    return out;
+  }
+
+  function mergedSegments(f, info) {
+    const pts = tablePoints(f, info);
+    const segs = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const s = signAt(f, (pts[i] + pts[i + 1]) / 2);
+      if (segs.length && segs[segs.length - 1].sign === s) {
+        segs[segs.length - 1].to = pts[i + 1];
+      } else {
+        segs.push({ from: pts[i], to: pts[i + 1], sign: s });
+      }
+    }
+    return segs;
+  }
+
+  function variationSummary(f, info) {
+    const segs = mergedSegments(f, info);
+    return segs.map(function (s) {
+      const mot = s.sign > 0 ? 'croissante' : s.sign < 0 ? 'décroissante' : 'constante';
+      return mot + ' sur [' + rootLabel(s.from) + ' ; ' + rootLabel(s.to) + ']';
+    }).join(' ; ');
+  }
+
+  function fmtResidual(value) {
+    if (Math.abs(value) < 1e-7) return '≈ 0';
+    return niceNum(value, 4);
+  }
+
+  function superscriptInt(n) {
+    const map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    return String(n).split('').map(function (ch) { return map[ch] || ch; }).join('');
+  }
+
+  function sciCompact(x, sig = 2) {
+    if (!Number.isFinite(x)) return '—';
+    if (x === 0) return '0';
+    const exp = Math.floor(Math.log10(Math.abs(x)));
+    let mant = x / Math.pow(10, exp);
+    let e = exp;
+    if (Math.abs(mant) >= 9.995) { mant /= 10; e += 1; }
+    const s = mant.toFixed(Math.max(0, sig - 1)).replace('.', ',').replace('-', '−');
+    return s + '×10' + superscriptInt(e);
+  }
+
+  function niceStep(span, target) {
+    if (!(span > 0)) return 1;
+    const raw = span / (target || 5);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / mag;
+    let step;
+    if (norm <= 1) step = 1;
+    else if (norm <= 2) step = 2;
+    else if (norm <= 5) step = 5;
+    else step = 10;
+    return step * mag;
+  }
+
+  function tickValues(min, max, step) {
+    const out = [];
+    if (!(step > 0)) return [min, max];
+    const start = Math.ceil((min - step * 1e-9) / step) * step;
+    for (let v = start; v <= max + step * 1e-9; v += step) {
+      const w = Math.abs(v) < step * 1e-9 ? 0 : v;
+      out.push(w);
+    }
+    return out;
+  }
+
+  function tickLabel(value, step) {
+    if (!Number.isFinite(value)) return '';
+    const abs = Math.abs(value);
+    if (abs >= 1e5 || (abs > 0 && abs < 1e-2)) return sciCompact(value, 2);
+    let decimals = 0;
+    if (step < 1) decimals = Math.min(6, Math.ceil(-Math.log10(step)));
+    return niceNum(value, decimals);
+  }
+
+  function updateFonctionAffichage() {
+    const f = state;
+    byId('fonction-affichee').textContent = 'f(x) = ' + formatPoly(f.a, f.b, f.c, f.d);
+    byId('coefs-affiches').textContent = 'a = ' + niceNum(f.a, 4) + '   ·   b = ' + niceNum(f.b, 4) + '   ·   c = ' + niceNum(f.c, 4) + '   ·   d = ' + niceNum(f.d, 4);
+    byId('contexte-affiche').textContent = f.contexte;
+    byId('intervalle-affiche').textContent = 'Intervalle d’étude : [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + ']';
+  }
+
+  function setSituationPressed(sit) {
+    document.querySelectorAll('.btn-situation').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-sit') === sit ? 'true' : 'false');
+    });
+  }
+
+  function resetVariations() {
+    byId('racines-derivee').textContent = '';
+    byId('signe-derivee').textContent = '';
+    byId('tableau-variation').innerHTML = '';
+    byId('extremums').innerHTML = '';
+  }
+
+  function resetEquation(clearC) {
+    state.cValue = null;
+    state.equationDone = false;
+    state.showLine = false;
+    state.showRoots = false;
+    state.solutions = [];
+    state.outsideRoots = [];
+    state.expectedRoots = [];
+    state.expectedCount = null;
+    eqCountOK = false;
+    const select = byId('select-nombre');
+    if (select) { select.value = ''; select.disabled = false; }
+    const btn = byId('btn-valider-nombre');
+    if (btn) btn.disabled = false;
+    byId('feedback-nombre').textContent = '';
+    byId('feedback-nombre').className = 'message';
+    byId('feedback-racines').textContent = '';
+    byId('feedback-racines').className = 'message';
+    byId('bloc-racines').hidden = true;
+    byId('btn-valider-racines').disabled = false;
+    byId('bloc-solutionneur').hidden = true;
+    byId('verif-tentative').hidden = true;
+    byId('verif-tentative').innerHTML = '';
+    byId('resultat-equation').hidden = true;
+    byId('solutions-attendues').textContent = '';
+    byId('verif-solutions').innerHTML = '';
+    byId('solutions-hors').textContent = '';
+    byId('champs-racines').innerHTML = '';
+    byId('solutionneur-resultat').textContent = '';
+    byId('bloc-solutionneur').querySelectorAll('details').forEach(function (d) { d.open = false; });
+    if (clearC) byId('champ-c').value = '';
+    if (state.derivativeOK) renderGraph();
+    if (state.derivativeOK) buildBilan();
+  }
+
+  function applyFunction(vals, sit) {
+    state.a = vals.a;
+    state.b = vals.b;
+    state.c = vals.c;
+    state.d = vals.d;
+    state.xmin = vals.xmin;
+    state.xmax = vals.xmax;
+    state.sit = sit;
+    if (sit === 'perso') {
+      state.nom = 'Fonction personnalisée';
+      state.contexte = 'Fonction personnalisée : coefficients et intervalle saisis.';
+      state.unite = '';
+    } else {
+      const s = SITUATIONS[sit];
+      state.nom = s.nom;
+      state.contexte = s.contexte;
+      state.unite = s.unite;
+    }
+    state.derivativeOK = false;
+    state.info = null;
+    byId('deriv-x2').value = '';
+    byId('deriv-x1').value = '';
+    byId('deriv-x0').value = '';
+    byId('feedback-derivee').textContent = '';
+    byId('feedback-derivee').className = 'message';
+    byId('bloc-derivee').hidden = true;
+    byId('derivee-affichee').textContent = '';
+    resetVariations();
+    resetEquation(true);
+    byId('etape-variations').hidden = true;
+    byId('etape-equation').hidden = true;
+    byId('etape-bilan').hidden = true;
+    byId('graphique').innerHTML = '';
+    byId('bilan-texte').innerHTML = '';
+    byId('legende-graphe').textContent = '';
+    updateFonctionAffichage();
+    setSituationPressed(sit);
+  }
+
+  function readCustomForm() {
+    const fields = [
+      ['a', 'perso-a'], ['b', 'perso-b'], ['c', 'perso-c'], ['d', 'perso-d'],
+      ['xmin', 'perso-xmin'], ['xmax', 'perso-xmax']
+    ];
+    const vals = {};
+    for (let i = 0; i < fields.length; i++) {
+      const key = fields[i][0];
+      const el = byId(fields[i][1]);
+      const n = parseNumberFR(el.value);
+      if (!Number.isFinite(n)) {
+        return { ok: false, message: 'Saisis des nombres valides pour ' + key + ' (virgule ou point décimal).' };
+      }
+      vals[key] = n;
+    }
+    if (Math.abs(vals.a) < 1e-12) {
+      return { ok: false, message: 'Le coefficient a doit être différent de 0 : sinon la fonction n’est pas de degré 3.' };
+    }
+    if (!(vals.xmin < vals.xmax)) {
+      return { ok: false, message: 'L’intervalle d’étude doit vérifier xmin < xmax.' };
+    }
+    return { ok: true, value: vals };
+  }
+
+  function showCustomForm(show) {
+    byId('form-perso').hidden = !show;
+  }
+
+  function validateDerivative() {
+    const f = state;
+    const x2 = parseNumberFR(byId('deriv-x2').value);
+    const x1 = parseNumberFR(byId('deriv-x1').value);
+    const x0 = parseNumberFR(byId('deriv-x0').value);
+    const fb = byId('feedback-derivee');
+    if (!Number.isFinite(x2) || !Number.isFinite(x1) || !Number.isFinite(x0)) {
+      fb.textContent = 'Saisis trois nombres valides (virgule ou point décimal).';
+      fb.className = 'message ko';
+      state.derivativeOK = false;
+      hideAfterDerivative();
+      return;
+    }
+    const expected = [3 * f.a, 2 * f.b, f.c];
+    const tol = (v) => 1e-6 * Math.max(1, Math.abs(v));
+    const ok = Math.abs(x2 - expected[0]) <= tol(expected[0])
+      && Math.abs(x1 - expected[1]) <= tol(expected[1])
+      && Math.abs(x0 - expected[2]) <= tol(expected[2]);
+    if (!ok) {
+      fb.textContent = "Ce n’est pas encore la bonne dérivée. Reprends chaque terme : (x³)' = 3x², (x²)' = 2x, (x)' = 1.";
+      fb.className = 'message ko';
+      state.derivativeOK = false;
+      hideAfterDerivative();
+      return;
+    }
+    fb.textContent = "Dérivée correcte ! Tu peux passer au signe de f' et au tableau de variation.";
+    fb.className = 'message ok';
+    state.derivativeOK = true;
+    byId('bloc-derivee').hidden = false;
+    byId('derivee-affichee').textContent = "f'(x) = " + formatDeriv(f.a, f.b, f.c);
+    byId('etape-variations').hidden = false;
+    byId('etape-equation').hidden = false;
+    byId('etape-bilan').hidden = false;
+    buildVariations();
+    if (!eqCountOK) resetEquation(false);
+    else renderGraph();
+    buildBilan();
+  }
+
+  function hideAfterDerivative() {
+    byId('bloc-derivee').hidden = true;
+    byId('etape-variations').hidden = true;
+    byId('etape-equation').hidden = true;
+    byId('etape-bilan').hidden = true;
+  }
+
+  function buildVariations() {
+    const f = state;
+    const info = derivInfo(f);
+    state.info = info;
+
+    const deltaText = 'Δ = 4×(' + niceNum(f.b, 4) + ')² − 12×(' + niceNum(f.a, 4) + ')×(' + niceNum(f.c, 4) + ') = ' + niceNum(info.disc, 3);
+    let rootsText = '';
+    if (info.deltaSign > 0) {
+      const parts = info.roots.map(function (r) {
+        let suffix = '';
+        if (Math.abs(r - f.xmin) <= 1e-7 * Math.max(1, Math.abs(r))) suffix = ' (borne xmin)';
+        else if (Math.abs(r - f.xmax) <= 1e-7 * Math.max(1, Math.abs(r))) suffix = ' (borne xmax)';
+        else if (!(r > f.xmin && r < f.xmax)) suffix = ' (hors intervalle)';
+        return 'x = ' + rootLabelApprox(r) + suffix;
+      });
+      rootsText = deltaText + ' > 0 : deux racines réelles, ' + parts.join(' et ') + '.';
+    } else if (info.deltaSign === 0) {
+      rootsText = deltaText + ' : une racine double, x = ' + rootLabelApprox(info.roots[0]) + '.';
+    } else {
+      rootsText = deltaText + ' < 0 : aucune racine réelle.';
+    }
+    byId('racines-derivee').textContent = rootsText;
+
+    let signText = '';
+    if (info.deltaSign > 0) {
+      signText = "f'(x) est du signe de a = " + niceNum(f.a, 4) + ' à l’extérieur des racines, et du signe opposé entre les racines.';
+    } else if (info.deltaSign === 0) {
+      signText = "f'(x) = 3a(x − r)² ne change pas de signe : elle s’annule seulement en x = " + rootLabelApprox(info.roots[0]) + ', sans changer de signe.';
+    } else {
+      signText = "f'(x) garde le signe de a = " + niceNum(f.a, 4) + ' sur ℝ : elle ne s’annule jamais.';
+    }
+    byId('signe-derivee').textContent = signText;
+
+    buildTable(f, info);
+    buildExtremums(f, info);
+    renderGraph();
+    buildBilan();
+  }
+
+  function buildTable(f, info) {
+    const pts = tablePoints(f, info);
+    let html = '<caption>Tableau de variation de f sur [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + '] — les valeurs de f sont approchées au millième.</caption>';
+    html += '<tbody>';
+    html += '<tr><th scope="row">x</th>';
+    pts.forEach(function (p, i) {
+      html += '<td>' + rootLabel(p < 0 && Math.abs(p) < 1e-12 ? 0 : p) + '</td>';
+      if (i < pts.length - 1) html += '<td class="vide"></td>';
+    });
+    html += '</tr>';
+    html += "<tr><th scope=\"row\">f'(x)</th>";
+    pts.forEach(function (p, i) {
+      html += '<td>' + (isRootOfDerivativeAt(f, info, p) ? '0' : '') + '</td>';
+      if (i < pts.length - 1) {
+        const s = signAt(f, (p + pts[i + 1]) / 2);
+        html += '<td class="signe ' + (s > 0 ? 'pos' : 'neg') + '">' + (s > 0 ? '+' : '−') + '</td>';
+      }
+    });
+    html += '</tr>';
+    html += '<tr><th scope="row">f(x)</th>';
+    pts.forEach(function (p, i) {
+      html += '<td>' + niceNum(evalF(f, p), 3) + '</td>';
+      if (i < pts.length - 1) {
+        const s = signAt(f, (p + pts[i + 1]) / 2);
+        html += '<td class="fleche">' + (s > 0
+          ? '<span aria-hidden="true">↗</span><span class="sr-only">croissante</span>'
+          : '<span aria-hidden="true">↘</span><span class="sr-only">décroissante</span>') + '</td>';
+      }
+    });
+    html += '</tr></tbody>';
+    byId('tableau-variation').innerHTML = html;
+  }
+
+  function buildExtremums(f, info) {
+    const extremes = extremesOf(f, info);
+    const eps = 1e-7;
+    const box = byId('extremums');
+    let html = '';
+    if (extremes.length) {
+      html += '<ul class="liste-extremums">';
+      extremes.forEach(function (ex) {
+        html += '<li><strong>' + ex.type + ' local</strong> en x = ' + rootLabelApprox(ex.x) + ' : f(' + rootLabel(ex.x) + ') ≈ ' + niceNum(ex.y, 3) + (state.unite ? ' ' + state.unite : '') + '.</li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p>Aucun extremum local dans l’intervalle d’étude.</p>';
+    }
+    const inside = info.roots.filter(function (r) { return r > f.xmin + eps && r < f.xmax - eps; });
+    const noSignChange = inside.filter(function (r) { return !extremes.some(function (ex) { return Math.abs(ex.x - r) <= 1e-6 * Math.max(1, Math.abs(r)); }); });
+    if (noSignChange.length) {
+      html += '<p class="note">' + noSignChange.map(function (r) {
+        return "f'(" + rootLabel(r) + ") = 0 mais f' ne change pas de signe : ce n’est pas un extremum.";
+      }).join(' ') + '</p>';
+    }
+    const boundaryRoots = info.roots.filter(function (r) {
+      return Math.abs(r - f.xmin) <= eps * Math.max(1, Math.abs(r)) || Math.abs(r - f.xmax) <= eps * Math.max(1, Math.abs(r));
+    });
+    if (boundaryRoots.length) {
+      html += '<p class="note">' + boundaryRoots.map(function (r) {
+        return "f'(" + rootLabel(r) + ") = 0 à une borne de l’intervalle : ce n’est pas un extremum local dans l’intervalle.";
+      }).join(' ') + '</p>';
+    }
+    const outsideRoots = info.roots.filter(function (r) { return r < f.xmin - eps || r > f.xmax + eps; });
+    if (outsideRoots.length) {
+      html += "<p class=\"note\">Racine(s) de f' hors de l’intervalle : " + outsideRoots.map(function (r) { return 'x = ' + rootLabelApprox(r); }).join(', ') + ". Elles ne créent pas d’extremum dans l’intervalle d’étude.</p>";
+    }
+    html += '<p class="note">Valeurs aux bornes : f(' + rootLabel(f.xmin) + ') = ' + niceNum(evalF(f, f.xmin), 3) + (state.unite ? ' ' + state.unite : '') + ' et f(' + rootLabel(f.xmax) + ') = ' + niceNum(evalF(f, f.xmax), 3) + (state.unite ? ' ' + state.unite : '') + '. Une borne n’est pas comptée comme extremum local.</p>';
+    box.innerHTML = html;
+  }
+
+  function renderGraph() {
+    const svg = byId('graphique');
+    if (!svg) return;
+    if (!state.derivativeOK) { svg.innerHTML = ''; return; }
+    const f = state;
+    const info = state.info || derivInfo(f);
+    const W = 620, H = 400, L = 60, R = 610, T = 22, B = 348;
+    const PW = R - L, PH = B - T;
+    const xmin = f.xmin, xmax = f.xmax;
+    const samples = [];
+    for (let i = 0; i <= 320; i++) {
+      const x = xmin + (xmax - xmin) * i / 320;
+      samples.push([x, evalF(f, x)]);
+    }
+    info.roots.forEach(function (r) {
+      if (r >= xmin - 1e-9 && r <= xmax + 1e-9) {
+        const x = Math.min(xmax, Math.max(xmin, r));
+        samples.push([x, evalF(f, x)]);
+      }
+    });
+    samples.sort(function (p, q) { return p[0] - q[0]; });
+    let ymin = Math.min.apply(null, samples.map(function (s) { return s[1]; }));
+    let ymax = Math.max.apply(null, samples.map(function (s) { return s[1]; }));
+    if (state.showLine && Number.isFinite(state.cValue)) {
+      ymin = Math.min(ymin, state.cValue);
+      ymax = Math.max(ymax, state.cValue);
+    }
+    if (!(ymax - ymin > 1e-9)) { ymin -= 1; ymax += 1; }
+    const padY = (ymax - ymin) * 0.08;
+    ymin -= padY; ymax += padY;
+    const padX = (xmax - xmin) * 0.025;
+    const xlo = xmin - padX, xhi = xmax + padX;
+    const px = function (x) { return L + (x - xlo) / (xhi - xlo) * PW; };
+    const py = function (y) { return B - (y - ymin) / (ymax - ymin) * PH; };
+
+    const xstep = niceStep(xmax - xmin, 6);
+    const xticks = tickValues(xmin, xmax, xstep);
+    const ystep = niceStep(ymax - ymin, 5);
+    const yticks = tickValues(ymin, ymax, ystep);
+
+    let grid = '';
+    xticks.forEach(function (t) {
+      const X = px(t).toFixed(1);
+      grid += '<line x1="' + X + '" y1="' + T + '" x2="' + X + '" y2="' + B + '" stroke="#e2e2e2" stroke-width="1"/>';
+    });
+    yticks.forEach(function (t) {
+      const Y = py(t).toFixed(1);
+      grid += '<line x1="' + L + '" y1="' + Y + '" x2="' + R + '" y2="' + Y + '" stroke="#e2e2e2" stroke-width="1"/>';
+    });
+
+    let labels = '';
+    xticks.forEach(function (t) {
+      labels += '<text x="' + px(t).toFixed(1) + '" y="' + (B + 24) + '" text-anchor="middle">' + tickLabel(t, xstep) + '</text>';
+    });
+    yticks.forEach(function (t) {
+      labels += '<text x="' + (L - 9) + '" y="' + (py(t) + 5).toFixed(1) + '" text-anchor="end">' + tickLabel(t, ystep) + '</text>';
+    });
+    labels += '<text class="axe-label" x="' + (R - 4) + '" y="' + (B + 50) + '" text-anchor="end">x</text>';
+    labels += '<text class="axe-label" x="' + (L - 44) + '" y="' + (T + 16) + '">y</text>';
+
+    let axes = '<rect x="' + L + '" y="' + T + '" width="' + PW + '" height="' + PH + '" fill="none" stroke="#111111" stroke-width="1.5"/>';
+    if (ymin < 0 && ymax > 0) axes += '<line x1="' + L + '" y1="' + py(0).toFixed(1) + '" x2="' + R + '" y2="' + py(0).toFixed(1) + '" stroke="#111111" stroke-width="1.2"/>';
+    if (xlo < 0 && xhi > 0) axes += '<line x1="' + px(0).toFixed(1) + '" y1="' + T + '" x2="' + px(0).toFixed(1) + '" y2="' + B + '" stroke="#111111" stroke-width="1.2"/>';
+
+    let path = '';
+    samples.forEach(function (s, i) {
+      const X = px(s[0]).toFixed(1);
+      const Y = py(s[1]).toFixed(1);
+      path += (i ? 'L' : 'M') + X + ' ' + Y + ' ';
+    });
+
+    let lineC = '';
+    if (state.showLine && Number.isFinite(state.cValue)) {
+      const Y = py(state.cValue).toFixed(1);
+      lineC += '<line x1="' + L + '" y1="' + Y + '" x2="' + R + '" y2="' + Y + '" stroke="#ff5a36" stroke-width="2.5" stroke-dasharray="9 7"/>';
+      const ty = Math.min(B - 8, Math.max(T + 18, Number(Y) - 9));
+      lineC += '<text class="droite-label" x="' + (R - 6) + '" y="' + ty.toFixed(1) + '" text-anchor="end">y = c = ' + niceNum(state.cValue, 3) + '</text>';
+    }
+
+    const extremes = extremesOf(f, info);
+    let markers = '';
+    extremes.forEach(function (ex) {
+      const X = px(ex.x), Y = py(ex.y);
+      const tooRight = X > L + PW * 0.72;
+      markers += '<rect x="' + (X - 5).toFixed(1) + '" y="' + (Y - 5).toFixed(1) + '" width="10" height="10" fill="#111111" stroke="#ffffff" stroke-width="2"><title>Extremum local : x = ' + niceNum(ex.x, 3) + ', f(x) = ' + niceNum(ex.y, 3) + '</title></rect>';
+      const tx = tooRight ? X - 10 : X + 10;
+      const ty = Y < T + 24 ? Y + 24 : Y - 10;
+      markers += '<text class="point-label" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + (tooRight ? 'end' : 'start') + '">' + (ex.type === 'maximum' ? 'max' : 'min') + '</text>';
+    });
+    if (state.showRoots) {
+      state.solutions.forEach(function (r) {
+        const X = px(r), Y = py(state.cValue);
+        markers += '<circle cx="' + X.toFixed(1) + '" cy="' + Y.toFixed(1) + '" r="6" fill="#b3260e" stroke="#ffffff" stroke-width="2"><title>Solution de f(x) = c : x ≈ ' + niceNum(r, 3) + '</title></circle>';
+      });
+    }
+
+    const title = 'Courbe de f(x) = ' + formatPoly(f.a, f.b, f.c, f.d) + ' sur [' + niceNum(xmin, 4) + ' ; ' + niceNum(xmax, 4) + ']';
+    let desc = 'Repère avec la courbe de la fonction. ';
+    extremes.forEach(function (ex) {
+      desc += (ex.type === 'maximum' ? 'Maximum' : 'Minimum') + ' local en x = ' + niceNum(ex.x, 3) + ' (f ≈ ' + niceNum(ex.y, 3) + '). ';
+    });
+    if (state.showLine) {
+      desc += 'Droite horizontale y = c = ' + niceNum(state.cValue, 3) + '. ';
+      desc += state.solutions.length
+        ? state.solutions.length + ' solution(s) dans l’intervalle : ' + state.solutions.map(function (r) { return niceNum(r, 3); }).join(', ') + '.'
+        : 'Aucune solution dans l’intervalle d’étude.';
+    } else {
+      desc += 'La droite y = c et les solutions ne sont pas encore affichées.';
+    }
+
+    const parts = [];
+    parts.push('<title id="graph-titre">' + title + '</title>');
+    parts.push('<desc id="graph-desc">' + desc + '</desc>');
+    parts.push('<defs><clipPath id="zone-trace"><rect x="' + L + '" y="' + T + '" width="' + PW + '" height="' + PH + '"/></clipPath></defs>');
+    parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>');
+    parts.push(grid);
+    parts.push(lineC);
+    parts.push('<g clip-path="url(#zone-trace)"><path d="' + path + '" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/></g>');
+    parts.push(axes);
+    parts.push(markers);
+    parts.push(labels);
+    svg.innerHTML = parts.join('');
+    const legend = byId('legende-graphe');
+    if (legend) {
+      legend.innerHTML = '<span><span class="puce puce--courbe"></span>courbe de f</span> · <span><span class="puce puce--extremum"></span>extremum local</span>'
+        + (state.showLine ? ' · <span><span class="puce puce--droite"></span>droite y = c</span> · points vermillon : solutions de f(x) = c' : ' · la droite y = c et les solutions apparaissent après validation');
+    }
+  }
+
+  function buildBilan() {
+    if (!state.derivativeOK) return;
+    const f = state;
+    const info = state.info || derivInfo(f);
+    const extremes = extremesOf(f, info);
+    let html = '<h3>Récapitulatif</h3><dl class="recap">';
+    html += '<dt>Fonction</dt><dd>f(x) = ' + formatPoly(f.a, f.b, f.c, f.d) + ' sur [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + ']</dd>';
+    html += '<dt>Dérivée</dt><dd>f′(x) = ' + formatDeriv(f.a, f.b, f.c) + '</dd>';
+    html += '<dt>Variations</dt><dd>' + (variationSummary(f, info) || '—') + '</dd>';
+    if (extremes.length) {
+      html += '<dt>Extremums</dt><dd>' + extremes.map(function (ex) {
+        return (ex.type === 'maximum' ? 'maximum local' : 'minimum local') + ' en x = ' + rootLabelApprox(ex.x) + ' (f ≈ ' + niceNum(ex.y, 3) + (state.unite ? ' ' + state.unite : '') + ')';
+      }).join(' ; ') + '</dd>';
+    } else {
+      html += '<dt>Extremums</dt><dd>Aucun extremum local dans l’intervalle.</dd>';
+    }
+    let eqText = 'À traiter à l’étape 4.';
+    if (state.equationDone) {
+      if (state.solutions.length === 0) {
+        eqText = 'Pour c = ' + niceNum(state.cValue, 3) + ' : aucune solution dans [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + '].';
+      } else {
+        eqText = 'Pour c = ' + niceNum(state.cValue, 3) + ' : ' + state.solutions.length + ' solution(s) dans [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + '] : ' + state.solutions.map(function (r) { return niceNum(r, 3); }).join(' ; ') + '.';
+      }
+      if (state.outsideRoots.length) {
+        eqText += ' Hors intervalle : ' + state.outsideRoots.map(function (r) { return niceNum(r, 3); }).join(' ; ') + '.';
+      }
+    }
+    html += '<dt>Équation f(x) = c</dt><dd>' + eqText + '</dd>';
+    html += '</dl>';
+    byId('bilan-texte').innerHTML = html;
+  }
+
+  function rootFields(n) {
+    const wrap = byId('champs-racines');
+    wrap.innerHTML = '';
+    for (let i = 1; i <= n; i++) {
+      const div = document.createElement('div');
+      div.className = 'champ';
+      const lab = document.createElement('label');
+      lab.htmlFor = 'racine-' + i;
+      lab.textContent = 'Solution ' + i;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = 'racine-' + i;
+      input.inputMode = 'decimal';
+      input.autocomplete = 'off';
+      input.placeholder = 'valeur approchée';
+      div.appendChild(lab);
+      div.appendChild(input);
+      wrap.appendChild(div);
+    }
+  }
+
+  function buildVerifTable(entries) {
+    let html = '<div class="table-enveloppe" tabindex="0" role="group" aria-label="Vérification par substitution"><table class="tableau-verif"><caption>Vérification par substitution — f(x) − c</caption><thead><tr><th scope="col">x saisi</th><th scope="col">f(x)</th><th scope="col">f(x) − c</th></tr></thead><tbody>';
+    entries.forEach(function (e) {
+      html += '<tr><td>' + niceNum(e.x, 4) + '</td><td>' + niceNum(e.fx, 4) + '</td><td>' + fmtResidual(e.res) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildResult(solutions, outside, c, userValues) {
+    const f = state;
+    const attend = byId('solutions-attendues');
+    if (solutions.length === 0) {
+      attend.textContent = 'Aucune solution de f(x) = ' + niceNum(c, 3) + ' dans [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + '].';
+      byId('verif-solutions').innerHTML = '';
+    } else {
+      attend.textContent = solutions.length + ' solution(s) dans [' + niceNum(f.xmin, 4) + ' ; ' + niceNum(f.xmax, 4) + '] : ' + solutions.map(function (r) { return niceNum(r, 3); }).join(' ; ') + '.';
+      if (userValues && userValues.length) {
+        const entries = userValues.map(function (x) { return { x: x, fx: evalF(f, x), res: evalF(f, x) - c }; });
+        byId('verif-solutions').innerHTML = buildVerifTable(entries);
+      } else {
+        byId('verif-solutions').innerHTML = '';
+      }
+    }
+    if (outside.length) {
+      byId('solutions-hors').textContent = 'Il existe aussi ' + outside.length + ' solution(s) hors de l’intervalle d’étude : ' + outside.map(function (r) { return niceNum(r, 3); }).join(' ; ') + '.';
+    } else {
+      byId('solutions-hors').textContent = 'Aucune solution hors de l’intervalle d’étude.';
+    }
+    byId('resultat-equation').hidden = false;
+  }
+
+  function allRealRoots(f, c) {
+    const A = f.a, B = f.b, C = f.c, D = f.d - c;
+    const p = (3 * A * C - B * B) / (3 * A * A);
+    const q = (2 * B * B * B - 9 * A * B * C + 27 * A * A * D) / (27 * A * A * A);
+    const disc = q * q / 4 + p * p * p / 27;
+    const scale = Math.max(1, Math.abs(q * q / 4), Math.abs(p * p * p / 27));
+    const eps = 1e-12 * scale;
+    let ts = [];
+    if (disc > eps) {
+      const s = Math.sqrt(disc);
+      ts = [Math.cbrt(-q / 2 + s) + Math.cbrt(-q / 2 - s)];
+    } else if (disc < -eps) {
+      const m = 2 * Math.sqrt(-p / 3);
+      const arg = (3 * q / (2 * p)) * Math.sqrt(-3 / p);
+      const theta = Math.acos(Math.max(-1, Math.min(1, arg))) / 3;
+      for (let k = 0; k < 3; k++) ts.push(m * Math.cos(theta - 2 * Math.PI * k / 3));
+    } else {
+      if (Math.abs(p) < 1e-15 && Math.abs(q) < 1e-15) ts = [0];
+      else {
+        const u = Math.cbrt(-q / 2);
+        ts = [2 * u, -u];
+      }
+    }
+    const roots = ts.map(function (t) { return t - B / (3 * A); })
+      .filter(function (r) { return Math.abs(evalF(f, r) - c) <= 1e-6 * Math.max(1, Math.abs(c), Math.abs(evalF(f, r))); })
+      .sort(function (x, y) { return x - y; });
+    const uniq = [];
+    roots.forEach(function (r) {
+      if (!uniq.length || Math.abs(r - uniq[uniq.length - 1]) > 1e-7 * Math.max(1, Math.abs(r))) uniq.push(r);
+    });
+    return uniq;
+  }
+
+  function solveInInterval(f, c) {
+    const info = derivInfo(f);
+    const lo = f.xmin, hi = f.xmax;
+    const eps = Math.max(1e-9, (hi - lo) * 1e-9);
+    const breakpoints = [lo, hi];
+    info.roots.forEach(function (r) {
+      if (r > lo + eps && r < hi - eps) breakpoints.push(r);
+    });
+    breakpoints.sort(function (x, y) { return x - y; });
+    const pts = [];
+    breakpoints.forEach(function (p) {
+      if (!pts.length || Math.abs(p - pts[pts.length - 1]) > eps * 100) pts.push(p);
+    });
+    const g = function (x) { return evalF(f, x) - c; };
+    const roots = [];
+    const addRoot = function (r) {
+      if (!roots.some(function (q) { return Math.abs(q - r) <= 1e-7 * Math.max(1, Math.abs(r)); })) roots.push(r);
+    };
+    const scale = Math.max(1, Math.abs(c), Math.abs(g(lo)), Math.abs(g(hi)), ...pts.map(function (p) { return Math.abs(g(p)); }));
+    const tol = 1e-10 * scale;
+    pts.forEach(function (p) { if (Math.abs(g(p)) <= tol) addRoot(p); });
+    for (let i = 0; i < pts.length - 1; i++) {
+      const x0 = pts[i], x1 = pts[i + 1];
+      const y0 = g(x0), y1 = g(x1);
+      if (Math.abs(y0) <= tol || Math.abs(y1) <= tol) continue;
+      if (y0 * y1 < 0) {
+        let L = x0, R = x1, yL = y0;
+        for (let k = 0; k < 100; k++) {
+          const M = (L + R) / 2;
+          const yM = g(M);
+          if (yM === 0) { L = R = M; break; }
+          if (yL * yM < 0) R = M;
+          else { L = M; yL = yM; }
+        }
+        addRoot((L + R) / 2);
+      }
+    }
+    roots.sort(function (x, y) { return x - y; });
+    return roots;
+  }
+
+  function validateCount() {
+    const f = state;
+    const fb = byId('feedback-nombre');
+    const cRaw = byId('champ-c').value;
+    const c = parseNumberFR(cRaw);
+    if (!Number.isFinite(c)) {
+      fb.textContent = 'Saisis une valeur numérique pour c (virgule ou point décimal).';
+      fb.className = 'message ko';
+      return;
+    }
+    const chosen = byId('select-nombre').value;
+    if (chosen === '') {
+      fb.textContent = 'Choisis d’abord un nombre de solutions.';
+      fb.className = 'message ko';
+      return;
+    }
+    const roots = solveInInterval(f, c);
+    const outsideAll = allRealRoots(f, c);
+    const outside = outsideAll.filter(function (r) { return r < f.xmin - 1e-6 || r > f.xmax + 1e-6; });
+    if (Number(chosen) !== roots.length) {
+      fb.textContent = 'Ce n’est pas le bon nombre. Appuie-toi sur le tableau de variation et sur la position de c par rapport aux valeurs remarquables.';
+      fb.className = 'message ko';
+      return;
+    }
+    state.cValue = c;
+    state.expectedRoots = roots;
+    state.expectedCount = roots.length;
+    eqCountOK = true;
+    fb.textContent = 'Nombre de solutions validé : ' + roots.length + ' dans l’intervalle.';
+    fb.className = 'message ok';
+    byId('select-nombre').disabled = true;
+    byId('btn-valider-nombre').disabled = true;
+    byId('resultat-equation').hidden = true;
+    byId('verif-tentative').hidden = true;
+    byId('verif-tentative').innerHTML = '';
+    if (roots.length === 0) {
+      state.equationDone = true;
+      state.solutions = [];
+      state.outsideRoots = outside;
+      state.showLine = true;
+      state.showRoots = false;
+      byId('bloc-racines').hidden = true;
+      byId('bloc-solutionneur').hidden = true;
+      buildResult([], outside, c, null);
+      renderGraph();
+      buildBilan();
+    } else {
+      state.equationDone = false;
+      state.showLine = false;
+      state.showRoots = false;
+      state.solutions = [];
+      state.outsideRoots = [];
+      byId('bloc-racines').hidden = false;
+      byId('bloc-solutionneur').hidden = false;
+      byId('solutionneur-resultat').textContent = '';
+      rootFields(roots.length);
+      byId('feedback-racines').textContent = 'Saisis les ' + roots.length + ' valeur(s) approchée(s), puis valide.';
+      byId('feedback-racines').className = 'message';
+      renderGraph();
+      buildBilan();
+    }
+  }
+
+  function validateRoots() {
+    const f = state;
+    const fb = byId('feedback-racines');
+    const n = state.expectedCount;
+    if (n === null) return;
+    const raw = [];
+    for (let i = 1; i <= n; i++) {
+      const el = byId('racine-' + i);
+      if (!el) return;
+      raw.push(el.value);
+    }
+    const vals = [];
+    for (let i = 0; i < raw.length; i++) {
+      const nv = parseNumberFR(raw[i]);
+      if (!Number.isFinite(nv)) {
+        fb.textContent = 'Saisis une valeur numérique pour chaque solution (virgule ou point décimal).';
+        fb.className = 'message ko';
+        return;
+      }
+      vals.push(nv);
+    }
+    const c = state.cValue;
+    const entries = vals.map(function (x) { return { x: x, fx: evalF(f, x), res: evalF(f, x) - c }; });
+    const sortedUser = vals.slice().sort(function (x, y) { return x - y; });
+    const sortedExpected = state.expectedRoots.slice().sort(function (x, y) { return x - y; });
+    let ok = sortedUser.length === sortedExpected.length;
+    for (let i = 0; ok && i < sortedUser.length; i++) {
+      if (Math.abs(sortedUser[i] - sortedExpected[i]) > 0.01) ok = false;
+    }
+    if (!ok) {
+      fb.textContent = 'Au moins une valeur est en dehors de la tolérance ± 0,01. Vérifie avec la calculatrice et la substitution f(x) − c.';
+      fb.className = 'message ko';
+      byId('verif-tentative').innerHTML = buildVerifTable(entries);
+      byId('verif-tentative').hidden = false;
+      byId('resultat-equation').hidden = true;
+      return;
+    }
+    state.equationDone = true;
+    state.solutions = state.expectedRoots.slice();
+    state.outsideRoots = allRealRoots(f, c).filter(function (r) { return r < f.xmin - 1e-6 || r > f.xmax + 1e-6; });
+    state.showLine = true;
+    state.showRoots = true;
+    fb.textContent = 'Valeurs correctes ! Solutions validées avec la tolérance ± 0,01.';
+    fb.className = 'message ok';
+    byId('verif-tentative').hidden = true;
+    for (let i = 1; i <= n; i++) {
+      const el = byId('racine-' + i);
+      if (el) el.disabled = true;
+    }
+    byId('btn-valider-racines').disabled = true;
+    byId('bloc-solutionneur').hidden = true;
+    buildResult(state.solutions, state.outsideRoots, c, vals);
+    renderGraph();
+    buildBilan();
+  }
+
+  // Écouteurs : situations
+  document.querySelectorAll('.btn-situation').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const sit = btn.getAttribute('data-sit');
+      const msg = byId('feedback-fonction');
+      if (sit === 'perso') {
+        showCustomForm(true);
+        const read = readCustomForm();
+        if (read.ok) {
+          applyFunction(read.value, 'perso');
+          msg.textContent = 'Fonction personnalisée appliquée.';
+          msg.className = 'message ok';
+        } else {
+          msg.textContent = read.message;
+          msg.className = 'message ko';
+          showCustomForm(true);
+        }
+        return;
+      }
+      showCustomForm(false);
+      applyFunction(SITUATIONS[sit], sit);
+      msg.textContent = 'Situation ' + sit + ' chargée.';
+      msg.className = 'message ok';
+    });
+  });
+
+  // Formulaire personnalisé
+  byId('form-perso').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    const read = readCustomForm();
+    const msg = byId('feedback-fonction');
+    if (!read.ok) {
+      msg.textContent = read.message;
+      msg.className = 'message ko';
+      return;
+    }
+    applyFunction(read.value, 'perso');
+    msg.textContent = 'Fonction personnalisée appliquée.';
+    msg.className = 'message ok';
+    showCustomForm(true);
+  });
+
+  // Dérivée
+  byId('form-derivee').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    validateDerivative();
+  });
+
+  // c et nombre de solutions
+  byId('champ-c').addEventListener('input', function () {
+    if (state.cValue !== null || eqCountOK || state.equationDone) {
+      resetEquation(false);
+    } else {
+      byId('feedback-nombre').textContent = '';
+      byId('feedback-nombre').className = 'message';
+      byId('feedback-racines').textContent = '';
+      byId('feedback-racines').className = 'message';
+      byId('verif-tentative').hidden = true;
+    }
+  });
+  byId('btn-valider-nombre').addEventListener('click', validateCount);
+  byId('btn-valider-racines').addEventListener('click', validateRoots);
+  byId('select-nombre').addEventListener('change', function () {
+    const fb = byId('feedback-nombre');
+    if (!eqCountOK) {
+      fb.textContent = '';
+      fb.className = 'message';
+    }
+  });
+  byId('btn-solutionneur').addEventListener('click', function () {
+    const roots = state.expectedRoots;
+    const out = byId('solutionneur-resultat');
+    if (!roots || !roots.length) {
+      out.textContent = 'Aucune solution dans l’intervalle.';
+    } else {
+      out.textContent = 'Valeurs approchées : ' + roots.map(function (r) { return niceNum(r, 3); }).join(' ; ') + '. Vérifie-les avec f(x) − c.';
+    }
+    out.className = 'message';
+  });
+
+  // Initialisation
+  byId('form-perso').hidden = true;
+  applyFunction(SITUATIONS.A, 'A');
+})();
+</script>
+</body>
+</html>
