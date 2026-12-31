@@ -665,7 +665,7 @@
       "fichier": "TermBP_Ma_BacPlusLogExpBase10_Sim.html",
       "titre": "Bac + — Logarithme décimal et exponentielle de base 10",
       "theme": "Fonctions",
-      "description": "Explorer le logarithme décimal et l'exponentielle de base 10, leurs propriétés et des situations réelles : perception du temps, échelle de l'Univers, pH et décibels.",
+      "description": "Explorer log10 et 10^x dans cinq scènes concrètes : pH avec bécher animé, décibels avec machines identiques, axe de l'atome à la galaxie, perception du temps par âge et pourcentage de vie (recherche), compteur ×10 ; propriétés, équations et QCM.",
       "tags": [
         "Logarithme décimal",
         "Exponentielle de base 10",

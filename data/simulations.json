@@ -62,7 +62,7 @@
   ],
   "total": {
     "simulations": 44,
-    "octets": 6010504
+    "octets": 6041889
   },
   "simulations": [
     {
@@ -1298,7 +1298,7 @@
       "href": "simulations/termbp-bac-plus-log-exp-base-10.html",
       "titre": "Bac + — Logarithme décimal et exponentielle de base 10",
       "theme": "Fonctions",
-      "description": "Explorer le logarithme décimal et l'exponentielle de base 10, leurs propriétés et des situations réelles : perception du temps, échelle de l'Univers, pH et décibels.",
+      "description": "Explorer log10 et 10^x dans cinq scènes concrètes : pH avec bécher animé, décibels avec machines identiques, axe de l'atome à la galaxie, perception du temps par âge et pourcentage de vie (recherche), compteur ×10 ; propriétés, équations et QCM.",
       "tags": [
         "Logarithme décimal",
         "Exponentielle de base 10",
@@ -1315,9 +1315,9 @@
       "livrable_libelle": "Simulation",
       "marque": "",
       "favori": false,
-      "octets": 95315,
-      "sha256": "93e443bde4a4b6fdd67623f1fecc88a3a86be8596b681ffb40643838ea78b657",
-      "mtime": "2026-12-30",
+      "octets": 126700,
+      "sha256": "4404f1d310ca16a3c6508a5a8d8b3c7b08b94f9f140460eab957422c91d5c379",
+      "mtime": "2026-12-31",
       "vignette": "assets/vignettes/TermBP_Ma_BacPlusLogExpBase10_Sim.webp",
       "source": "_Terminale BP/Maths/HORS PROGRAMMES/Fonctions_exponentielles_et_logarithme_decimal/simulation/TermBP_Ma_BacPlusLogExpBase10_Sim.html",
       "version": null

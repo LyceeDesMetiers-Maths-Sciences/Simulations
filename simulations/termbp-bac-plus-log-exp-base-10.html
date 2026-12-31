@@ -261,6 +261,45 @@ details li { margin-bottom: 4px; }
   .calc-grille { gap: 6px; }
   .calc-touche { min-height: 44px; font-size: 0.92rem; }
 }
+
+/* Refonte Bac+ — scènes contextualisées (pH, décibels, Univers, Temps, 10^x) */
+.appel { border-left: 5px solid var(--vermillon); padding: 10px 14px; background: #fff5f1; font-weight: 700; line-height: 1.45; margin: 10px 0 16px; }
+.becher { margin: 0 0 14px; padding: 8px; border: 1px solid var(--trait-fort); background: #fbfbfb; }
+.becher svg { display: block; width: 100%; max-width: 290px; height: auto; margin-inline: auto; }
+.becher figcaption { margin-top: 6px; }
+.becher .bulle { animation: monte 3.2s linear infinite; }
+.becher .bulle:nth-child(2n) { animation-duration: 4.1s; animation-delay: -1.3s; }
+.becher .bulle:nth-child(3n) { animation-duration: 2.6s; animation-delay: -2s; }
+@keyframes monte { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(-76px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .becher .bulle { animation: none; } }
+.pastille { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--encre); }
+.machines { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 4px; }
+.machine { display: flex; align-items: center; justify-content: center; border: 1px solid var(--trait-fort); background: #fff; padding: 3px; }
+.machine svg { display: block; width: 100%; height: auto; max-width: 46px; }
+.personnages { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-block: 12px; }
+.personnage { border: 1px solid var(--trait-fort); background: #fff; padding: 8px; text-align: center; }
+.personnage.actif { border-color: var(--vermillon); background: #fff6f3; box-shadow: inset 0 0 0 1px var(--vermillon); }
+.personnage svg { display: block; width: 100%; max-width: 84px; height: auto; margin: 0 auto 4px; }
+.personnage p { margin: 2px 0; font-size: 0.8rem; line-height: 1.35; }
+.personnage .pers-nom { font-weight: 700; font-size: 0.9rem; }
+.personnage .pers-pct { color: var(--vermillon); font-weight: 700; }
+.barre-vie { position: relative; height: 28px; border: 2px solid var(--encre); background: #fff; margin-top: 6px; overflow: hidden; }
+.barre-vie__an { position: absolute; top: 0; right: 0; bottom: 0; min-width: 2px; background: var(--vermillon-vif); }
+.barre-vie-legende { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.8rem; color: var(--doux); }
+.recherche { margin-top: 16px; }
+.recherche h3 { margin-bottom: 8px; }
+.recherche p { margin-bottom: 8px; max-width: 90ch; }
+.recherche ul { margin-top: 6px; }
+.recherche li { overflow-wrap: anywhere; }
+.axe-univ { margin: 0 0 16px; border: 1px solid var(--trait-fort); background: #fff; padding: 8px; }
+.axe-univ svg { display: block; width: 100%; height: auto; }
+.axe-univ svg text { font-family: var(--police-mono); fill: var(--encre); }
+.compteur-x10 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
+.compteur-x10 output { font-family: var(--police-mono); font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 700; min-width: 6ch; text-align: center; background: var(--gris); border: 2px solid var(--encre); padding: 4px 10px; }
+.cartes-ex { list-style: none; padding: 0; margin: 8px 0 12px; }
+.cartes-ex li { border-top: 1px solid var(--trait); padding: 8px 0; font-size: 0.9rem; }
+.cartes-ex li:first-child { border-top: 0; }
+.tableau-cases { min-width: 420px; }
 </style>
 </head>
 <body id="haut">
@@ -280,7 +319,7 @@ details li { margin-bottom: 4px; }
     <div class="conteneur">
       <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span> Fonctions exponentielles et logarithme décimal <span class="surtitre__sep" aria-hidden="true">/</span> Terminale Bac Pro</p>
       <h1 id="titre-page"><em>Bac +</em> — Logarithme décimal et exponentielle de base 10</h1>
-      <p class="chapeau">Explore <strong>log10</strong> et <strong>10^x</strong> à travers quatre situations : pH d'une solution, niveau sonore en décibels, échelle de l'Univers et perception du temps. Applique ensuite les propriétés opératoires et résous des équations, pas à pas.</p>
+      <p class="chapeau">Explore <strong>log10</strong> et <strong>10^x</strong> à travers cinq situations : pH d'une solution, niveau sonore en décibels, échelle de l'Univers, perception du temps et puissances de dix. Applique ensuite les propriétés opératoires et résous des équations, pas à pas.</p>
       <p class="chapeau chapeau--note">Chapitre du programme de Terminale Bac Pro — fonctions exponentielles et logarithme décimal. Aucune base autre que 10 n'est utilisée dans cette activité.</p>
       <nav class="sommaire" aria-label="Sections de l'activité">
         <a href="#situations">Situations</a>
@@ -297,7 +336,7 @@ details li { margin-bottom: 4px; }
     <div class="conteneur">
       <div class="section__tete">
         <span class="section__num" aria-hidden="true">1</span>
-        <h2 id="titre-situations">Quatre situations</h2>
+        <h2 id="titre-situations">Cinq situations</h2>
       </div>
       <p class="intro">Choisis un onglet. Dans chaque situation, le curseur et les saisies sont synchronisés : la valeur de gauche permet de lire <strong>log10</strong> et la valeur de droite <strong>10^x</strong>.</p>
 
@@ -306,6 +345,7 @@ details li { margin-bottom: 4px; }
         <button type="button" role="tab" id="tab-db" aria-controls="panneau-db" aria-selected="false" tabindex="-1">Décibels</button>
         <button type="button" role="tab" id="tab-univers" aria-controls="panneau-univers" aria-selected="false" tabindex="-1">Univers</button>
         <button type="button" role="tab" id="tab-temps" aria-controls="panneau-temps" aria-selected="false" tabindex="-1">Temps</button>
+        <button type="button" role="tab" id="tab-dix" aria-controls="panneau-dix" aria-selected="false" tabindex="-1">10^x</button>
       </div>
 
       <section class="panneau" role="tabpanel" id="panneau-ph" aria-labelledby="tab-ph" tabindex="0">
@@ -314,6 +354,38 @@ details li { margin-bottom: 4px; }
         <div class="grille-2">
           <div class="encadre">
             <h4>Explorer</h4>
+            <figure class="becher">
+              <svg id="becher" viewBox="0 0 260 246" role="img" aria-labelledby="becher-titre becher-desc">
+                <title id="becher-titre">Bécher de chimie animé</title>
+                <desc id="becher-desc">Bécher contenant une solution colorée par un indicateur : pH 7, neutre, coloration verte.</desc>
+                <defs>
+                  <clipPath id="becher-clip"><rect x="55" y="34" width="150" height="178" rx="4"/></clipPath>
+                </defs>
+                <g clip-path="url(#becher-clip)">
+                  <rect id="becher-liquide" x="55" y="118" width="150" height="94" style="fill:#2e9e6b"/>
+                  <ellipse cx="130" cy="118" rx="75" ry="7" fill="#ffffff" opacity="0.28"/>
+                  <g fill="#ffffff" opacity="0.8">
+                    <circle class="bulle" cx="88" cy="196" r="5"/>
+                    <circle class="bulle" cx="112" cy="200" r="3.5"/>
+                    <circle class="bulle" cx="140" cy="198" r="4.5"/>
+                    <circle class="bulle" cx="166" cy="200" r="3"/>
+                    <circle class="bulle" cx="98" cy="190" r="2.6"/>
+                    <circle class="bulle" cx="154" cy="194" r="2.8"/>
+                  </g>
+                </g>
+                <path d="M48 24 L48 198 Q48 216 68 216 L192 216 Q212 216 212 198 L212 24" fill="none" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="38" y1="24" x2="222" y2="24" stroke="#111111" stroke-width="5"/>
+                <g stroke="#111111" stroke-width="2">
+                  <line x1="55" y1="62" x2="72" y2="62"/>
+                  <line x1="55" y1="100" x2="72" y2="100"/>
+                  <line x1="55" y1="138" x2="72" y2="138"/>
+                  <line x1="55" y1="176" x2="72" y2="176"/>
+                </g>
+                <text x="78" y="237" font-family="monospace" font-size="13" fill="#555555">H₃O⁺ / OH⁻</text>
+              </svg>
+              <figcaption class="legende"><span class="pastille" id="becher-pastille" style="background:#2e9e6b" aria-hidden="true"></span><span id="becher-legende">pH 7,00 — neutre : ions H₃O⁺ et OH⁻ à parts égales.</span></figcaption>
+            </figure>
+            <p class="note">Indicateur coloré : rouge ou orange en milieu acide (pH &lt; 7), vert à pH 7, bleu puis violet en milieu basique (pH &gt; 7).</p>
             <div class="champ">
               <label for="ph-range">pH — curseur</label>
               <input type="range" id="ph-range" min="0" max="14" step="0.01" value="7">
@@ -361,11 +433,49 @@ details li { margin-bottom: 4px; }
       </section>
 
       <section class="panneau" role="tabpanel" id="panneau-db" aria-labelledby="tab-db" tabindex="0" hidden>
-        <h3>Niveau sonore en décibels</h3>
-        <p class="formule">L = 10 log10(I / I0) &nbsp;·&nbsp; I = I0 × 10^(L / 10) &nbsp;·&nbsp; I0 = 1 × 10⁻¹² W/m²</p>
+        <h3>Décibels — deux machines de 70 dB font 73 dB, pas 140 dB</h3>
+        <p class="formule">L_total = L1 + 10 log10(N) &nbsp;·&nbsp; I_total = N × I0 × 10^(L1 / 10) &nbsp;·&nbsp; I0 = 1 × 10⁻¹² W/m²</p>
+        <p class="appel">Deux sources identiques de 70 dB donnent 73 dB, pas 140 dB : les niveaux ne s'additionnent pas, les intensités oui. Chaque machine apporte le même niveau L1 ; le total ajoute 10 log10(N).</p>
         <div class="grille-2">
           <div class="encadre">
-            <h4>Explorer</h4>
+            <h4>Atelier : N machines identiques</h4>
+            <div class="champ">
+              <label for="db-n-range">Nombre de machines N — curseur de 1 à 10</label>
+              <input type="range" id="db-n-range" min="1" max="10" step="1" value="2">
+            </div>
+            <div class="champ">
+              <label for="db-l1-range">Niveau d'une machine L1 (dB) — curseur de 40 à 100</label>
+              <input type="range" id="db-l1-range" min="40" max="100" step="0.5" value="70">
+            </div>
+            <div class="champs-grille">
+              <div class="champ">
+                <label for="db-n">N — saisie</label>
+                <input type="text" id="db-n" inputmode="numeric" autocomplete="off" value="2">
+              </div>
+              <div class="champ">
+                <label for="db-l1">L1 (dB) — saisie</label>
+                <input type="text" id="db-l1" inputmode="decimal" autocomplete="off" value="70">
+              </div>
+            </div>
+            <p class="note">N est un nombre entier de machines identiques ; L1 reste entre 40 et 100 dB. Le bruit total d'un atelier, c'est le niveau cumulé, pas la somme des décibels.</p>
+            <p class="message" id="db-atelier-message" role="status" aria-live="polite"></p>
+            <div class="machines" id="db-machines" role="img" aria-label="2 machines identiques"></div>
+            <h4>Lectures de l'atelier</h4>
+            <dl class="lectures">
+              <dt>Niveau total L_total</dt><dd><output id="db-out-total">73,0 dB</output></dd>
+              <dt>Gain 10 log10(N)</dt><dd><output id="db-out-gain">3,01 dB</output></dd>
+              <dt>Intensité totale</dt><dd><output id="db-out-itotal">2,00 × 10⁻⁵ W/m²</output></dd>
+            </dl>
+            <div class="table-enveloppe">
+              <table class="tableau tableau-cases">
+                <caption id="db-table-cap">Niveau total pour L1 = 70 dB, cas N = 1, 2, 4, 8, 10</caption>
+                <thead><tr><th scope="col">N</th><th scope="col">10 log10(N) (dB)</th><th scope="col">L_total (dB)</th><th scope="col">I_total (W/m²)</th></tr></thead>
+                <tbody id="db-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="encadre encadre--gris">
+            <h4>Une seule source : L = 10 log10(I / I0)</h4>
             <div class="champ">
               <label for="db-range">Niveau L (dB) — curseur</label>
               <input type="range" id="db-range" min="0" max="140" step="0.1" value="60">
@@ -380,7 +490,7 @@ details li { margin-bottom: 4px; }
                 <input type="text" id="db-i" inputmode="decimal" autocomplete="off" value="1e-6">
               </div>
             </div>
-            <p class="note">Exemples de saisie : <strong>1e-6</strong>, <strong>2e-5</strong>, <strong>1</strong>. Dans cette activité, le curseur couvre 0 à 140 dB, soit 1 × 10⁻¹² à 1 × 10² W/m².</p>
+            <p class="note">Exemples de saisie : <strong>1e-6</strong>, <strong>2e-5</strong>, <strong>1</strong>. Pour une source isolée, le curseur couvre 0 à 140 dB, soit 1 × 10⁻¹² à 1 × 10² W/m².</p>
             <p class="message" id="db-message" role="status" aria-live="polite"></p>
             <h4>Lectures synchronisées</h4>
             <dl class="lectures">
@@ -389,12 +499,10 @@ details li { margin-bottom: 4px; }
               <dt>log10(I / I0)</dt><dd><output id="db-out-log">6,00</output></dd>
               <dt>10^(L / 10)</dt><dd><output id="db-out-ratio">1,00 × 10⁶</output></dd>
             </dl>
-          </div>
-          <div class="encadre encadre--gris">
             <h4>Données de référence</h4>
             <div class="table-enveloppe">
               <table class="tableau">
-                <caption>Intensités et niveaux sonores correspondants</caption>
+                <caption>Intensités et niveaux sonores correspondants pour une source</caption>
                 <thead><tr><th scope="col">I (W/m²)</th><th scope="col">I / I0</th><th scope="col">L (dB)</th></tr></thead>
                 <tbody>
                   <tr><td>1 × 10⁻¹²</td><td>1</td><td>0</td></tr>
@@ -411,14 +519,21 @@ details li { margin-bottom: 4px; }
       </section>
 
       <section class="panneau" role="tabpanel" id="panneau-univers" aria-labelledby="tab-univers" tabindex="0" hidden>
-        <h3>Échelle de l'Univers</h3>
-        <p class="formule">d = 10^x &nbsp;·&nbsp; x = log10(d) &nbsp;·&nbsp; d en mètres</p>
+        <h3>De l'atome à la galaxie</h3>
+        <p class="formule">d = 10^x &nbsp;·&nbsp; x = log10(d) &nbsp;·&nbsp; d en mètres &nbsp;·&nbsp; x de −9 à 22</p>
+        <figure class="axe-univ">
+          <svg id="univ-axe" viewBox="0 0 640 196" role="img" aria-labelledby="univ-axe-titre univ-axe-desc">
+            <title id="univ-axe-titre">Axe logarithmique des tailles et distances, de l'atome à la galaxie</title>
+            <desc id="univ-axe-desc">Axe gradué de log10(d) = −9 (atome) à 22 (galaxie d'Andromède), avec des repères : virus, cellule, fourmi, humain, Terre, Soleil, système solaire, étoile et galaxies.</desc>
+          </svg>
+          <figcaption class="legende">Axe logarithmique : chaque graduation vaut un facteur 10 sur la distance. D'un atome (10⁻⁹ m) à Andromède (≈ 10²² m), il n'y a que 31 pas de 10.</figcaption>
+        </figure>
         <div class="grille-2">
           <div class="encadre">
             <h4>Explorer</h4>
             <div class="champ">
-              <label for="univ-range">x = log10(d) — curseur de 0 à 27</label>
-              <input type="range" id="univ-range" min="0" max="27" step="0.01" value="11.18">
+              <label for="univ-range">x = log10(d) — curseur de −9 à 22</label>
+              <input type="range" id="univ-range" min="-9" max="22" step="0.01" value="11.18">
             </div>
             <div class="champs-grille">
               <div class="champ">
@@ -430,80 +545,222 @@ details li { margin-bottom: 4px; }
                 <input type="text" id="univ-d" inputmode="decimal" autocomplete="off" value="1.5e11">
               </div>
             </div>
-            <p class="note">Exemples de saisie : <strong>1,5e11</strong>, <strong>3,84e8</strong>, <strong>8,8e26</strong>. Le curseur va de x = 0 (d = 1 m) à x = 27 (d = 10²⁷ m).</p>
+            <p class="note">Exemples de saisie : <strong>1e-9</strong> (atome), <strong>1,5e11</strong> (Terre-Soleil), <strong>2,4e22</strong> (Andromède). Le curseur va de x = −9 (d = 10⁻⁹ m) à x = 22 (d = 10²² m).</p>
             <p class="message" id="univ-message" role="status" aria-live="polite"></p>
             <h4>Lectures synchronisées</h4>
             <dl class="lectures">
               <dt>x = log10(d)</dt><dd><output id="univ-out-x">11,18</output></dd>
               <dt>d = 10^x</dt><dd><output id="univ-out-d">1,51 × 10¹¹ m</output></dd>
+              <dt>Repère proche</dt><dd><output id="univ-out-repere">entre le Soleil et le système solaire</output></dd>
             </dl>
-            <p class="note">Un écart de 1 sur x correspond à un facteur 10 sur la distance. L'échelle est logarithmique : les grands écarts de distance deviennent de petits écarts de x.</p>
+            <p class="note">Un écart de 1 sur x correspond à un facteur 10 sur la distance. L'échelle est logarithmique : les grands écarts de distance deviennent de petits écarts de x. L'Univers observable (10²⁷ m) est volontairement hors de cet axe : on reste de l'atome à la galaxie.</p>
           </div>
           <div class="encadre encadre--gris">
-            <h4>Données de référence</h4>
+            <h4>Repères de référence</h4>
             <div class="table-enveloppe">
               <table class="tableau">
-                <caption>Quelques distances repères</caption>
-                <thead><tr><th scope="col">Astre ou repère</th><th scope="col">d (m)</th><th scope="col">log10(d)</th></tr></thead>
+                <caption>Ordres de grandeur, de l'atome à la galaxie</caption>
+                <thead><tr><th scope="col">Repère</th><th scope="col">Taille ou distance d (m)</th><th scope="col">log10(d)</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Lune</th><td>3,84 × 10⁸</td><td>8,58</td></tr>
-                  <tr><th scope="row">Soleil</th><td>1,50 × 10¹¹</td><td>11,18</td></tr>
-                  <tr><th scope="row">Neptune</th><td>4,50 × 10¹²</td><td>12,65</td></tr>
-                  <tr><th scope="row">Proxima du Centaure</th><td>4,0 × 10¹⁶</td><td>16,60</td></tr>
-                  <tr><th scope="row">Centre de la Galaxie</th><td>2,4 × 10²⁰</td><td>20,38</td></tr>
+                  <tr><th scope="row">Atome</th><td>1 × 10⁻⁹</td><td>−9,00</td></tr>
+                  <tr><th scope="row">Virus</th><td>1 × 10⁻⁷</td><td>−7,00</td></tr>
+                  <tr><th scope="row">Cellule</th><td>1 × 10⁻⁵</td><td>−5,00</td></tr>
+                  <tr><th scope="row">Fourmi</th><td>1 × 10⁻²</td><td>−2,00</td></tr>
+                  <tr><th scope="row">Humain</th><td>1,7</td><td>0,23</td></tr>
+                  <tr><th scope="row">Terre (diamètre)</th><td>1,27 × 10⁷</td><td>7,10</td></tr>
+                  <tr><th scope="row">Soleil (diamètre)</th><td>1,39 × 10⁹</td><td>9,14</td></tr>
+                  <tr><th scope="row">Système solaire</th><td>1 × 10¹³</td><td>13,00</td></tr>
+                  <tr><th scope="row">Étoile Proxima du Centaure</th><td>4,0 × 10¹⁶</td><td>16,60</td></tr>
+                  <tr><th scope="row">Voie lactée (diamètre)</th><td>1 × 10²¹</td><td>21,00</td></tr>
                   <tr><th scope="row">Galaxie d'Andromède</th><td>2,4 × 10²²</td><td>22,38</td></tr>
-                  <tr><th scope="row">Univers observable</th><td>8,8 × 10²⁶</td><td>26,94</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">Les distances sont des ordres de grandeur ; les valeurs de log10(d) sont arrondies à 0,01. x = 11,18 correspond à d ≈ 1,51 × 10¹¹ m (distance Terre-Soleil).</p>
+            <p class="note">Les valeurs sont des ordres de grandeur mêlant tailles d'objets et distances ; les log10 sont arrondis à 0,01. x = 11,18 correspond à d ≈ 1,51 × 10¹¹ m (distance Terre-Soleil).</p>
           </div>
         </div>
       </section>
 
       <section class="panneau" role="tabpanel" id="panneau-temps" aria-labelledby="tab-temps" tabindex="0" hidden>
-        <h3>Perception du temps (modèle illustratif)</h3>
-        <p class="formule">S = 2,5 log10(t) + 2 &nbsp;·&nbsp; t = 10^((S − 2) / 2,5) &nbsp;·&nbsp; t en s, S entre 0 et 10</p>
+        <h3>Le temps semble s'accélérer quand on vieillit</h3>
+        <p class="formule">une année = 100 / âge % de ma vie &nbsp;·&nbsp; log10(âge)</p>
         <div class="grille-2">
           <div class="encadre">
-            <h4>Explorer</h4>
+            <h4>Quatre âges, quatre regards</h4>
+            <div class="personnages">
+              <article class="personnage" data-age="8">
+                <svg viewBox="0 0 80 120" aria-hidden="true" focusable="false">
+                <circle cx="40" cy="28" r="15" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+                <path d="M40 43 v30 M40 48 l-18 12 M40 48 l18 12 M40 73 l-13 30 M40 73 l13 30" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M28 23 q12 -13 24 0" fill="none" stroke="#111111" stroke-width="3"/>
+              </svg>
+                <p class="pers-nom">Enfant</p>
+                <p>8 ans</p>
+                <p class="pers-pct">1 an = 12,5 % de ma vie</p>
+                <p class="pers-log">log10(8) ≈ 0,90</p>
+              </article>
+              <article class="personnage" data-age="15">
+                <svg viewBox="0 0 80 120" aria-hidden="true" focusable="false">
+                <circle cx="40" cy="28" r="15" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+                <path d="M40 43 v30 M40 48 l-18 12 M40 48 l18 12 M40 73 l-13 30 M40 73 l13 30" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M25 22 q15 -10 30 0 v4 q-15 -6 -30 0Z" fill="#b3260e"/>
+              </svg>
+                <p class="pers-nom">Ado</p>
+                <p>15 ans</p>
+                <p class="pers-pct">1 an = 6,7 % de ma vie</p>
+                <p class="pers-log">log10(15) ≈ 1,18</p>
+              </article>
+              <article class="personnage" data-age="35">
+                <svg viewBox="0 0 80 120" aria-hidden="true" focusable="false">
+                <circle cx="40" cy="28" r="15" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+                <path d="M40 43 v30 M40 48 l-18 12 M40 48 l18 12 M40 73 l-13 30 M40 73 l13 30" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M27 56 q13 -14 26 0" fill="none" stroke="#111111" stroke-width="3"/><path d="M33 50 v10" fill="none" stroke="#111111" stroke-width="3"/>
+              </svg>
+                <p class="pers-nom">Adulte</p>
+                <p>35 ans</p>
+                <p class="pers-pct">1 an = 2,9 % de ma vie</p>
+                <p class="pers-log">log10(35) ≈ 1,54</p>
+              </article>
+              <article class="personnage" data-age="75">
+                <svg viewBox="0 0 80 120" aria-hidden="true" focusable="false">
+                <circle cx="40" cy="28" r="15" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+                <path d="M40 43 v30 M40 48 l-18 12 M40 48 l18 12 M40 73 l-13 30 M40 73 l13 30" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M47 80 l14 0 M61 80 v22" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+                <p class="pers-nom">Aîné</p>
+                <p>75 ans</p>
+                <p class="pers-pct">1 an = 1,3 % de ma vie</p>
+                <p class="pers-log">log10(75) ≈ 1,88</p>
+              </article>
+            </div>
+            <h4>À mon âge</h4>
             <div class="champ">
-              <label for="temps-range">Durée t (s) — curseur de 1 à 32</label>
-              <input type="range" id="temps-range" min="1" max="32" step="0.01" value="16">
+              <label for="temps-age-range">Âge (ans) — curseur de 1 à 100</label>
+              <input type="range" id="temps-age-range" min="1" max="100" step="1" value="20">
             </div>
             <div class="champs-grille">
               <div class="champ">
-                <label for="temps-t">Durée t (s) — saisie</label>
-                <input type="text" id="temps-t" inputmode="decimal" autocomplete="off" value="16">
+                <label for="temps-age">Âge (ans) — saisie</label>
+                <input type="text" id="temps-age" inputmode="numeric" autocomplete="off" value="20">
               </div>
             </div>
-            <p class="note">Modèle illustratif inspiré de la psychophysique : les valeurs obtenues ne constituent pas une loi. Le curseur explore t de 1 à 32 s. Exemple : S = 5 correspond à t = 10^((5 − 2) / 2,5) ≈ 15,85 s.</p>
+            <p class="note">Pour un âge donné, une année représente 100 / âge % de la vie déjà vécue : plus l'âge augmente, plus une année pèse peu. La fiche du personnage correspondant à la tranche d'âge est mise en évidence.</p>
             <p class="message" id="temps-message" role="status" aria-live="polite"></p>
-            <h4>Lectures synchronisées</h4>
+            <h4>Ma vie en une barre</h4>
+            <p class="note">La barre représente toute la vie déjà vécue. Le segment vermillon à droite est <strong>1 an</strong>.</p>
+            <div class="barre-vie" id="temps-barre" role="img" aria-label="Barre de vie de 20 ans : 1 an représente 5 pour cent de la barre.">
+              <span class="barre-vie__an" id="temps-barre-an"></span>
+            </div>
+            <p class="barre-vie-legende"><span class="pastille" style="background:#ff5a36" aria-hidden="true"></span>1 an = <span id="temps-out-part">5,0</span> % de ma vie</p>
             <dl class="lectures">
-              <dt>t</dt><dd><output id="temps-out-t">16,00 s</output></dd>
-              <dt>log10(t)</dt><dd><output id="temps-out-log">1,20</output></dd>
-              <dt>S = 2,5 log10(t) + 2</dt><dd><output id="temps-out-s">5,0</output></dd>
-              <dt>10^((S − 2) / 2,5)</dt><dd><output id="temps-out-inverse">16,00 s</output></dd>
+              <dt>Âge</dt><dd><output id="temps-out-age">20 ans</output></dd>
+              <dt>1 an = 100 / âge</dt><dd><output id="temps-out-annee">5,0 % de ma vie</output></dd>
+              <dt>5 ans</dt><dd><output id="temps-out-cinq">25,0 % de ma vie</output></dd>
+              <dt>log10(âge)</dt><dd><output id="temps-out-log">1,30</output></dd>
             </dl>
           </div>
           <div class="encadre encadre--gris">
-            <h4>Données de référence</h4>
+            <h4>Même écart sur l'échelle log</h4>
+            <p class="note">De 5 à 10 ans, l'âge double ; de 40 à 80 ans, il double aussi. Sur l'échelle logarithmique, ces deux écarts valent le même pas : 0,30. C'est l'argument de l'hypothèse d'un temps vécu logarithmique.</p>
             <div class="table-enveloppe">
               <table class="tableau">
-                <caption>Valeurs du modèle illustratif</caption>
-                <thead><tr><th scope="col">t (s)</th><th scope="col">log10(t)</th><th scope="col">S</th></tr></thead>
+                <caption>log10(âge) pour quelques âges</caption>
+                <thead><tr><th scope="col">Âge (ans)</th><th scope="col">log10(âge)</th></tr></thead>
                 <tbody>
-                  <tr><td>1</td><td>0,00</td><td>2,0</td></tr>
-                  <tr><td>2</td><td>0,30</td><td>2,8</td></tr>
-                  <tr><td>4</td><td>0,60</td><td>3,5</td></tr>
-                  <tr><td>8</td><td>0,90</td><td>4,3</td></tr>
-                  <tr><td>16</td><td>1,20</td><td>5,0</td></tr>
-                  <tr><td>32</td><td>1,51</td><td>5,8</td></tr>
+                  <tr><td>5</td><td>0,70</td></tr>
+                  <tr><td>10</td><td>1,00</td></tr>
+                  <tr><td>20</td><td>1,30</td></tr>
+                  <tr><td>40</td><td>1,60</td></tr>
+                  <tr><td>80</td><td>1,90</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">Les valeurs de S sont recalculées avec la formule et arrondies à 0,1. Doubler t ne double pas S : l'augmentation de S devient de plus en plus petite. t = 10 s donne S ≈ 4,5.</p>
+            <h4>Part d'une année dans la vie</h4>
+            <div class="table-enveloppe">
+              <table class="tableau">
+                <caption>Une année = 100 / âge pour cent de la vie</caption>
+                <thead><tr><th scope="col">Âge (ans)</th><th scope="col">1 an = … %</th></tr></thead>
+                <tbody>
+                  <tr><td>2</td><td>50 %</td></tr>
+                  <tr><td>5</td><td>20 %</td></tr>
+                  <tr><td>10</td><td>10 %</td></tr>
+                  <tr><td>20</td><td>5 %</td></tr>
+                  <tr><td>25</td><td>4 %</td></tr>
+                  <tr><td>70</td><td>1,4 %</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Les pourcentages sont arrondis. À 20 ans, une année pèse 5 % de la vie ; à 70 ans, 1,4 %.</p>
+          </div>
+        </div>
+        <div class="encadre encadre--gris recherche">
+          <h3>Ce que dit la recherche</h3>
+          <p>L'idée d'une <strong>échelle logarithmique du temps vécu</strong> est une hypothèse : plus la vie est longue, plus une année représente une petite fraction de ce qui a déjà été vécu. Christian Yates (University of Bath) la popularise, et des reprises dans Futura Sciences (1<sup>er</sup> août 2025) et Sciences et Avenir citent des repères : une année pèse 20 % de la vie à 5 ans, 4 % à 25 ans, 1,4 % à 70 ans ; elle pèse 50 % à 2 ans et 5 % à 20 ans.</p>
+          <p>Conséquence de l'échelle log : la période <strong>5–10 ans</strong> peut sembler subjectivement aussi longue que la période <strong>40–80 ans</strong>, car les deux correspondent au même facteur 2, donc au même écart de 0,30 sur l'échelle log10.</p>
+          <p><strong>Ce n'est pas une loi.</strong> D'autres facteurs interviennent : la mémoire et la nouveauté, l'attention, le métabolisme, la routine. Les pourcentages ci-dessus sont des ordres de grandeur, pas des mesures individuelles.</p>
+          <p>Sources :</p>
+          <ul>
+            <li><a href="https://www.futura-sciences.com/sante/questions-reponses/vieillissement-temps-semble-accelerer-vieillissant-22842/" target="_blank" rel="noopener noreferrer">Futura Sciences — Pourquoi le temps semble s'accélérer en vieillissant</a></li>
+            <li><a href="https://www.sciencesetavenir.fr/sante/cerveau-et-psy/pourquoi-le-temps-passe-plus-vite-quand-on-vieillit_186005" target="_blank" rel="noopener noreferrer">Sciences et Avenir — Pourquoi le temps passe plus vite quand on vieillit</a></li>
+            <li><a href="https://beta.rtbf.be/article/pourquoi-le-temps-semble-t-il-passer-plus-vite-quand-on-vieillit-11041011" target="_blank" rel="noopener noreferrer">RTBF — Pourquoi le temps semble passer plus vite quand on vieillit</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panneau" role="tabpanel" id="panneau-dix" aria-labelledby="tab-dix" tabindex="0" hidden>
+        <h3>10^x en concret</h3>
+        <p class="formule">pH : [H3O⁺] = 10^(−pH) &nbsp;·&nbsp; décibels : I = I0 × 10^(L / 10) &nbsp;·&nbsp; univers : d = 10^x</p>
+        <div class="grille-2">
+          <div class="encadre">
+            <h4>Compteur × 10</h4>
+            <div class="compteur-x10">
+              <button type="button" class="btn btn--secondaire btn--petit" id="btn-dix-div">÷ 10</button>
+              <output id="dix-out-valeur">1</output>
+              <button type="button" class="btn btn--secondaire btn--petit" id="btn-dix-mul">× 10</button>
+              <button type="button" class="btn btn--secondaire btn--petit" id="btn-dix-reset">Retour à 10⁰</button>
+            </div>
+            <p class="formule" id="dix-out-puissance">10^0 = 1</p>
+            <p class="note">Chaque appui sur « × 10 » ajoute 1 à l'exposant : le nombre de paliers × 10 depuis 1 est l'exposant. Le compteur et le curseur sont synchronisés.</p>
+            <div class="champ">
+              <label for="dix-range">Exposant x — curseur de −9 à 22</label>
+              <input type="range" id="dix-range" min="-9" max="22" step="1" value="0">
+            </div>
+            <div class="champs-grille">
+              <div class="champ">
+                <label for="dix-x">Exposant x — saisie</label>
+                <input type="text" id="dix-x" inputmode="decimal" autocomplete="off" value="0">
+              </div>
+            </div>
+            <p class="message" id="dix-message" role="status" aria-live="polite"></p>
+            <dl class="lectures">
+              <dt>10^x</dt><dd><output id="dix-out-10x">1</output></dd>
+              <dt>Univers : d = 10^x m</dt><dd><output id="dix-out-univ">1 m</output></dd>
+              <dt>pH : pH = −x</dt><dd><output id="dix-out-ph">pH 0 · [H3O⁺] = 1 mol/L</output></dd>
+              <dt>Décibels : L = 10 × x</dt><dd><output id="dix-out-db">0 dB · I = 1,00 × 10⁻¹² W/m²</output></dd>
+            </dl>
+            <p class="note">pH et décibels ne s'affichent que dans leur plage d'usage : pH de 0 à 14 (x de −14 à 0), niveau de 0 à 140 dB (x de 0 à 14).</p>
+          </div>
+          <div class="encadre encadre--gris">
+            <h4>Quatre situations, un même geste</h4>
+            <ul class="cartes-ex">
+              <li><strong>pH</strong> — [H3O⁺] = 10^(−pH). À pH 3, [H3O⁺] = 10⁻³ mol/L. <button type="button" class="btn btn--secondaire btn--petit" data-ouvrir-onglet="ph">Voir l'onglet pH</button></li>
+              <li><strong>Décibels</strong> — I = I0 × 10^(L/10). À 60 dB, I = 10⁻⁶ W/m². <button type="button" class="btn btn--secondaire btn--petit" data-ouvrir-onglet="db">Voir l'onglet Décibels</button></li>
+              <li><strong>Univers</strong> — d = 10^x. À x = 11,18, d ≈ 1,51 × 10¹¹ m (Terre-Soleil). <button type="button" class="btn btn--secondaire btn--petit" data-ouvrir-onglet="univers">Voir l'onglet Univers</button></li>
+              <li><strong>Temps</strong> — l'âge se lit aussi sur l'échelle log : log10(5) ≈ 0,70 et log10(80) ≈ 1,90. <button type="button" class="btn btn--secondaire btn--petit" data-ouvrir-onglet="temps">Voir l'onglet Temps</button></li>
+            </ul>
+            <h4>Paliers de 10^x</h4>
+            <div class="table-enveloppe">
+              <table class="tableau tableau-cases">
+                <caption>Quelques puissances de dix et leur contexte</caption>
+                <thead><tr><th scope="col">x</th><th scope="col">10^x</th><th scope="col">Exemple concret</th></tr></thead>
+                <tbody>
+                  <tr><td>−9</td><td>1,00 × 10⁻⁹</td><td>taille d'un atome (m)</td></tr>
+                  <tr><td>−7</td><td>1,00 × 10⁻⁷</td><td>[H3O⁺] d'un pH 7 (mol/L)</td></tr>
+                  <tr><td>−3</td><td>1,00 × 10⁻³</td><td>pH 3</td></tr>
+                  <tr><td>0</td><td>1</td><td>départ du compteur × 10</td></tr>
+                  <tr><td>6</td><td>1,00 × 10⁶</td><td>I / I0 pour 60 dB</td></tr>
+                  <tr><td>12</td><td>1,00 × 10¹²</td><td>I = 1 W/m² pour 120 dB</td></tr>
+                  <tr><td>21</td><td>1,00 × 10²¹</td><td>diamètre de la Voie lactée (m)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Chaque ligne est un palier : passer de x à x + 1 multiplie la valeur par 10. Les mêmes puissances servent en chimie, en acoustique et en astronomie.</p>
           </div>
         </div>
       </section>
@@ -1083,6 +1340,22 @@ details li { margin-bottom: 4px; }
   }
 
   /* ---------- Situations ---------- */
+  function updateBeaker(pH) {
+    var nature = pH < 7 ? 'acide' : pH > 7 ? 'basique' : 'neutre';
+    var couleur = pH < 3 ? '#c0392b' : pH < 5 ? '#e67e22' : pH < 6.5 ? '#d4a017' : pH <= 7.5 ? '#2e9e6b' : pH <= 9 ? '#2b7bb9' : pH <= 11 ? '#3f51b5' : '#6a3fb5';
+    var liquide = byId('becher-liquide');
+    if (liquide) liquide.style.fill = couleur;
+    var pastille = byId('becher-pastille');
+    if (pastille) pastille.style.background = couleur;
+    var legende = byId('becher-legende');
+    if (legende) {
+      legende.textContent = 'pH ' + fmtFixed(pH, 2) + ' — ' + nature + ' : ' +
+        (pH < 7 ? 'les ions H₃O⁺ sont majoritaires.' : pH > 7 ? 'les ions OH⁻ sont majoritaires.' : 'ions H₃O⁺ et OH⁻ à parts égales.');
+    }
+    var desc = byId('becher-desc');
+    if (desc) desc.textContent = 'Bécher contenant une solution colorée par un indicateur : pH ' + fmtFixed(pH, 2) + ', milieu ' + nature + '.';
+  }
+
   function setPhFromPH(pH, source) {
     if (source !== 'range') byId('ph-range').value = pH.toFixed(2);
     if (source !== 'ph') byId('ph-valeur').value = fmtFixed(pH, 2);
@@ -1093,6 +1366,7 @@ details li { margin-bottom: 4px; }
     byId('ph-out-log').textContent = fmtFixed(-pH, 2);
     byId('ph-out-inverse').textContent = fmtSci(conc, 3) + ' mol/L';
     byId('ph-nature').textContent = pH < 7 ? 'acide' : pH > 7 ? 'basique' : 'neutre';
+    updateBeaker(pH);
     clearMessage('ph-message');
   }
 
@@ -1122,6 +1396,43 @@ details li { margin-bottom: 4px; }
       setPhFromPH(v, 'h3o');
     });
     setPhFromPH(7, 'init');
+  }
+
+  var dbAtelier = { n: 2, l1: 70 };
+  var DB_CAS = [1, 2, 4, 8, 10];
+  var MACHINE_SVG = '<svg viewBox="0 0 44 40" aria-hidden="true" focusable="false"><rect x="5" y="12" width="24" height="20" fill="#e7e7e7" stroke="#111111" stroke-width="2"/><circle cx="17" cy="22" r="5" fill="#ffffff" stroke="#111111" stroke-width="2"/><path d="M33 9 q8 11 0 22" fill="none" stroke="#b3260e" stroke-width="2"/><path d="M38 5 q12 14 0 30" fill="none" stroke="#b3260e" stroke-width="1.5" opacity="0.55"/></svg>';
+
+  function setDbAtelier(n, l1, source) {
+    n = Math.round(n);
+    dbAtelier.n = n;
+    dbAtelier.l1 = l1;
+    if (source !== 'n-range') byId('db-n-range').value = String(n);
+    if (source !== 'n') byId('db-n').value = String(n);
+    if (source !== 'l1-range') byId('db-l1-range').value = l1.toFixed(1);
+    if (source !== 'l1') byId('db-l1').value = fmtFixed(l1, 1);
+    var gain = 10 * Math.log10(n);
+    var total = l1 + gain;
+    var itotal = n * I0 * Math.pow(10, l1 / 10);
+    byId('db-out-total').textContent = fmtFixed(total, 1) + ' dB';
+    byId('db-out-gain').textContent = fmtTrim(gain, 2) + ' dB';
+    byId('db-out-itotal').textContent = fmtSci(itotal, 3) + ' W/m²';
+    var machines = byId('db-machines');
+    if (machines) {
+      var html = '';
+      for (var i = 0; i < n; i++) html += '<span class="machine" aria-hidden="true">' + MACHINE_SVG + '</span>';
+      machines.innerHTML = html;
+      machines.setAttribute('aria-label', n + ' machine' + (n > 1 ? 's' : '') + ' identique' + (n > 1 ? 's' : '') + ' de ' + fmtFixed(l1, 1) + ' dB chacune');
+    }
+    var rows = '';
+    DB_CAS.forEach(function (k) {
+      var it = k * I0 * Math.pow(10, l1 / 10);
+      rows += '<tr><td>' + k + '</td><td>' + fmtTrim(10 * Math.log10(k), 2) + '</td><td>' + fmtFixed(l1 + 10 * Math.log10(k), 1) + '</td><td>' + fmtSci(it, 3) + '</td></tr>';
+    });
+    var tbody = byId('db-tbody');
+    if (tbody) tbody.innerHTML = rows;
+    var cap = byId('db-table-cap');
+    if (cap) cap.textContent = 'Niveau total pour L1 = ' + fmtFixed(l1, 1) + ' dB, cas N = 1, 2, 4, 8, 10';
+    clearMessage('db-atelier-message');
   }
 
   function setDbFromL(L, source) {
@@ -1162,7 +1473,90 @@ details li { margin-bottom: 4px; }
       }
       setDbFromL(L, 'i');
     });
+    byId('db-n-range').addEventListener('input', function () {
+      setDbAtelier(parseNumber(this.value), dbAtelier.l1, 'n-range');
+    });
+    byId('db-l1-range').addEventListener('input', function () {
+      setDbAtelier(dbAtelier.n, parseNumber(this.value), 'l1-range');
+    });
+    byId('db-n').addEventListener('input', function () {
+      var v = parseNumber(this.value);
+      if (!Number.isFinite(v) || v < 1 || v > 10 || Math.abs(v - Math.round(v)) > 1e-9) {
+        setMessage('db-atelier-message', 'N doit être un nombre entier de machines compris entre 1 et 10.', 'message ko');
+        return;
+      }
+      setDbAtelier(Math.round(v), dbAtelier.l1, 'n');
+    });
+    byId('db-l1').addEventListener('input', function () {
+      var v = parseNumber(this.value);
+      if (!Number.isFinite(v) || v < 40 || v > 100) {
+        setMessage('db-atelier-message', 'Le niveau L1 d’une machine doit être compris entre 40 et 100 dB.', 'message ko');
+        return;
+      }
+      setDbAtelier(dbAtelier.n, v, 'l1');
+    });
+    setDbAtelier(2, 70, 'init');
     setDbFromL(60, 'init');
+  }
+
+  var UNIV_MIN = -9;
+  var UNIV_MAX = 22;
+  var UNIV_REPERES = [
+    { x: -9, nom: 'Atome' },
+    { x: -7, nom: 'Virus' },
+    { x: -5, nom: 'Cellule' },
+    { x: -2, nom: 'Fourmi' },
+    { x: 0, nom: 'Humain' },
+    { x: 7, nom: 'Terre' },
+    { x: 9, nom: 'Soleil' },
+    { x: 13, nom: 'Système solaire' },
+    { x: 16, nom: 'Étoile' },
+    { x: 21, nom: 'Voie lactée' },
+    { x: 22, nom: 'Andromède' }
+  ];
+
+  function univRepere(x) {
+    for (var i = 0; i < UNIV_REPERES.length; i++) {
+      if (Math.abs(x - UNIV_REPERES[i].x) < 0.05) return 'à hauteur de « ' + UNIV_REPERES[i].nom + ' »';
+    }
+    for (var j = 0; j < UNIV_REPERES.length - 1; j++) {
+      if (x > UNIV_REPERES[j].x && x < UNIV_REPERES[j + 1].x) return 'entre « ' + UNIV_REPERES[j].nom + ' » et « ' + UNIV_REPERES[j + 1].nom + ' »';
+    }
+    return '—';
+  }
+
+  function drawUnivAxis(x) {
+    var svg = byId('univ-axe');
+    if (!svg) return;
+    var G = 26, D = 616, Y = 112;
+    function px(v) { return G + (v - UNIV_MIN) / (UNIV_MAX - UNIV_MIN) * (D - G); }
+    var out = [];
+    out.push('<title id="univ-axe-titre">Axe logarithmique des tailles et distances, de l’atome à la galaxie</title>');
+    out.push('<desc id="univ-axe-desc">Axe gradué de log10(d) = −9 (atome) à 22 (galaxie d’Andromède), avec des repères : virus, cellule, fourmi, humain, Terre, Soleil, système solaire, étoile et galaxies.</desc>');
+    out.push('<line x1="' + G + '" y1="' + Y + '" x2="' + D + '" y2="' + Y + '" stroke="#111111" stroke-width="2"/>');
+    for (var t = -9; t <= 21; t += 3) {
+      var X = px(t).toFixed(1);
+      out.push('<line x1="' + X + '" y1="' + (Y - 6) + '" x2="' + X + '" y2="' + (Y + 6) + '" stroke="#111111" stroke-width="1.5"/>');
+      out.push('<text x="' + X + '" y="' + (Y + 28) + '" text-anchor="middle" font-size="12" fill="#555555">' + fmtTrim(t, 0) + '</text>');
+    }
+    UNIV_REPERES.forEach(function (r, i) {
+      var X = px(r.x);
+      var above = i % 2 === 0;
+      var anchor = 'middle';
+      if (X < G + 60) anchor = 'start';
+      else if (X > D - 60) anchor = 'end';
+      out.push('<line x1="' + X.toFixed(1) + '" y1="' + (above ? Y - 10 : Y + 10) + '" x2="' + X.toFixed(1) + '" y2="' + (above ? Y - 28 : Y + 34) + '" stroke="#b3260e" stroke-width="1.3"/>');
+      out.push('<circle cx="' + X.toFixed(1) + '" cy="' + Y + '" r="3.5" fill="#b3260e"/>');
+      out.push('<text x="' + X.toFixed(1) + '" y="' + (above ? Y - 36 : Y + 62) + '" text-anchor="' + anchor + '" font-size="11.5">' + r.nom + '</text>');
+    });
+    if (Number.isFinite(x)) {
+      var ax = px(Math.min(UNIV_MAX, Math.max(UNIV_MIN, x)));
+      var anchorX = ax > D - 60 ? 'end' : ax < G + 60 ? 'start' : 'middle';
+      out.push('<line x1="' + ax.toFixed(1) + '" y1="' + (Y - 8) + '" x2="' + ax.toFixed(1) + '" y2="' + (Y + 8) + '" stroke="#111111" stroke-width="3"/>');
+      out.push('<circle cx="' + ax.toFixed(1) + '" cy="' + Y + '" r="6" fill="#111111" stroke="#ffffff" stroke-width="2"/>');
+      out.push('<text x="' + ax.toFixed(1) + '" y="24" text-anchor="' + anchorX + '" font-size="12" font-weight="700" fill="#111111">x = ' + fmtFixed(x, 2) + '</text>');
+    }
+    svg.innerHTML = out.join('');
   }
 
   function setUnivFromX(x, source) {
@@ -1172,6 +1566,8 @@ details li { margin-bottom: 4px; }
     if (source !== 'd') byId('univ-d').value = sciInput(d);
     byId('univ-out-x').textContent = fmtFixed(x, 2);
     byId('univ-out-d').textContent = fmtSci(d, 3) + ' m';
+    byId('univ-out-repere').textContent = univRepere(x);
+    drawUnivAxis(x);
     clearMessage('univ-message');
   }
 
@@ -1181,8 +1577,8 @@ details li { margin-bottom: 4px; }
     });
     byId('univ-x').addEventListener('input', function () {
       var v = parseNumber(this.value);
-      if (!Number.isFinite(v) || v < 0 || v > 27) {
-        setMessage('univ-message', 'x = log10(d) doit être compris entre 0 et 27.', 'message ko');
+      if (!Number.isFinite(v) || v < UNIV_MIN || v > UNIV_MAX) {
+        setMessage('univ-message', 'x = log10(d) doit être compris entre −9 et 22.', 'message ko');
         return;
       }
       setUnivFromX(v, 'x');
@@ -1194,8 +1590,8 @@ details li { margin-bottom: 4px; }
         return;
       }
       var x = Math.log10(d);
-      if (x < -1e-9 || x > 27 + 1e-9) {
-        setMessage('univ-message', 'Cette activité limite x entre 0 et 27, soit d entre 1 et 10²⁷ m.', 'message ko');
+      if (x < UNIV_MIN - 1e-9 || x > UNIV_MAX + 1e-9) {
+        setMessage('univ-message', 'Cette activité limite x entre −9 et 22, soit d entre 1 × 10⁻⁹ et 1 × 10²² m.', 'message ko');
         return;
       }
       setUnivFromX(x, 'd');
@@ -1203,31 +1599,95 @@ details li { margin-bottom: 4px; }
     setUnivFromX(11.18, 'init');
   }
 
-  function setTempsFromT(t, source) {
-    if (source !== 'range') byId('temps-range').value = t.toFixed(2);
-    if (source !== 't') byId('temps-t').value = fmtTrim(t, 2);
-    var logt = Math.log10(t);
-    var S = 2.5 * logt + 2;
-    byId('temps-out-t').textContent = fmtTrim(t, 2) + ' s';
-    byId('temps-out-log').textContent = fmtTrim(logt, 3);
-    byId('temps-out-s').textContent = fmtFixed(S, 1);
-    byId('temps-out-inverse').textContent = fmtTrim(t, 2) + ' s';
+  function setTempsFromAge(age, source) {
+    if (source !== 'range') byId('temps-age-range').value = String(age);
+    if (source !== 'age') byId('temps-age').value = fmtTrim(age, 2);
+    var pct = 100 / age;
+    var log = Math.log10(age);
+    byId('temps-out-age').textContent = fmtTrim(age, 2) + ' an' + (Math.abs(age - 1) < 1e-9 ? '' : 's');
+    byId('temps-out-annee').textContent = fmtFixed(pct, 1) + ' % de ma vie';
+    byId('temps-out-part').textContent = fmtFixed(pct, 1);
+    byId('temps-out-cinq').textContent = fmtFixed(500 / age, 1) + ' % de ma vie';
+    byId('temps-out-log').textContent = fmtFixed(log, 2);
+    byId('temps-barre-an').style.width = (100 / age) + '%';
+    byId('temps-barre').setAttribute('aria-label', 'Barre de vie de ' + fmtTrim(age, 2) + ' ans : 1 an représente ' + fmtFixed(pct, 1) + ' pour cent de la barre.');
+    var cat = age <= 12 ? '8' : age <= 17 ? '15' : age <= 64 ? '35' : '75';
+    Array.prototype.slice.call(document.querySelectorAll('#panneau-temps .personnage')).forEach(function (card) {
+      card.classList.toggle('actif', card.getAttribute('data-age') === cat);
+    });
     clearMessage('temps-message');
   }
 
   function initTemps() {
-    byId('temps-range').addEventListener('input', function () {
-      setTempsFromT(parseNumber(this.value), 'range');
+    byId('temps-age-range').addEventListener('input', function () {
+      setTempsFromAge(parseNumber(this.value), 'range');
     });
-    byId('temps-t').addEventListener('input', function () {
+    byId('temps-age').addEventListener('input', function () {
       var v = parseNumber(this.value);
-      if (!Number.isFinite(v) || v < 1 || v > 32) {
-        setMessage('temps-message', 'Choisis t entre 1 et 32 s (plage du modèle illustratif).', 'message ko');
+      if (!Number.isFinite(v) || v < 1 || v > 100) {
+        setMessage('temps-message', 'L’âge doit être un nombre compris entre 1 et 100 ans.', 'message ko');
         return;
       }
-      setTempsFromT(v, 't');
+      setTempsFromAge(v, 'age');
     });
-    setTempsFromT(16, 'init');
+    setTempsFromAge(20, 'init');
+  }
+
+  /* ---------- 10^x en concret ---------- */
+  var DIX_MIN = -9;
+  var DIX_MAX = 22;
+  var dixX = 0;
+
+  function setDixFromX(x, source) {
+    dixX = x;
+    if (source !== 'range') byId('dix-range').value = String(x);
+    if (source !== 'x') byId('dix-x').value = fmtTrim(x, 2);
+    var v = Math.pow(10, x);
+    byId('dix-out-10x').textContent = fmtValue(v);
+    byId('dix-out-valeur').textContent = fmtValue(v);
+    byId('dix-out-puissance').textContent = '10^' + fmtTrim(x, 2) + ' = ' + fmtValue(v);
+    byId('dix-out-univ').textContent = fmtSci(v, 3) + ' m';
+    if (x <= 0 && x >= -14) {
+      byId('dix-out-ph').textContent = 'pH ' + fmtFixed(-x, 2) + ' · [H3O⁺] = ' + fmtSci(v, 3) + ' mol/L';
+    } else {
+      byId('dix-out-ph').textContent = 'hors plage de pH (0 à 14)';
+    }
+    if (x >= 0 && x <= 14) {
+      byId('dix-out-db').textContent = 'L = ' + fmtFixed(10 * x, 1) + ' dB · I = ' + fmtSci(I0 * v, 3) + ' W/m²';
+    } else {
+      byId('dix-out-db').textContent = 'hors plage de niveaux (0 à 140 dB)';
+    }
+    clearMessage('dix-message');
+  }
+
+  function stepDix(delta) {
+    var v = Math.round((dixX + delta) * 1000) / 1000;
+    v = Math.max(DIX_MIN, Math.min(DIX_MAX, v));
+    setDixFromX(v, 'btn');
+  }
+
+  function initDix() {
+    byId('dix-range').addEventListener('input', function () {
+      setDixFromX(parseNumber(this.value), 'range');
+    });
+    byId('dix-x').addEventListener('input', function () {
+      var v = parseNumber(this.value);
+      if (!Number.isFinite(v) || v < DIX_MIN || v > DIX_MAX) {
+        setMessage('dix-message', 'L’exposant x doit être compris entre −9 et 22.', 'message ko');
+        return;
+      }
+      setDixFromX(v, 'x');
+    });
+    byId('btn-dix-mul').addEventListener('click', function () { stepDix(1); });
+    byId('btn-dix-div').addEventListener('click', function () { stepDix(-1); });
+    byId('btn-dix-reset').addEventListener('click', function () { setDixFromX(0, 'btn'); });
+    Array.prototype.slice.call(document.querySelectorAll('[data-ouvrir-onglet]')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tab = byId('tab-' + btn.getAttribute('data-ouvrir-onglet'));
+        if (tab) tab.click();
+      });
+    });
+    setDixFromX(0, 'init');
   }
 
   /* ---------- Graphiques log10 et 10^x ---------- */
@@ -1938,6 +2398,7 @@ details li { margin-bottom: 4px; }
   initDb();
   initUniv();
   initTemps();
+  initDix();
   initExplorer();
   initProperties();
   initQuizzes();
