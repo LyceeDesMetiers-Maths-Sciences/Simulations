@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "genere_le": "2026-12-30",
+  "genere_le": "2026-12-31",
   "site": {
     "nom": "Parcours — Maths & Sciences",
     "etablissement": "Lycée des Métiers — Maths & Sciences",
@@ -61,8 +61,8 @@
     }
   ],
   "total": {
-    "simulations": 39,
-    "octets": 5813968
+    "simulations": 40,
+    "octets": 5898643
   },
   "simulations": [
     {
@@ -308,6 +308,37 @@
       "mtime": "2026-12-30",
       "vignette": "assets/vignettes/1CAP_Ma_RepasserEnBleu_Sim.webp",
       "source": "_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_RepasserEnBleu_Sim.html",
+      "version": null
+    },
+    {
+      "id": "1CAP_Ma_ProportionnaliteGraphique_Sim",
+      "fichier": "1CAP_Ma_ProportionnaliteGraphique_Sim.html",
+      "fichier_public": "1cap-proportionnalite-graphique.html",
+      "href": "simulations/1cap-proportionnalite-graphique.html",
+      "titre": "Graphique de proportionnalité",
+      "theme": "Proportionnalité",
+      "description": "Compléter un tableau, calculer les rapports, placer les points dans un repère, reconnaître l'alignement avec l'origine, lire coefficient, image et antécédent, et distinguer une situation non proportionnelle.",
+      "tags": [
+        "Proportionnalité",
+        "Graphique",
+        "Coordonnées",
+        "Coefficient",
+        "Image",
+        "Antécédent"
+      ],
+      "niveau": "1CAP",
+      "niveau_libelle": "CAP 1re année",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 84675,
+      "sha256": "79d39ebb71123e2ac2b02016437c61faa6a1628b92b17f482737e8acee7b987b",
+      "mtime": "2026-12-31",
+      "vignette": "assets/vignettes/1CAP_Ma_ProportionnaliteGraphique_Sim.webp",
+      "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_ProportionnaliteGraphique_Sim.html",
       "version": null
     },
     {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "genere_le": "2026-12-30",
+  "genere_le": "2026-12-31",
   "classes": [
     {
       "code": "1CAP",
@@ -981,7 +981,7 @@
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
       "titre": "Proportionnalité et pourcentages",
-      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles et repérer des situations non proportionnelles.",
+      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles, représenter graphiquement une situation de proportionnalité (alignement avec l'origine, coefficient, image, antécédent) et repérer des situations non proportionnelles.",
       "ordre": 25,
       "prerequis": [
         {
@@ -1002,7 +1002,8 @@
       "competences": [
         "Reconnaître que deux suites de nombres sont proportionnelles et distinguer une situation non proportionnelle",
         "Calculer un coefficient de proportionnalité et une quatrième proportionnelle",
-        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur)"
+        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur)",
+        "Représenter graphiquement une situation de proportionnalité, reconnaître l'alignement avec l'origine et lire le coefficient, une image ou un antécédent."
       ],
       "niveaux": [
         {
@@ -1038,10 +1039,27 @@
               "favori": false
             }
           ]
+        },
+        {
+          "id": "n3",
+          "numero": 3,
+          "titre": "Niveau 3 — Représentation graphique",
+          "objectif": "Reconnaître et représenter graphiquement une situation de proportionnalité, lire le coefficient, l'image ou un antécédent sur le graphique et distinguer une représentation non proportionnelle.",
+          "consigne": "Ouvre Graphique de proportionnalité. Choisis une situation, complète le tableau et calcule les rapports pour reconnaître la proportionnalité. Place les points dans le repère, choisis les axes et les échelles, trace la droite passant par l'origine si elle existe, lis une image ou un antécédent, puis conclus en comparant situations proportionnelles et non proportionnelles.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_ProportionnaliteGraphique_Sim",
+              "titre": "Graphique de proportionnalité",
+              "href": "simulations/1cap-proportionnalite-graphique.html",
+              "vignette": "assets/vignettes/1CAP_Ma_ProportionnaliteGraphique_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
         }
       ],
-      "nb_niveaux": 2,
-      "nb_activites": 1,
+      "nb_niveaux": 3,
+      "nb_activites": 2,
       "contient_favori": false
     },
     {

@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Graphique de proportionnalité — 1CAP · Maths · Proportionnalité</title>
+<meta name="description" content="Graphique de proportionnalité (1CAP) : compléter un tableau, calculer les rapports y/x, placer les points dans un repère, reconnaître l'alignement avec l'origine, lire une image et un antécédent, puis distinguer une situation non proportionnelle.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=">
+<style>
+/* Thème B — Affiche éditoriale claire : blanc, encre #111111, vermillon
+   #b3260e / #ff5a36, coins carrés, aucune ombre. Les libellés textuels
+   doublent toutes les couleurs (états, points, droite, conclusion). */
+:root {
+  --blanc: #ffffff;
+  --encre: #111111;
+  --texte: #111111;
+  --doux: #555555;
+  --gris: #f3f3f3;
+  --gris-2: #e7e7e7;
+  --vermillon: #b3260e;
+  --vermillon-vif: #ff5a36;
+  --vermillon-clair: #ffece6;
+  --trait: #cfcfcf;
+  --trait-fort: #6b6b6b;
+  --police-titre: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --police-texte: "Fira Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --focus: #b3260e;
+  --largeur: 1240px;
+  --gouttiere: clamp(16px, 4vw, 40px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.55;
+}
+h1, h2, h3, p, ul, ol, dl, figure, fieldset, legend { margin-top: 0; }
+p { margin-bottom: 0.7em; }
+h1, h2, h3 { font-family: var(--police-titre); font-weight: 800; line-height: 1.04; letter-spacing: -0.01em; }
+ul, ol { padding-left: 1.15em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--vermillon); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus:not(:focus-visible), input:focus:not(:focus-visible), select:focus:not(:focus-visible), textarea:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.lien-evitement {
+  position: absolute; left: 12px; top: -70px; z-index: 30;
+  padding: 10px 14px; background: var(--encre); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.lien-evitement:focus { top: 12px; color: #fff; }
+
+/* En-tête */
+.entete { border-bottom: 2px solid var(--encre); background: var(--blanc); }
+.entete__interieur {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: 26px var(--gouttiere) 24px;
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: 18px 30px;
+}
+.entete__texte { min-width: 0; flex: 1 1 420px; }
+.surtitre {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 10px; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--doux);
+}
+.surtitre__trait { display: inline-block; width: 26px; height: 4px; background: var(--vermillon-vif); flex: none; }
+.titre { margin: 0 0 12px; font-size: clamp(2.4rem, 6.4vw, 4.8rem); overflow-wrap: anywhere; }
+.chapeau { max-width: 76ch; margin: 0; font-size: clamp(1rem, 1.55vw, 1.2rem); }
+.actions-entete { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 15px;
+  border: 2px solid var(--encre); border-radius: 0;
+  background: var(--blanc); color: var(--encre);
+  font-weight: 700; line-height: 1.2; text-align: center;
+}
+.btn:hover:not(:disabled) { background: var(--gris); }
+.btn:active:not(:disabled) { background: var(--gris-2); }
+.btn:disabled { background: #ededed; border-color: #bdbdbd; color: #666666; cursor: not-allowed; }
+.btn--principal { background: var(--encre); color: #ffffff; }
+.btn--principal:hover:not(:disabled) { background: #333333; }
+.btn--secondaire { background: var(--blanc); }
+.btn--petit { min-height: 38px; padding: 7px 11px; font-size: 0.9rem; }
+
+/* Aide */
+.aide {
+  border-bottom: 1px solid var(--trait);
+  background: var(--gris);
+}
+.aide__interieur { max-width: var(--largeur); margin: 0 auto; padding: 22px var(--gouttiere) 12px; }
+.aide h2 { font-size: 1.7rem; margin-bottom: 8px; }
+.aide h3 { font-size: 1.05rem; letter-spacing: 0.02em; text-transform: uppercase; margin: 16px 0 5px; }
+.aide p, .aide li { max-width: 92ch; font-size: 0.95rem; }
+.aide ul { margin-bottom: 0.6em; }
+
+/* Mise en page */
+main { padding-bottom: 28px; }
+main:focus { outline: none; }
+.mise-en-page {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: 26px var(--gouttiere) 0;
+  display: grid; gap: 28px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 500px);
+  grid-template-areas: "parcours graphe";
+}
+.parcours { grid-area: parcours; min-width: 0; }
+.panneau-graphe {
+  grid-area: graphe; min-width: 0;
+  border: 2px solid var(--encre); background: var(--blanc);
+  padding: 16px;
+  position: sticky; top: 14px;
+}
+.panneau-graphe h2 { font-size: 1.65rem; margin-bottom: 3px; }
+.panneau-graphe__note { margin: 0 0 12px; color: var(--doux); font-size: 0.88rem; }
+.repere-cadre { border: 1px solid var(--trait); background: var(--blanc); position: relative; }
+#repere { display: block; width: 100%; height: auto; background: var(--blanc); }
+#repere.repere--actif { cursor: crosshair; }
+.repere-vide { margin: 0; padding: 38px 18px; text-align: center; color: var(--doux); }
+.coords-survol {
+  min-height: 1.5em; margin: 8px 0 0;
+  font-family: var(--police-mono); font-size: 0.82rem;
+}
+.legende-repere { margin: 6px 0 0; font-size: 0.9rem; }
+.legende-repere strong { font-weight: 700; }
+
+/* Progression */
+.progression { margin-bottom: 6px; }
+.progression__liste {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+}
+.lien-etape {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  width: 100%; min-height: 60px; padding: 8px 10px;
+  border: 2px solid var(--trait); border-radius: 0;
+  background: var(--blanc); color: var(--encre);
+  text-align: left;
+}
+.lien-etape:hover:not(:disabled) { border-color: var(--encre); background: var(--gris); }
+.lien-etape[aria-current="step"] { border-color: var(--encre); background: var(--encre); color: #ffffff; }
+.lien-etape[aria-current="step"]:hover:not(:disabled) { background: var(--encre); }
+.lien-etape:disabled { border-color: #d8d8d8; background: #fafafa; color: #6a6a6a; cursor: not-allowed; }
+.lien-etape__num { font-family: var(--police-mono); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; }
+.lien-etape__lib { font-family: var(--police-titre); font-size: 1rem; font-weight: 800; line-height: 1.1; }
+.lien-etape__statut { font-size: 0.7rem; line-height: 1.25; }
+.lien-etape__statut:empty { display: none; }
+
+/* Étapes */
+.etape { border-top: 3px solid var(--encre); padding: 20px 0 4px; margin-top: 12px; }
+.etape > h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 8px; }
+.etape h3 { font-size: 1.18rem; margin: 20px 0 6px; }
+.note { color: var(--doux); font-size: 0.88rem; }
+.note-defilement { display: none; }
+.consigne { max-width: 90ch; }
+.consigne strong { font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.navigation-etapes {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--trait);
+}
+
+/* Cartes de situation */
+.situations {
+  display: grid; gap: 12px; margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+}
+.situation {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  border: 2px solid var(--encre); padding: 14px;
+  background: var(--blanc);
+}
+.situation--choisie { border-color: var(--vermillon); background: var(--vermillon-clair); }
+.situation h3 { margin: 0; font-size: 1.25rem; }
+.situation p { margin: 0; font-size: 0.93rem; }
+.situation__grandeurs { font-family: var(--police-mono); font-size: 0.8rem; color: var(--doux); }
+.situation__etat { min-height: 1.4em; font-size: 0.84rem; font-weight: 700; color: var(--vermillon); }
+.situation .btn { margin-top: auto; width: 100%; }
+
+/* Tableaux */
+.tableau-enveloppe { max-width: 100%; overflow-x: auto; border: 1px solid var(--trait); background: var(--blanc); }
+.tableau { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.93rem; }
+.tableau caption {
+  padding: 10px 12px; text-align: left;
+  font-family: var(--police-titre); font-size: 1.08rem; font-weight: 800;
+  background: var(--gris); border-bottom: 1px solid var(--trait);
+}
+.tableau th, .tableau td { border: 1px solid var(--trait); padding: 7px 8px; text-align: center; vertical-align: middle; }
+.tableau thead th { background: var(--gris); font-weight: 700; }
+.tableau tbody th[scope="row"] { text-align: left; background: var(--gris); font-weight: 700; min-width: 150px; }
+.champ-tableau { width: 5.7em; min-width: 64px; text-align: center; }
+.vide { margin: 0; padding: 14px; border: 1px dashed var(--trait-fort); background: var(--gris); }
+
+/* Formulaires */
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%; max-width: 100%;
+  min-height: 44px; padding: 9px 10px;
+  border: 2px solid var(--trait-fort); border-radius: 0;
+  background: var(--blanc); color: var(--encre);
+}
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--vermillon); background: #fff5f1;
+}
+textarea { min-height: 100px; resize: vertical; }
+.champs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.champ { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.champ label { font-weight: 700; font-size: 0.92rem; overflow-wrap: anywhere; }
+.champ .unite { color: var(--doux); font-weight: 400; }
+.choix { border: 1px solid var(--trait); margin: 18px 0; padding: 12px 14px 10px; min-width: 0; }
+.choix legend { font-family: var(--police-titre); font-size: 1.14rem; font-weight: 800; padding: 0 3px; }
+.choix p { font-size: 0.93rem; }
+.choix label { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; }
+.choix label input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.choix--ligne label { display: inline-flex; margin-right: 20px; }
+.choix:disabled { color: var(--doux); }
+
+/* Retours et récapitulatifs */
+.retour {
+  margin: 14px 0; padding: 10px 14px;
+  border: 1px solid var(--encre); border-left: 7px solid var(--encre);
+  background: var(--blanc);
+}
+.retour[data-etat=""] { display: none; }
+.retour[data-etat="erreur"] { border-color: var(--vermillon); border-left-color: var(--vermillon); background: #fff5f1; }
+.retour[data-etat="succes"] { background: var(--gris); }
+.retour__titre {
+  margin: 0 0 2px; font-family: var(--police-titre);
+  font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.retour[data-etat="erreur"] .retour__titre { color: var(--vermillon); }
+.retour__message { margin: 0; font-size: 0.97rem; }
+.calculs { margin-top: 14px; padding: 10px 14px; border-left: 6px solid var(--encre); background: var(--gris); }
+.calculs p { margin: 0 0 4px; font-family: var(--police-mono); font-size: 0.9rem; overflow-wrap: anywhere; }
+.recap { margin-top: 18px; padding: 14px 16px 6px; border: 2px solid var(--encre); background: var(--blanc); }
+.recap h3 { margin-top: 0; }
+.recap p { font-size: 0.95rem; }
+
+/* Liste des points à placer */
+.cibles { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cibles li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  padding: 6px 10px; border: 1px solid var(--trait-fort); background: var(--blanc);
+  font-family: var(--police-mono); font-size: 0.83rem;
+}
+.cibles li .cible__etat { font-family: var(--police-texte); font-size: 0.78rem; font-weight: 700; }
+.cibles li.cible--placee { background: var(--gris); border-color: var(--encre); }
+.compteur { margin: 12px 0 0; font-weight: 700; }
+
+/* Repère SVG */
+.grille-repere { stroke: #c9c9c9; stroke-width: 1; }
+.axe-repere { stroke: #111111; stroke-width: 2.4; }
+.graduation-repere { stroke: #111111; stroke-width: 1.6; }
+.texte-repere { fill: #111111; font-family: "Fira Sans", "Segoe UI", Arial, sans-serif; }
+.titre-axe-repere { font-size: 20px; font-weight: 700; }
+.etiquette-graduation { font-size: 20px; }
+.origine-repere { fill: #111111; stroke: #ffffff; stroke-width: 2; }
+.texte-origine { font-size: 19px; font-weight: 700; }
+.droite-repere { stroke: #111111; stroke-width: 3.2; fill: none; }
+.guide-lecture { stroke: #555555; stroke-width: 2; stroke-dasharray: 7 6; fill: none; }
+.cercle-lecture { fill: #ffffff; stroke: #111111; stroke-width: 2.8; }
+.point-repere { fill: #b3260e; stroke: #111111; stroke-width: 2; }
+.etiquette-point {
+  fill: #111111; font-family: "Fira Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 18px; font-weight: 700;
+  paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+}
+.intercept-repere { fill: #ffffff; stroke: #111111; stroke-width: 2.8; }
+.texte-intercept {
+  fill: #111111; font-family: "Fira Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 18px; font-weight: 700;
+  paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;
+}
+
+/* Pied de page */
+.pied {
+  max-width: var(--largeur); margin: 26px auto 0;
+  padding: 18px var(--gouttiere) 26px;
+  border-top: 1px solid var(--trait); color: var(--doux); font-size: 0.85rem;
+}
+.pied p { margin: 0; max-width: 90ch; }
+
+/* Adaptations */
+@media (max-width: 1040px) {
+  .mise-en-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "graphe" "parcours";
+  }
+  .panneau-graphe { position: static; }
+}
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .entete__interieur { padding-top: 20px; }
+  .actions-entete { width: 100%; }
+  .actions-entete .btn { flex: 1 1 auto; }
+  .progression__liste { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+  .etape { padding-top: 16px; }
+  .cibles li { flex: 1 1 auto; }
+  .actions .btn { flex: 1 1 auto; }
+  .navigation-etapes .btn { flex: 1 1 auto; }
+  .tableau { min-width: 620px; } /* le tableau défile dans son cadre, pas la page */
+  .note-defilement { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__interieur">
+    <div class="entete__texte">
+      <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>1CAP · Maths · Proportionnalité</p>
+      <h1 class="titre">Graphique de proportionnalité</h1>
+      <p class="chapeau">Passe d'un tableau de valeurs à un graphique : complète les rapports y/x, place les points dans un repère, reconnais une droite passant par l'origine, puis lis une image, un antécédent et compare trois situations.</p>
+    </div>
+    <div class="actions-entete">
+      <button type="button" class="btn btn--secondaire" id="btn-aide" aria-expanded="false" aria-controls="panneau-aide">Afficher l'aide</button>
+      <button type="button" class="btn btn--secondaire" id="btn-reset">Réinitialiser</button>
+    </div>
+  </div>
+</header>
+
+<section class="aide" id="panneau-aide" aria-labelledby="titre-aide" hidden>
+  <div class="aide__interieur">
+    <h2 id="titre-aide">Aide</h2>
+    <p>Cet atelier se fait en six étapes : choisir une situation, compléter le tableau et les rapports, régler les axes et l'échelle, placer les points, tracer ou reconnaître la droite et lire, puis conclure. Aucun score n'est attribué ; tu peux recommencer avec « Réinitialiser ».</p>
+    <h3>Méthode</h3>
+    <ul>
+      <li>Pour chaque colonne, calcule le rapport y/x : divise la valeur de y par la valeur de x.</li>
+      <li>Si tous les rapports y/x sont égaux, la situation est proportionnelle ; ce rapport commun est le coefficient k.</li>
+      <li>Sur le graphique, une situation proportionnelle donne des points alignés avec l'origine (0 ; 0).</li>
+      <li>Pour lire une image, pars de la valeur de x sur l'axe des abscisses, rejoins la droite verticalement, puis lis la valeur de y sur l'axe des ordonnées. Pour un antécédent, fais l'inverse.</li>
+      <li>Pour placer un point, clique à l'intersection des graduations de x et de y, ou saisis ses coordonnées dans les champs : la saisie est une alternative complète au clic.</li>
+    </ul>
+    <h3>Clavier et tolérances</h3>
+    <ul>
+      <li>Tabulation pour passer d'un champ à l'autre ; Entrée valide un champ de coordonnées. Les boutons et les champs ont un contour de focus visible.</li>
+      <li>Coefficient : ±0,02. Placement d'un point : ±0,25 carreau. Lecture sur le graphique : ±0,2 unité. Réponse numérique : ±2 %.</li>
+      <li>Une calculatrice est autorisée si tu en as besoin. Aucune donnée n'est enregistrée.</li>
+    </ul>
+  </div>
+</section>
+
+<main id="contenu" tabindex="-1">
+  <div class="mise-en-page">
+    <section class="parcours" aria-label="Parcours en six étapes">
+      <nav class="progression" aria-label="Progression dans les étapes">
+        <ol class="progression__liste">
+          <li><button type="button" class="lien-etape" data-etape="1" aria-current="step"><span class="lien-etape__num">Étape 1</span><span class="lien-etape__lib">Situation</span><span class="lien-etape__statut"></span></button></li>
+          <li><button type="button" class="lien-etape" data-etape="2"><span class="lien-etape__num">Étape 2</span><span class="lien-etape__lib">Tableau et rapports</span><span class="lien-etape__statut"></span></button></li>
+          <li><button type="button" class="lien-etape" data-etape="3"><span class="lien-etape__num">Étape 3</span><span class="lien-etape__lib">Repère</span><span class="lien-etape__statut"></span></button></li>
+          <li><button type="button" class="lien-etape" data-etape="4"><span class="lien-etape__num">Étape 4</span><span class="lien-etape__lib">Placer les points</span><span class="lien-etape__statut"></span></button></li>
+          <li><button type="button" class="lien-etape" data-etape="5"><span class="lien-etape__num">Étape 5</span><span class="lien-etape__lib">Droite et lecture</span><span class="lien-etape__statut"></span></button></li>
+          <li><button type="button" class="lien-etape" data-etape="6"><span class="lien-etape__num">Étape 6</span><span class="lien-etape__lib">Conclusion</span><span class="lien-etape__statut"></span></button></li>
+        </ol>
+      </nav>
+
+      <div class="etapes">
+        <section class="etape" id="etape-1" data-etape="1" aria-labelledby="titre-etape-1">
+          <h2 id="titre-etape-1">Étape 1 — Choisir une situation</h2>
+          <p class="consigne">Choisis l'une des trois situations. Une fois la situation chargée, le tableau de l'étape 2 apparaît. Pour changer de situation en cours de parcours, utilise <strong>Réinitialiser</strong>.</p>
+          <div class="situations">
+            <article class="situation" data-situation="G1">
+              <h3>G1 — Rondes de surveillance</h3>
+              <p>Un agent de sécurité effectue des rondes. On relève le temps de surveillance selon le nombre de rondes.</p>
+              <p class="situation__grandeurs">x : nombre de rondes R (rondes) · y : temps T (min)</p>
+              <p class="situation__etat" id="etat-situation-G1"></p>
+              <button type="button" class="btn btn--principal btn-situation" data-situation="G1">Choisir la situation G1</button>
+            </article>
+            <article class="situation" data-situation="G2">
+              <h3>G2 — Trajet à vitesse constante</h3>
+              <p>Un cycliste parcourt un trajet à vitesse constante. On relève la distance selon la durée.</p>
+              <p class="situation__grandeurs">x : durée t (min) · y : distance d (km)</p>
+              <p class="situation__etat" id="etat-situation-G2"></p>
+              <button type="button" class="btn btn--principal btn-situation" data-situation="G2">Choisir la situation G2</button>
+            </article>
+            <article class="situation" data-situation="G3">
+              <h3>G3 — Forfait avec abonnement</h3>
+              <p>Un forfait comprend un abonnement fixe, puis un prix par jour. On relève le coût selon le nombre de jours.</p>
+              <p class="situation__grandeurs">x : nombre de jours x (jours) · y : coût y (€)</p>
+              <p class="situation__etat" id="etat-situation-G3"></p>
+              <button type="button" class="btn btn--principal btn-situation" data-situation="G3">Choisir la situation G3</button>
+            </article>
+          </div>
+          <div class="retour" id="retour-1" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+        </section>
+
+        <section class="etape" id="etape-2" data-etape="2" aria-labelledby="titre-etape-2" hidden>
+          <h2 id="titre-etape-2">Étape 2 — Tableau et rapports</h2>
+          <p class="consigne">Complète la case vide du tableau, calcule le rapport y/x pour chaque colonne, puis indique si la situation est proportionnelle. Si elle l'est, donne le coefficient de proportionnalité k ; sinon, laisse le coefficient vide. Arrondis les rapports au centième si nécessaire.</p>
+          <div id="zone-tableau"><p class="vide">Choisis une situation à l'étape 1 pour afficher le tableau.</p></div>
+          <p class="note note-defilement">Le tableau est large : fais défiler horizontalement son cadre pour voir toutes les colonnes.</p>
+          <fieldset class="choix" id="fieldset-conclusion">
+            <legend>Conclusion sur la situation</legend>
+            <label><input type="radio" name="conclusion" id="conclusion-prop" value="proportionnelle"> Les rapports y/x sont tous égaux : la situation est proportionnelle.</label>
+            <label><input type="radio" name="conclusion" id="conclusion-nonprop" value="non-proportionnelle"> Les rapports y/x ne sont pas tous égaux : la situation n'est pas proportionnelle.</label>
+          </fieldset>
+          <div class="champs">
+            <div class="champ">
+              <label for="coeff">Coefficient de proportionnalité k <span class="unite">(vide s'il n'existe pas)</span></label>
+              <input type="text" id="coeff" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="k">
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--principal" id="btn-verifier-2">Vérifier le tableau et les rapports</button>
+          </div>
+          <div class="retour" id="retour-2" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+        </section>
+
+        <section class="etape" id="etape-3" data-etape="3" aria-labelledby="titre-etape-3" hidden>
+          <h2 id="titre-etape-3">Étape 3 — Repère, axes et échelle</h2>
+          <p class="consigne">Choisis la grandeur portée par l'axe des abscisses (horizontal) et celle portée par l'axe des ordonnées (vertical). Choisis une échelle automatique ou manuelle : dans ce dernier cas, indique les valeurs maximales des deux axes. La grille, l'origine et les graduations s'affichent dans le repère.</p>
+          <div class="champs">
+            <div class="champ">
+              <label for="axe-x">Axe des abscisses (horizontal)</label>
+              <select id="axe-x"><option value="">— Choisir la grandeur —</option></select>
+            </div>
+            <div class="champ">
+              <label for="axe-y">Axe des ordonnées (vertical)</label>
+              <select id="axe-y"><option value="">— Choisir la grandeur —</option></select>
+            </div>
+          </div>
+          <fieldset class="choix" id="fieldset-echelle">
+            <legend>Échelle du repère</legend>
+            <label><input type="radio" name="echelle" id="echelle-auto" value="auto" checked> Échelle automatique : dix carreaux par axe, adaptée aux valeurs utiles.</label>
+            <label><input type="radio" name="echelle" id="echelle-manuelle" value="manuelle"> Échelle manuelle : je choisis les valeurs maximales des axes.</label>
+            <div id="echelle-manuelle-champs" class="champs" hidden>
+              <div class="champ">
+                <label for="echelle-x-max">Valeur maximale en abscisse <span class="unite" id="unite-echelle-x"></span></label>
+                <input type="text" id="echelle-x-max" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="champ">
+                <label for="echelle-y-max">Valeur maximale en ordonnée <span class="unite" id="unite-echelle-y"></span></label>
+                <input type="text" id="echelle-y-max" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="button" class="btn btn--principal" id="btn-verifier-3">Vérifier le repère</button>
+          </div>
+          <div class="retour" id="retour-3" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+        </section>
+
+        <section class="etape" id="etape-4" data-etape="4" aria-labelledby="titre-etape-4" hidden>
+          <h2 id="titre-etape-4">Étape 4 — Placer les points</h2>
+          <p class="consigne">Place chaque point du tableau dans le repère. Clique sur la position du point, ou saisis ses coordonnées puis valide. Un point est accepté s'il est placé à ±0,25 carreau de la position attendue. Les points restent dans le repère.</p>
+          <h3 id="titre-cibles">Points du tableau à placer</h3>
+          <p class="note">Chaque point est repéré par ses coordonnées (x ; y), dans les unités de la situation.</p>
+          <ul class="cibles" id="liste-cibles" aria-labelledby="titre-cibles"></ul>
+          <p class="compteur" id="compteur-points" role="status" aria-live="polite">Points placés : 0 sur 0.</p>
+          <form id="form-point" class="champs" novalidate>
+            <div class="champ">
+              <label for="point-x">Abscisse x <span class="unite" id="unite-point-x"></span></label>
+              <input type="text" id="point-x" inputmode="decimal" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="champ">
+              <label for="point-y">Ordonnée y <span class="unite" id="unite-point-y"></span></label>
+              <input type="text" id="point-y" inputmode="decimal" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="champ" style="justify-content:flex-end">
+              <button type="submit" class="btn btn--secondaire" id="btn-placer">Placer ce point</button>
+            </div>
+          </form>
+          <p class="note">Au clavier, la saisie des coordonnées est une alternative complète au clic. Les coordonnées du survol s'affichent sous le repère.</p>
+          <div class="retour" id="retour-4" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+        </section>
+
+        <section class="etape" id="etape-5" data-etape="5" aria-labelledby="titre-etape-5" hidden>
+          <h2 id="titre-etape-5">Étape 5 — Droite et lecture</h2>
+          <p class="consigne">Choisis ce que fait la droite qui passe par les points, puis valide. Quand la droite est validée, lis une image et un antécédent sur le graphique, vérifie par le calcul et compare les deux valeurs.</p>
+          <fieldset class="choix" id="fieldset-droite">
+            <legend>La droite qui passe par les points</legend>
+            <p>Choisis la bonne réponse pour la situation étudiée.</p>
+            <label><input type="radio" name="droite" id="droite-origine" value="origine"> La droite passe par l'origine (0 ; 0).</label>
+            <label><input type="radio" name="droite" id="droite-hors-origine" value="hors-origine"> La droite ne passe pas par l'origine (0 ; 0).</label>
+            <div id="champs-ordonnee" class="champs" hidden>
+              <div class="champ">
+                <label for="ordonnee-origine">Ordonnée à l'origine : valeur de y quand x = 0 <span class="unite" id="unite-ordonnee"></span></label>
+                <input type="text" id="ordonnee-origine" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn--principal" id="btn-verifier-droite">Vérifier la droite</button>
+            </div>
+          </fieldset>
+          <div class="retour" id="retour-droite" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+          <div class="actions">
+            <button type="button" class="btn btn--petit btn--secondaire" id="btn-revoir-rapports" hidden>Revoir le tableau des rapports</button>
+          </div>
+          <div id="lecture-5" hidden>
+            <h3>Lis l'image et l'antécédent</h3>
+            <p class="consigne">Lis sur la droite, puis vérifie par le calcul. La lecture graphique et le calcul doivent donner la même valeur (à 0,2 près).</p>
+            <div class="champs">
+              <div class="champ">
+                <label for="reponse-image" id="label-image">Image</label>
+                <input type="text" id="reponse-image" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="champ">
+                <label for="reponse-antecedent" id="label-antecedent">Antécédent</label>
+                <input type="text" id="reponse-antecedent" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn--principal" id="btn-verifier-lecture">Vérifier la lecture</button>
+            </div>
+            <div class="retour" id="retour-lecture" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+            <div class="calculs" id="calculs-5" hidden></div>
+          </div>
+        </section>
+
+        <section class="etape" id="etape-6" data-etape="6" aria-labelledby="titre-etape-6" hidden>
+          <h2 id="titre-etape-6">Étape 6 — Conclure et comparer</h2>
+          <p class="consigne">Compare les trois situations à partir de leurs données et de leurs rapports y/x. Pour chacune, indique si elle est proportionnelle ou non, puis rédige avec tes mots la règle qui permet de reconnaître une situation proportionnelle sur un graphique.</p>
+          <h3>Comparaison des trois situations</h3>
+          <div class="tableau-enveloppe" role="region" aria-label="Comparaison des trois situations, défilement horizontal" tabindex="0">
+            <table class="tableau">
+              <caption>Données et rapports y/x des trois situations</caption>
+              <thead>
+                <tr><th scope="col">Situation</th><th scope="col">Données (x ; y)</th><th scope="col">Rapports y/x</th><th scope="col">Proportionnelle ?</th></tr>
+              </thead>
+              <tbody id="corps-comparaison"></tbody>
+            </table>
+          </div>
+          <p class="note note-defilement">Le tableau est large : fais défiler horizontalement son cadre pour voir toutes les colonnes.</p>
+          <div class="champ" style="margin-top:16px">
+            <label for="regle">Rédige la règle : une situation est proportionnelle si…</label>
+            <textarea id="regle" rows="3" maxlength="400" placeholder="Explique avec tes mots."></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--principal" id="btn-valider-6">Valider la conclusion</button>
+          </div>
+          <div class="retour" id="retour-6" data-etat="" role="status" aria-live="polite"><p class="retour__titre"></p><p class="retour__message"></p></div>
+          <div class="recap" id="recap-6" hidden>
+            <h3>Récapitulatif</h3>
+            <div id="recap-contenu"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="navigation-etapes">
+        <button type="button" class="btn btn--secondaire" id="btn-precedent" disabled>Étape précédente</button>
+        <button type="button" class="btn btn--principal" id="btn-suivant" disabled>Étape suivante</button>
+      </div>
+    </section>
+
+    <aside class="panneau-graphe" aria-labelledby="titre-repere">
+      <h2 id="titre-repere">Le repère</h2>
+      <p class="panneau-graphe__note" id="note-repere">Choisis une situation pour préparer le repère.</p>
+      <div class="repere-cadre">
+        <p class="repere-vide" id="repere-vide">Le repère s'affichera après le choix de la situation.</p>
+        <svg id="repere" viewBox="0 0 600 600" role="img" aria-label="Repère quadrillé" hidden></svg>
+      </div>
+      <p class="coords-survol" id="coords-survol">Survol : —</p>
+      <p class="legende-repere" id="legende-repere"></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied">
+  <p>Activité 1CAP « Graphique de proportionnalité » · parcours en six étapes · sans score ni données personnelles · aucune donnée n'est enregistrée.</p>
+</footer>
+
+<p class="sr-only" id="annonce" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var REPERE = { L: 90, T: 34, W: 480, H: 480, CELL: 48, BAS: 514, VB: 600 };
+
+  var SITUATIONS = {
+    G1: {
+      id: 'G1',
+      titre: 'Rondes de surveillance',
+      xLabel: 'Nombre de rondes R',
+      xVar: 'R',
+      xUnit: 'rondes',
+      yLabel: 'Temps T',
+      yVar: 'T',
+      yUnit: 'min',
+      colonnes: [
+        { x: 1, y: 15 },
+        { x: 2, y: 30 },
+        { x: 3, y: 45 },
+        { x: 5, y: 75, missing: true },
+        { x: 10, y: 150 }
+      ],
+      k: 15,
+      proportionnelle: true,
+      slope: 15,
+      intercept: 0,
+      relation: 'T = 15 × R',
+      auto: { xMax: 10, yMax: 150 },
+      requis: { xMax: 10, yMax: 150 },
+      image: { x: 4, expected: 60, unite: 'min', question: "Quel temps T obtient-on pour R = 4 rondes ?" },
+      antecedent: { y: 90, expected: 6, unite: 'rondes', question: "Pour T = 90 min, combien de rondes R ?" },
+      calculImage: 'T = 15 × 4 = 60 min',
+      calculAntecedent: 'T = 90 : R = 90 ÷ 15 = 6 rondes',
+      ratiosTexte: '15 ; 15 ; 15 ; 15 ; 15',
+      recapEtude: 'Les rapports y/x valent tous 15 : la situation est proportionnelle, avec le coefficient k = 15 et la relation T = 15 × R. Les points sont alignés avec l\'origine : la droite passe par (0 ; 0).'
+    },
+    G2: {
+      id: 'G2',
+      titre: 'Trajet à vitesse constante',
+      xLabel: 'Durée t',
+      xVar: 't',
+      xUnit: 'min',
+      yLabel: 'Distance d',
+      yVar: 'd',
+      yUnit: 'km',
+      colonnes: [
+        { x: 10, y: 1.5 },
+        { x: 20, y: 3 },
+        { x: 40, y: 6, missing: true },
+        { x: 60, y: 9 }
+      ],
+      k: 0.15,
+      proportionnelle: true,
+      slope: 0.15,
+      intercept: 0,
+      relation: 'd = 0,15 × t',
+      auto: { xMax: 100, yMax: 15 },
+      requis: { xMax: 80, yMax: 12 },
+      image: { x: 30, expected: 4.5, unite: 'km', question: "Quelle distance d parcourt-on pour t = 30 min ?" },
+      antecedent: { y: 12, expected: 80, unite: 'min', question: "Pour d = 12 km, quelle durée t ?" },
+      calculImage: 'd = 0,15 × 30 = 4,5 km',
+      calculAntecedent: 'd = 12 km : t = 12 ÷ 0,15 = 80 min',
+      ratiosTexte: '0,15 ; 0,15 ; 0,15 ; 0,15',
+      recapEtude: 'Les rapports y/x valent tous 0,15 : la situation est proportionnelle, avec le coefficient k = 0,15 et la relation d = 0,15 × t. Les points sont alignés avec l\'origine : la droite passe par (0 ; 0).'
+    },
+    G3: {
+      id: 'G3',
+      titre: 'Forfait avec abonnement',
+      xLabel: 'Nombre de jours x',
+      xVar: 'x',
+      xUnit: 'jours',
+      yLabel: 'Coût y',
+      yVar: 'y',
+      yUnit: '€',
+      colonnes: [
+        { x: 1, y: 70 },
+        { x: 2, y: 90, missing: true },
+        { x: 3, y: 110 },
+        { x: 4, y: 130 }
+      ],
+      k: null,
+      proportionnelle: false,
+      slope: 20,
+      intercept: 50,
+      relation: 'y = 50 + 20x',
+      auto: { xMax: 5, yMax: 200 },
+      requis: { xMax: 5, yMax: 150 },
+      image: { x: 5, expected: 150, unite: '€', question: "Quel coût y obtient-on pour x = 5 jours ?" },
+      antecedent: { y: 110, expected: 3, unite: 'jours', question: "Pour y = 110 €, combien de jours x ?" },
+      calculImage: 'y = 50 + 20 × 5 = 150 €',
+      calculAntecedent: 'y = 110 € : 110 = 50 + 20x, donc x = (110 − 50) ÷ 20 = 3 jours',
+      ratiosTexte: '70 ; 45 ; 36,67 ; 32,5',
+      recapEtude: 'Les rapports y/x ne sont pas tous égaux : la situation n\'est pas proportionnelle. Il n\'y a donc pas de coefficient unique. Les points sont alignés, mais la droite ne passe pas par l\'origine : son ordonnée à l\'origine vaut 50 € et son équation est y = 50 + 20x.'
+    }
+  };
+
+  var NOMS_ETAPES = {
+    1: 'Situation',
+    2: 'Tableau et rapports',
+    3: 'Repère',
+    4: 'Placer les points',
+    5: 'Droite et lecture',
+    6: 'Conclusion'
+  };
+
+  var etat = etatInitial();
+
+  function etatInitial() {
+    return {
+      situation: null,
+      current: 1,
+      unlocked: 1,
+      completed: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
+      xMax: null,
+      yMax: null,
+      placements: [],
+      lineDone: false
+    };
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(v) {
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fr(v, d) {
+    var n = Number(v);
+    if (!isFinite(n)) return '';
+    var s = n.toFixed(typeof d === 'number' ? d : 2);
+    s = s.replace(/\.?0+$/, '');
+    return s.replace('.', ',');
+  }
+
+  function lireNombre(v) {
+    if (typeof v !== 'string') return null;
+    var t = v.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)) return null;
+    var n = Number(t);
+    return isFinite(n) ? n : null;
+  }
+
+  function proche(v, attendu, tolerance) {
+    return Math.abs(v - attendu) <= tolerance + 1e-9;
+  }
+
+  function toleranceReponse(attendu) {
+    return Math.abs(attendu) * 0.02;
+  }
+
+  function toleranceRatio(attendu) {
+    return Math.max(0.01, Math.abs(attendu) * 0.02);
+  }
+
+  function retour(id, type, message) {
+    var el = $(id);
+    if (!el) return;
+    var titre = el.querySelector('.retour__titre');
+    var texte = el.querySelector('.retour__message');
+    if (!type) {
+      el.setAttribute('data-etat', '');
+      if (titre) titre.textContent = '';
+      if (texte) texte.textContent = '';
+      return;
+    }
+    el.setAttribute('data-etat', type);
+    if (titre) titre.textContent = type === 'erreur' ? 'Erreur' : 'Validé';
+    if (texte) texte.textContent = message;
+  }
+
+  function annoncer(message) {
+    var a = $('annonce');
+    if (a) a.textContent = message;
+  }
+
+  function viderRetours() {
+    var els = document.querySelectorAll('.retour');
+    for (var i = 0; i < els.length; i++) retour(els[i].id, '', '');
+  }
+
+  function marquerInvalides(liste) {
+    var tous = document.querySelectorAll('#etape-2 input, #etape-3 input, #etape-3 select, #etape-4 input, #etape-5 input, #etape-6 textarea, #etape-6 select');
+    for (var i = 0; i < tous.length; i++) tous[i].removeAttribute('aria-invalid');
+    if (!liste) return;
+    for (var j = 0; j < liste.length; j++) {
+      if (liste[j]) liste[j].setAttribute('aria-invalid', 'true');
+    }
+  }
+
+  function verrouillerPanneau(numero, verrouille) {
+    var panneau = $('etape-' + numero);
+    if (!panneau) return;
+    var controles = panneau.querySelectorAll('input, select, textarea, button');
+    for (var i = 0; i < controles.length; i++) controles[i].disabled = !!verrouille;
+    panneau.classList.toggle('etape--verrouillee', !!verrouille);
+  }
+
+  function ajouterClassesEtatSituation() {
+    var cartes = document.querySelectorAll('.situation');
+    for (var i = 0; i < cartes.length; i++) {
+      var carte = cartes[i];
+      var id = carte.getAttribute('data-situation');
+      var etatCarte = $('etat-situation-' + id);
+      var choisie = etat.situation === id;
+      carte.classList.toggle('situation--choisie', choisie);
+      if (etatCarte) etatCarte.textContent = choisie ? 'Situation chargée' : '';
+      var bouton = carte.querySelector('.btn-situation');
+      if (bouton) bouton.disabled = !!etat.situation;
+    }
+  }
+
+  function majNavigation() {
+    var liens = document.querySelectorAll('.lien-etape');
+    for (var i = 0; i < liens.length; i++) {
+      var b = liens[i];
+      var n = Number(b.getAttribute('data-etape'));
+      var statut = b.querySelector('.lien-etape__statut');
+      var etatTxt = '';
+      if (n > etat.unlocked) etatTxt = '';
+      else if (etat.completed[n]) etatTxt = '✓ terminée';
+      else if (n === etat.current) etatTxt = '→ en cours';
+      else etatTxt = 'à faire';
+      if (statut) statut.textContent = etatTxt;
+      b.disabled = n > etat.unlocked;
+      if (n === etat.current) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    }
+    var etapes = document.querySelectorAll('.etape');
+    for (var j = 0; j < etapes.length; j++) {
+      etapes[j].hidden = Number(etapes[j].getAttribute('data-etape')) !== etat.current;
+    }
+    var precedent = $('btn-precedent');
+    var suivant = $('btn-suivant');
+    if (precedent) precedent.disabled = etat.current <= 1;
+    if (suivant) suivant.disabled = etat.current >= etat.unlocked || etat.current === 6;
+  }
+
+  function allerEtape(n) {
+    if (n < 1 || n > etat.unlocked) return;
+    etat.current = n;
+    majNavigation();
+    majGraphe();
+  }
+
+  function libelleAxe(sit, cote) {
+    var select = $(cote === 'x' ? 'axe-x' : 'axe-y');
+    var val = select ? select.value : '';
+    if (val === 'x') return sit.xLabel + ' (' + sit.xUnit + ')';
+    if (val === 'y') return sit.yLabel + ' (' + sit.yUnit + ')';
+    return 'grandeur à définir';
+  }
+
+  function construireTableau(sit) {
+    var entetes = '';
+    var ligneY = '';
+    var ligneRatio = '';
+    for (var i = 0; i < sit.colonnes.length; i++) {
+      var c = sit.colonnes[i];
+      entetes += '<th scope="col">' + esc(fr(c.x)) + '</th>';
+      if (c.missing) {
+        ligneY += '<td><input type="text" class="champ-tableau" id="manquant-' + i + '" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Valeur manquante de ' + esc(sit.yLabel + ' pour ' + sit.xVar + ' = ' + fr(c.x)) + '"></td>';
+      } else {
+        ligneY += '<td>' + esc(fr(c.y)) + '</td>';
+      }
+      var attendu = c.y / c.x;
+      ligneRatio += '<td><input type="text" class="champ-tableau" id="ratio-' + i + '" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Rapport y/x pour ' + esc(sit.xVar + ' = ' + fr(c.x)) + '"></td>';
+    }
+    var html = '<div class="tableau-enveloppe" role="region" aria-label="Tableau de valeurs, défilement horizontal" tabindex="0">' +
+      '<table class="tableau">' +
+      '<caption>Tableau de valeurs — ' + esc(sit.id + ' · ' + sit.titre) + '</caption>' +
+      '<thead><tr><th scope="col">x — ' + esc(sit.xLabel + ' (' + sit.xUnit + ')') + '</th>' + entetes + '</tr></thead>' +
+      '<tbody>' +
+      '<tr><th scope="row">y — ' + esc(sit.yLabel + ' (' + sit.yUnit + ')') + '</th>' + ligneY + '</tr>' +
+      '<tr><th scope="row">Rapport y/x (' + esc(sit.yVar + ' ÷ ' + sit.xVar) + ')</th>' + ligneRatio + '</tr>' +
+      '</tbody></table></div>';
+    $('zone-tableau').innerHTML = html;
+    $('unite-point-x').textContent = '(' + sit.xUnit + ')';
+    $('unite-point-y').textContent = '(' + sit.yUnit + ')';
+  }
+
+  function construireAxes(sit) {
+    var options = '<option value="">— Choisir la grandeur —</option>' +
+      '<option value="x">' + esc(sit.xLabel + ' (' + sit.xUnit + ')') + '</option>' +
+      '<option value="y">' + esc(sit.yLabel + ' (' + sit.yUnit + ')') + '</option>';
+    $('axe-x').innerHTML = options;
+    $('axe-y').innerHTML = options;
+    $('unite-echelle-x').textContent = '(en ' + sit.xUnit + ')';
+    $('unite-echelle-y').textContent = '(en ' + sit.yUnit + ')';
+    $('axe-x').value = '';
+    $('axe-y').value = '';
+    $('echelle-x-max').value = '';
+    $('echelle-y-max').value = '';
+    $('echelle-auto').checked = true;
+    $('echelle-manuelle').checked = false;
+    etat.xMax = sit.auto.xMax;
+    etat.yMax = sit.auto.yMax;
+    syncEchelleManuelle();
+  }
+
+  function syncEchelleManuelle() {
+    var manuel = $('echelle-manuelle').checked;
+    var champs = $('echelle-manuelle-champs');
+    if (champs) champs.hidden = !manuel;
+    if ($('echelle-x-max')) $('echelle-x-max').disabled = !manuel;
+    if ($('echelle-y-max')) $('echelle-y-max').disabled = !manuel;
+  }
+
+  function construireCibles(sit) {
+    var ul = $('liste-cibles');
+    var morceaux = [];
+    for (var i = 0; i < sit.colonnes.length; i++) {
+      var c = sit.colonnes[i];
+      morceaux.push('<li data-index="' + i + '"><span class="cible__coords">(' + esc(fr(c.x)) + ' ; ' + esc(fr(c.y)) + ')</span><span class="cible__etat">À placer</span></li>');
+    }
+    ul.innerHTML = morceaux.join('');
+    $('compteur-points').textContent = 'Points placés : 0 sur ' + sit.colonnes.length + '.';
+    $('point-x').value = '';
+    $('point-y').value = '';
+  }
+
+  function construireLecture(sit) {
+    $('label-image').textContent = 'Image — ' + sit.image.question + ' (en ' + sit.image.unite + ')';
+    $('label-antecedent').textContent = 'Antécédent — ' + sit.antecedent.question + ' (en ' + sit.antecedent.unite + ')';
+    $('unite-ordonnee').textContent = '(en ' + sit.yUnit + ')';
+    $('ordonnee-origine').value = '';
+    $('reponse-image').value = '';
+    $('reponse-antecedent').value = '';
+    $('champs-ordonnee').hidden = true;
+    $('lecture-5').hidden = true;
+    $('calculs-5').hidden = true;
+    $('calculs-5').innerHTML = '';
+    $('btn-revoir-rapports').hidden = true;
+    $('fieldset-droite').disabled = false;
+    var radios = document.querySelectorAll('input[name="droite"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    $('btn-verifier-droite').disabled = false;
+  }
+
+  function construireComparaison() {
+    var corps = $('corps-comparaison');
+    if (!corps) return;
+    var html = '';
+    ['G1', 'G2', 'G3'].forEach(function (id) {
+      var sit = SITUATIONS[id];
+      var donnees = sit.colonnes.map(function (c) { return '(' + fr(c.x) + ' ; ' + fr(c.y) + ')'; }).join(', ');
+      var rapports = sit.colonnes.map(function (c) { return fr(c.y / c.x, 2); }).join(' ; ');
+      html += '<tr>' +
+        '<th scope="row">' + esc(id + ' — ' + sit.titre) + '</th>' +
+        '<td>' + esc(donnees) + '</td>' +
+        '<td>' + esc(rapports) + '</td>' +
+        '<td><select id="comp-' + id + '" aria-label="La situation ' + esc(id + ' — ' + sit.titre) + ' est-elle proportionnelle ?">' +
+        '<option value="">— Choisir —</option>' +
+        '<option value="proportionnelle">Oui</option>' +
+        '<option value="non-proportionnelle">Non</option>' +
+        '</select></td>' +
+        '</tr>';
+    });
+    corps.innerHTML = html;
+  }
+
+  function viderSaisiesSituation() {
+    $('zone-tableau').innerHTML = '<p class="vide">Choisis une situation à l\'étape 1 pour afficher le tableau.</p>';
+    var radiosConclusion = document.querySelectorAll('input[name="conclusion"]');
+    for (var i = 0; i < radiosConclusion.length; i++) radiosConclusion[i].checked = false;
+    $('coeff').value = '';
+    $('axe-x').innerHTML = '<option value="">— Choisir la grandeur —</option>';
+    $('axe-y').innerHTML = '<option value="">— Choisir la grandeur —</option>';
+    $('axe-x').value = '';
+    $('axe-y').value = '';
+    $('echelle-x-max').value = '';
+    $('echelle-y-max').value = '';
+    $('echelle-auto').checked = true;
+    $('echelle-manuelle').checked = false;
+    $('echelle-manuelle-champs').hidden = true;
+    $('echelle-x-max').disabled = true;
+    $('echelle-y-max').disabled = true;
+    $('liste-cibles').innerHTML = '';
+    $('compteur-points').textContent = 'Points placés : 0 sur 0.';
+    $('point-x').value = '';
+    $('point-y').value = '';
+    $('point-x').removeAttribute('aria-invalid');
+    $('point-y').removeAttribute('aria-invalid');
+    $('ordonnee-origine').value = '';
+    $('reponse-image').value = '';
+    $('reponse-antecedent').value = '';
+    $('champs-ordonnee').hidden = true;
+    $('lecture-5').hidden = true;
+    $('calculs-5').hidden = true;
+    $('calculs-5').innerHTML = '';
+    $('btn-revoir-rapports').hidden = true;
+    $('btn-verifier-droite').disabled = false;
+    $('fieldset-droite').disabled = false;
+    var radiosDroite = document.querySelectorAll('input[name="droite"]');
+    for (var j = 0; j < radiosDroite.length; j++) radiosDroite[j].checked = false;
+    $('label-image').textContent = 'Image';
+    $('label-antecedent').textContent = 'Antécédent';
+    $('unite-echelle-x').textContent = '';
+    $('unite-echelle-y').textContent = '';
+    $('unite-ordonnee').textContent = '';
+    $('unite-point-x').textContent = '';
+    $('unite-point-y').textContent = '';
+    var selects = document.querySelectorAll('#corps-comparaison select');
+    for (var k = 0; k < selects.length; k++) selects[k].value = '';
+    $('regle').value = '';
+    $('recap-6').hidden = true;
+    $('recap-contenu').innerHTML = '';
+  }
+
+  function selectSituation(id) {
+    if (etat.situation) return;
+    var sit = SITUATIONS[id];
+    if (!sit) return;
+    etat.situation = id;
+    etat.completed[1] = true;
+    etat.unlocked = Math.max(etat.unlocked, 2);
+    etat.xMax = sit.auto.xMax;
+    etat.yMax = sit.auto.yMax;
+    etat.placements = [];
+    etat.lineDone = false;
+    viderSaisiesSituation();
+    construireTableau(sit);
+    construireAxes(sit);
+    construireCibles(sit);
+    construireLecture(sit);
+    ajouterClassesEtatSituation();
+    verrouillerPanneau(1, true);
+    majNavigation();
+    majGraphe();
+    retour('retour-1', 'succes', 'Situation ' + id + ' chargée. Le tableau de l\'étape 2 est prêt : clique sur « Étape suivante ».');
+    annoncer('Situation ' + id + ' chargée.');
+  }
+
+  function verifierEtape2() {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return;
+    marquerInvalides([]);
+    var invalides = [];
+
+    for (var i = 0; i < sit.colonnes.length; i++) {
+      var c = sit.colonnes[i];
+      if (c.missing) {
+        var champ = $('manquant-' + i);
+        var v = lireNombre(champ.value);
+        if (v === null) {
+          invalides.push(champ);
+          retour('retour-2', 'erreur', 'Complète la case vide du tableau pour ' + sit.xVar + ' = ' + fr(c.x) + '.');
+          marquerInvalides(invalides);
+          return;
+        }
+        if (!proche(v, c.y, toleranceReponse(c.y))) {
+          invalides.push(champ);
+          retour('retour-2', 'erreur', 'La valeur de la case vide pour ' + sit.xVar + ' = ' + fr(c.x) + ' n\'est pas correcte. Utilise les autres valeurs du tableau ou calcule avec la relation de la situation.');
+          marquerInvalides(invalides);
+          return;
+        }
+      }
+    }
+
+    var ratios = [];
+    for (var j = 0; j < sit.colonnes.length; j++) {
+      var col = sit.colonnes[j];
+      var champRatio = $('ratio-' + j);
+      var attendu = col.y / col.x;
+      var val = lireNombre(champRatio.value);
+      if (val === null) {
+        val = NaN;
+      }
+      ratios.push(val);
+      if (!isFinite(val)) {
+        invalides.push(champRatio);
+        retour('retour-2', 'erreur', 'Calcule le rapport y/x pour chaque colonne : il manque une valeur pour ' + sit.xVar + ' = ' + fr(col.x) + '.');
+        marquerInvalides(invalides);
+        return;
+      }
+      if (!proche(val, attendu, toleranceRatio(attendu))) {
+        invalides.push(champRatio);
+        retour('retour-2', 'erreur', 'Le rapport y/x pour ' + sit.xVar + ' = ' + fr(col.x) + ' est incorrect : recalcule ' + sit.yVar + ' ÷ ' + sit.xVar + '.');
+        marquerInvalides(invalides);
+        return;
+      }
+    }
+
+    var choix = document.querySelector('input[name="conclusion"]:checked');
+    if (!choix) {
+      retour('retour-2', 'erreur', 'Choisis si la situation est proportionnelle ou non proportionnelle.');
+      return;
+    }
+    var reponduProp = choix.value === 'proportionnelle';
+    if (reponduProp !== sit.proportionnelle) {
+      if (sit.proportionnelle) {
+        retour('retour-2', 'erreur', 'Les rapports y/x sont tous égaux : la situation est proportionnelle.');
+      } else {
+        retour('retour-2', 'erreur', 'Les rapports y/x ne sont pas tous égaux : la situation n\'est pas proportionnelle.');
+      }
+      return;
+    }
+
+    if (sit.proportionnelle) {
+      var champK = $('coeff');
+      var k = lireNombre(champK.value);
+      if (k === null || !proche(k, sit.k, 0.02)) {
+        invalides.push(champK);
+        var premier = sit.colonnes[0];
+        retour('retour-2', 'erreur', 'Le coefficient est le rapport y/x commun ; pour ' + sit.id + ', calcule ' + fr(premier.y) + ' ÷ ' + fr(premier.x) + '.');
+        marquerInvalides(invalides);
+        return;
+      }
+      etat.k = k;
+      retour('retour-2', 'succes', 'Tableau et rapports validés : la situation est proportionnelle, avec le coefficient k = ' + fr(sit.k) + '.');
+    } else {
+      if ($('coeff').value.trim() !== '') {
+        invalides.push($('coeff'));
+        retour('retour-2', 'erreur', 'Une situation non proportionnelle n\'a pas de coefficient unique : laisse la case du coefficient vide.');
+        marquerInvalides(invalides);
+        return;
+      }
+      retour('retour-2', 'succes', 'Tableau et rapports validés : les rapports y/x ne sont pas tous égaux, la situation n\'est pas proportionnelle.');
+    }
+
+    etat.completed[2] = true;
+    etat.unlocked = Math.max(etat.unlocked, 3);
+    verrouillerPanneau(2, true);
+    majNavigation();
+    majGraphe();
+    annoncer('Tableau et rapports validés.');
+  }
+
+  function echelleDepuisFormulaire(sit) {
+    var mode = document.querySelector('input[name="echelle"]:checked');
+    if (mode && mode.value === 'manuelle') {
+      var xm = lireNombre($('echelle-x-max').value);
+      var ym = lireNombre($('echelle-y-max').value);
+      if (xm !== null && ym !== null && xm > 0 && ym > 0) {
+        return { xMax: xm, yMax: ym };
+      }
+    }
+    return { xMax: sit.auto.xMax, yMax: sit.auto.yMax };
+  }
+
+  function majEchelleApercu() {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return;
+    if (etat.completed[3]) return;
+    var e = echelleDepuisFormulaire(sit);
+    etat.xMax = e.xMax;
+    etat.yMax = e.yMax;
+    majGraphe();
+  }
+
+  function verifierEtape3() {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return;
+    marquerInvalides([]);
+    var invalides = [];
+    var axeX = $('axe-x');
+    var axeY = $('axe-y');
+    if (!axeX.value || !axeY.value) {
+      invalides.push(!axeX.value ? axeX : axeY);
+      retour('retour-3', 'erreur', 'Choisis la grandeur de l\'axe des abscisses et celle de l\'axe des ordonnées.');
+      marquerInvalides(invalides);
+      return;
+    }
+    if (axeX.value !== 'x' || axeY.value !== 'y') {
+      invalides.push(axeX, axeY);
+      retour('retour-3', 'erreur', 'Vérifie les axes : l\'axe des abscisses porte ' + sit.xLabel + ' (' + sit.xUnit + ') et l\'axe des ordonnées porte ' + sit.yLabel + ' (' + sit.yUnit + ').');
+      marquerInvalides(invalides);
+      return;
+    }
+    var mode = document.querySelector('input[name="echelle"]:checked');
+    if (!mode) {
+      retour('retour-3', 'erreur', 'Choisis une échelle automatique ou manuelle.');
+      return;
+    }
+    var xMax;
+    var yMax;
+    if (mode.value === 'manuelle') {
+      var xm = lireNombre($('echelle-x-max').value);
+      var ym = lireNombre($('echelle-y-max').value);
+      if (xm === null || ym === null || xm <= 0 || ym <= 0) {
+        invalides.push($('echelle-x-max'), $('echelle-y-max'));
+        retour('retour-3', 'erreur', 'Saisis deux valeurs maximales positives pour l\'échelle manuelle (en abscisse et en ordonnée).');
+        marquerInvalides(invalides);
+        return;
+      }
+      if (xm < sit.requis.xMax || ym < sit.requis.yMax) {
+        invalides.push($('echelle-x-max'), $('echelle-y-max'));
+        retour('retour-3', 'erreur', 'L\'échelle manuelle doit couvrir toutes les valeurs à lire : prends au moins ' + fr(sit.requis.xMax) + ' en abscisse et ' + fr(sit.requis.yMax) + ' en ordonnée.');
+        marquerInvalides(invalides);
+        return;
+      }
+      xMax = xm;
+      yMax = ym;
+    } else {
+      xMax = sit.auto.xMax;
+      yMax = sit.auto.yMax;
+    }
+    etat.xMax = xMax;
+    etat.yMax = yMax;
+    etat.completed[3] = true;
+    etat.unlocked = Math.max(etat.unlocked, 4);
+    verrouillerPanneau(3, true);
+    majNavigation();
+    majGraphe();
+    retour('retour-3', 'succes', 'Repère validé : 1 carreau représente ' + fr(xMax / 10) + ' en abscisse et ' + fr(yMax / 10) + ' en ordonnée.');
+    annoncer('Repère validé.');
+  }
+
+  function distanceCarreaux(x, y, cible) {
+    var dx = (x - cible.x) * 10 / etat.xMax;
+    var dy = (y - cible.y) * 10 / etat.yMax;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function reinitialiserFormulairePoint() {
+    $('point-x').value = '';
+    $('point-y').value = '';
+  }
+
+  function tenterPlacement(x, y) {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit || etat.current !== 4 || etat.completed[4]) return;
+    marquerInvalides([]);
+    if (!isFinite(x) || !isFinite(y) || x < 0 || x > etat.xMax || y < 0 || y > etat.yMax) {
+      retour('retour-4', 'erreur', 'Le point doit rester dans le repère : entre 0 et ' + fr(etat.xMax) + ' en abscisse, entre 0 et ' + fr(etat.yMax) + ' en ordonnée.');
+      return;
+    }
+    var meilleurIndex = -1;
+    var meilleureDistance = Infinity;
+    for (var i = 0; i < sit.colonnes.length; i++) {
+      var d = distanceCarreaux(x, y, sit.colonnes[i]);
+      if (d < meilleureDistance) {
+        meilleureDistance = d;
+        meilleurIndex = i;
+      }
+    }
+    if (meilleurIndex >= 0 && meilleureDistance <= 0.25 + 1e-9) {
+      if (etat.placements[meilleurIndex]) {
+        retour('retour-4', 'erreur', 'Le point (' + fr(sit.colonnes[meilleurIndex].x) + ' ; ' + fr(sit.colonnes[meilleurIndex].y) + ') est déjà placé.');
+        return;
+      }
+      var ciblePlacee = sit.colonnes[meilleurIndex];
+      etat.placements[meilleurIndex] = { x: ciblePlacee.x, y: ciblePlacee.y };
+      var li = document.querySelector('#liste-cibles li[data-index="' + meilleurIndex + '"]');
+      if (li) {
+        li.classList.add('cible--placee');
+        var etatCible = li.querySelector('.cible__etat');
+        if (etatCible) etatCible.textContent = 'Placé';
+      }
+      var nb = 0;
+      for (var k = 0; k < sit.colonnes.length; k++) if (etat.placements[k]) nb++;
+      $('compteur-points').textContent = 'Points placés : ' + nb + ' sur ' + sit.colonnes.length + '.';
+      reinitialiserFormulairePoint();
+      majGraphe();
+      if (nb === sit.colonnes.length) {
+        etat.completed[4] = true;
+        etat.unlocked = Math.max(etat.unlocked, 5);
+        verrouillerPanneau(4, true);
+        majNavigation();
+        retour('retour-4', 'succes', 'Les ' + sit.colonnes.length + ' points sont placés. Vérifie leur alignement dans le repère.');
+        annoncer('Tous les points sont placés.');
+      } else {
+        retour('retour-4', 'succes', 'Point (' + fr(sit.colonnes[meilleurIndex].x) + ' ; ' + fr(sit.colonnes[meilleurIndex].y) + ') placé.');
+      }
+      return;
+    }
+    var plusProcheIndex = -1;
+    var plusProcheDistance = Infinity;
+    for (var m = 0; m < sit.colonnes.length; m++) {
+      if (etat.placements[m]) continue;
+      var dd = distanceCarreaux(x, y, sit.colonnes[m]);
+      if (dd < plusProcheDistance) {
+        plusProcheDistance = dd;
+        plusProcheIndex = m;
+      }
+    }
+    if (plusProcheIndex >= 0) {
+      var cible = sit.colonnes[plusProcheIndex];
+      retour('retour-4', 'erreur', 'Le point (' + fr(cible.x) + '; ' + fr(cible.y) + ') doit être placé à l\'intersection des graduations ' + fr(cible.x) + ' et ' + fr(cible.y) + '.');
+    }
+  }
+
+  function verifierDroite() {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return;
+    marquerInvalides([]);
+    var choix = document.querySelector('input[name="droite"]:checked');
+    if (!choix) {
+      retour('retour-droite', 'erreur', 'Choisis si la droite passe par l\'origine ou non.');
+      return;
+    }
+    if (sit.proportionnelle) {
+      if (choix.value !== 'origine') {
+        retour('retour-droite', 'erreur', 'Les points sont alignés avec l\'origine : la droite doit passer par (0 ; 0).');
+        return;
+      }
+      etat.lineDone = true;
+      $('fieldset-droite').disabled = true;
+      $('btn-verifier-droite').disabled = true;
+      $('btn-revoir-rapports').hidden = true;
+      $('lecture-5').hidden = false;
+      majGraphe();
+      retour('retour-droite', 'succes', 'La droite passe par l\'origine (0 ; 0). Lis maintenant l\'image et l\'antécédent.');
+      annoncer('Droite validée.');
+      return;
+    }
+    if (choix.value === 'origine') {
+      $('btn-revoir-rapports').hidden = false;
+      retour('retour-droite', 'erreur', 'Cette droite passe par (0;50), pas par (0;0) : la situation n\'est pas proportionnelle. Reviens au tableau des rapports (étape 2) : les rapports y/x ne sont pas égaux.');
+      return;
+    }
+    var ordonnee = lireNombre($('ordonnee-origine').value);
+    if (ordonnee === null) {
+      $('ordonnee-origine').setAttribute('aria-invalid', 'true');
+      retour('retour-droite', 'erreur', 'Indique l\'ordonnée à l\'origine : c\'est la valeur de y quand x = 0.');
+      return;
+    }
+    if (!proche(ordonnee, sit.intercept, 0.2)) {
+      $('ordonnee-origine').setAttribute('aria-invalid', 'true');
+      retour('retour-droite', 'erreur', 'Ton ordonnée à l\'origine ne correspond pas à la droite : lis la valeur de y quand x = 0.');
+      return;
+    }
+    etat.lineDone = true;
+    $('fieldset-droite').disabled = true;
+    $('btn-verifier-droite').disabled = true;
+    $('btn-revoir-rapports').hidden = true;
+    $('lecture-5').hidden = false;
+    majGraphe();
+    retour('retour-droite', 'succes', 'La droite ne passe pas par l\'origine : son ordonnée à l\'origine est ' + fr(sit.intercept) + ' ' + sit.yUnit + '. Lis maintenant l\'image et l\'antécédent.');
+    annoncer('Droite validée.');
+  }
+
+  function verifierLecture() {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return;
+    if (!etat.lineDone) {
+      retour('retour-droite', 'erreur', 'Valide d\'abord la droite avant de lire le graphique.');
+      return;
+    }
+    marquerInvalides([]);
+    var img = lireNombre($('reponse-image').value);
+    var ante = lireNombre($('reponse-antecedent').value);
+    var invalides = [];
+    if (img === null) {
+      invalides.push($('reponse-image'));
+      $('reponse-image').setAttribute('aria-invalid', 'true');
+      retour('retour-lecture', 'erreur', 'Écris la valeur lue pour l\'image.');
+      return;
+    }
+    if (!proche(img, sit.image.expected, 0.2)) {
+      invalides.push($('reponse-image'));
+      $('reponse-image').setAttribute('aria-invalid', 'true');
+      retour('retour-lecture', 'erreur', 'Ton image ne correspond pas à la droite. La lecture graphique et le calcul doivent donner la même valeur (à 0,2 près).');
+      marquerInvalides(invalides);
+      return;
+    }
+    if (ante === null) {
+      invalides.push($('reponse-antecedent'));
+      $('reponse-antecedent').setAttribute('aria-invalid', 'true');
+      retour('retour-lecture', 'erreur', 'Écris la valeur lue pour l\'antécédent.');
+      return;
+    }
+    if (!proche(ante, sit.antecedent.expected, 0.2)) {
+      invalides.push($('reponse-antecedent'));
+      $('reponse-antecedent').setAttribute('aria-invalid', 'true');
+      retour('retour-lecture', 'erreur', 'Ton antécédent ne correspond pas à la droite. La lecture graphique et le calcul doivent donner la même valeur (à 0,2 près).');
+      marquerInvalides(invalides);
+      return;
+    }
+    etat.completed[5] = true;
+    etat.unlocked = Math.max(etat.unlocked, 6);
+    verrouillerPanneau(5, true);
+    $('calculs-5').hidden = false;
+    $('calculs-5').innerHTML = '<p>' + esc(sit.calculImage) + '</p><p>' + esc(sit.calculAntecedent) + '</p>';
+    majNavigation();
+    majGraphe();
+    retour('retour-lecture', 'succes', 'Lecture validée : l\'image et l\'antécédent sont cohérents avec la droite et le calcul.');
+    annoncer('Lecture validée.');
+  }
+
+  function normaliserTexte(texte) {
+    return String(texte).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function construireRecap() {
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return '';
+    var image = sit.image;
+    var antecedent = sit.antecedent;
+    var morceaux = [];
+    morceaux.push('<p><strong>Situation étudiée :</strong> ' + esc(sit.id + ' — ' + sit.titre) + '.</p>');
+    morceaux.push('<p>' + esc(sit.recapEtude) + '</p>');
+    morceaux.push('<p><strong>Image :</strong> ' + esc(sit.calculImage) + '. <strong>Antécédent :</strong> ' + esc(sit.calculAntecedent) + '.</p>');
+    morceaux.push('<p><strong>Règle :</strong> une situation est proportionnelle si les rapports y/x sont tous égaux ; sur le graphique, ses points sont alignés avec l\'origine.</p>');
+    morceaux.push('<p><strong>Comparaison :</strong> G1 et G2 sont proportionnelles (droite passant par l\'origine) ; G3 ne l\'est pas (droite ne passant pas par l\'origine).</p>');
+    return morceaux.join('');
+  }
+
+  function verifierConclusion() {
+    marquerInvalides([]);
+    var sit = SITUATIONS[etat.situation];
+    if (!sit) return;
+    var attendus = { G1: 'proportionnelle', G2: 'proportionnelle', G3: 'non-proportionnelle' };
+    var invalides = [];
+    for (var i = 1; i <= 3; i++) {
+      var id = 'G' + i;
+      var select = $('comp-' + id);
+      if (!select.value) {
+        invalides.push(select);
+        retour('retour-6', 'erreur', 'Pour chaque situation, choisis Oui ou Non à la question « Proportionnelle ? ».');
+        marquerInvalides(invalides);
+        return;
+      }
+      if (select.value !== attendus[id]) {
+        invalides.push(select);
+        var details = '';
+        if (id === 'G3') details = ' Ses rapports y/x ne sont pas tous égaux (70 ; 45 ; 36,67 ; 32,5).';
+        else details = ' Ses rapports y/x sont tous égaux (' + (id === 'G1' ? '15' : '0,15') + ').';
+        retour('retour-6', 'erreur', 'Vérifie la situation ' + id + ' : elle n\'est pas classée correctement.' + details);
+        marquerInvalides(invalides);
+        return;
+      }
+    }
+    var regle = normaliserTexte($('regle').value);
+    var parleAlignement = /align/.test(regle) || (/point/.test(regle) && /droite/.test(regle));
+    if (!/origin/.test(regle) || !parleAlignement) {
+      invalides.push($('regle'));
+      retour('retour-6', 'erreur', 'Ta phrase doit expliquer que les points sont alignés avec l\'origine.');
+      marquerInvalides(invalides);
+      return;
+    }
+    etat.completed[6] = true;
+    verrouillerPanneau(6, true);
+    $('recap-6').hidden = false;
+    $('recap-contenu').innerHTML = construireRecap();
+    majNavigation();
+    retour('retour-6', 'succes', 'Repère, points, droite et lecture sont cohérents ; la conclusion est justifiée.');
+    annoncer('Activité terminée. Repère, points, droite et lecture sont cohérents ; la conclusion est justifiée.');
+  }
+
+  function segmentDroite(sit) {
+    var k = sit.slope;
+    var b = sit.intercept;
+    var x1 = 0;
+    var x2 = etat.xMax;
+    if (k > 0) x2 = Math.min(x2, (etat.yMax - b) / k);
+    if (b < 0 && k > 0) x1 = Math.max(x1, (-b) / k);
+    x1 = Math.max(0, Math.min(x1, etat.xMax));
+    x2 = Math.max(x1, Math.min(x2, etat.xMax));
+    return { x1: x1, x2: x2, y1: k * x1 + b, y2: k * x2 + b };
+  }
+
+  function construireSvg(sit) {
+    var xMax = etat.xMax;
+    var yMax = etat.yMax;
+    var L = REPERE.L;
+    var T = REPERE.T;
+    var W = REPERE.W;
+    var H = REPERE.H;
+    var CELL = REPERE.CELL;
+    var BAS = REPERE.BAS;
+    var parties = [];
+
+    function px(x) { return L + (x / xMax) * W; }
+    function py(y) { return BAS - (y / yMax) * H; }
+
+    parties.push('<rect x="0" y="0" width="600" height="600" fill="#ffffff"></rect>');
+
+    for (var i = 1; i <= 10; i++) {
+      var gx = L + i * CELL;
+      var gy = T + (10 - i) * CELL;
+      if (i <= 10) {
+        parties.push('<line class="grille-repere" x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + BAS + '" vector-effect="non-scaling-stroke"></line>');
+      }
+      var hy = T + (10 - i) * CELL;
+      parties.push('<line class="grille-repere" x1="' + L + '" y1="' + hy + '" x2="' + (L + W) + '" y2="' + hy + '" vector-effect="non-scaling-stroke"></line>');
+    }
+
+    parties.push('<line class="axe-repere" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + BAS + '" vector-effect="non-scaling-stroke"></line>');
+    parties.push('<line class="axe-repere" x1="' + L + '" y1="' + BAS + '" x2="' + (L + W) + '" y2="' + BAS + '" vector-effect="non-scaling-stroke"></line>');
+
+    for (var g = 0; g <= 10; g++) {
+      var vx = (xMax * g) / 10;
+      var vy = (yMax * g) / 10;
+      var tx = L + g * CELL;
+      var ty = BAS - g * CELL;
+      parties.push('<line class="graduation-repere" x1="' + tx + '" y1="' + BAS + '" x2="' + tx + '" y2="' + (BAS + 7) + '" vector-effect="non-scaling-stroke"></line>');
+      parties.push('<line class="graduation-repere" x1="' + L + '" y1="' + ty + '" x2="' + (L - 7) + '" y2="' + ty + '" vector-effect="non-scaling-stroke"></line>');
+      parties.push('<text class="texte-repere etiquette-graduation" x="' + tx + '" y="' + (BAS + 30) + '" text-anchor="middle">' + esc(fr(vx)) + '</text>');
+      parties.push('<text class="texte-repere etiquette-graduation" x="' + (L - 12) + '" y="' + (ty + 6) + '" text-anchor="end">' + esc(fr(vy)) + '</text>');
+    }
+
+    parties.push('<text class="texte-repere titre-axe-repere" x="' + (L + W / 2) + '" y="578" text-anchor="middle">Abscisses : ' + esc(libelleAxe(sit, 'x')) + '</text>');
+    parties.push('<text class="texte-repere titre-axe-repere" x="26" y="' + (T + H / 2) + '" text-anchor="middle" transform="rotate(-90 26 ' + (T + H / 2) + ')">Ordonnées : ' + esc(libelleAxe(sit, 'y')) + '</text>');
+
+    parties.push('<circle class="origine-repere" cx="' + px(0) + '" cy="' + py(0) + '" r="5"></circle>');
+    parties.push('<text class="texte-repere texte-origine" x="' + (px(0) + 9) + '" y="' + (py(0) - 9) + '" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">O</text>');
+
+    if (etat.lineDone) {
+      var seg = segmentDroite(sit);
+      parties.push('<line class="droite-repere" x1="' + px(seg.x1) + '" y1="' + py(seg.y1) + '" x2="' + px(seg.x2) + '" y2="' + py(seg.y2) + '" vector-effect="non-scaling-stroke"></line>');
+      if (sit.intercept !== 0) {
+        parties.push('<circle class="intercept-repere" cx="' + px(0) + '" cy="' + py(sit.intercept) + '" r="5" vector-effect="non-scaling-stroke"></circle>');
+        parties.push('<text class="texte-intercept" x="' + (px(0) + 10) + '" y="' + (py(sit.intercept) - 10) + '">' + esc(fr(sit.intercept)) + '</text>');
+      }
+    }
+
+    if (etat.completed[5]) {
+      var ix = sit.image.x;
+      var iy = sit.slope * ix + sit.intercept;
+      var ay = sit.antecedent.y;
+      var ax = sit.slope !== 0 ? (ay - sit.intercept) / sit.slope : 0;
+      if (ix >= 0 && ix <= xMax && iy >= 0 && iy <= yMax) {
+        parties.push('<line class="guide-lecture" x1="' + px(ix) + '" y1="' + py(0) + '" x2="' + px(ix) + '" y2="' + py(iy) + '" vector-effect="non-scaling-stroke"></line>');
+        parties.push('<line class="guide-lecture" x1="' + px(0) + '" y1="' + py(iy) + '" x2="' + px(ix) + '" y2="' + py(iy) + '" vector-effect="non-scaling-stroke"></line>');
+        parties.push('<circle class="cercle-lecture" cx="' + px(ix) + '" cy="' + py(iy) + '" r="6" vector-effect="non-scaling-stroke"></circle>');
+      }
+      if (ax >= 0 && ax <= xMax && ay >= 0 && ay <= yMax) {
+        parties.push('<line class="guide-lecture" x1="' + px(ax) + '" y1="' + py(0) + '" x2="' + px(ax) + '" y2="' + py(ay) + '" vector-effect="non-scaling-stroke"></line>');
+        parties.push('<line class="guide-lecture" x1="' + px(0) + '" y1="' + py(ay) + '" x2="' + px(ax) + '" y2="' + py(ay) + '" vector-effect="non-scaling-stroke"></line>');
+        parties.push('<circle class="cercle-lecture" cx="' + px(ax) + '" cy="' + py(ay) + '" r="6" vector-effect="non-scaling-stroke"></circle>');
+      }
+    }
+
+    for (var p = 0; p < sit.colonnes.length; p++) {
+      var place = etat.placements[p];
+      if (!place) continue;
+      var xt = place.x;
+      var yt = place.y;
+      var cxp = px(xt);
+      var cyp = py(yt);
+      var lx = cxp + 12;
+      var ly = cyp - 12;
+      var ancre = 'start';
+      if (cxp > L + W - 95) { lx = cxp - 12; ancre = 'end'; }
+      if (cyp < T + 26) ly = cyp + 28;
+      if (cyp > BAS - 10) ly = cyp - 16;
+      parties.push('<circle class="point-repere" cx="' + cxp + '" cy="' + cyp + '" r="8" vector-effect="non-scaling-stroke"></circle>');
+      parties.push('<text class="etiquette-point" x="' + lx + '" y="' + ly + '" text-anchor="' + ancre + '">(' + esc(fr(xt, 2)) + ' ; ' + esc(fr(yt, 2)) + ')</text>');
+    }
+
+    return parties.join('');
+  }
+
+  function majGraphe() {
+    var svg = $('repere');
+    var vide = $('repere-vide');
+    var note = $('note-repere');
+    var legende = $('legende-repere');
+    var coords = $('coords-survol');
+    if (!svg || !vide) return;
+    var sit = etat.situation ? SITUATIONS[etat.situation] : null;
+    if (!sit || etat.unlocked < 3) {
+      svg.setAttribute('hidden', '');
+      vide.hidden = false;
+      vide.textContent = sit ? 'Valide le tableau et les rapports pour afficher le repère.' : 'Le repère s\'affichera après le choix de la situation.';
+      if (note) note.textContent = sit ? 'Le repère s\'affiche à l\'étape 3.' : 'Choisis une situation pour préparer le repère.';
+      if (legende) legende.textContent = '';
+      if (coords) coords.textContent = 'Survol : —';
+      svg.classList.remove('repere--actif');
+      return;
+    }
+    vide.hidden = true;
+    svg.removeAttribute('hidden');
+    svg.innerHTML = construireSvg(sit);
+    svg.setAttribute('aria-label', 'Repère quadrillé : abscisses ' + libelleAxe(sit, 'x') + ', ordonnées ' + libelleAxe(sit, 'y') + '. ' + (etat.completed[4] ? 'Les points du tableau sont placés.' : 'Les points placés sont affichés.') + (etat.lineDone ? (sit.proportionnelle ? ' La droite passant par l\'origine est tracée.' : ' La droite ne passant pas par l\'origine est tracée ; elle coupe l\'axe des ordonnées en ' + fr(sit.intercept) + '.') : ''));
+    svg.classList.toggle('repere--actif', etat.current === 4 && !etat.completed[4]);
+    if (note) {
+      note.textContent = 'Échelle : 1 carreau = ' + fr(etat.xMax / 10) + ' en abscisse et ' + fr(etat.yMax / 10) + ' en ordonnée.';
+    }
+    if (legende) {
+      var morceaux = [];
+      morceaux.push('<strong>Repère :</strong> ' + esc(libelleAxe(sit, 'x')) + ' en abscisse, ' + esc(libelleAxe(sit, 'y')) + ' en ordonnée.');
+      if (etat.completed[4]) {
+        morceaux.push('Les ' + sit.colonnes.length + ' points du tableau sont placés.');
+      } else if (etat.current === 4) {
+        morceaux.push('Place les points du tableau : clique dans le repère ou saisis leurs coordonnées.');
+      }
+      if (etat.lineDone) {
+        if (sit.proportionnelle) morceaux.push('La droite passe par l\'origine ; son coefficient (pente) est ' + fr(sit.k) + '.');
+        else morceaux.push('La droite ne passe pas par l\'origine ; son ordonnée à l\'origine est ' + fr(sit.intercept) + ' ' + sit.yUnit + '.');
+      }
+      if (etat.completed[5]) morceaux.push('Les cercles creux marquent les points lus (image et antécédent).');
+      legende.innerHTML = morceaux.join(' ');
+    }
+    if (coords && !coords.getAttribute('data-survol')) coords.textContent = 'Survol : —';
+    if (coords) coords.removeAttribute('data-survol');
+  }
+
+  function coordonneesSvg(evt) {
+    var svg = $('repere');
+    var pt = svg.createSVGPoint();
+    pt.x = evt.clientX;
+    pt.y = evt.clientY;
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    var p = pt.matrixTransform(ctm.inverse());
+    return { x: p.x, y: p.y };
+  }
+
+  function positionCarreaux(p) {
+    return {
+      cx: (p.x - REPERE.L) / REPERE.CELL,
+      cy: (REPERE.BAS - p.y) / REPERE.CELL
+    };
+  }
+
+  function surRepère(evt) {
+    var svg = $('repere');
+    if (svg.hasAttribute('hidden') || !etat.situation) return;
+    var sit = SITUATIONS[etat.situation];
+    var p = coordonneesSvg(evt);
+    if (!p) return;
+    var c = positionCarreaux(p);
+    var coords = $('coords-survol');
+    if (!coords) return;
+    if (c.cx >= 0 && c.cx <= 10 && c.cy >= 0 && c.cy <= 10) {
+      var x = (c.cx / 10) * etat.xMax;
+      var y = (c.cy / 10) * etat.yMax;
+      coords.textContent = 'Survol : (' + fr(x, 2) + ' ; ' + fr(y, 2) + ')';
+      coords.setAttribute('data-survol', '1');
+    } else {
+      coords.textContent = 'Survol : hors du repère';
+      coords.setAttribute('data-survol', '1');
+    }
+  }
+
+  function clicRepere(evt) {
+    if (!etat.situation || etat.current !== 4 || etat.completed[4]) return;
+    var svg = $('repere');
+    var p = coordonneesSvg(evt);
+    if (!p) return;
+    var c = positionCarreaux(p);
+    if (c.cx < -0.3 || c.cx > 10.3 || c.cy < -0.3 || c.cy > 10.3) {
+      retour('retour-4', 'erreur', 'Clique dans le repère, entre les axes.');
+      return;
+    }
+    var cx = Math.max(0, Math.min(10, c.cx));
+    var cy = Math.max(0, Math.min(10, c.cy));
+    tenterPlacement((cx / 10) * etat.xMax, (cy / 10) * etat.yMax);
+  }
+
+  function reset() {
+    etat = etatInitial();
+    etat.k = null;
+    for (var n = 1; n <= 6; n++) verrouillerPanneau(n, false);
+    viderSaisiesSituation();
+    ajouterClassesEtatSituation();
+    var svg = $('repere');
+    if (svg) { svg.setAttribute('hidden', ''); svg.innerHTML = ''; svg.classList.remove('repere--actif'); svg.setAttribute('aria-label', 'Repère quadrillé'); }
+    var vide = $('repere-vide');
+    if (vide) { vide.hidden = false; vide.textContent = 'Le repère s\'affichera après le choix de la situation.'; }
+    $('note-repere').textContent = 'Choisis une situation pour préparer le repère.';
+    $('legende-repere').textContent = '';
+    $('coords-survol').textContent = 'Survol : —';
+    viderRetours();
+    viderSaisies();
+    var aide = $('panneau-aide');
+    var btnAide = $('btn-aide');
+    if (aide && btnAide) {
+      aide.hidden = true;
+      btnAide.setAttribute('aria-expanded', 'false');
+      btnAide.textContent = "Afficher l'aide";
+    }
+    majNavigation();
+    annoncer('Activité réinitialisée.');
+  }
+
+  function viderSaisies() {
+    var radios = document.querySelectorAll('input[name="conclusion"], input[name="echelle"], input[name="droite"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    $('echelle-auto').checked = true;
+    $('coeff').value = '';
+    $('echelle-x-max').value = '';
+    $('echelle-y-max').value = '';
+    $('echelle-manuelle-champs').hidden = true;
+    $('echelle-x-max').disabled = true;
+    $('echelle-y-max').disabled = true;
+    $('point-x').value = '';
+    $('point-y').value = '';
+    $('ordonnee-origine').value = '';
+    $('reponse-image').value = '';
+    $('reponse-antecedent').value = '';
+    $('champs-ordonnee').hidden = true;
+    $('lecture-5').hidden = true;
+    $('calculs-5').hidden = true;
+    $('calculs-5').innerHTML = '';
+    $('btn-revoir-rapports').hidden = true;
+    var selects = document.querySelectorAll('#corps-comparaison select');
+    for (var j = 0; j < selects.length; j++) selects[j].value = '';
+    $('regle').value = '';
+    $('recap-6').hidden = true;
+    $('recap-contenu').innerHTML = '';
+    $('compteur-points').textContent = 'Points placés : 0 sur 0.';
+    var invalides = document.querySelectorAll('[aria-invalid="true"]');
+    for (var k = 0; k < invalides.length; k++) invalides[k].removeAttribute('aria-invalid');
+  }
+
+  function brancher() {
+    var boutonsSituation = document.querySelectorAll('.btn-situation');
+    for (var i = 0; i < boutonsSituation.length; i++) {
+      (function (bouton) {
+        bouton.addEventListener('click', function () { selectSituation(bouton.getAttribute('data-situation')); });
+      })(boutonsSituation[i]);
+    }
+    var liens = document.querySelectorAll('.lien-etape');
+    for (var j = 0; j < liens.length; j++) {
+      (function (lien) {
+        lien.addEventListener('click', function () { allerEtape(Number(lien.getAttribute('data-etape'))); });
+      })(liens[j]);
+    }
+    $('btn-precedent').addEventListener('click', function () { allerEtape(etat.current - 1); });
+    $('btn-suivant').addEventListener('click', function () { allerEtape(etat.current + 1); });
+    $('btn-verifier-2').addEventListener('click', verifierEtape2);
+    $('btn-verifier-3').addEventListener('click', verifierEtape3);
+    $('btn-verifier-droite').addEventListener('click', verifierDroite);
+    $('btn-verifier-lecture').addEventListener('click', verifierLecture);
+    $('btn-valider-6').addEventListener('click', verifierConclusion);
+    $('form-point').addEventListener('submit', function (evt) {
+      evt.preventDefault();
+      if (etat.completed[4]) return;
+      marquerInvalides([]);
+      var x = lireNombre($('point-x').value);
+      var y = lireNombre($('point-y').value);
+      if (x === null || y === null) {
+        var champs = [];
+        if (x === null) champs.push($('point-x'));
+        if (y === null) champs.push($('point-y'));
+        marquerInvalides(champs);
+        retour('retour-4', 'erreur', 'Saisis deux nombres pour les coordonnées du point.');
+        return;
+      }
+      tenterPlacement(x, y);
+    });
+    $('btn-aide').addEventListener('click', function () {
+      var panel = $('panneau-aide');
+      var bouton = $('btn-aide');
+      var ouvrir = panel.hidden;
+      panel.hidden = !ouvrir;
+      bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+      bouton.textContent = ouvrir ? "Masquer l'aide" : "Afficher l'aide";
+    });
+    $('btn-reset').addEventListener('click', reset);
+    var radiosEchelle = document.querySelectorAll('input[name="echelle"]');
+    for (var k = 0; k < radiosEchelle.length; k++) {
+      radiosEchelle[k].addEventListener('change', function () {
+        syncEchelleManuelle();
+        majEchelleApercu();
+      });
+    }
+    $('echelle-x-max').addEventListener('input', majEchelleApercu);
+    $('echelle-y-max').addEventListener('input', majEchelleApercu);
+    $('axe-x').addEventListener('change', majGraphe);
+    $('axe-y').addEventListener('change', majGraphe);
+    $('btn-revoir-rapports').addEventListener('click', function () { allerEtape(2); });
+    var radiosDroite = document.querySelectorAll('input[name="droite"]');
+    for (var m = 0; m < radiosDroite.length; m++) {
+      radiosDroite[m].addEventListener('change', function () {
+        var hors = $('droite-hors-origine').checked;
+        $('champs-ordonnee').hidden = !hors;
+      });
+    }
+    var svg = $('repere');
+    svg.addEventListener('pointermove', surRepère);
+    svg.addEventListener('pointerleave', function () {
+      $('coords-survol').textContent = 'Survol : —';
+      $('coords-survol').removeAttribute('data-survol');
+    });
+    svg.addEventListener('click', clicRepere);
+  }
+
+  construireComparaison();
+  brancher();
+  majNavigation();
+  majGraphe();
+})();
+</script>
+</body>
+</html>

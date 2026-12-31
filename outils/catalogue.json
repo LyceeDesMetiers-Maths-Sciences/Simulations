@@ -694,6 +694,23 @@
       "marque": "",
       "source": "_1CAP/Maths/Algorithmique_et_programmation/simulation/1CAP_Ma_RepasserEnBleu_Sim.html",
       "fichier_public": "1cap-repasser-en-bleu.html"
+    },
+    {
+      "fichier": "1CAP_Ma_ProportionnaliteGraphique_Sim.html",
+      "titre": "Graphique de proportionnalité",
+      "theme": "Proportionnalité",
+      "description": "Compléter un tableau, calculer les rapports, placer les points dans un repère, reconnaître l'alignement avec l'origine, lire coefficient, image et antécédent, et distinguer une situation non proportionnelle.",
+      "tags": [
+        "Proportionnalité",
+        "Graphique",
+        "Coordonnées",
+        "Coefficient",
+        "Image",
+        "Antécédent"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_ProportionnaliteGraphique_Sim.html",
+      "fichier_public": "1cap-proportionnalite-graphique.html"
     }
   ]
 }
