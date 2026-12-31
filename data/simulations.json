@@ -61,8 +61,8 @@
     }
   ],
   "total": {
-    "simulations": 40,
-    "octets": 5898643
+    "simulations": 42,
+    "octets": 5949873
   },
   "simulations": [
     {
@@ -339,6 +339,68 @@
       "mtime": "2026-12-31",
       "vignette": "assets/vignettes/1CAP_Ma_ProportionnaliteGraphique_Sim.webp",
       "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_ProportionnaliteGraphique_Sim.html",
+      "version": null
+    },
+    {
+      "id": "1CAP_Ma_FormulesDimensions_Sim",
+      "fichier": "1CAP_Ma_FormulesDimensions_Sim.html",
+      "fichier_public": "1cap-formules-triangle-dimensions.html",
+      "href": "simulations/1cap-formules-triangle-dimensions.html",
+      "titre": "Formules, triangle et dimensions",
+      "theme": "Proportionnalité",
+      "description": "Utiliser la méthode du triangle et résoudre ax=b dans des situations de vitesse, calculer une grandeur inconnue, vérifier l'équation aux dimensions et convertir les unités (d = v × t).",
+      "tags": [
+        "Proportionnalité",
+        "Formules",
+        "Triangle",
+        "Dimensions",
+        "Unités",
+        "Vitesse"
+      ],
+      "niveau": "1CAP",
+      "niveau_libelle": "CAP 1re année",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 28928,
+      "sha256": "7e7b765dd91dd82df8cbdd6e3f4c81740959095e107c34eac8db3f7a4679f33a",
+      "mtime": "2026-12-31",
+      "vignette": "assets/vignettes/1CAP_Ma_FormulesDimensions_Sim.webp",
+      "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_FormulesDimensions_Sim.html",
+      "version": null
+    },
+    {
+      "id": "1CAP_Ma_CoInterventionUP_Sim",
+      "fichier": "1CAP_Ma_CoInterventionUP_Sim.html",
+      "fichier_public": "1cap-cointervention-up-debit-densite.html",
+      "href": "simulations/1cap-cointervention-up-debit-densite.html",
+      "titre": "Unité de passage, débit et densité",
+      "theme": "Cointervention",
+      "description": "Calculer les unités de passage requises et offertes, le débit et le temps d'évacuation, la densité et la jauge d'une fanzone, contrôler la conformité et compléter un tableau de calcul.",
+      "tags": [
+        "Unité de passage",
+        "Débit",
+        "Densité",
+        "ERP",
+        "Sécurité",
+        "Tableur"
+      ],
+      "niveau": "1CAP",
+      "niveau_libelle": "CAP 1re année",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 22302,
+      "sha256": "5bab1355789ad0fa004703bc88939b0b77981612d129758a5aba2aa3e03a8235",
+      "mtime": "2026-12-31",
+      "vignette": "assets/vignettes/1CAP_Ma_CoInterventionUP_Sim.webp",
+      "source": "_1CAP/Maths/Cointervention/simulation/1CAP_Ma_CoInterventionUP_Sim.html",
       "version": null
     },
     {

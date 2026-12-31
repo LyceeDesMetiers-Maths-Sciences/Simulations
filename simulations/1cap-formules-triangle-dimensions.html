@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Formules, triangle et dimensions — 1CAP · Maths · Proportionnalité</title>
+<meta name="description" content="Formules, triangle et dimensions (1CAP) : choisir une situation, isoler une grandeur avec le triangle D = V × T, résoudre une équation ax = b, convertir les unités et vérifier l'équation aux dimensions.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=">
+<style>
+/* Thème B clair — affiche éditoriale : blanc, encre #111111, vermillon
+   #b3260e / #ff5a36, coins carrés, aucune ombre, aucune animation. */
+:root {
+  --blanc: #ffffff;
+  --encre: #111111;
+  --doux: #555555;
+  --gris: #f3f3f3;
+  --gris-2: #e7e7e7;
+  --vermillon: #b3260e;
+  --vermillon-vif: #ff5a36;
+  --vermillon-clair: #ffece6;
+  --trait: #cfcfcf;
+  --trait-fort: #6b6b6b;
+  --police-titre: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --police-texte: "Fira Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --largeur: 1180px;
+  --gouttiere: clamp(16px, 4vw, 38px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.52;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin-top: 0; }
+p { margin-bottom: 0.7em; }
+h1, h2, h3 { font-family: var(--police-titre); font-weight: 800; line-height: 1.04; letter-spacing: -0.01em; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--vermillon); outline-offset: 2px; }
+button:focus:not(:focus-visible), input:focus:not(:focus-visible) { outline: none; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.lien-evitement {
+  position: absolute; left: 12px; top: -70px; z-index: 30;
+  padding: 10px 14px; background: var(--encre); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.lien-evitement:focus { top: 12px; color: #fff; }
+
+/* En-tête */
+.entete { border-bottom: 2px solid var(--encre); background: var(--blanc); }
+.entete__interieur {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: 26px var(--gouttiere) 24px;
+}
+.surtitre {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 10px; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--doux);
+}
+.surtitre__trait { display: inline-block; width: 26px; height: 4px; background: var(--vermillon-vif); flex: none; }
+.titre { margin: 0 0 12px; font-size: clamp(2.25rem, 6.2vw, 4.5rem); overflow-wrap: anywhere; }
+.chapeau { max-width: 78ch; margin: 0; font-size: clamp(1rem, 1.5vw, 1.16rem); }
+.chapeau strong { font-weight: 700; }
+
+/* Mise en page */
+main { padding-bottom: 34px; }
+.mise-en-page {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: 26px var(--gouttiere) 0;
+  display: grid; gap: 26px; align-items: start;
+  grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+  grid-template-areas: "exercice triangle";
+}
+.exercice { grid-area: exercice; min-width: 0; }
+.colonne-triangle { grid-area: triangle; min-width: 0; display: grid; gap: 18px; position: sticky; top: 14px; }
+.panneau { border: 2px solid var(--encre); background: var(--blanc); padding: clamp(14px, 2.2vw, 22px); min-width: 0; }
+.panneau h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: 4px; }
+.panneau h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 18px 0 6px; }
+.panneau__note { color: var(--doux); font-size: 0.9rem; margin-bottom: 12px; }
+.eyebrow { margin: 0 0 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vermillon); }
+
+/* Situations */
+.situations { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 12px 0 0; }
+.situation {
+  display: flex; flex-direction: column; gap: 5px; min-height: 118px;
+  padding: 12px 13px; border: 2px solid var(--trait); border-radius: 0;
+  background: var(--blanc); text-align: left;
+}
+.situation:hover { border-color: var(--encre); background: var(--gris); }
+.situation[aria-pressed="true"] { border-color: var(--encre); background: var(--vermillon-clair); }
+.situation__nom { font-family: var(--police-titre); font-size: 1.22rem; font-weight: 800; line-height: 1.05; }
+.situation__donnees { font-size: 0.86rem; color: var(--doux); line-height: 1.4; }
+.situation__tag { align-self: flex-start; margin-top: auto; padding: 2px 6px; background: var(--blanc); border: 1px solid var(--trait-fort); font-family: var(--police-mono); font-size: 0.72rem; font-weight: 700; }
+.situation[aria-pressed="true"] .situation__tag { background: var(--encre); border-color: var(--encre); color: #fff; }
+
+/* Données chargées */
+.contexte { margin-top: 18px; border-top: 1px solid var(--trait); padding-top: 16px; }
+.contexte__titre { margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--doux); }
+.donnees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.donnee { border: 1px solid var(--trait); background: var(--gris); padding: 9px 10px; min-width: 0; }
+.donnee dt { font-size: 0.78rem; color: var(--doux); }
+.donnee dd { margin: 2px 0 0; font-family: var(--police-mono); font-size: clamp(1rem, 1.7vw, 1.18rem); font-weight: 700; overflow-wrap: anywhere; }
+.donnee--inconnue { background: var(--vermillon-clair); border-color: var(--vermillon); }
+.detail-calcul { margin: 10px 0 0; font-size: 0.9rem; color: var(--doux); overflow-wrap: anywhere; }
+.detail-calcul strong { color: var(--encre); }
+
+/* Triangle */
+.triangle { width: min(100%, 360px); margin: 10px auto 4px; position: relative; aspect-ratio: 340 / 250; }
+.triangle svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.triangle__btn {
+  position: absolute; z-index: 1; width: 78px; min-height: 64px; padding: 5px 3px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px solid var(--encre); border-radius: 0; background: var(--blanc);
+  line-height: 1.05;
+}
+.triangle__btn:hover { background: var(--gris); }
+.triangle__btn[aria-pressed="true"] { background: var(--encre); color: #fff; }
+.triangle__btn[data-grandeur="D"] { top: -2px; left: 50%; transform: translateX(-50%); }
+.triangle__btn[data-grandeur="V"] { bottom: -2px; left: 1%; }
+.triangle__btn[data-grandeur="T"] { bottom: -2px; right: 1%; }
+.triangle__lettre { font-family: var(--police-titre); font-size: 1.75rem; font-weight: 900; }
+.triangle__nom { margin-top: 2px; font-size: 0.68rem; letter-spacing: 0.02em; }
+.legende-triangle { margin: 4px 0 0; text-align: center; font-size: 0.78rem; color: var(--doux); }
+.formule { margin: 14px 0 0; padding: 12px 14px; background: var(--gris); border-left: 6px solid var(--vermillon); }
+.formule__expression { display: block; font-family: var(--police-mono); font-size: clamp(1.3rem, 3.2vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; }
+.formule__detail { display: block; margin-top: 4px; font-size: 0.9rem; color: var(--doux); }
+.formule__etat { margin: 8px 0 0; font-size: 0.88rem; color: var(--doux); }
+
+/* Équation et calcul */
+.bloc-equation { margin-top: 18px; border-top: 1px solid var(--trait); padding-top: 16px; }
+.equation {
+  margin: 10px 0 8px; padding: 13px 14px; background: var(--encre); color: #fff;
+  font-family: var(--police-mono); font-size: clamp(1.02rem, 2.2vw, 1.28rem); font-weight: 700;
+  line-height: 1.45; overflow-wrap: anywhere;
+}
+.equation small { display: block; margin-top: 3px; color: #e7e7e7; font-family: var(--police-texte); font-size: 0.82rem; font-weight: 400; }
+.dimensions { display: grid; gap: 8px; margin: 10px 0 14px; }
+.dimension { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--trait); font-size: 0.9rem; }
+.dimension__label { color: var(--doux); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.dimension__valeur { font-family: var(--police-mono); font-weight: 700; overflow-wrap: anywhere; }
+.champ-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 10px; margin-top: 12px; }
+.champ-ligne label { font-weight: 700; }
+.champ-ligne input {
+  width: 9.5rem; min-height: 46px; padding: 8px 10px;
+  border: 2px solid var(--encre); border-radius: 0; background: var(--blanc);
+  font-family: var(--police-mono); font-size: 1.08rem;
+}
+.champ-ligne input[aria-invalid="true"] { border-color: var(--vermillon); background: var(--vermillon-clair); }
+.unite { font-family: var(--police-mono); font-weight: 700; }
+.aide-champ { flex: 1 1 210px; color: var(--doux); font-size: 0.85rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 10px 17px; border: 2px solid var(--encre); border-radius: 0;
+  background: var(--blanc); color: var(--encre); font-weight: 700; line-height: 1.2; text-align: center;
+}
+.btn:hover { background: var(--gris); }
+.btn--principal { background: var(--encre); color: #fff; }
+.btn--principal:hover { background: #333; }
+.bouton-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.bouton-ligne .btn { flex: 1 1 180px; }
+.note-a { margin: 10px 0 0; font-size: 0.83rem; color: var(--doux); }
+
+.feedback { margin: 14px 0 0; padding: 11px 13px; border-left: 6px solid var(--trait-fort); background: var(--gris); font-size: 0.94rem; min-height: 3.3em; overflow-wrap: anywhere; }
+.feedback strong { font-weight: 700; }
+.feedback--erreur { border-left-color: var(--vermillon); background: var(--vermillon-clair); }
+.feedback--succes { border-left-color: var(--encre); background: var(--gris-2); }
+.solution { margin: 12px 0 0; padding: 11px 13px; border: 2px solid var(--encre); background: var(--blanc); font-size: 0.94rem; overflow-wrap: anywhere; }
+.solution strong { display: block; font-family: var(--police-titre); font-size: 1.2rem; margin-bottom: 3px; }
+.solution code { font-family: var(--police-mono); font-size: 0.95em; overflow-wrap: anywhere; }
+
+/* Conversions */
+.conversions { display: grid; gap: 9px; }
+.conversion { padding: 9px 11px; border: 1px solid var(--trait); background: var(--gris); font-size: 0.88rem; overflow-wrap: anywhere; }
+.conversion__label { display: block; margin-bottom: 2px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vermillon); }
+.conversion code { font-family: var(--police-mono); font-size: 0.92em; }
+.conversion--resultat { border-color: var(--encre); background: var(--vermillon-clair); }
+
+/* Pied et rappel */
+.rappel { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--trait); background: var(--gris); font-size: 0.9rem; }
+.rappel strong { font-family: var(--police-titre); font-size: 1.08rem; }
+.rappel p { margin-bottom: 0; }
+.pied { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--gouttiere) 28px; color: var(--doux); font-size: 0.8rem; }
+.pied p { margin-bottom: 0; }
+
+@media (max-width: 980px) {
+  .mise-en-page { grid-template-columns: minmax(0, 1fr); grid-template-areas: "exercice" "triangle"; }
+  .colonne-triangle { position: static; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .entete__interieur { padding-top: 20px; padding-bottom: 20px; }
+  .donnees { grid-template-columns: minmax(0, 1fr); }
+  .donnee { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .donnee dd { margin-top: 0; text-align: right; }
+  .champ-ligne input { width: 8.2rem; }
+  .btn { min-height: 48px; }
+  .triangle__btn { width: 72px; min-height: 60px; }
+}
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__interieur">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>1CAP · Maths · Proportionnalité</p>
+    <h1 class="titre">Formules, triangle<br>et dimensions</h1>
+    <p class="chapeau">Retrouve une durée à partir d’une distance et d’une vitesse, isole la bonne grandeur avec le triangle <strong>D = V × T</strong>, puis vérifie ton calcul, ses unités et son ordre de grandeur.</p>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="mise-en-page">
+    <div class="exercice">
+      <section class="panneau" aria-labelledby="titre-situation">
+        <h2 id="titre-situation">Choisis une situation</h2>
+        <p class="panneau__note">Dans les trois cas, la durée est inconnue. Les données s’affichent ci-dessous.</p>
+
+        <div class="situations" role="group" aria-label="Situations proposées">
+          <button class="situation" type="button" data-situation="F1" aria-pressed="true">
+            <span class="situation__nom">Ronde de nuit</span>
+            <span class="situation__donnees">3 étages de 50 m × 20 m, 2 escaliers de 15 m, à 4 km/h.</span>
+            <span class="situation__tag">F1 · durée</span>
+          </button>
+          <button class="situation" type="button" data-situation="F2" aria-pressed="false">
+            <span class="situation__nom">Ronde rallongée</span>
+            <span class="situation__donnees">Les mêmes étages et escaliers, plus un parking de 40 m × 25 m, à 4 km/h.</span>
+            <span class="situation__tag">F2 · durée</span>
+          </button>
+          <button class="situation" type="button" data-situation="F3" aria-pressed="false">
+            <span class="situation__nom">Trajet routier</span>
+            <span class="situation__donnees">20 km à parcourir à 80 km/h.</span>
+            <span class="situation__tag">F3 · durée</span>
+          </button>
+        </div>
+
+        <div class="contexte" aria-labelledby="titre-donnees">
+          <h3 id="titre-donnees" class="contexte__titre">Données de la situation</h3>
+          <dl class="donnees">
+            <div class="donnee">
+              <dt>Distance <span aria-hidden="true">d</span></dt>
+              <dd id="donnee-distance">450 m</dd>
+            </div>
+            <div class="donnee">
+              <dt>Vitesse <span aria-hidden="true">v</span></dt>
+              <dd id="donnee-vitesse">4 km/h</dd>
+            </div>
+            <div class="donnee donnee--inconnue">
+              <dt>Durée <span aria-hidden="true">t</span></dt>
+              <dd id="donnee-duree">à trouver</dd>
+            </div>
+          </dl>
+          <p class="detail-calcul" id="detail-calcul"><strong>Calcul de la distance :</strong> périmètre d’un étage = 2 × (50 + 20) = 140 m ; d = 3 × 140 + 2 × 15 = 450 m.</p>
+        </div>
+        <p class="sr-only" id="annonce-situation" aria-live="polite"></p>
+
+        <div class="bloc-equation" aria-labelledby="titre-equation">
+          <h3 id="titre-equation">Écrire l’équation ax = b</h3>
+          <p class="panneau__note">La vitesse est d’abord convertie dans une unité compatible avec la distance.</p>
+          <p class="equation" id="equation">(4000/60)x = 450<small>a = 4000/60 ≈ 66,67 m/min · b = 450 m · a ≠ 0, la division est possible.</small></p>
+          <div class="dimensions">
+            <div class="dimension">
+              <span class="dimension__label">Équation aux dimensions</span>
+              <span class="dimension__valeur" id="dimensions">m = (m/min) × min</span>
+            </div>
+            <div class="dimension">
+              <span class="dimension__label">Conversion de la vitesse</span>
+              <span class="dimension__valeur" id="conversion-vitesse">4 km/h ≈ 1,11 m/s</span>
+            </div>
+          </div>
+
+          <form id="form-calcul" novalidate>
+            <div class="champ-ligne">
+              <label for="valeur-x">x =</label>
+              <input id="valeur-x" name="valeur-x" type="text" inputmode="decimal" autocomplete="off" placeholder="6,75" aria-describedby="unite-x aide-x" aria-invalid="false">
+              <span class="unite" id="unite-x">min</span>
+              <span class="aide-champ" id="aide-x">Arrondis seulement à la fin (0,01 près).</span>
+            </div>
+            <div class="bouton-ligne">
+              <button class="btn btn--principal" id="verifier" type="submit">Vérifier le calcul</button>
+            </div>
+          </form>
+          <p class="note-a">Ici, <strong>a ≠ 0</strong> : la vitesse ne peut pas être nulle. Si elle l’était, la division D ÷ V serait impossible.</p>
+
+          <div class="feedback" id="feedback" role="status" aria-live="polite">
+            <strong>À toi de calculer.</strong> Choisis la formule dans le triangle, puis saisis la valeur de x.
+          </div>
+          <div class="solution" id="solution" hidden>
+            <strong>Calcul validé</strong>
+            <p id="solution-texte"></p>
+            <p id="solution-duree"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="colonne-triangle" aria-label="Aide au choix de la formule">
+      <section class="panneau" aria-labelledby="titre-triangle">
+        <h2 id="titre-triangle">Choisis la formule</h2>
+        <p class="panneau__note">Clique sur la grandeur à masquer : la formule correspondante s’affiche.</p>
+
+        <div class="triangle" role="group" aria-label="Triangle des formules D, V et T">
+          <svg viewBox="0 0 340 250" role="img" aria-label="Triangle D en haut, V en bas à gauche et T en bas à droite." focusable="false">
+            <polygon points="170,10 20,226 320,226" fill="#f3f3f3" stroke="#111111" stroke-width="3"></polygon>
+            <line x1="170" y1="10" x2="170" y2="226" stroke="#cfcfcf" stroke-width="2" stroke-dasharray="7 6"></line>
+          </svg>
+          <button class="triangle__btn" type="button" data-grandeur="D" aria-pressed="false" aria-label="D, distance">
+            <span class="triangle__lettre" aria-hidden="true">D</span>
+            <span class="triangle__nom" aria-hidden="true">distance</span>
+          </button>
+          <button class="triangle__btn" type="button" data-grandeur="V" aria-pressed="false" aria-label="V, vitesse">
+            <span class="triangle__lettre" aria-hidden="true">V</span>
+            <span class="triangle__nom" aria-hidden="true">vitesse</span>
+          </button>
+          <button class="triangle__btn" type="button" data-grandeur="T" aria-pressed="true" aria-label="T, temps — grandeur masquée">
+            <span class="triangle__lettre" aria-hidden="true">?</span>
+            <span class="triangle__nom" aria-hidden="true">cherchée</span>
+          </button>
+        </div>
+        <p class="legende-triangle">D = distance · V = vitesse · T = temps</p>
+
+        <div class="formule" aria-live="polite">
+          <span class="formule__expression" id="formule-expression">T = D ÷ V</span>
+          <span class="formule__detail" id="formule-detail">temps = distance ÷ vitesse</span>
+          <p class="formule__etat" id="formule-etat">Grandeur masquée : T (temps).</p>
+        </div>
+      </section>
+
+      <section class="panneau" aria-labelledby="titre-conversions">
+        <h2 id="titre-conversions">Conversions utiles</h2>
+        <p class="panneau__note">Convertir avant de calculer, puis vérifier l’unité du résultat.</p>
+        <div class="conversions">
+          <div class="conversion">
+            <span class="conversion__label">Vitesse</span>
+            <span><code>1 km/h = 1000 ÷ 3600 m/s ≈ 0,28 m/s</code>. On divise des km/h par 3,6 pour obtenir des m/s, et on multiplie des m/s par 3,6 pour obtenir des km/h.</span>
+          </div>
+          <div class="conversion">
+            <span class="conversion__label">Durée</span>
+            <span><code>1 h = 60 min = 3600 s</code> ; <code>30 min = 0,5 h</code>. Pour passer des minutes aux heures, on divise par 60 ; pour passer des heures aux minutes, on multiplie par 60.</span>
+          </div>
+          <div class="conversion conversion--resultat" id="bloc-conversion-resultat" hidden>
+            <span class="conversion__label">Durée trouvée</span>
+            <span id="conversion-duree"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="rappel">
+        <strong>Repère de vraisemblance</strong>
+        <p>450 m à 4 km/h : une durée de l’ordre de 6 à 7 minutes. Un résultat comme 450 min ou 0,07 min doit faire réfléchir.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied">
+  <p>1CAP · Maths · Proportionnalité — activité de formules, sans calculatrice obligatoire. Aucune donnée n’est enregistrée.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var situations = {
+    F1: {
+      nom: "Ronde de nuit",
+      distance: "450 m",
+      vitesse: "4 km/h",
+      detail: "périmètre d’un étage = 2 × (50 + 20) = 140 m ; d = 3 × 140 + 2 × 15 = 450 m.",
+      a: 4000 / 60,
+      b: 450,
+      dx: 450,
+      equation: "(4000/60)x = 450",
+      equationAide: "a = 4000/60 ≈ 66,67 m/min · b = 450 m · a ≠ 0, la division est possible.",
+      dimensions: "m = (m/min) × min",
+      conversionVitesse: "4 km/h ≈ 1,11 m/s",
+      unite: "min",
+      attendu: 6.75,
+      division: "450 ÷ (4000/60)",
+      resultat: "t = 6,75 min",
+      duree: "6,75 min = 6 min 45 s = 0,1125 h",
+      conversionDuree: "6,75 min = 6 min 45 s = 0,1125 h"
+    },
+    F2: {
+      nom: "Ronde rallongée",
+      distance: "840 m",
+      vitesse: "4 km/h",
+      detail: "périmètre du parking = 2 × (40 + 25) = 130 m ; d = 3 × (140 + 130) + 2 × 15 = 840 m.",
+      a: 4000 / 60,
+      b: 840,
+      dx: 840,
+      equation: "(4000/60)x = 840",
+      equationAide: "a = 4000/60 ≈ 66,67 m/min · b = 840 m · a ≠ 0, la division est possible.",
+      dimensions: "m = (m/min) × min",
+      conversionVitesse: "4 km/h ≈ 1,11 m/s",
+      unite: "min",
+      attendu: 12.6,
+      division: "840 ÷ (4000/60)",
+      resultat: "t = 12,6 min",
+      duree: "12,6 min = 12 min 36 s = 0,21 h",
+      conversionDuree: "12,6 min = 12 min 36 s = 0,21 h"
+    },
+    F3: {
+      nom: "Trajet routier",
+      distance: "20 km",
+      vitesse: "80 km/h",
+      detail: "la distance est donnée directement : d = 20 km. La vitesse est v = 80 km/h.",
+      a: 80,
+      b: 20,
+      dx: 20,
+      equation: "80x = 20",
+      equationAide: "a = 80 km/h · b = 20 km · a ≠ 0, la division est possible.",
+      dimensions: "km = (km/h) × h",
+      conversionVitesse: "80 km/h ≈ 22,22 m/s",
+      unite: "h",
+      attendu: 0.25,
+      division: "20 ÷ 80",
+      resultat: "t = 0,25 h",
+      duree: "0,25 h = 15 min",
+      conversionDuree: "0,25 h = 15 min"
+    }
+  };
+
+  var formules = {
+    D: { expression: "D = V × T", detail: "distance = vitesse × temps", nom: "distance" },
+    V: { expression: "V = D ÷ T", detail: "vitesse = distance ÷ temps", nom: "vitesse" },
+    T: { expression: "T = D ÷ V", detail: "temps = distance ÷ vitesse", nom: "temps" }
+  };
+
+  var courant = "F1";
+  var cible = "T";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var boutonsSituation = Array.prototype.slice.call(document.querySelectorAll(".situation"));
+  var boutonsTriangle = Array.prototype.slice.call(document.querySelectorAll(".triangle__btn"));
+  var champ = $("valeur-x");
+  var formulaire = $("form-calcul");
+  var feedback = $("feedback");
+  var solution = $("solution");
+
+  function nombreFr(valeur, decimales) {
+    return valeur.toLocaleString("fr-FR", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: decimales
+    });
+  }
+
+  function retourEtat() {
+    feedback.className = "feedback";
+    feedback.innerHTML = "<strong>À toi de calculer.</strong> Choisis la formule dans le triangle, puis saisis la valeur de x.";
+    champ.setAttribute("aria-invalid", "false");
+    solution.hidden = true;
+    $("bloc-conversion-resultat").hidden = true;
+  }
+
+  function chargerSituation(id) {
+    courant = id;
+    var s = situations[id];
+    boutonsSituation.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-situation") === id ? "true" : "false");
+    });
+    $("donnee-distance").textContent = s.distance;
+    $("donnee-vitesse").textContent = s.vitesse;
+    $("donnee-duree").textContent = "à trouver";
+    $("detail-calcul").innerHTML = "<strong>Calcul de la distance :</strong> " + s.detail;
+    $("equation").innerHTML = s.equation + "<small>" + s.equationAide + "</small>";
+    $("dimensions").textContent = s.dimensions;
+    $("conversion-vitesse").textContent = s.conversionVitesse;
+    $("unite-x").textContent = s.unite;
+    champ.value = "";
+    champ.placeholder = nombreFr(s.attendu, 2);
+    $("annonce-situation").textContent = "Situation " + s.nom + " chargée. Distance " + s.distance + ", vitesse " + s.vitesse + ", durée à trouver.";
+    cible = "T";
+    majTriangle();
+    retourEtat();
+  }
+
+  function majTriangle() {
+    boutonsTriangle.forEach(function (b) {
+      var g = b.getAttribute("data-grandeur");
+      var actif = g === cible;
+      b.setAttribute("aria-pressed", actif ? "true" : "false");
+      b.setAttribute("aria-label", actif ? "? cherchée — " + g + ", " + formules[g].nom + " (grandeur masquée)" : g + ", " + formules[g].nom);
+      var lettre = b.querySelector(".triangle__lettre");
+      var nom = b.querySelector(".triangle__nom");
+      lettre.textContent = actif ? "?" : g;
+      nom.textContent = actif ? "cherchée" : formules[g].nom;
+    });
+    $("formule-expression").textContent = formules[cible].expression;
+    $("formule-detail").textContent = formules[cible].detail;
+    $("formule-etat").textContent = "Grandeur masquée : " + cible + " (" + formules[cible].nom + ").";
+  }
+
+  function choisirCible(g) {
+    cible = g;
+    majTriangle();
+    retourEtat();
+  }
+
+  function erreur(message) {
+    feedback.className = "feedback feedback--erreur";
+    feedback.innerHTML = "<strong>Erreur —</strong> " + message;
+    champ.setAttribute("aria-invalid", "true");
+    solution.hidden = true;
+    $("bloc-conversion-resultat").hidden = true;
+  }
+
+  function verifier() {
+    var s = situations[courant];
+    if (cible !== "T") {
+      feedback.className = "feedback feedback--erreur";
+      feedback.innerHTML = "<strong>Formule à revoir —</strong> Pour trouver T, utilise T = D ÷ V : place D au-dessus de V et T. Clique ensuite sur T dans le triangle.";
+      champ.setAttribute("aria-invalid", "false");
+      solution.hidden = true;
+      $("bloc-conversion-resultat").hidden = true;
+      return;
+    }
+
+    var brut = champ.value.trim().replace(/\s/g, "").replace(",", ".");
+    var valeur = Number(brut);
+    if (brut === "" || !isFinite(valeur)) {
+      erreur("entre une valeur numérique pour x, par exemple 6,75.");
+      return;
+    }
+
+    var tolerance = Math.max(0.01, Math.abs(s.attendu) * 0.01);
+    if (Math.abs(valeur - s.attendu) > tolerance) {
+      if (courant === "F3" && Math.abs(valeur - 15) <= 0.05) {
+        erreur("attention aux unités : l’équation 80x = 20 est en heures. 15 est la durée en minutes ; convertis-la en heures (15 ÷ 60).");
+      } else {
+        erreur("x = " + nombreFr(valeur, 3).replace(".", ",") + " ne convient pas. Divise le membre de droite par le coefficient : x = " + s.division.replace(".", ",") + ". Arrondis à 0,01 près et vérifie l’unité.");
+      }
+      return;
+    }
+
+    champ.setAttribute("aria-invalid", "false");
+    feedback.className = "feedback feedback--succes";
+    feedback.innerHTML = "<strong>Validé —</strong> formule, équation, unité et résultat sont cohérents.";
+    $("solution-texte").textContent = s.equation + " donne x = " + s.division + " = " + nombreFr(s.attendu, 2) + " " + s.unite + ".";
+    $("solution-duree").textContent = "Conversion de la durée : " + s.duree + ".";
+    $("conversion-duree").textContent = s.conversionDuree;
+    $("bloc-conversion-resultat").hidden = false;
+    solution.hidden = false;
+  }
+
+  boutonsSituation.forEach(function (b) {
+    b.addEventListener("click", function () { chargerSituation(b.getAttribute("data-situation")); });
+  });
+  boutonsTriangle.forEach(function (b) {
+    b.addEventListener("click", function () { choisirCible(b.getAttribute("data-grandeur")); });
+  });
+  formulaire.addEventListener("submit", function (evenement) {
+    evenement.preventDefault();
+    verifier();
+  });
+
+  chargerSituation("F1");
+})();
+</script>
+</body>
+</html>

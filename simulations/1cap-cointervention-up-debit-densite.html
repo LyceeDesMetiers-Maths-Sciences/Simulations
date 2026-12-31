@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unité de passage, débit et densité — 1CAP Maths co-intervention</title>
+<style>
+:root{--encre:#111111;--papier:#ffffff;--vermillon:#ff5a36;--vermillon-fonce:#b3260e;--bleu:#1f4bff;--vert:#007a5a;--gris:#f1f1ef;--filet:#111111;}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:"Fira Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:1.0625rem;line-height:1.5;}
+h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0;}
+button,input{font:inherit;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--encre);color:var(--papier);padding:.75rem 1rem;z-index:10;}
+.skip:focus{left:1rem;top:1rem;}
+.entete{background:var(--encre);color:var(--papier);padding:2.5rem 0 2rem;border-bottom:.5rem solid var(--vermillon);}
+.entete .interieur,.contenu,.pied .interieur{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);}
+.surtitre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vermillon);margin-bottom:.75rem;}
+h1{font-size:clamp(2.1rem,6vw,3.9rem);line-height:.95;letter-spacing:-.03em;max-width:20ch;font-weight:800;}
+h1 .souligne{color:var(--vermillon);}
+.chapeau{max-width:62ch;margin-top:1.25rem;font-size:1.05rem;color:#e9e9e6;}
+.contenu{padding-top:2rem;padding-bottom:3rem;display:grid;gap:2.75rem;}
+section{min-width:0;}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;}
+h2::before{content:"";width:.7rem;height:1.15em;background:var(--vermillon);flex:0 0 auto;}
+.sous-titre{font-size:.8rem;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--vermillon-fonce);}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem;margin-top:1.25rem;align-items:start;}
+.carte{border:2px solid var(--filet);padding:1.25rem;background:var(--papier);min-width:0;}
+.carte h3{font-size:1.1rem;margin-bottom:.75rem;}
+.carte.bleue{border-color:var(--bleu);}
+.carte.verte{border-color:var(--vert);}
+fieldset{border:0;margin:0;padding:0;min-width:0;}
+legend{font-weight:700;padding:0;margin-bottom:.4rem;}
+.aide{font-size:.92rem;color:#3d3d3b;}
+.options{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+.options label{display:inline-flex;align-items:center;gap:.45rem;border:2px solid var(--encre);padding:.45rem .65rem;cursor:pointer;background:var(--papier);min-height:2.75rem;}
+.options label:hover{background:var(--gris);}
+.options input{width:1.15rem;height:1.15rem;accent-color:var(--bleu);margin:0;}
+.options input:focus-visible + span{outline:3px solid var(--bleu);outline-offset:3px;}
+.options label:has(input:checked){background:var(--encre);color:var(--papier);}
+.options label:has(input:focus-visible){outline:3px solid var(--bleu);outline-offset:3px;}
+.resultats{margin-top:1rem;display:grid;gap:.55rem;}
+.res{border-top:1px solid #cfcfcb;padding-top:.5rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .7rem;}
+.res dt{font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;color:#3d3d3b;flex:0 0 10.5rem;}
+.res dd{margin:0;font-weight:700;font-size:1.08rem;}
+.res .detail{flex:1 1 100%;font-size:.9rem;color:#3d3d3b;font-weight:400;}
+.badge{display:inline-block;padding:.2rem .55rem;font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border:2px solid var(--encre);background:var(--papier);color:var(--encre);}
+.badge.ok{background:var(--vert);border-color:var(--vert);color:var(--papier);}
+.badge.ko{background:var(--vermillon-fonce);border-color:var(--vermillon-fonce);color:var(--papier);}
+.badge.alerte{background:var(--vermillon);border-color:var(--vermillon);color:var(--encre);}
+.note{border-left:.4rem solid var(--bleu);background:var(--gris);padding:.75rem 1rem;margin-top:1rem;font-size:.95rem;}
+.note strong{font-weight:800;}
+.note[hidden]{display:none;}
+.formules{display:grid;gap:.75rem;margin-top:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+.formule{border:2px solid var(--encre);border-top:.4rem solid var(--bleu);padding:.9rem 1rem;background:var(--papier);font-size:1rem;min-width:0;}
+.formule code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;font-weight:700;overflow-wrap:anywhere;}
+.formule span{display:block;font-size:.86rem;color:#3d3d3b;margin-top:.25rem;}
+.tableau-cadre{overflow-x:auto;margin-top:1.25rem;border:2px solid var(--encre);}
+.tableau-cadre:focus-visible{outline:3px solid var(--bleu);outline-offset:3px;}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-size:.95rem;}
+caption{text-align:left;font-weight:700;padding:.75rem 1rem;border-bottom:2px solid var(--encre);background:var(--gris);}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid #cfcfcb;vertical-align:top;}
+thead th{background:var(--encre);color:var(--papier);font-weight:700;border-bottom:0;}
+tbody th{font-weight:700;}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0;}
+.portes{display:grid;gap:.4rem;margin:.75rem 0 0;padding:0;list-style:none;font-size:.95rem;}
+.portes li{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #cfcfcb;padding-top:.4rem;}
+.portes b{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;}
+.portes .total{border-top:2px solid var(--encre);font-weight:700;}
+.pied{border-top:2px solid var(--encre);padding:1.25rem 0 2rem;font-size:.86rem;color:#3d3d3b;}
+.pied p+p{margin-top:.25rem;}
+@media (max-width:560px){
+  body{font-size:1rem;}
+  .entete{padding:1.75rem 0 1.5rem;}
+  .res dt{flex-basis:100%;}
+  table{min-width:34rem;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+@media print{.entete{background:#fff;color:#111;border-bottom:2px solid #111;}.skip{display:none;}.options label:has(input:checked){background:#fff;color:#111;}}
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <p class="surtitre">1CAP Maths — co-intervention sécurité</p>
+    <h1>Unité de passage, <span class="souligne">débit</span> et densité</h1>
+    <p class="chapeau">Évacuation d’une salle de spectacle et jauge d’une fanzone : passer des largeurs de portes aux unités de passage (UP), puis au débit, au temps et à la jauge. Chaque résultat est calculé avec les règles affichées.</p>
+  </div>
+</header>
+<main id="principal" class="contenu" tabindex="-1">
+
+  <section aria-labelledby="titre-evacuation">
+    <h2 id="titre-evacuation">1. Évacuation : UP, débit et temps</h2>
+    <p class="aide">Règles : <strong>1 UP pour 100 personnes</strong> (arrondi à l’entier supérieur), <strong>1 UP = 1 personne/seconde</strong>, et la largeur d’une porte ne se convertit pas en UP par une division : on utilise la table ci-dessous. Objectif de temps : <strong>moins de 3 min</strong>.</p>
+
+    <div class="grille">
+      <div class="carte">
+        <fieldset>
+          <legend>Choisir la salle</legend>
+          <p class="aide">Deux configurations de portes sont disponibles.</p>
+          <div class="options">
+            <label><input type="radio" name="salle" value="800" checked><span>Salle 800</span></label>
+            <label><input type="radio" name="salle" value="450"><span>Salle 450</span></label>
+          </div>
+        </fieldset>
+        <p id="portesDetail" class="aide" style="margin-top:.9rem"></p>
+        <dl class="resultats" aria-live="polite">
+          <div class="res"><dt>UP requises</dt><dd id="upReq">8 UP</dd><dd class="detail" id="upReqDetail"></dd></div>
+          <div class="res"><dt>UP offertes</dt><dd id="upOff">6 UP</dd><dd class="detail" id="upOffDetail"></dd></div>
+          <div class="res"><dt>Conformité UP</dt><dd><span class="badge ko" id="badgeUp">Non conforme</span></dd><dd class="detail" id="confDetail"></dd></div>
+          <div class="res"><dt>Débit total</dt><dd id="debit">6 pers/s</dd><dd class="detail" id="debitDetail"></dd></div>
+          <div class="res"><dt>Temps d’évacuation</dt><dd id="temps">≈ 133,3 s</dd><dd class="detail" id="tempsDetail"></dd></div>
+          <div class="res"><dt>Temps &lt; 3 min ?</dt><dd><span class="badge ok" id="badgeTemps">Oui</span></dd><dd class="detail" id="tempsConverti"></dd></div>
+        </dl>
+        <p class="note" id="noteCorrection" hidden></p>
+      </div>
+
+      <div class="carte bleue">
+        <h3>Table des largeurs de portes</h3>
+        <ul class="portes">
+          <li><span>Porte de 0,90 m</span><b>1 UP</b></li>
+          <li><span>Porte de 1,40 m</span><b>2 UP</b></li>
+          <li><span>Porte de 1,80 m</span><b>3 UP</b></li>
+        </ul>
+        <p class="aide" style="margin-top:.9rem">La relation n’est pas linéaire : 1,80 m donne 3 UP, pas 2. On additionne les UP des portes, pas leurs largeurs.</p>
+        <div class="note"><strong>Deux contrôles distincts.</strong> Une salle peut respecter le temps d’évacuation (&lt; 3 min) sans être conforme en UP. Le temps ne rattrape pas un manque d’UP.</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titre-fanzone">
+    <h2 id="titre-fanzone">2. Fanzone : aire disponible et jauge</h2>
+    <p class="aide">Rectangle de <strong>60 m</strong> de long sur <strong>40 m</strong> de large, avec un podium carré de <strong>8 m × 8 m</strong>. La largeur peut être réduite à 30 m. Seuil retenu pour la fanzone : <strong>3 personnes par m²</strong>. La valeur 4 pers/m² est signalée comme alerte, elle ne remplace pas le seuil de 3.</p>
+
+    <div class="grille">
+      <div class="carte">
+        <fieldset>
+          <legend>Largeur disponible</legend>
+          <div class="options">
+            <label><input type="radio" name="largeur" value="40" checked><span>40 m</span></label>
+            <label><input type="radio" name="largeur" value="30"><span>30 m (réduite)</span></label>
+          </div>
+        </fieldset>
+        <fieldset style="margin-top:1rem">
+          <legend>Densité retenue</legend>
+          <div class="options">
+            <label><input type="radio" name="densite" value="2"><span>2 pers/m²</span></label>
+            <label><input type="radio" name="densite" value="3" checked><span>3 pers/m²</span></label>
+            <label><input type="radio" name="densite" value="4"><span>4 pers/m² (alerte)</span></label>
+          </div>
+        </fieldset>
+        <dl class="resultats" aria-live="polite">
+          <div class="res"><dt>Aire totale</dt><dd id="aireTotale">2 400 m²</dd><dd class="detail" id="aireTotDetail"></dd></div>
+          <div class="res"><dt>Podium</dt><dd id="podium">64 m²</dd><dd class="detail">8 m × 8 m</dd></div>
+          <div class="res"><dt>Aire disponible</dt><dd id="aireDispo">2 336 m²</dd><dd class="detail" id="aireDispoDetail"></dd></div>
+          <div class="res"><dt>Densité retenue</dt><dd id="densiteVal">3 pers/m²</dd><dd class="detail"><span class="badge" id="badgeSeuil">Au seuil</span></dd></div>
+          <div class="res"><dt>Jauge maximale</dt><dd id="jauge">7 008 personnes</dd><dd class="detail" id="jaugeDetail"></dd></div>
+        </dl>
+      </div>
+
+      <div class="carte verte">
+        <h3>Calculs de la fanzone</h3>
+        <ul class="portes">
+          <li><span>Aire totale</span><b>longueur × largeur</b></li>
+          <li><span>Podium</span><b>8 × 8 = 64 m²</b></li>
+          <li><span>Aire disponible</span><b>aire totale − podium</b></li>
+          <li><span>Jauge</span><b>densité × aire disponible</b></li>
+        </ul>
+        <p class="aide" style="margin-top:.9rem">Fanzone complète : 60 × 40 − 64 = <strong>2 336 m²</strong>, soit <strong>7 008</strong> personnes à 3 pers/m². Fanzone réduite : 60 × 30 − 64 = <strong>1 736 m²</strong>, soit <strong>5 208</strong> personnes à 3 pers/m².</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titre-formules">
+    <h2 id="titre-formules">3. Formules et tableau de calcul</h2>
+    <div class="formules">
+      <p class="formule"><code>UP requises = arrondi supérieur(effectif ÷ 100)</code><span>450 ÷ 100 = 4,5 → 5 UP.</span></p>
+      <p class="formule"><code>UP offertes = somme des UP des portes</code><span>0,90 m = 1 UP ; 1,40 m = 2 UP ; 1,80 m = 3 UP.</span></p>
+      <p class="formule"><code>débit (pers/s) = UP offertes × 1</code><span>1 UP = 1 personne par seconde.</span></p>
+      <p class="formule"><code>temps (s) = effectif ÷ débit</code><span>Puis conversion : 133 s = 2 min 13 s.</span></p>
+      <p class="formule"><code>aire disponible = longueur × largeur − podium</code><span>Podium = 8 × 8 = 64 m².</span></p>
+      <p class="formule"><code>jauge = densité × aire disponible</code><span>À 3 pers/m² : 3 × 2 336 = 7 008.</span></p>
+    </div>
+
+    <div class="tableau-cadre" role="region" aria-label="Tableau de calcul de l’évacuation, défilement horizontal possible" tabindex="0">
+      <table>
+        <caption>Évacuation — résultats de référence</caption>
+        <thead>
+          <tr><th scope="col">Grandeur</th><th scope="col">Formule</th><th scope="col">Salle 800</th><th scope="col">Salle 450</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">UP requises</th><td>arrondi sup.(effectif ÷ 100)</td><td class="num">8</td><td class="num">5</td></tr>
+          <tr><th scope="row">UP offertes</th><td>somme des UP des portes</td><td class="num">6</td><td class="num">8</td></tr>
+          <tr><th scope="row">Conformité UP</th><td>offertes ≥ requises ?</td><td class="num">Non (6 &lt; 8)</td><td class="num">Oui (8 ≥ 5)</td></tr>
+          <tr><th scope="row">Débit total</th><td>UP offertes × 1 pers/s</td><td class="num">6 pers/s</td><td class="num">8 pers/s</td></tr>
+          <tr><th scope="row">Temps</th><td>effectif ÷ débit</td><td class="num">≈ 133,3 s</td><td class="num">56,25 s</td></tr>
+          <tr><th scope="row">Temps converti</th><td>s → min et s</td><td class="num">2 min 13 s</td><td class="num">56 s</td></tr>
+          <tr><th scope="row">Temps &lt; 3 min ?</th><td>comparaison</td><td class="num">Oui</td><td class="num">Oui</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tableau-cadre" role="region" aria-label="Tableau de calcul des jauges de la fanzone, défilement horizontal possible" tabindex="0">
+      <table>
+        <caption>Fanzone — résultats de référence à 3 pers/m²</caption>
+        <thead>
+          <tr><th scope="col">Grandeur</th><th scope="col">Formule</th><th scope="col">60 m × 40 m</th><th scope="col">60 m × 30 m</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Aire totale</th><td>longueur × largeur</td><td class="num">2 400 m²</td><td class="num">1 800 m²</td></tr>
+          <tr><th scope="row">Podium</th><td>8 × 8</td><td class="num">64 m²</td><td class="num">64 m²</td></tr>
+          <tr><th scope="row">Aire disponible</th><td>aire totale − podium</td><td class="num">2 336 m²</td><td class="num">1 736 m²</td></tr>
+          <tr><th scope="row">Jauge</th><td>3 × aire disponible</td><td class="num">7 008</td><td class="num">5 208</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="pied">
+  <div class="interieur">
+    <p><strong>Unité de passage, débit et densité</strong> — 1CAP Maths, co-intervention sécurité. Données : situations CoInter_01 (évacuation) et CoInter_02 (fanzone).</p>
+    <p>Activité autonome, sans calculatrice imposée : les formules restent affichées et les résultats sont recalculés à chaque choix.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var SALLES = {
+    "800": {
+      effectif: 800,
+      portes: [[1.40, 2], [0.90, 2]],
+      portesTexte: "2 portes de 1,40 m (2 UP chacune) et 2 portes de 0,90 m (1 UP chacune).",
+      offresCalcul: "2×2 + 2×1 = 6 UP"
+    },
+    "450": {
+      effectif: 450,
+      portes: [[1.40, 1], [0.90, 3], [1.80, 1]],
+      portesTexte: "1 porte de 1,40 m (2 UP), 3 portes de 0,90 m (1 UP chacune) et 1 porte de 1,80 m (3 UP).",
+      offresCalcul: "1×2 + 3×1 + 1×3 = 8 UP"
+    }
+  };
+
+  var fr = function (n) {
+    return Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 0 });
+  };
+
+  function upDePorte(largeur) {
+    if (largeur === 0.90) return 1;
+    if (largeur === 1.40) return 2;
+    if (largeur === 1.80) return 3;
+    return 0;
+  }
+
+  function secondesTexte(s) {
+    if (Number.isInteger(s)) return fr(s) + " s";
+    if (Math.abs(s * 4 - Math.round(s * 4)) < 1e-9) {
+      return s.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " s";
+    }
+    return "≈ " + s.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " s";
+  }
+
+  function minutesTexte(s) {
+    var minutes = Math.floor(s / 60);
+    var reste = Math.round(s - minutes * 60);
+    if (reste === 60) { minutes += 1; reste = 0; }
+    return minutes === 0 ? reste + " s" : minutes + " min " + reste + " s";
+  }
+
+  var radiosSalle = document.querySelectorAll('input[name="salle"]');
+  var radiosLargeur = document.querySelectorAll('input[name="largeur"]');
+  var radiosDensite = document.querySelectorAll('input[name="densite"]');
+
+  function valeur(nom) {
+    var el = document.querySelector('input[name="' + nom + '"]:checked');
+    return el ? el.value : null;
+  }
+
+  function rendreEvacuation() {
+    var salle = SALLES[valeur("salle")];
+    var effectif = salle.effectif;
+    var requises = Math.ceil(effectif / 100);
+    var offertes = 0;
+    salle.portes.forEach(function (p) { offertes += upDePorte(p[0]) * p[1]; });
+    var conforme = offertes >= requises;
+    var debit = offertes;
+    var temps = effectif / debit;
+    var tempsOk = temps < 180;
+
+    document.getElementById("portesDetail").textContent = salle.portesTexte;
+    document.getElementById("upReq").textContent = requises + " UP";
+    document.getElementById("upReqDetail").textContent =
+      effectif + " ÷ 100 = " + (effectif / 100).toLocaleString("fr-FR") + " → " +
+      requises + " UP" + (effectif % 100 === 50 ? " (arrondi à l’entier supérieur)." : ".");
+    document.getElementById("upOff").textContent = offertes + " UP";
+    document.getElementById("upOffDetail").textContent = salle.offresCalcul + ".";
+
+    var badgeUp = document.getElementById("badgeUp");
+    badgeUp.textContent = conforme ? "Conforme" : "Non conforme";
+    badgeUp.className = "badge " + (conforme ? "ok" : "ko");
+    document.getElementById("confDetail").textContent = conforme
+      ? offertes + " UP offertes ≥ " + requises + " UP requises : la salle est conforme."
+      : offertes + " UP offertes < " + requises + " UP requises : la salle n’est pas conforme.";
+
+    document.getElementById("debit").textContent = debit + " pers/s";
+    document.getElementById("debitDetail").textContent = offertes + " UP × 1 pers/s = " + debit + " pers/s.";
+    document.getElementById("temps").textContent = secondesTexte(temps);
+    document.getElementById("tempsDetail").textContent = effectif + " ÷ " + debit + " ≈ " +
+      temps.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " s.";
+
+    var badgeTemps = document.getElementById("badgeTemps");
+    badgeTemps.textContent = tempsOk ? "Oui" : "Non";
+    badgeTemps.className = "badge " + (tempsOk ? "ok" : "alerte");
+    document.getElementById("tempsConverti").textContent =
+      "Temps converti : " + minutesTexte(temps) + " (" + (tempsOk ? "moins de 3 min" : "3 min ou plus") + ").";
+
+    var note = document.getElementById("noteCorrection");
+    if (!conforme) {
+      var manque = requises - offertes;
+      note.hidden = false;
+      note.innerHTML = "<strong>Le temps inférieur à 3 min ne rend pas la salle conforme.</strong> Il manque " +
+        manque + " UP : ajouter une porte de 1,40 m (2 UP) ou deux portes de 0,90 m (1 UP chacune).";
+    } else {
+      note.hidden = true;
+      note.textContent = "";
+    }
+  }
+
+  function rendreFanzone() {
+    var largeur = Number(valeur("largeur"));
+    var densite = Number(valeur("densite"));
+    var longueur = 60;
+    var cotePodium = 8;
+    var aireTotale = longueur * largeur;
+    var podium = cotePodium * cotePodium;
+    var aireDispo = aireTotale - podium;
+    var jauge = densite * aireDispo;
+
+    document.getElementById("aireTotale").textContent = fr(aireTotale) + " m²";
+    document.getElementById("aireTotDetail").textContent = "60 m × " + largeur + " m = " + fr(aireTotale) + " m².";
+    document.getElementById("aireDispo").textContent = fr(aireDispo) + " m²";
+    document.getElementById("aireDispoDetail").textContent =
+      fr(aireTotale) + " − " + fr(podium) + " = " + fr(aireDispo) + " m².";
+    document.getElementById("densiteVal").textContent = densite + " pers/m²";
+    document.getElementById("jauge").textContent = fr(jauge) + " personnes";
+    document.getElementById("jaugeDetail").textContent =
+      densite + " × " + fr(aireDispo) + " = " + fr(jauge) + " personnes.";
+
+    var badgeSeuil = document.getElementById("badgeSeuil");
+    if (densite < 3) {
+      badgeSeuil.textContent = "Sous le seuil (2 < 3)";
+      badgeSeuil.className = "badge";
+    } else if (densite === 3) {
+      badgeSeuil.textContent = "Au seuil (3 = 3)";
+      badgeSeuil.className = "badge ok";
+    } else {
+      badgeSeuil.textContent = "Alerte : 4 > seuil de 3";
+      badgeSeuil.className = "badge alerte";
+    }
+  }
+
+  function rendreTout() {
+    rendreEvacuation();
+    rendreFanzone();
+  }
+
+  Array.prototype.forEach.call(radiosSalle, function (r) { r.addEventListener("change", rendreEvacuation); });
+  Array.prototype.forEach.call(radiosLargeur, function (r) { r.addEventListener("change", rendreFanzone); });
+  Array.prototype.forEach.call(radiosDensite, function (r) { r.addEventListener("change", rendreFanzone); });
+
+  rendreTout();
+})();
+</script>
+</body>
+</html>

@@ -981,7 +981,7 @@
       "matiere_libelle": "Maths",
       "matiere_etiquette": "Mathématiques",
       "titre": "Proportionnalité et pourcentages",
-      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles, représenter graphiquement une situation de proportionnalité (alignement avec l'origine, coefficient, image, antécédent) et repérer des situations non proportionnelles.",
+      "resume": "Reconnaître des suites proportionnelles, calculer coefficient et quatrième proportionnelle, traiter pourcentages et échelles, représenter graphiquement une situation, utiliser la méthode du triangle et l'équation aux dimensions (d=v×t), puis traiter en cointervention les unités de passage, le débit et la densité.",
       "ordre": 25,
       "prerequis": [
         {
@@ -1000,10 +1000,12 @@
         }
       ],
       "competences": [
-        "Reconnaître que deux suites de nombres sont proportionnelles et distinguer une situation non proportionnelle",
-        "Calculer un coefficient de proportionnalité et une quatrième proportionnelle",
-        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur)",
-        "Représenter graphiquement une situation de proportionnalité, reconnaître l'alignement avec l'origine et lire le coefficient, une image ou un antécédent."
+        "Reconnaître que deux suites de nombres sont proportionnelles et distinguer une situation non proportionnelle.",
+        "Calculer un coefficient de proportionnalité et une quatrième proportionnelle.",
+        "Résoudre un problème de pourcentage ou d'échelle (valeur initiale, valeur finale, coefficient multiplicateur).",
+        "Représenter graphiquement une situation de proportionnalité, reconnaître l'alignement avec l'origine et lire coefficient, image ou antécédent.",
+        "Utiliser la méthode du triangle, résoudre une équation du type ax=b, vérifier l'équation aux dimensions et convertir les unités (d=v×t).",
+        "Calculer UP, débit, temps d'évacuation, densité et jauge, contrôler la conformité et utiliser un tableur."
       ],
       "niveaux": [
         {
@@ -1056,10 +1058,44 @@
               "favori": false
             }
           ]
+        },
+        {
+          "id": "n4",
+          "numero": 4,
+          "titre": "Niveau 4 — Formules, triangle et dimensions",
+          "objectif": "Utiliser la méthode du triangle et résoudre une équation du type ax=b pour trouver une grandeur inconnue (d, v ou t), vérifier la cohérence des unités (équation aux dimensions) et convertir lorsque c'est nécessaire.",
+          "consigne": "Ouvre Formules, triangle et dimensions. Choisis une situation, repère les grandeurs connues et l'inconnue, place les valeurs dans le triangle d = v × t, écris l'équation ax=b, résous-la, convertis les unités si besoin et vérifie l'unité obtenue par l'équation aux dimensions.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_FormulesDimensions_Sim",
+              "titre": "Formules, triangle et dimensions",
+              "href": "simulations/1cap-formules-triangle-dimensions.html",
+              "vignette": "assets/vignettes/1CAP_Ma_FormulesDimensions_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
+        },
+        {
+          "id": "n5",
+          "numero": 5,
+          "titre": "Niveau 5 — Cointervention : unité de passage, débit et densité",
+          "objectif": "Calculer les unités de passage requises et offertes, le débit et le temps d'évacuation, la densité et la jauge d'un espace, contrôler la conformité et utiliser un tableur.",
+          "consigne": "Ouvre Unité de passage, débit et densité. Parcours les missions : 1) UP et débit d'une salle de spectacle ; 2) densité et jauge d'une fanzone ; 3) tableau de calcul et formules. Calcule, compare aux normes de sécurité et conclus.",
+          "activites": [
+            {
+              "id": "1CAP_Ma_CoInterventionUP_Sim",
+              "titre": "Unité de passage, débit et densité",
+              "href": "simulations/1cap-cointervention-up-debit-densite.html",
+              "vignette": "assets/vignettes/1CAP_Ma_CoInterventionUP_Sim.webp",
+              "livrable": "Sim",
+              "favori": false
+            }
+          ]
         }
       ],
-      "nb_niveaux": 3,
-      "nb_activites": 2,
+      "nb_niveaux": 5,
+      "nb_activites": 4,
       "contient_favori": false
     },
     {

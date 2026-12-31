@@ -7,11 +7,11 @@
 ## En bref
 
 - **4 classes** : 1CAP, 2CAP, 2e Bac Pro, Terminale Bac Pro ; 1re Bac Pro en préparation.
-- **29 chapitres**, **83 niveaux**, **40 activités interactives** (38 simulations + 2 évaluations).
+- **29 chapitres**, **85 niveaux**, **42 activités interactives** (40 simulations + 2 évaluations).
 - **2CAP Sciences** : cinq chapitres (mécanique, chimie, thermique, acoustique, optique) et neuf simulations.
 - **Terminale BP Maths** : six chapitres, dont statistiques à deux variables, fonctions polynômes de degré 3 et Bac + (logarithme décimal, exponentielle de base 10).
 - **Repasser en bleu** (1CAP) : activité Codablock sur grille 6×6 — suivre le trajet rouge, puis revenir en repassant en bleu par les points de contrôle.
-- **Graphique de proportionnalité** (1CAP, Proportionnalité n3) : tableau → points → droite par l'origine, coefficient, image et antécédent.
+- **Proportionnalité 1CAP** : cinq niveaux — reconnaître et calculer, pourcentages et échelles, **Graphique de proportionnalité** (n3), **Formules, triangle et dimensions** (n4 : d = v × t, ax = b, équation aux dimensions) et **Unité de passage, débit et densité** (n5, cointervention : ERP, débit, jauge).
 - **3 diagnostics de prérequis** : algèbre (D1), automatismes (D2), grandeurs et unités (D3), avec profil par compétence et export.
 - **9 ressources générales** hors parcours : jeux, révisions, outils.
 - **29 emplacements « Simulations à venir »** pour les contenus en préparation.

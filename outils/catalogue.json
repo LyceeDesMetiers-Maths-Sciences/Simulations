@@ -711,6 +711,40 @@
       "marque": "",
       "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_ProportionnaliteGraphique_Sim.html",
       "fichier_public": "1cap-proportionnalite-graphique.html"
+    },
+    {
+      "fichier": "1CAP_Ma_FormulesDimensions_Sim.html",
+      "titre": "Formules, triangle et dimensions",
+      "theme": "Proportionnalité",
+      "description": "Utiliser la méthode du triangle et résoudre ax=b dans des situations de vitesse, calculer une grandeur inconnue, vérifier l'équation aux dimensions et convertir les unités (d = v × t).",
+      "tags": [
+        "Proportionnalité",
+        "Formules",
+        "Triangle",
+        "Dimensions",
+        "Unités",
+        "Vitesse"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Proportionnalite/simulation/1CAP_Ma_FormulesDimensions_Sim.html",
+      "fichier_public": "1cap-formules-triangle-dimensions.html"
+    },
+    {
+      "fichier": "1CAP_Ma_CoInterventionUP_Sim.html",
+      "titre": "Unité de passage, débit et densité",
+      "theme": "Cointervention",
+      "description": "Calculer les unités de passage requises et offertes, le débit et le temps d'évacuation, la densité et la jauge d'une fanzone, contrôler la conformité et compléter un tableau de calcul.",
+      "tags": [
+        "Unité de passage",
+        "Débit",
+        "Densité",
+        "ERP",
+        "Sécurité",
+        "Tableur"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Cointervention/simulation/1CAP_Ma_CoInterventionUP_Sim.html",
+      "fichier_public": "1cap-cointervention-up-debit-densite.html"
     }
   ]
 }
