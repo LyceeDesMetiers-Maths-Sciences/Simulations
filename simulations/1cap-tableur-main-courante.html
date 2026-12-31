@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Analyser la main courante — 1CAP · Maths · Tableur</title>
+<meta name="description" content="Tableur interactif 1CAP : effectifs de la main courante (120 événements), formules SOMME, MOYENNE et NB.SI, fréquences en pourcentage, évolution mensuelle et moyenne par jour.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=">
+<style>
+/* Thème B — Affiche éditoriale claire : blanc, encre #111111, vermillon
+   #b3260e / #ff5a36, coins carrés, aucune ombre, aucun beige. */
+:root {
+  --blanc: #ffffff;
+  --encre: #111111;
+  --texte: #111111;
+  --doux: #555555;
+  --gris: #f3f3f3;
+  --gris-2: #e7e7e7;
+  --vermillon: #b3260e;
+  --vermillon-vif: #ff5a36;
+  --vermillon-clair: #ffece6;
+  --trait: #cfcfcf;
+  --trait-fort: #6b6b6b;
+  --police-titre: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --police-texte: "Fira Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --focus: #b3260e;
+  --largeur: 1240px;
+  --gouttiere: clamp(16px, 4vw, 40px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.55;
+}
+h1, h2, h3, p, ul, ol, figure, table, fieldset, legend { margin-top: 0; }
+p { margin-bottom: 0.7em; }
+h1, h2, h3 { font-family: var(--police-titre); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+ul, ol { padding-left: 1.15em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+code {
+  font-family: var(--police-mono); font-size: 0.86em;
+  background: var(--gris); padding: 1px 4px;
+  overflow-wrap: anywhere;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus:not(:focus-visible), input:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.lien-evitement {
+  position: absolute; left: 12px; top: -80px; z-index: 30;
+  padding: 10px 14px; background: var(--encre); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.lien-evitement:focus { top: 12px; color: #fff; }
+
+/* En-tête */
+.entete { border-bottom: 2px solid var(--encre); background: var(--blanc); }
+.entete__interieur {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: 24px var(--gouttiere) 22px;
+}
+.surtitre {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 10px; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--doux);
+}
+.surtitre__trait { display: inline-block; width: 26px; height: 4px; background: var(--vermillon-vif); flex: none; }
+.titre { margin: 0 0 10px; font-size: clamp(2.15rem, 6vw, 4.4rem); overflow-wrap: anywhere; }
+.chapeau { max-width: 86ch; margin: 0; font-size: clamp(1rem, 1.5vw, 1.16rem); }
+
+/* Mise en page */
+main { padding-bottom: 8px; }
+main:focus { outline: none; }
+.atelier {
+  max-width: var(--largeur); margin: 0 auto;
+  padding: 24px var(--gouttiere) 0;
+  display: grid; gap: 26px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+}
+.tableur { min-width: 0; }
+.mission { min-width: 0; }
+
+h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: 8px; }
+.tableur__legende, .mission__note { color: var(--doux); font-size: 0.92rem; margin-bottom: 12px; }
+
+/* Situation */
+.situation {
+  margin: 0 0 14px; padding: 10px 14px;
+  border-left: 6px solid var(--vermillon-vif);
+  background: var(--gris); font-size: 0.94rem;
+}
+.situation p { margin: 0; }
+
+/* Grille type tableur */
+.grille-cadre { background: var(--blanc); border: 2px solid var(--encre); }
+.grille {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  font-size: 0.9rem; background: var(--blanc);
+}
+.grille__col-num { width: 5.5%; }
+.grille__col-a { width: 30%; }
+.grille__col-b { width: 15%; }
+.grille__col-c { width: 22%; }
+.grille__col-d { width: 27.5%; }
+.libelle-court { display: none; }
+.grille thead th {
+  background: var(--gris); color: var(--doux);
+  font-family: var(--police-mono); font-size: 0.72rem; font-weight: 700;
+  text-align: center; padding: 4px 2px;
+  border: 1px solid var(--trait); border-bottom: 2px solid var(--encre);
+}
+.grille__coin { width: 5.5%; }
+.grille__numero {
+  background: var(--gris); color: var(--doux);
+  font-family: var(--police-mono); font-size: 0.72rem; font-weight: 700;
+  text-align: center; padding: 4px 2px;
+  border: 1px solid var(--trait);
+}
+.grille__cellule {
+  border: 1px solid var(--trait); padding: 5px 6px;
+  vertical-align: middle; text-align: left;
+  overflow-wrap: break-word; line-height: 1.3;
+}
+.grille__cellule--nombre { text-align: right; font-variant-numeric: tabular-nums; }
+.grille__cellule--entete {
+  background: var(--gris); font-weight: 700; font-family: var(--police-texte);
+  text-align: left; letter-spacing: 0.01em; font-size: 0.88rem;
+}
+.grille__cellule--total { background: #fafafa; font-weight: 700; border-top: 2px solid var(--encre); }
+.grille__cellule--vide { background: var(--blanc); }
+.grille__cellule--formule {
+  font-family: var(--police-mono); font-size: 0.73rem; color: var(--doux);
+  background: #fbfbfb;
+}
+.grille__cellule.grille__cellule--entete { font-family: var(--police-texte); color: var(--texte); }
+.grille__cellule--saisie { background: var(--vermillon-clair); }
+.grille__ligne--entete .grille__numero { background: var(--gris-2); }
+.grille__ligne--vide td, .grille__ligne--vide th { padding: 1px 6px; height: 12px; background: var(--blanc); }
+.grille__ligne--vide .grille__numero { background: var(--gris); color: var(--doux); }
+
+.grille__saisie {
+  display: block; width: 100%; min-width: 0; min-height: 30px;
+  margin: 0; padding: 3px 4px;
+  border: 1px solid var(--trait-fort); border-radius: 0;
+  background: var(--blanc); line-height: 1.25;
+  font-size: 0.92rem;
+}
+.grille__saisie:focus-visible { outline: 3px solid var(--vermillon); outline-offset: -2px; }
+.grille__saisie--nombre { text-align: right; font-variant-numeric: tabular-nums; }
+.grille__saisie--formule {
+  font-family: var(--police-mono); font-size: 0.77rem; text-align: left;
+}
+.grille__resultat {
+  display: block; margin-top: 2px; min-height: 1em;
+  font-family: var(--police-mono); font-size: 0.75rem;
+  color: var(--encre); text-align: right; overflow-wrap: anywhere;
+}
+.grille__cellule[data-etat="juste"] { background: var(--gris); }
+.grille__cellule[data-etat="erreur"] { background: #fff5f1; outline: 2px solid var(--vermillon); outline-offset: -2px; }
+.grille__cellule[data-etat="juste"] .grille__resultat::before { content: "✓\00a0"; font-weight: 800; }
+.grille__cellule[data-etat="erreur"] .grille__resultat::before { content: "✗\00a0"; font-weight: 800; color: var(--vermillon); }
+
+.tableur__note { margin: 10px 0 0; font-size: 0.9rem; color: var(--doux); }
+
+/* Panneau mission */
+.mission { border: 2px solid var(--encre); padding: 18px 18px 20px; background: var(--blanc); }
+.mission p { font-size: 0.95rem; }
+.mission h3 {
+  font-size: 1.02rem; letter-spacing: 0.03em; text-transform: uppercase;
+  margin: 18px 0 6px;
+}
+.rappels { margin: 0 0 12px; padding-left: 1.15em; }
+.rappels li { margin-bottom: 0.5em; font-size: 0.91rem; }
+.formules-utiles { list-style: none; margin: 0 0 12px; padding: 0; }
+.formules-utiles li {
+  padding: 7px 0; border-top: 1px solid var(--trait);
+  font-size: 0.88rem;
+}
+.formules-utiles code { display: inline-block; margin-bottom: 2px; }
+.formules-utiles span { color: var(--doux); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 15px;
+  border: 2px solid var(--encre); border-radius: 0;
+  background: var(--blanc); color: var(--encre);
+  font-weight: 700; line-height: 1.2; text-align: center;
+}
+.btn:hover { background: var(--gris); }
+.btn:active { background: var(--gris-2); }
+.btn--principal { background: var(--encre); color: #ffffff; }
+.btn--principal:hover { background: #333333; }
+.btn--principal:active { background: #222222; }
+
+/* Retours */
+.retour {
+  margin: 14px 0 0; padding: 10px 14px;
+  border: 1px solid var(--encre); border-left: 7px solid var(--encre);
+  background: var(--blanc);
+}
+.retour[data-etat="erreur"] { border-color: var(--vermillon); border-left-color: var(--vermillon); background: #fff5f1; }
+.retour[data-etat="succes"] { background: var(--gris); }
+.retour__titre {
+  margin: 0 0 2px; font-family: var(--police-titre);
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.retour[data-etat="erreur"] .retour__titre { color: var(--vermillon); }
+.retour__message { margin: 0; font-size: 0.94rem; }
+.retour__liste { list-style: none; margin: 0; padding: 0; }
+.retour__liste li { position: relative; margin: 6px 0 0; padding-left: 1.35em; font-size: 0.92rem; }
+.retour__item::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.retour__item--juste::before { content: "✓"; }
+.retour__item--erreur::before { content: "✗"; color: var(--vermillon); }
+
+.pied {
+  max-width: var(--largeur); margin: 28px auto 0;
+  padding: 14px var(--gouttiere) 24px;
+  border-top: 1px solid var(--trait);
+  color: var(--doux); font-size: 0.82rem;
+}
+.pied p { margin: 0; }
+
+@media (max-width: 980px) {
+  .atelier { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .entete__interieur { padding-top: 20px; padding-bottom: 18px; }
+  .atelier { gap: 22px; padding-top: 20px; }
+  .grille { font-size: 0.8rem; }
+  .grille__cellule { padding: 4px 4px; }
+  .grille__cellule--entete { font-size: 0.72rem; }
+  .libelle-long { display: none; }
+  .libelle-court { display: inline; }
+  .grille thead th, .grille__numero { font-size: 0.64rem; padding: 3px 1px; }
+  .grille__cellule--formule { font-size: 0.67rem; }
+  .grille__saisie { font-size: 16px; padding: 2px 3px; }
+  .grille__saisie--formule { font-size: 16px; }
+  .grille__resultat { font-size: 0.72rem; }
+  .mission { padding: 16px 14px 18px; }
+}
+</style>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="entete__interieur">
+    <p class="surtitre"><span class="surtitre__trait" aria-hidden="true"></span>1CAP · Maths · Tableur — co-intervention</p>
+    <h1 class="titre">Analyser la main courante</h1>
+    <p class="chapeau">La main courante est le registre où l'agent de sécurité note tous les événements. Ce mois-ci, <strong>120 événements</strong> ont été enregistrés en 30 jours. Retrouve leur répartition en fréquences et mesure l'évolution d'un mois à l'autre.</p>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <div class="atelier">
+    <section class="tableur" aria-labelledby="titre-tableur">
+      <h2 id="titre-tableur">Le tableur de la main courante</h2>
+      <div class="situation">
+        <p><strong>Situation professionnelle :</strong> la main courante du mois totalise 120 événements. Le tableau réunit les effectifs par type d'événement, leurs fréquences et le bilan de trois mois.</p>
+      </div>
+      <p class="tableur__legende">Clique dans les cellules roses pour saisir un effectif ou une formule. Les cellules blanches se calculent seules.</p>
+      <div class="grille-cadre">
+        <table class="grille" id="grille" aria-describedby="legende-grille">
+          <colgroup>
+            <col class="grille__col-num">
+            <col class="grille__col-a">
+            <col class="grille__col-b">
+            <col class="grille__col-c">
+            <col class="grille__col-d">
+          </colgroup>
+        </table>
+      </div>
+      <p class="tableur__note" id="legende-grille">Une fréquence s'affiche en pourcentage. Le signe <code>$</code> bloque une référence (par exemple <code>B$7</code>) ; les arguments d'une fonction se séparent par <code>;</code>.</p>
+    </section>
+
+    <aside class="mission" aria-labelledby="titre-mission">
+      <h2 id="titre-mission">Ta mission</h2>
+      <p>Complète les deux cellules de formule laissées vides : la fréquence de l'accueil <strong>(C6)</strong> et l'évolution d'octobre par rapport à septembre <strong>(C11)</strong>.</p>
+      <p class="mission__note">Les effectifs sont modifiables : change une valeur et observe le recalcul du total, des fréquences et des indicateurs.</p>
+
+      <h3>Rappels</h3>
+      <ul class="rappels">
+        <li><strong>Fréquence en %</strong> : effectif ÷ effectif total × 100. Le total est en <code>B7</code>.</li>
+        <li><strong>Évolution en %</strong> : (valeur finale − valeur initiale) ÷ valeur initiale × 100.</li>
+        <li>Une formule commence par <code>=</code>. Une plage s'écrit <code>B2:B6</code>, sans espace.</li>
+      </ul>
+
+      <h3>Les formules du tableur</h3>
+      <ul class="formules-utiles">
+        <li><code>=SOMME(B2:B6)</code><br>total des effectifs</li>
+        <li><code>=MOYENNE(B10:B12)</code><br>moyenne mensuelle</li>
+        <li><code>=NB.SI(B2:B6;&gt;20&quot;)</code><br>nombre de types au-dessus de 20 événements <span>(COUNTIF en anglais)</span></li>
+      </ul>
+
+      <div class="actions">
+        <button class="btn btn--principal" id="verifier" type="button">Vérifier les formules</button>
+        <button class="btn btn--secondaire" id="reinitialiser" type="button">Réinitialiser</button>
+      </div>
+
+      <div class="retour" id="retour" role="status" aria-live="polite" data-etat="info">
+        <p class="retour__titre">Vérification</p>
+        <p class="retour__message">Complète les cellules C6 et C11 avec une formule, puis clique sur « Vérifier les formules ».</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="pied">
+  <p>1CAP — Mathématiques · Tableur. Page autonome : aucune bibliothèque ni requête externe, aucune donnée envoyée. Les erreurs de saisie n'effacent pas les effectifs.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var COLONNES = ["A", "B", "C", "D"];
+  var NB_LIGNES = 15;
+  var CELLULES = {};
+  var saisies = {};
+  var sorties = {};
+  var resultats = {};
+  var valeurs = {};
+  var etatRetour = "info";
+
+  function definir(ref, spec) { CELLULES[ref] = spec; }
+
+  /* ---------- Données du classeur ---------- */
+  definir("A1", { v: "Type d'événement", entete: true });
+  definir("B1", { v: "Effectif", court: "Eff.", entete: true });
+  definir("C1", { v: "Fréquence (%)", court: "Fréq. (%)", entete: true });
+  definir("D1", { v: "Formule", entete: true });
+
+  var TYPES = [
+    ["Rondes de surveillance", 45],
+    ["Contrôle d'accès", 30],
+    ["Intervention technique", 20],
+    ["Alarme incendie (levée de doute)", 15],
+    ["Accueil / renseignement", 10]
+  ];
+
+  TYPES.forEach(function (t, i) {
+    var n = i + 2;
+    var type = t[0], effectif = t[1];
+    definir("A" + n, { v: type });
+    definir("B" + n, {
+      v: String(effectif), saisie: "nombre",
+      etiquette: "Effectif — " + type + " (cellule B" + n + ")"
+    });
+    if (n === 6) {
+      definir("C6", {
+        v: "", saisie: "formule", format: "pourcentage", cible: "frequence",
+        etiquette: "Formule de la fréquence — Accueil / renseignement (cellule C6)"
+      });
+      definir("D6", { v: "à compléter" });
+    } else {
+      definir("C" + n, { v: "=B" + n + "/B$7*100", calcul: true, format: "pourcentage" });
+      definir("D" + n, { v: "=B" + n + "/B$7*100" });
+    }
+  });
+
+  definir("A7", { v: "Total", total: true });
+  definir("B7", { v: "=SOMME(B2:B6)", calcul: true, total: true });
+  definir("C7", { v: "=SOMME(C2:C6)", calcul: true, format: "pourcentage", total: true });
+  definir("D7", { v: "=SOMME(B2:B6)", total: true });
+
+  definir("A9", { v: "Mois", entete: true });
+  definir("B9", { v: "Événements", court: "Évén.", entete: true });
+  definir("C9", { v: "Évolution (%)", court: "Évol. (%)", entete: true });
+  definir("D9", { v: "Formule", entete: true });
+
+  definir("A10", { v: "Septembre" });
+  definir("B10", { v: "120", saisie: "nombre", etiquette: "Événements — Septembre (cellule B10)" });
+  definir("C10", { v: "—" });
+  definir("D10", { v: "—" });
+
+  definir("A11", { v: "Octobre" });
+  definir("B11", { v: "135", saisie: "nombre", etiquette: "Événements — Octobre (cellule B11)" });
+  definir("C11", {
+    v: "", saisie: "formule", format: "pourcentage", cible: "evolution",
+    etiquette: "Formule de l'évolution d'octobre par rapport à septembre (cellule C11)"
+  });
+  definir("D11", { v: "à compléter" });
+
+  definir("A12", { v: "Novembre" });
+  definir("B12", { v: "150", saisie: "nombre", etiquette: "Événements — Novembre (cellule B12)" });
+  definir("C12", { v: "=(B12-B11)/B11*100", calcul: true, format: "pourcentage" });
+  definir("D12", { v: "=(B12-B11)/B11*100" });
+
+  definir("A13", { v: "Moyenne mensuelle" });
+  definir("B13", { v: "=MOYENNE(B10:B12)", calcul: true });
+  definir("C13", { v: "—" });
+  definir("D13", { v: "=MOYENNE(B10:B12)" });
+
+  definir("A14", { v: "Moyenne par jour (30 jours)" });
+  definir("B14", { v: "=B7/30", calcul: true });
+  definir("C14", { v: "—" });
+  definir("D14", { v: "=B7/30" });
+
+  definir("A15", { v: "Types avec plus de 20 événements" });
+  definir("B15", { v: '=NB.SI(B2:B6;">20")', calcul: true });
+  definir("C15", { v: "—" });
+  definir("D15", { v: '=NB.SI(B2:B6;">20")' });
+
+  /* ---------- Outils numériques ---------- */
+  function parseNombre(valeur) {
+    if (typeof valeur === "number") return isFinite(valeur) ? valeur : null;
+    if (typeof valeur !== "string") return null;
+    var t = valeur.trim().replace(/\s/g, "").replace(",", ".");
+    if (t === "") return null;
+    if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(t)) return null;
+    var n = Number(t);
+    return isFinite(n) ? n : null;
+  }
+
+  function formater(valeur, format) {
+    if (valeur === null || valeur === undefined) return "";
+    if (typeof valeur === "string") return valeur;
+    if (typeof valeur !== "number" || !isFinite(valeur)) return "Erreur";
+    var n = Math.round(valeur * 100) / 100;
+    var txt = String(n).replace(".", ",");
+    if (format === "pourcentage") txt += " %";
+    return txt;
+  }
+
+  function fr(n) { return formater(n); }
+  function frSigne(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "";
+    return (n > 0 ? "+" : "") + fr(n).replace("-", "−");
+  }
+  function proche(a, b, tolerance) {
+    var tol = (tolerance === undefined) ? 0.15 : tolerance;
+    return typeof a === "number" && typeof b === "number" &&
+      isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol;
+  }
+  function contientReference(formule) {
+    var sansTextes = String(formule).replace(/"[^"]*"/g, '""');
+    return /(^|[^A-Za-z])\$?[A-Za-z]{1,2}\$?[0-9]+(?![A-Za-z0-9])/.test(sansTextes);
+  }
+
+  /* ---------- Moteur de formules ---------- */
+  function tokeniser(source) {
+    var tokens = [];
+    var i = 0;
+    while (i < source.length) {
+      var c = source[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[0-9]/.test(c)) {
+        var j = i;
+        while (j < source.length && /[0-9]/.test(source[j])) j++;
+        if ((source[j] === "." || source[j] === ",") && /[0-9]/.test(source[j + 1] || "")) {
+          j++;
+          while (j < source.length && /[0-9]/.test(source[j])) j++;
+        }
+        tokens.push({ type: "nombre", valeur: parseFloat(source.slice(i, j).replace(",", ".")) });
+        i = j; continue;
+      }
+      if (c === '"') {
+        var k = i + 1, texte = "";
+        while (k < source.length) {
+          if (source[k] === '"') {
+            if (source[k + 1] === '"') { texte += '"'; k += 2; }
+            else { k++; break; }
+          } else { texte += source[k]; k++; }
+        }
+        tokens.push({ type: "texte", valeur: texte });
+        i = k; continue;
+      }
+      if (/[A-Za-zÀ-ÿ_$]/.test(c)) {
+        var m = i;
+        while (m < source.length && /[A-Za-zÀ-ÿ0-9_.$]/.test(source[m])) m++;
+        tokens.push({ type: "ident", valeur: source.slice(i, m).toUpperCase() });
+        i = m; continue;
+      }
+      var deux = source.slice(i, i + 2);
+      if (deux === "<=" || deux === ">=" || deux === "<>") {
+        tokens.push({ type: "op", valeur: deux }); i += 2; continue;
+      }
+      if ("+-*/^();:,<>=".indexOf(c) !== -1) {
+        tokens.push({ type: "op", valeur: c }); i++; continue;
+      }
+      throw new Error("Caractère non reconnu");
+    }
+    return tokens;
+  }
+
+  function estReference(nom) {
+    return /^\$?[A-Z]{1,2}\$?[0-9]+$/.test(nom);
+  }
+  function normaliserRef(nom) {
+    return nom.replace(/\$/g, "").toUpperCase();
+  }
+  function colonneVersNum(col) {
+    var n = 0;
+    for (var i = 0; i < col.length; i++) n = n * 26 + (col.charCodeAt(i) - 64);
+    return n;
+  }
+  function numVersColonne(n) {
+    var s = "";
+    while (n > 0) {
+      var r = (n - 1) % 26;
+      s = String.fromCharCode(65 + r) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+  function valeursDe(arg) {
+    return (arg && arg.__plage) ? arg.valeurs : [arg];
+  }
+  function nombresDe(arg) {
+    var out = [];
+    valeursDe(arg).forEach(function (v) {
+      if (typeof v === "number") out.push(v);
+      else if (typeof v === "string") {
+        var n = parseNombre(v);
+        if (n !== null) out.push(n);
+      }
+    });
+    return out;
+  }
+  function compterNonVides(arg) {
+    return valeursDe(arg).filter(function (v) {
+      return v !== null && v !== undefined && v !== "";
+    }).length;
+  }
+  function correspondCritere(v, critere) {
+    if (typeof critere === "number") return typeof v === "number" && v === critere;
+    if (typeof critere !== "string") return false;
+    var m = /^(<=|>=|<>|=|<|>)?\s*(.*)$/.exec(critere.trim());
+    var op = m[1] || "=";
+    var cibleTxt = m[2];
+    var cibleNum = parseNombre(cibleTxt);
+    if (cibleNum !== null) {
+      var vNum = (typeof v === "number") ? v : parseNombre(v);
+      if (vNum === null) return op === "<>";
+      if (op === ">") return vNum > cibleNum;
+      if (op === ">=") return vNum >= cibleNum;
+      if (op === "<") return vNum < cibleNum;
+      if (op === "<=") return vNum <= cibleNum;
+      if (op === "<>") return vNum !== cibleNum;
+      return vNum === cibleNum;
+    }
+    var vs = (v === null || v === undefined) ? "" : String(v);
+    var cmp = vs.toUpperCase().localeCompare(cibleTxt.toUpperCase());
+    if (op === "=") return cmp === 0;
+    if (op === "<>") return cmp !== 0;
+    if (op === ">") return cmp > 0;
+    if (op === ">=") return cmp >= 0;
+    if (op === "<") return cmp < 0;
+    if (op === "<=") return cmp <= 0;
+    return false;
+  }
+
+  function appliquerFonction(nom, args) {
+    switch (nom) {
+      case "SOMME":
+      case "SUM":
+        return args.reduce(function (total, arg) {
+          return total + nombresDe(arg).reduce(function (s, v) { return s + v; }, 0);
+        }, 0);
+      case "MOYENNE":
+      case "AVERAGE": {
+        var vals = [];
+        args.forEach(function (arg) { nombresDe(arg).forEach(function (v) { vals.push(v); }); });
+        if (!vals.length) throw new Error("Aucune valeur numérique");
+        return vals.reduce(function (s, v) { return s + v; }, 0) / vals.length;
+      }
+      case "NB.SI":
+      case "COUNTIF": {
+        if (args.length !== 2) throw new Error("NB.SI attend deux arguments");
+        return valeursDe(args[0]).filter(function (v) {
+          return correspondCritere(v, args[1]);
+        }).length;
+      }
+      case "MIN": {
+        var mins = [];
+        args.forEach(function (arg) { nombresDe(arg).forEach(function (v) { mins.push(v); }); });
+        return mins.length ? Math.min.apply(null, mins) : 0;
+      }
+      case "MAX": {
+        var maxs = [];
+        args.forEach(function (arg) { nombresDe(arg).forEach(function (v) { maxs.push(v); }); });
+        return maxs.length ? Math.max.apply(null, maxs) : 0;
+      }
+      case "NBVAL":
+      case "COUNTA":
+        return args.reduce(function (total, arg) { return total + compterNonVides(arg); }, 0);
+      case "ARRONDI":
+      case "ROUND": {
+        var val = args[0];
+        if (typeof val !== "number" || !isFinite(val)) throw new Error("Valeur non numérique");
+        var chiffres = (args.length > 1) ? args[1] : 0;
+        if (typeof chiffres !== "number" || !isFinite(chiffres)) throw new Error("Argument invalide");
+        var facteur = Math.pow(10, Math.trunc(chiffres));
+        return Math.round(val * facteur) / facteur;
+      }
+      case "ABS": {
+        var a = args[0];
+        if (typeof a !== "number" || !isFinite(a)) throw new Error("Valeur non numérique");
+        return Math.abs(a);
+      }
+      default:
+        throw new Error("Fonction inconnue");
+    }
+  }
+
+  function evaluer(sourceFormule, lireCellule) {
+    var tokens = tokeniser(sourceFormule);
+    var pos = 0;
+
+    function courant() { return tokens[pos]; }
+    function prendre() { return tokens[pos++]; }
+    function estOp(v) {
+      var t = courant();
+      return !!t && t.type === "op" && t.valeur === v;
+    }
+    function attendre(v) {
+      if (!estOp(v)) throw new Error("Parenthèse ou argument manquant");
+      pos++;
+    }
+    function nombre(x) {
+      if (typeof x !== "number" || !isFinite(x)) throw new Error("Valeur non numérique");
+      return x;
+    }
+
+    function creerPlage(dep, fin) {
+      var m1 = /^([A-Z]{1,2})([0-9]+)$/.exec(dep);
+      var m2 = /^([A-Z]{1,2})([0-9]+)$/.exec(fin);
+      if (!m1 || !m2) throw new Error("Plage invalide");
+      var c1 = colonneVersNum(m1[1]), c2 = colonneVersNum(m2[1]);
+      var l1 = parseInt(m1[2], 10), l2 = parseInt(m2[2], 10);
+      var cMin = Math.min(c1, c2), cMax = Math.max(c1, c2);
+      var lMin = Math.min(l1, l2), lMax = Math.max(l1, l2);
+      if ((cMax - cMin + 1) * (lMax - lMin + 1) > 5000) throw new Error("Plage trop grande");
+      var vals = [];
+      for (var l = lMin; l <= lMax; l++) {
+        for (var c = cMin; c <= cMax; c++) {
+          var res = lireCellule(numVersColonne(c) + l);
+          if (res && res.erreur) throw new Error("Cellule en erreur dans la plage");
+          vals.push(res ? res.valeur : null);
+        }
+      }
+      return { __plage: true, valeurs: vals };
+    }
+
+    function appelFonction() {
+      var nom = prendre().valeur;
+      attendre("(");
+      var args = [];
+      if (!estOp(")")) {
+        while (true) {
+          args.push(expression());
+          if (estOp(";") || estOp(",")) { prendre(); continue; }
+          break;
+        }
+      }
+      attendre(")");
+      return appliquerFonction(nom, args);
+    }
+
+    function primaire() {
+      var t = courant();
+      if (!t) throw new Error("Formule incomplète");
+      if (t.type === "nombre") { prendre(); return t.valeur; }
+      if (t.type === "texte") { prendre(); return t.valeur; }
+      if (estOp("(")) { prendre(); var interieur = expression(); attendre(")"); return interieur; }
+      if (t.type === "ident") {
+        var suivant = tokens[pos + 1];
+        if (suivant && suivant.type === "op" && suivant.valeur === "(") return appelFonction();
+        if (estReference(t.valeur)) {
+          prendre();
+          if (estOp(":")) {
+            prendre();
+            var t2 = courant();
+            if (!t2 || t2.type !== "ident" || !estReference(t2.valeur)) throw new Error("Plage invalide");
+            prendre();
+            return creerPlage(normaliserRef(t.valeur), normaliserRef(t2.valeur));
+          }
+          var res = lireCellule(normaliserRef(t.valeur));
+          if (!res) return 0;
+          if (res.erreur) throw new Error("Cellule en erreur");
+          var val = res.valeur;
+          if (val === null || val === undefined) return 0;
+          if (typeof val === "number") return val;
+          var n = parseNombre(val);
+          if (n !== null) return n;
+          throw new Error("La cellule contient du texte");
+        }
+        throw new Error("Référence ou fonction inconnue");
+      }
+      throw new Error("Formule incomplète");
+    }
+
+    function postfixe() {
+      var v = primaire();
+      while (estOp("%")) { prendre(); v = division(v, 100); }
+      return v;
+    }
+    function unaire() {
+      if (estOp("-")) { prendre(); return negatif(unaire()); }
+      if (estOp("+")) { prendre(); return nombre(unaire()); }
+      return postfixe();
+    }
+    function puissance() {
+      var v = unaire();
+      if (estOp("^")) {
+        prendre();
+        var r = puissance();
+        v = Math.pow(nombre(v), nombre(r));
+      }
+      return v;
+    }
+    function multiplicative() {
+      var v = puissance();
+      while (estOp("*") || estOp("/")) {
+        var op = prendre().valeur;
+        var r = puissance();
+        v = (op === "*") ? multiplication(v, r) : division(v, r);
+      }
+      return v;
+    }
+    function additive() {
+      var v = multiplicative();
+      while (estOp("+") || estOp("-")) {
+        var op = prendre().valeur;
+        var r = multiplicative();
+        v = (op === "+") ? addition(v, r) : soustraction(v, r);
+      }
+      return v;
+    }
+    function expression() { return additive(); }
+
+    function nombre2(a, b) {
+      if (typeof a !== "number" || !isFinite(a)) throw new Error("Valeur non numérique");
+      if (typeof b !== "number" || !isFinite(b)) throw new Error("Valeur non numérique");
+      return true;
+    }
+    function addition(a, b) { nombre2(a, b); return a + b; }
+    function soustraction(a, b) { nombre2(a, b); return a - b; }
+    function multiplication(a, b) { nombre2(a, b); return a * b; }
+    function division(a, b) { nombre2(a, b); return a / b; }
+    function negatif(a) { return -nombre(a); }
+
+    var resultat = expression();
+    if (pos < tokens.length) throw new Error("Formule incomplète");
+    if (resultat && resultat.__plage) throw new Error("Une plage doit être utilisée dans une fonction");
+    return resultat;
+  }
+
+  /* ---------- Construction et recalcul de la grille ---------- */
+  function construireGrille() {
+    var table = document.getElementById("grille");
+
+    var caption = document.createElement("caption");
+    caption.className = "sr-only";
+    caption.textContent = "Tableur de la main courante : effectifs et fréquences des événements, bilan mensuel, moyenne et nombre de types au-dessus de 20 événements.";
+    table.appendChild(caption);
+
+    var thead = document.createElement("thead");
+    var trh = document.createElement("tr");
+    var coin = document.createElement("td");
+    coin.className = "grille__coin";
+    trh.appendChild(coin);
+    COLONNES.forEach(function (c) {
+      var th = document.createElement("th");
+      th.scope = "col";
+      th.className = "grille__lettre";
+      th.textContent = c;
+      trh.appendChild(th);
+    });
+    thead.appendChild(trh);
+    table.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    for (var n = 1; n <= NB_LIGNES; n++) {
+      var tr = document.createElement("tr");
+      if (n === 1) tr.classList.add("grille__ligne--entete");
+      if (n === 8) tr.classList.add("grille__ligne--vide");
+      var num = document.createElement("th");
+      num.scope = "row";
+      num.className = "grille__numero";
+      num.textContent = String(n);
+      tr.appendChild(num);
+
+      COLONNES.forEach(function (c) {
+        var ref = c + n;
+        var spec = CELLULES[ref] || null;
+        var td = document.createElement("td");
+        td.className = "grille__cellule";
+        td.dataset.cellule = ref;
+
+        if (!spec) {
+          td.classList.add("grille__cellule--vide");
+        } else {
+          if (spec.entete) td.classList.add("grille__cellule--entete");
+          if (spec.total) td.classList.add("grille__cellule--total");
+          if (c === "D") td.classList.add("grille__cellule--formule");
+          if ((c === "B" || c === "C") && !spec.entete) td.classList.add("grille__cellule--nombre");
+
+          if (spec.saisie) {
+            td.classList.add("grille__cellule--saisie");
+            var input = document.createElement("input");
+            input.type = "text";
+            input.id = "cellule-" + ref;
+            input.value = spec.v;
+            input.className = "grille__saisie";
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.maxLength = 80;
+            input.setAttribute("autocomplete", "off");
+            input.setAttribute("autocapitalize", "off");
+            input.setAttribute("aria-label", spec.etiquette);
+            if (spec.saisie === "nombre") {
+              input.inputMode = "decimal";
+              input.classList.add("grille__saisie--nombre");
+            } else {
+              input.inputMode = "text";
+              input.classList.add("grille__saisie--formule");
+            }
+            input.dataset.saisie = ref;
+            input.addEventListener("input", surSaisie);
+            td.appendChild(input);
+            saisies[ref] = input;
+
+            if (spec.saisie === "formule") {
+              var resultat = document.createElement("span");
+              resultat.className = "grille__resultat";
+              resultat.dataset.resultat = ref;
+              td.appendChild(resultat);
+              resultats[ref] = resultat;
+            }
+          } else if (spec.calcul) {
+            var span = document.createElement("span");
+            span.className = "grille__valeur";
+            span.dataset.sortie = ref;
+            td.appendChild(span);
+            sorties[ref] = span;
+          } else if (spec.court) {
+            var spanLong = document.createElement("span");
+            spanLong.className = "libelle-long";
+            spanLong.textContent = spec.v;
+            var spanCourt = document.createElement("span");
+            spanCourt.className = "libelle-court";
+            spanCourt.textContent = spec.court;
+            td.appendChild(spanLong);
+            td.appendChild(spanCourt);
+          } else {
+            td.appendChild(document.createTextNode(spec.v));
+          }
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+  }
+
+  function recalculer() {
+    var memo = new Map();
+    var pile = new Set();
+
+    function calculerSpec(spec, ref) {
+      if (spec.saisie) {
+        var input = saisies[ref];
+        var brut = input ? input.value.trim() : "";
+        if (!brut) return { valeur: null };
+        if (brut.charAt(0) === "=") {
+          return { valeur: evaluer(brut.slice(1), lireCellule) };
+        }
+        if (spec.saisie === "nombre") {
+          var n = parseNombre(brut);
+          return { valeur: n === null ? brut : n };
+        }
+        var nn = parseNombre(brut);
+        return { valeur: nn === null ? brut : nn };
+      }
+      if (spec.calcul) {
+        return { valeur: evaluer(String(spec.v).slice(1), lireCellule) };
+      }
+      return { valeur: spec.v };
+    }
+
+    function lireCellule(ref) {
+      ref = ref.toUpperCase();
+      if (memo.has(ref)) return memo.get(ref);
+      if (pile.has(ref)) return { erreur: "Référence circulaire" };
+      var spec = CELLULES[ref];
+      if (!spec) return { valeur: null };
+      pile.add(ref);
+      var res;
+      try {
+        res = calculerSpec(spec, ref);
+      } catch (e) {
+        res = { erreur: (e && e.message) ? e.message : "Formule invalide" };
+      }
+      pile.delete(ref);
+      memo.set(ref, res);
+      return res;
+    }
+
+    var nouvel = {};
+    Object.keys(CELLULES).forEach(function (ref) {
+      nouvel[ref] = lireCellule(ref);
+    });
+    valeurs = nouvel;
+
+    Object.keys(sorties).forEach(function (ref) {
+      var res = nouvel[ref];
+      var span = sorties[ref];
+      if (!res || res.erreur) {
+        span.textContent = "Erreur";
+        if (res && res.erreur) span.title = res.erreur; else span.removeAttribute("title");
+      } else {
+        span.textContent = formater(res.valeur, CELLULES[ref].format);
+        span.removeAttribute("title");
+      }
+    });
+
+    Object.keys(resultats).forEach(function (ref) {
+      var res = nouvel[ref];
+      var span = resultats[ref];
+      if (!res || res.erreur) {
+        span.textContent = "Erreur";
+        if (res && res.erreur) span.title = res.erreur; else span.removeAttribute("title");
+      } else if (res.valeur === null || res.valeur === undefined) {
+        span.textContent = "";
+        span.removeAttribute("title");
+      } else {
+        span.textContent = formater(res.valeur, CELLULES[ref].format);
+        span.removeAttribute("title");
+      }
+    });
+  }
+
+  /* ---------- Retours et validation ---------- */
+  function afficherRetour(etat, titre, items, complement) {
+    etatRetour = etat;
+    var zone = document.getElementById("retour");
+    zone.dataset.etat = etat;
+    zone.replaceChildren();
+
+    var pTitre = document.createElement("p");
+    pTitre.className = "retour__titre";
+    pTitre.textContent = titre;
+    zone.appendChild(pTitre);
+
+    if (complement) {
+      var pMsg = document.createElement("p");
+      pMsg.className = "retour__message";
+      pMsg.textContent = complement;
+      zone.appendChild(pMsg);
+    }
+
+    if (items && items.length) {
+      var ul = document.createElement("ul");
+      ul.className = "retour__liste";
+      items.forEach(function (it) {
+        var li = document.createElement("li");
+        li.className = "retour__item " + (it.ok ? "retour__item--juste" : "retour__item--erreur");
+        li.textContent = it.texte;
+        ul.appendChild(li);
+      });
+      zone.appendChild(ul);
+    }
+  }
+
+  function effacerEtats() {
+    ["C6", "C11"].forEach(function (ref) {
+      var td = document.querySelector('td[data-cellule="' + ref + '"]');
+      if (td) td.removeAttribute("data-etat");
+      var input = saisies[ref];
+      if (input) input.removeAttribute("aria-invalid");
+    });
+  }
+
+  function marquer(ref, ok) {
+    var td = document.querySelector('td[data-cellule="' + ref + '"]');
+    if (td) td.dataset.etat = ok ? "juste" : "erreur";
+    var input = saisies[ref];
+    if (input) {
+      if (ok) input.removeAttribute("aria-invalid");
+      else input.setAttribute("aria-invalid", "true");
+    }
+  }
+
+  function surSaisie() {
+    effacerEtats();
+    recalculer();
+    if (etatRetour !== "info") {
+      afficherRetour("info", "Vérification", [],
+        "Modification enregistrée. Clique sur « Vérifier les formules » pour contrôler les deux cellules.");
+    }
+  }
+
+  function nombreDe(ref) {
+    var r = valeurs[ref];
+    if (!r || r.erreur) return null;
+    if (typeof r.valeur === "number") return r.valeur;
+    if (typeof r.valeur === "string") return parseNombre(r.valeur);
+    return null;
+  }
+
+  function controlerFrequence() {
+    var ref = "C6";
+    var raw = saisies[ref].value.trim();
+    var res = valeurs[ref] || {};
+    var accueil = nombreDe("B6");
+    var total = nombreDe("B7");
+
+    if (!raw) {
+      return { ref: ref, ok: false, texte: "C6 est vide. Divise l'effectif de l'accueil par l'effectif total, puis multiplie par 100." };
+    }
+    if (total === null || accueil === null || total === 0) {
+      return { ref: ref, ok: false, texte: "C6 : le total B7 est vide ou nul. Saisis d'abord les effectifs, puis complète la formule." };
+    }
+    var attendu = accueil / total * 100;
+
+    if (raw.charAt(0) !== "=") {
+      var saisi = parseNombre(raw);
+      if (saisi !== null && proche(saisi, attendu)) {
+        return { ref: ref, ok: false, texte: "C6 : le résultat est juste, mais cette cellule doit contenir une formule. Écris =B6/B$7*100." };
+      }
+      return { ref: ref, ok: false, texte: "C6 : cette cellule attend une formule qui commence par =. Calcule l'effectif ÷ l'effectif total × 100." };
+    }
+    if (res.erreur) {
+      return { ref: ref, ok: false, texte: "C6 : la formule n'est pas comprise (une référence ou une parenthèse est sans doute en cause). Vérifie B6 et B7." };
+    }
+    if (typeof res.valeur !== "number" || !isFinite(res.valeur)) {
+      return { ref: ref, ok: false, texte: "C6 : la formule ne donne pas un nombre. Elle doit calculer l'effectif ÷ l'effectif total × 100." };
+    }
+    if (proche(res.valeur, attendu)) {
+      if (!contientReference(raw)) {
+        return { ref: ref, ok: false, texte: "C6 : le résultat est juste, mais la formule doit utiliser les références des cellules (B6 et B7)." };
+      }
+      return { ref: ref, ok: true, texte: "C6 : juste. La fréquence de l'accueil vaut " + fr(attendu) + " % (soit " + fr(accueil) + " ÷ " + fr(total) + " × 100)." };
+    }
+    if (proche(res.valeur, attendu / 100, 0.01)) {
+      return { ref: ref, ok: false, texte: "C6 : " + fr(res.valeur) + " est une fréquence décimale. Multiplie par 100 pour l'exprimer en pourcentage." };
+    }
+    if (proche(res.valeur, accueil, 0.15)) {
+      return { ref: ref, ok: false, texte: "C6 : tu as recopié l'effectif. Une fréquence est un rapport : effectif ÷ effectif total × 100." };
+    }
+    return { ref: ref, ok: false, texte: "C6 : ce n'est pas la fréquence de l'accueil. Calcule effectif ÷ effectif total × 100, soit " + fr(accueil) + " ÷ " + fr(total) + " × 100." };
+  }
+
+  function controlerEvolution() {
+    var ref = "C11";
+    var raw = saisies[ref].value.trim();
+    var res = valeurs[ref] || {};
+    var octobre = nombreDe("B11");
+    var septembre = nombreDe("B10");
+
+    if (!raw) {
+      return { ref: ref, ok: false, texte: "C11 est vide. Compare octobre (B11) à septembre (B10) avec (nouveau − ancien) ÷ ancien × 100." };
+    }
+    if (septembre === null || octobre === null || septembre === 0) {
+      return { ref: ref, ok: false, texte: "C11 : septembre (B10) est vide ou nul ; l'évolution ne peut pas être calculée. Saisis d'abord les effectifs." };
+    }
+    var attendu = (octobre - septembre) / septembre * 100;
+
+    if (raw.charAt(0) !== "=") {
+      var saisi = parseNombre(raw);
+      if (saisi !== null && proche(saisi, attendu)) {
+        return { ref: ref, ok: false, texte: "C11 : le résultat est juste, mais cette cellule doit contenir une formule. Écris =(B11-B10)/B10*100." };
+      }
+      return { ref: ref, ok: false, texte: "C11 : cette cellule attend une formule qui commence par =. Calcule (octobre − septembre) ÷ septembre × 100." };
+    }
+    if (res.erreur) {
+      return { ref: ref, ok: false, texte: "C11 : la formule n'est pas comprise. Vérifie les références B10, B11 et les parenthèses." };
+    }
+    if (typeof res.valeur !== "number" || !isFinite(res.valeur)) {
+      return { ref: ref, ok: false, texte: "C11 : la formule ne donne pas un nombre. Elle doit calculer (octobre − septembre) ÷ septembre × 100." };
+    }
+    if (/\bB\$?12\b/i.test(raw)) {
+      return { ref: ref, ok: false, texte: "C11 : tu utilises novembre (B12). L'évolution demandée est celle d'octobre (B11) par rapport à septembre (B10)." };
+    }
+    if (proche(res.valeur, attendu)) {
+      if (!contientReference(raw)) {
+        return { ref: ref, ok: false, texte: "C11 : le résultat est juste, mais la formule doit utiliser les références des cellules (B10 et B11)." };
+      }
+      return { ref: ref, ok: true, texte: "C11 : juste. L'évolution d'octobre par rapport à septembre vaut " + frSigne(attendu) + " % (soit (" + fr(octobre) + " − " + fr(septembre) + ") ÷ " + fr(septembre) + " × 100)." };
+    }
+    if (proche(res.valeur, octobre / septembre, 0.01)) {
+      return { ref: ref, ok: false, texte: "C11 : " + fr(res.valeur) + " est le coefficient multiplicateur (" + fr(octobre) + " ÷ " + fr(septembre) + "). L'évolution en % se calcule avec (nouveau − ancien) ÷ ancien × 100." };
+    }
+    if (proche(res.valeur, octobre - septembre, 0.15)) {
+      return { ref: ref, ok: false, texte: "C11 : " + fr(res.valeur) + " est la hausse en nombre d'événements. Rapporte-la au mois de départ : " + fr(octobre - septembre) + " ÷ " + fr(septembre) + " × 100." };
+    }
+    if (proche(res.valeur, attendu / 100, 0.01)) {
+      return { ref: ref, ok: false, texte: "C11 : " + fr(res.valeur) + " est la variation décimale. Multiplie par 100 pour l'exprimer en pourcentage." };
+    }
+    if (proche(res.valeur, (octobre - septembre) / octobre * 100, 0.2)) {
+      return { ref: ref, ok: false, texte: "C11 : la hausse est rapportée à octobre (" + fr(octobre) + "). Une évolution se calcule par rapport à la valeur de départ, septembre (" + fr(septembre) + ")." };
+    }
+    return { ref: ref, ok: false, texte: "C11 : ce n'est pas l'évolution attendue. Applique (valeur finale − valeur initiale) ÷ valeur initiale × 100." };
+  }
+
+  function verifierFormules() {
+    effacerEtats();
+    recalculer();
+    var items = [controlerFrequence(), controlerEvolution()];
+    var tousJustes = items.every(function (it) { return it.ok; });
+    items.forEach(function (it) { marquer(it.ref, it.ok); });
+
+    var complement = "";
+    if (tousJustes) {
+      complement = "Les fréquences totalisent " + fr(nombreDe("C7")) + " % et l'évolution d'octobre est de " +
+        frSigne(nombreDe("C11")) + " %.";
+    }
+    afficherRetour(tousJustes ? "succes" : "erreur",
+      tousJustes ? "Formules justes" : "À corriger", items, complement);
+  }
+
+  function reinitialiser() {
+    Object.keys(saisies).forEach(function (ref) {
+      var spec = CELLULES[ref];
+      saisies[ref].value = spec ? spec.v : "";
+    });
+    effacerEtats();
+    recalculer();
+    afficherRetour("info", "Vérification", [],
+      "Tableau remis à l'état initial : les effectifs de départ et les deux cellules vides sont restaurés.");
+  }
+
+  /* ---------- Démarrage ---------- */
+  construireGrille();
+  recalculer();
+  document.getElementById("verifier").addEventListener("click", verifierFormules);
+  document.getElementById("reinitialiser").addEventListener("click", reinitialiser);
+})();
+</script>
+</body>
+</html>

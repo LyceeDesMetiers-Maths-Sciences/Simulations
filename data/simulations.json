@@ -61,8 +61,8 @@
     }
   ],
   "total": {
-    "simulations": 42,
-    "octets": 5949873
+    "simulations": 44,
+    "octets": 6010504
   },
   "simulations": [
     {
@@ -404,6 +404,37 @@
       "version": null
     },
     {
+      "id": "1CAP_Ma_Tableur_Sim",
+      "fichier": "1CAP_Ma_Tableur_Sim.html",
+      "fichier_public": "1cap-tableur-main-courante.html",
+      "href": "simulations/1cap-tableur-main-courante.html",
+      "titre": "Tableur — main courante",
+      "theme": "Statistique",
+      "description": "Traiter une main courante de 120 événements dans un tableur : effectifs avec SOMME et COUNTIF, fréquences, pourcentages, moyenne et évolution d'un mois à l'autre (120 → 135 → 150), avec contrôle de la cohérence des totaux.",
+      "tags": [
+        "Statistique",
+        "Tableur",
+        "Main courante",
+        "Formules",
+        "Fréquences",
+        "Évolution"
+      ],
+      "niveau": "1CAP",
+      "niveau_libelle": "CAP 1re année",
+      "matiere": "Ma",
+      "matiere_libelle": "Maths",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 46131,
+      "sha256": "471ec7fe478f1745dedc0ed60f999064de8b9a5937b913458f9bf7751a4c2170",
+      "mtime": "2026-12-31",
+      "vignette": "assets/vignettes/1CAP_Ma_Tableur_Sim.webp",
+      "source": "_1CAP/Maths/Tableur/simulation/1CAP_Ma_Tableur_Sim.html",
+      "version": null
+    },
+    {
       "id": "1CAP_Sc_Chimie_Sim",
       "fichier": "1CAP_Sc_Chimie_Sim.html",
       "fichier_public": "1cap-chimie-exploration-interactive.html",
@@ -593,7 +624,7 @@
       "href": "simulations/cap-mecanique-charge-chariot.html",
       "titre": "La charge et le chariot",
       "theme": "Mécanique",
-      "description": "Calculer le poids de trois caisses (P = m × g, g = 10 N/kg), vérifier l'équilibre d'une charge suspendue et exploiter une chronophotographie pour calculer une vitesse moyenne (m/s et km/h). Le mouvement et le référentiel sont proposés en prolongement ; Archimède n'est pas traité (hors programme).",
+      "description": "Calculer le poids de trois caisses (P = m × g, g = 10 N/kg), vérifier l'équilibre d'une charge suspendue et exploiter une chronophotographie pour calculer une vitesse moyenne (m/s et km/h). Le mouvement et le référentiel sont proposés en prolongement ; Archimède est proposé en prolongement facultatif hors programme (niveau 2).",
       "tags": [
         "Mécanique",
         "Poids",
@@ -862,6 +893,36 @@
       "mtime": "2026-12-30",
       "vignette": "assets/vignettes/2CAP_Sc_Optique_JeuLumiere_Sim.webp",
       "source": "_2CAP/Sciences/Optique/simulation/CAP_Sc_Optique_JeuLumiere_Sim.html",
+      "version": null
+    },
+    {
+      "id": "2CAP_Sc_Mecanique_Archimede_Sim",
+      "fichier": "2CAP_Sc_Mecanique_Archimede_Sim.html",
+      "fichier_public": "2cap-poussee-archimede.html",
+      "href": "simulations/2cap-poussee-archimede.html",
+      "titre": "Poussée d'Archimède",
+      "theme": "Mécanique",
+      "description": "Prolongement facultatif hors programme : poids dans l'air, poids apparent, poussée d'Archimède, volume immergé et conditions de flottaison.",
+      "tags": [
+        "Mécanique",
+        "Archimède",
+        "Poussée",
+        "Flottaison",
+        "Hors programme"
+      ],
+      "niveau": "2CAP",
+      "niveau_libelle": "CAP 2e année",
+      "matiere": "Sc",
+      "matiere_libelle": "Sciences",
+      "livrable": "Sim",
+      "livrable_libelle": "Simulation",
+      "marque": "",
+      "favori": false,
+      "octets": 14500,
+      "sha256": "09ae294589d0e551df61660be2c564072bc00f59f3779d2f61bf67e6c52304e6",
+      "mtime": "2026-12-31",
+      "vignette": "assets/vignettes/2CAP_Sc_Mecanique_Archimede_Sim.webp",
+      "source": "_2CAP/Sciences/Mecanique/simulation/2CAP_Sc_Mecanique_Archimede_Sim.html",
       "version": null
     },
     {

@@ -479,7 +479,7 @@
       "fichier": "2CAP_Sc_Mecanique_Chariot_Sim.html",
       "titre": "La charge et le chariot",
       "theme": "Mécanique",
-      "description": "Calculer le poids de trois caisses (P = m × g, g = 10 N/kg), vérifier l'équilibre d'une charge suspendue et exploiter une chronophotographie pour calculer une vitesse moyenne (m/s et km/h). Le mouvement et le référentiel sont proposés en prolongement ; Archimède n'est pas traité (hors programme).",
+      "description": "Calculer le poids de trois caisses (P = m × g, g = 10 N/kg), vérifier l'équilibre d'une charge suspendue et exploiter une chronophotographie pour calculer une vitesse moyenne (m/s et km/h). Le mouvement et le référentiel sont proposés en prolongement ; Archimède est proposé en prolongement facultatif hors programme (niveau 2).",
       "tags": [
         "Mécanique",
         "Poids",
@@ -745,6 +745,39 @@
       "marque": "",
       "source": "_1CAP/Maths/Cointervention/simulation/1CAP_Ma_CoInterventionUP_Sim.html",
       "fichier_public": "1cap-cointervention-up-debit-densite.html"
+    },
+    {
+      "fichier": "1CAP_Ma_Tableur_Sim.html",
+      "titre": "Tableur — main courante",
+      "theme": "Statistique",
+      "description": "Traiter une main courante de 120 événements dans un tableur : effectifs avec SOMME et COUNTIF, fréquences, pourcentages, moyenne et évolution d'un mois à l'autre (120 → 135 → 150), avec contrôle de la cohérence des totaux.",
+      "tags": [
+        "Statistique",
+        "Tableur",
+        "Main courante",
+        "Formules",
+        "Fréquences",
+        "Évolution"
+      ],
+      "marque": "",
+      "source": "_1CAP/Maths/Tableur/simulation/1CAP_Ma_Tableur_Sim.html",
+      "fichier_public": "1cap-tableur-main-courante.html"
+    },
+    {
+      "fichier": "2CAP_Sc_Mecanique_Archimede_Sim.html",
+      "titre": "Poussée d'Archimède",
+      "theme": "Mécanique",
+      "description": "Prolongement facultatif hors programme : poids dans l'air, poids apparent, poussée d'Archimède, volume immergé et conditions de flottaison.",
+      "tags": [
+        "Mécanique",
+        "Archimède",
+        "Poussée",
+        "Flottaison",
+        "Hors programme"
+      ],
+      "marque": "",
+      "source": "_2CAP/Sciences/Mecanique/simulation/2CAP_Sc_Mecanique_Archimede_Sim.html",
+      "fichier_public": "2cap-poussee-archimede.html"
     }
   ]
 }

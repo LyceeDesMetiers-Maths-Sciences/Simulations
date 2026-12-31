@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poussée d'Archimède — 2CAP Sciences, hors programme</title>
+<style>
+:root{--encre:#111111;--papier:#ffffff;--vermillon:#ff5a36;--vermillon-fonce:#b3260e;--bleu:#1f4bff;--vert:#007a5a;--gris:#f1f1ef;--filet:#111111;}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:"Fira Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:1.0625rem;line-height:1.5;}
+h1,h2,h3,p,ul,dl,dt,dd,figure{margin:0;}
+button,input{font:inherit;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--encre);color:var(--papier);padding:.75rem 1rem;z-index:10;}
+.skip:focus{left:1rem;top:1rem;}
+.entete{background:var(--encre);color:var(--papier);padding:2.5rem 0 2rem;border-bottom:.5rem solid var(--vermillon);}
+.entete .interieur,.contenu,.pied .interieur{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);}
+.surtitre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vermillon);margin-bottom:.75rem;}
+.hors{display:inline-block;background:var(--vermillon-fonce);color:var(--papier);border:2px solid var(--vermillon-fonce);padding:.2rem .6rem;font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.75rem;}
+h1{font-size:clamp(2.1rem,6vw,3.9rem);line-height:.95;letter-spacing:-.03em;max-width:24ch;font-weight:800;}
+h1 .souligne{color:var(--vermillon);}
+.chapeau{max-width:62ch;margin-top:1.25rem;font-size:1.05rem;color:#e9e9e6;}
+.contenu{padding-top:2rem;padding-bottom:3rem;display:grid;gap:2.75rem;}
+section{min-width:0;}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.1;letter-spacing:-.02em;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;}
+h2::before{content:"";width:.7rem;height:1.15em;background:var(--vermillon);flex:0 0 auto;}
+.sous-titre{font-size:.8rem;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--vermillon-fonce);}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.25rem;margin-top:1.25rem;align-items:start;}
+.carte{border:2px solid var(--filet);padding:1.25rem;background:var(--papier);min-width:0;}
+.carte h3{font-size:1.1rem;margin-bottom:.75rem;}
+.carte.bleue{border-color:var(--bleu);}
+.aide{font-size:.92rem;color:#3d3d3b;}
+fieldset{border:0;margin:0;padding:0;min-width:0;}
+legend{font-weight:700;padding:0;margin-bottom:.4rem;}
+.curseur{margin-top:.9rem;}
+.curseur:first-of-type{margin-top:0;}
+.curseur label{display:block;font-weight:700;}
+.curseur .sortie{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1.05rem;color:var(--bleu);margin:.1rem 0 .2rem;}
+.curseur input[type=range]{display:block;width:100%;height:2.75rem;margin:0;accent-color:var(--bleu);cursor:pointer;}
+.options{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+.options label{display:inline-flex;align-items:center;gap:.45rem;border:2px solid var(--encre);padding:.45rem .65rem;cursor:pointer;background:var(--papier);min-height:2.75rem;}
+.options label:hover{background:var(--gris);}
+.options input{width:1.15rem;height:1.15rem;accent-color:var(--bleu);margin:0;}
+.options input:focus-visible + span{outline:3px solid var(--bleu);outline-offset:3px;}
+.options label:has(input:checked){background:var(--encre);color:var(--papier);}
+.options label:has(input:focus-visible){outline:3px solid var(--bleu);outline-offset:3px;}
+.resultats{margin-top:1rem;display:grid;gap:.55rem;}
+.res{border-top:1px solid #cfcfcb;padding-top:.5rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .7rem;}
+.res dt{font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;color:#3d3d3b;flex:0 0 11rem;}
+.res dd{margin:0;font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums;}
+.res .detail{flex:1 1 100%;font-size:.9rem;color:#3d3d3b;font-weight:400;}
+.badge{display:inline-block;padding:.2rem .55rem;font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border:2px solid var(--encre);background:var(--papier);color:var(--encre);}
+.badge.ok{background:var(--vert);border-color:var(--vert);color:var(--papier);}
+.badge.ko{background:var(--vermillon-fonce);border-color:var(--vermillon-fonce);color:var(--papier);}
+.note{border-left:.4rem solid var(--bleu);background:var(--gris);padding:.75rem 1rem;margin-top:1rem;font-size:.95rem;}
+.note strong{font-weight:800;}
+.note[hidden]{display:none;}
+.formules{display:grid;gap:.75rem;margin-top:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));}
+.formule{border:2px solid var(--encre);border-top:.4rem solid var(--bleu);padding:.9rem 1rem;background:var(--papier);font-size:1rem;min-width:0;}
+.formule code{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;font-weight:700;overflow-wrap:anywhere;}
+.formule span{display:block;font-size:.86rem;color:#3d3d3b;margin-top:.35rem;}
+.encadre{border-left:.4rem solid var(--vermillon);background:var(--gris);padding:.85rem 1rem;margin-top:1.25rem;font-size:.95rem;}
+.encadre strong{font-weight:800;}
+.pied{border-top:2px solid var(--encre);padding:1.25rem 0 2rem;font-size:.86rem;color:#3d3d3b;}
+.pied p+p{margin-top:.25rem;}
+@media (max-width:560px){
+  body{font-size:1rem;}
+  .entete{padding:1.75rem 0 1.5rem;}
+  .res dt{flex-basis:100%;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+@media print{.entete{background:#fff;color:#111;border-bottom:2px solid #111;}.skip{display:none;}.options label:has(input:checked){background:#fff;color:#111;}}
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Aller au contenu</a>
+<header class="entete">
+  <div class="interieur">
+    <p class="surtitre">2CAP Sciences — Mécanique</p>
+    <p class="hors">Hors programme</p>
+    <h1>La poussée <span class="souligne">d'Archimède</span></h1>
+    <p class="chapeau">Mini-simulation facultative pour comprendre pourquoi un objet semble plus léger dans un liquide. Fais varier la masse de l'objet, son volume et le liquide : le poids, la poussée et le poids apparent sont recalculés.</p>
+  </div>
+</header>
+<main id="principal" class="contenu" tabindex="-1">
+
+  <section aria-labelledby="titre-sim">
+    <h2 id="titre-sim">1. Fais varier les paramètres</h2>
+    <p class="aide">Le poids se calcule avec <strong>g = 10 N/kg</strong>. La poussée d'Archimède est la force verticale, vers le haut, exercée par le liquide sur la partie immergée de l'objet.</p>
+
+    <div class="grille">
+      <div class="carte">
+        <h3>Réglages</h3>
+
+        <div class="curseur">
+          <label for="masse">Masse de l'objet (m)</label>
+          <p class="sortie"><output id="masseVal" for="masse">0,50</output> kg</p>
+          <input type="range" id="masse" min="0.1" max="2" step="0.05" value="0.5">
+        </div>
+
+        <div class="curseur">
+          <label for="volume">Volume total de l'objet (V)</label>
+          <p class="sortie"><output id="volumeVal" for="volume">60</output> cm³</p>
+          <input type="range" id="volume" min="10" max="3000" step="10" value="60">
+        </div>
+
+        <fieldset style="margin-top:1rem">
+          <legend>Liquide</legend>
+          <div class="options">
+            <label><input type="radio" name="liquide" value="900"><span>Huile (900 kg/m³)</span></label>
+            <label><input type="radio" name="liquide" value="1000" checked><span>Eau (1 000 kg/m³)</span></label>
+            <label><input type="radio" name="liquide" value="1030"><span>Eau salée (1 030 kg/m³)</span></label>
+          </div>
+        </fieldset>
+        <p class="aide" style="margin-top:.9rem">Le volume est converti en m³ pour le calcul : 1 000 000 cm³ = 1 m³.</p>
+      </div>
+
+      <div class="carte bleue">
+        <h3>Mesures</h3>
+        <dl class="resultats" aria-live="polite">
+          <div class="res"><dt>Poids dans l'air</dt><dd id="poids">5,00 N</dd><dd class="detail" id="poidsDetail">P = m × g = 0,50 × 10</dd></div>
+          <div class="res"><dt>Volume immergé</dt><dd id="volImmerge">60 cm³</dd><dd class="detail" id="volImmergeDetail">L'objet est entièrement immergé.</dd></div>
+          <div class="res"><dt>Poussée d'Archimède</dt><dd id="poussee">0,60 N</dd><dd class="detail" id="pousseeDetail">F<sub>A</sub> = ρ × V<sub>immergé</sub> × g</dd></div>
+          <div class="res"><dt>Poids apparent</dt><dd id="poidsApparent">4,40 N</dd><dd class="detail" id="poidsApparentDetail">P' = P − F<sub>A</sub></dd></div>
+          <div class="res"><dt>Situation</dt><dd><span class="badge ko" id="statut">Coule</span></dd></div>
+        </dl>
+        <p class="note" id="retour" role="status"></p>
+      </div>
+    </div>
+    <div class="encadre">
+      <p><strong>Pourquoi&nbsp;?</strong> Le poids tire l'objet vers le bas ; la poussée d'Archimède le pousse vers le haut. Si la poussée peut compenser le poids, l'objet flotte. Sinon, il coule et le poids apparent est la différence entre les deux forces.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="titre-formules">
+    <h2 id="titre-formules">2. Les formules utilisées</h2>
+    <div class="formules">
+      <div class="formule"><code>P = m × g</code><span>Poids dans l'air, en N ; m en kg ; g = 10 N/kg.</span></div>
+      <div class="formule"><code>F<sub>A</sub> = ρ × V<sub>immergé</sub> × g</code><span>Poussée d'Archimède, en N ; ρ en kg/m³ ; V en m³.</span></div>
+      <div class="formule"><code>P' = P − F<sub>A</sub></code><span>Poids apparent dans le liquide, en N.</span></div>
+      <div class="formule"><code>F<sub>A</sub> ≥ P → flotte</code><span>Si la poussée maximale est inférieure au poids, l'objet coule.</span></div>
+    </div>
+    <p class="aide" style="margin-top:1rem">Valeurs par défaut de la fiche activité : m = 0,5 kg, V = 60 cm³, eau → P = 5 N, F<sub>A</sub> = 0,6 N et P' = 4,4 N.</p>
+    <div class="encadre">
+      <p><strong>Hors programme.</strong> Ce complément facultatif ne fait pas partie des attendus évaluables de la 2CAP. Il permet seulement d'explorer la poussée d'Archimède à partir de l'activité.</p>
+    </div>
+  </section>
+</main>
+<footer class="pied">
+  <div class="interieur">
+    <p>2CAP Sciences — Mécanique · mini-simulation « Poussée d'Archimède » · complément facultatif hors programme.</p>
+    <p>Calculs automatiques, sans donnée personnelle ni enregistrement.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var g = 10;
+  var rho = 1000;
+  var masse = document.getElementById('masse');
+  var volume = document.getElementById('volume');
+  var fluides = Array.prototype.slice.call(document.querySelectorAll('input[name="liquide"]'));
+  var els = {
+    masseVal: document.getElementById('masseVal'),
+    volumeVal: document.getElementById('volumeVal'),
+    poids: document.getElementById('poids'),
+    poidsDetail: document.getElementById('poidsDetail'),
+    volImmerge: document.getElementById('volImmerge'),
+    volImmergeDetail: document.getElementById('volImmergeDetail'),
+    poussee: document.getElementById('poussee'),
+    pousseeDetail: document.getElementById('pousseeDetail'),
+    poidsApparent: document.getElementById('poidsApparent'),
+    poidsApparentDetail: document.getElementById('poidsApparentDetail'),
+    statut: document.getElementById('statut'),
+    retour: document.getElementById('retour')
+  };
+
+  function nombre(v, decimales) {
+    return v.toFixed(decimales).replace('.', ',');
+  }
+
+  function milleSepare(v, decimales) {
+    return nombre(v, decimales).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+  }
+
+  function pluriel(v, singulier, pluriel) {
+    return Math.abs(v - 1) < 1e-9 ? singulier : pluriel;
+  }
+
+  function calcul() {
+    var m = parseFloat(masse.value);
+    var volumeCm3 = parseFloat(volume.value);
+    var volumeM3 = volumeCm3 / 1000000;
+    var poids = m * g;
+    var pousseeMax = rho * volumeM3 * g;
+    var flotte = poids <= pousseeMax;
+    var volumeImmergeM3 = flotte ? m / rho : volumeM3;
+    var volumeImmergeCm3 = volumeImmergeM3 * 1000000;
+    var poussee = flotte ? poids : pousseeMax;
+    var poidsApparent = flotte ? 0 : poids - poussee;
+    var liquideChoisi = fluides.filter(function (f) { return f.checked; })[0].value;
+    var lieu = { '900': "l'huile", '1000': "l'eau", '1030': "l'eau salée" }[liquideChoisi];
+
+    els.masseVal.textContent = nombre(m, 2);
+    els.volumeVal.textContent = milleSepare(volumeCm3, 0);
+    els.poids.textContent = nombre(poids, 2) + ' N';
+    els.poidsDetail.textContent = 'P = m × g = ' + nombre(m, 2) + ' × 10';
+    els.volImmerge.textContent = milleSepare(volumeImmergeCm3, 0) + ' cm³';
+    els.volImmergeDetail.textContent = flotte
+      ? "L'objet flotte : seule une partie du volume est immergée."
+      : "L'objet coule : il est entièrement immergé.";
+    els.poussee.textContent = nombre(poussee, 2) + ' N';
+    els.pousseeDetail.textContent = 'F_A = ρ × V_immergé × g = ' + nombre(rho, 0) + ' × ' + String(volumeImmergeM3).replace('.', ',') + ' × 10';
+    els.poidsApparent.textContent = nombre(poidsApparent, 2) + ' N';
+    els.poidsApparentDetail.textContent = flotte ? "Quand l'objet flotte, la poussée compense exactement le poids." : "P' = P − F_A = " + nombre(poids, 2) + ' − ' + nombre(poussee, 2);
+
+    els.statut.textContent = flotte ? 'Flotte' : 'Coule';
+    els.statut.className = 'badge ' + (flotte ? 'ok' : 'ko');
+    els.retour.textContent = flotte
+      ? 'Flottaison : dans ' + lieu + ', la poussée (' + nombre(poussee, 2) + ' N) compense le poids (' + nombre(poids, 2) + ' N). Le volume immergé vaut ' + milleSepare(volumeImmergeCm3, 0) + ' cm³ sur ' + milleSepare(volumeCm3, 0) + ' cm³.'
+      : 'Coulée : la poussée maximale (' + nombre(poussee, 2) + ' N) est inférieure au poids (' + nombre(poids, 2) + ' N). Le poids apparent dans ' + lieu + ' vaut ' + nombre(poidsApparent, 2) + ' N.';
+  }
+
+  masse.addEventListener('input', calcul);
+  volume.addEventListener('input', calcul);
+  fluides.forEach(function (f) {
+    f.addEventListener('change', function () {
+      if (f.checked) { rho = parseFloat(f.value); }
+      calcul();
+    });
+  });
+
+  calcul();
+})();
+</script>
+</body>
+</html>

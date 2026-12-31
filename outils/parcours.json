@@ -93,7 +93,7 @@
       "classe": "1CAP",
       "matiere": "Ma",
       "titre": "Statistique à une variable",
-      "resume": "Recueillir et organiser des données brutes, calculer effectifs, fréquences et moyenne, représenter une série par un diagramme en bâtons ou circulaire et interpréter les résultats ; usage du tableur en complément.",
+      "resume": "Recueillir et organiser des données brutes, calculer effectifs, fréquences et moyenne, représenter une série par un diagramme en bâtons ou circulaire, interpréter les résultats et exploiter un tableur sur une main courante (formules, fréquences, pourcentages, évolution).",
       "ordre": 15,
       "prerequis": [
         "diag-x10"
@@ -103,7 +103,8 @@
         "Distinguer une variable qualitative d'une variable quantitative (discrète ou continue)",
         "Calculer des effectifs, des fréquences et des pourcentages",
         "Représenter une série statistique par un diagramme en bâtons ou circulaire",
-        "Calculer et interpréter la moyenne d'une série statistique"
+        "Calculer et interpréter la moyenne d'une série statistique",
+        "Utiliser un tableur pour organiser des données, calculer des effectifs, des fréquences, des pourcentages, une moyenne et une évolution."
       ],
       "niveaux": [
         {
@@ -126,11 +127,20 @@
         },
         {
           "id": "n3",
-          "titre": "Niveau 3 — Moyenne, interprétation et tableur",
-          "objectif": "Calculer la moyenne d'une série, interpréter les résultats et prolonger le travail avec un tableur.",
-          "consigne": "Termine par l'étape « Paramètres » : calcule la moyenne, vérifie sa cohérence avec les données et rédige une interprétation en une ou deux phrases. Complément : reproduis le tableau et les calculs dans un tableur avec la fiche Tableur ou la main courante ; l'activité ne comporte pas de tableur interactif.",
+          "titre": "Niveau 3 — Moyenne et interprétation",
+          "objectif": "Calculer la moyenne d'une série, vérifier sa cohérence avec les données et interpréter les résultats.",
+          "consigne": "Termine par l'étape « Paramètres » : calcule la moyenne, vérifie sa cohérence avec les données et rédige une interprétation en une ou deux phrases.",
           "activites": [
             "1CAP_Ma_StatistiqueVariable_Sim"
+          ]
+        },
+        {
+          "id": "n4",
+          "titre": "Niveau 4 — Tableur — main courante",
+          "objectif": "Utiliser un tableur pour traiter une main courante de 120 événements : effectifs par formule, fréquences, pourcentages, moyenne et évolution d'un mois à l'autre.",
+          "consigne": "Ouvre Tableur — main courante. Complète le tableau des 120 événements (rondes, contrôles d'accès, interventions, alarmes, accueils) : calcule les effectifs avec SOMME et COUNTIF, les fréquences, les pourcentages et la moyenne, puis l'évolution d'un mois à l'autre (120 → 135 → 150). Vérifie la cohérence des totaux et interprète les résultats.",
+          "activites": [
+            "1CAP_Ma_Tableur_Sim"
           ]
         }
       ]
@@ -603,7 +613,7 @@
       "classe": "2CAP",
       "matiere": "Sc",
       "titre": "Mécanique — poids, équilibre et mouvement",
-      "resume": "Relier masse et poids (P = m × g, g = 10 N/kg), vérifier l'équilibre d'un solide soumis à deux forces et exploiter une chronophotographie pour calculer une vitesse moyenne. Le mouvement et le référentiel sont proposés en prolongement, la progression 2CAP retenant « poids et masse, sans référentiels ».",
+      "resume": "Relier masse et poids (P = m × g, g = 10 N/kg), vérifier l'équilibre d'un solide soumis à deux forces et exploiter une chronophotographie pour calculer une vitesse moyenne. Le mouvement et le référentiel sont proposés en prolongement, la progression 2CAP retenant « poids et masse, sans référentiels ». La poussée d'Archimède est proposée en prolongement facultatif hors programme.",
       "ordre": 70,
       "prerequis": [
         "diag-x10",
@@ -615,16 +625,26 @@
         "Représenter une force par sa droite d'action, son sens et sa valeur en newtons ; vérifier les conditions d'équilibre d'un solide soumis à deux forces",
         "Utiliser la relation entre vitesse moyenne, distance parcourue et durée et convertir des m/s en km/h",
         "Décrire un mouvement dans un référentiel adapté (prolongement)",
-        "Présenter un calcul avec son unité et contrôler la vraisemblance du résultat"
+        "Présenter un calcul avec son unité et contrôler la vraisemblance du résultat",
+        "Découvrir la poussée d'Archimède (prolongement facultatif hors programme, non évalué)."
       ],
       "niveaux": [
         {
           "id": "n1",
           "titre": "Niveau 1 — La charge et le chariot : poids, équilibre et mouvement",
           "objectif": "Calculer le poids d'une charge avec P = m × g, vérifier l'équilibre de deux forces et exploiter une chronophotographie pour calculer une vitesse moyenne ; situer le mouvement dans un référentiel.",
-          "consigne": "Ouvrir La charge et le chariot. Étape 1 : calculer le poids des trois caisses avec g = 10 N/kg, puis retrouver la tension qui maintient la charge en équilibre (droite d'action, sens et valeur en N) ; l'activité valide chaque réponse et explique l'erreur, sans prédiction chiffrée bloquante. Étape 2 : relever les positions de la chronophotographie à t = 0 s et à t = 2,0 s, calculer la distance et la vitesse moyenne, convertir en km/h et reconnaître la trajectoire ; la question du référentiel est un prolongement (voir Réserves : la progression 2CAP retient « poids et masse, sans référentiels »). Terminer par le mémo. Prérequis : D3 (grandeurs, unités, conversions) et D2 ; faire formuler à chaque calcul la grandeur, sa valeur et son unité (kg, N, m, s, m/s, km/h). Archimède n'est pas traité (hors programme).",
+          "consigne": "Ouvrir La charge et le chariot. Étape 1 : calculer le poids des trois caisses avec g = 10 N/kg, puis retrouver la tension qui maintient la charge en équilibre (droite d'action, sens et valeur en N) ; l'activité valide chaque réponse et explique l'erreur, sans prédiction chiffrée bloquante. Étape 2 : relever les positions de la chronophotographie à t = 0 s et à t = 2,0 s, calculer la distance et la vitesse moyenne, convertir en km/h et reconnaître la trajectoire ; la question du référentiel est un prolongement (voir Réserves : la progression 2CAP retient « poids et masse, sans référentiels »). Terminer par le mémo. Prérequis : D3 (grandeurs, unités, conversions) et D2 ; faire formuler à chaque calcul la grandeur, sa valeur et son unité (kg, N, m, s, m/s, km/h). L'activité n2 « Pour aller plus loin : poussée d'Archimède » est un prolongement facultatif hors programme, non évalué.",
           "activites": [
             "2CAP_Sc_Mecanique_Chariot_Sim"
+          ]
+        },
+        {
+          "id": "n2",
+          "titre": "Niveau 2 — Pour aller plus loin : poussée d'Archimède (hors programme)",
+          "objectif": "Découvrir la poussée d'Archimède à partir du poids dans l'air et du poids apparent : calculer la poussée, le volume immergé et reconnaître les conditions de flottaison ; prolongement facultatif hors programme, non évalué.",
+          "consigne": "Prolongement facultatif : ouvre Poussée d'Archimède. Relève le poids dans l'air et le poids apparent d'un solide immergé, calcule la poussée d'Archimède, déduis le volume immergé, puis compare poids et poussée pour reconnaître les situations de flottaison. Ce niveau est hors programme et n'est pas évalué.",
+          "activites": [
+            "2CAP_Sc_Mecanique_Archimede_Sim"
           ]
         }
       ]

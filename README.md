@@ -7,11 +7,13 @@
 ## En bref
 
 - **4 classes** : 1CAP, 2CAP, 2e Bac Pro, Terminale Bac Pro ; 1re Bac Pro en préparation.
-- **29 chapitres**, **85 niveaux**, **42 activités interactives** (40 simulations + 2 évaluations).
-- **2CAP Sciences** : cinq chapitres (mécanique, chimie, thermique, acoustique, optique) et neuf simulations.
+- **29 chapitres**, **87 niveaux**, **44 activités interactives** (42 simulations + 2 évaluations).
+- **2CAP Sciences** : cinq chapitres (mécanique, chimie, thermique, acoustique, optique) et dix simulations, dont le prolongement hors programme « Poussée d'Archimède » en mécanique.
 - **Terminale BP Maths** : six chapitres, dont statistiques à deux variables, fonctions polynômes de degré 3 et Bac + (logarithme décimal, exponentielle de base 10).
 - **Repasser en bleu** (1CAP) : activité Codablock sur grille 6×6 — suivre le trajet rouge, puis revenir en repassant en bleu par les points de contrôle.
 - **Proportionnalité 1CAP** : cinq niveaux — reconnaître et calculer, pourcentages et échelles, **Graphique de proportionnalité** (n3), **Formules, triangle et dimensions** (n4 : d = v × t, ax = b, équation aux dimensions) et **Unité de passage, débit et densité** (n5, cointervention : ERP, débit, jauge).
+- **Tableur — main courante** (1CAP, Statistique n4) : main courante de 120 événements, formules SOMME/COUNTIF/MOYENNE, fréquences, pourcentages et évolution.
+- **Poussée d'Archimède** (2CAP, Mécanique n2, prolongement hors programme) : poids dans l'air, poids apparent, poussée, volume immergé et flottaison.
 - **3 diagnostics de prérequis** : algèbre (D1), automatismes (D2), grandeurs et unités (D3), avec profil par compétence et export.
 - **9 ressources générales** hors parcours : jeux, révisions, outils.
 - **29 emplacements « Simulations à venir »** pour les contenus en préparation.
